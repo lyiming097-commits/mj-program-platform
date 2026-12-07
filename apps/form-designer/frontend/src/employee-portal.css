@@ -124,6 +124,11 @@
 .employee-dialog-icon.approval{background:#edf4ff;color:#2878cf}
 .employee-dialog-icon.executor{background:#eaf6f0;color:#37876a}
 .employee-dialog-icon.success{background:#edf7f1;color:#37896b}
+.application-heading-person-desktop{display:none}
+@media(min-width:768px){
+  .application-heading-person-desktop{display:block}
+  .application-heading-flow-mobile{display:none}
+}
 .employee-dialog-heading{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
 .employee-dialog-heading b{overflow:hidden;color:#3c5268;font-size:11px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
 .employee-dialog-heading small{color:#96a2af;font-size:9px}
@@ -131,6 +136,20 @@
 .employee-close:hover{background:#f1f4f7}
 .employee-dialog-body{padding:17px 19px;overflow:auto}
 .employee-dialog>footer{min-height:52px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:9px 16px;border-top:1px solid #e9edf1;background:#fff}
+/* All application drawers share the panel dimensions; inline and mobile forms
+   retain their existing presentation. */
+@media(min-width:768px){
+  .employee-dialog.employee-drawer-content{width:100%;max-width:100%;height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
+  .employee-dialog.employee-drawer-content>.employee-dialog-body{flex:1;min-height:0}
+  .employee-drawer-content>.application-context,.employee-drawer-content>.task-context{flex:none}
+  .employee-drawer-content>.application-detail-body>section{flex:none}
+  .employee-dialog.employee-drawer-content>footer{justify-content:center;flex-wrap:wrap}
+  .employee-drawer-content.application-dialog,.employee-drawer-content.task-dialog{container:employee-drawer / inline-size}
+  @container employee-drawer (max-width:640px){
+    .employee-drawer-content .employee-form-grid{grid-template-columns:minmax(0,1fr)}
+    .employee-drawer-content .employee-form-field.full{grid-column:1/-1}
+  }
+}
 .employee-primary-button,.employee-secondary-button,.employee-action-button{height:30px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 11px;border:1px solid #dce3ea;border-radius:4px;background:#fff;color:#687b8f;font-size:9px}
 .employee-primary-button{border-color:#277bd4;background:#287fd9;color:#fff;font-weight:550}
 .employee-primary-button:hover{background:#176dc8}

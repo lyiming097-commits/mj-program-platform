@@ -2,15 +2,25 @@
 import { BadgeCheck, Check, GitFork, Mail, UserRound } from '@lucide/vue'
 import type { AssigneeMode, WorkflowNode } from './types'
 
-defineProps<{
+const props = defineProps<{
   nodes: WorkflowNode[]
   searchedId?: string
   replaced?: ReadonlyMap<string, ReadonlySet<string>>
   selected?: { node: WorkflowNode; source: string } | null
+  selectionMode?: boolean
+  selectedNodeIds?: readonly string[]
   disabled: boolean
   personName: (id: string) => string
 }>()
-const emit = defineEmits<{ select: [node: WorkflowNode, source: string] }>()
+const emit = defineEmits<{ select: [node: WorkflowNode, source: string]; toggle: [node: WorkflowNode] }>()
+function related(node: WorkflowNode) { return Boolean(props.searchedId && node.assignees?.includes(props.searchedId)) }
+function toggle(node: WorkflowNode) {
+  if (props.selectionMode && related(node) && !props.disabled) emit('toggle', node)
+}
+function keydown(event: KeyboardEvent, node: WorkflowNode) {
+  if (!props.selectionMode || !related(node) || event.target !== event.currentTarget || !['Enter', ' '].includes(event.key)) return
+  event.preventDefault(); event.stopPropagation(); toggle(node)
+}
 
 const icons = { approval: UserRound, executor: BadgeCheck, cc: Mail }
 const ruleLabels: Partial<Record<AssigneeMode, string>> = {
@@ -22,7 +32,7 @@ const ruleLabels: Partial<Record<AssigneeMode, string>> = {
 </script>
 
 <template>
-  <div class="personnel-sequence">
+  <div class="personnel-sequence" :class="{ 'personnel-selection-mode': selectionMode }">
     <template v-for="(node, index) in nodes" :key="node.id">
       <span v-if="index" class="personnel-wire arrow" aria-hidden="true"></span>
       <div v-if="node.type === 'condition'" class="personnel-condition">
@@ -40,7 +50,9 @@ const ruleLabels: Partial<Record<AssigneeMode, string>> = {
               <PersonnelFlowNodes
                 v-if="branch.nodes?.length" :nodes="branch.nodes" :searched-id="searchedId"
                 :replaced="replaced" :selected="selected" :disabled="disabled" :person-name="personName"
+                :selection-mode="selectionMode" :selected-node-ids="selectedNodeIds"
                 @select="(child, id) => emit('select', child, id)"
+                @toggle="child => emit('toggle', child)"
               />
               <span class="personnel-wire tail" aria-hidden="true"></span>
               <span class="personnel-rail merge" aria-hidden="true"></span>
@@ -53,20 +65,25 @@ const ruleLabels: Partial<Record<AssigneeMode, string>> = {
       </span>
       <article v-else class="personnel-node-card" :class="{
         'search-hit': searchedId && node.assignees?.includes(searchedId),
-        selected: selected?.node.id === node.id,
-      }">
-        <strong><component :is="icons[node.type]" :size="16" aria-hidden="true" />{{ node.name }}</strong>
+        selected: selectionMode ? selectedNodeIds?.includes(node.id) : selected?.node.id === node.id,
+        'unrelated-node': selectionMode && !related(node),
+      }" :role="selectionMode && related(node) ? 'button' : undefined" :tabindex="selectionMode && related(node) ? 0 : undefined"
+        :aria-label="selectionMode && related(node) ? `选择 ${node.name} 的相关节点` : undefined"
+        :aria-pressed="selectionMode && related(node) ? Boolean(selectedNodeIds?.includes(node.id)) : undefined"
+        :aria-disabled="selectionMode && related(node) ? disabled : undefined"
+        @click="toggle(node)" @keydown="keydown($event, node)">
+        <strong><component :is="icons[node.type]" :size="16" aria-hidden="true" />{{ node.name }}<span v-if="selectionMode && related(node)" class="personnel-node-selection" aria-hidden="true"><Check v-if="selectedNodeIds?.includes(node.id)" :size="14" /></span></strong>
         <div v-if="node.assignees?.length" class="personnel-names">
-          <button
-            v-for="id in node.assignees" :key="id" type="button" class="personnel-name"
+          <component :is="selectionMode ? 'span' : 'button'"
+            v-for="id in node.assignees" :key="id" :type="selectionMode ? undefined : 'button'" class="personnel-name"
             :class="{
               'search-hit': id === searchedId,
               'personnel-marked': id === searchedId || replaced?.get(node.id)?.has(id),
             }"
-            :aria-pressed="selected?.node.id === node.id && selected.source === id"
-            :aria-label="'修改 ' + node.name + ' 的 ' + personName(id)"
-            :disabled="disabled" @click="emit('select', node, id)"
-          >{{ personName(id) }}</button>
+            :aria-pressed="selectionMode ? undefined : selected?.node.id === node.id && selected.source === id"
+            :aria-label="selectionMode ? undefined : '修改 ' + node.name + ' 的 ' + personName(id)"
+            :disabled="selectionMode ? undefined : disabled" @click="!selectionMode && emit('select', node, id)"
+          >{{ personName(id) }}</component>
         </div>
         <small v-else>{{ ruleLabels[node.assigneeMode ?? 'specified'] || '尚未指定人员' }}</small>
       </article>
@@ -163,5 +180,20 @@ const ruleLabels: Partial<Record<AssigneeMode, string>> = {
   box-shadow: inset 0 0 0 2px #be123c;
 }
 .personnel-node-card > small { display: block; margin-top: 4px; color: #5f728b; }
+.personnel-selection-mode > .personnel-terminal,
+.personnel-selection-mode > .personnel-condition > .personnel-condition-title,
+.personnel-selection-mode .personnel-branch-title { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
+.personnel-selection-mode .personnel-branch-title strong,
+.personnel-selection-mode > .personnel-condition > .personnel-condition-title svg { color: #94a3b8; }
+.personnel-selection-mode > .unrelated-node { opacity: .45; filter: grayscale(1); box-shadow: none; }
+.personnel-selection-mode > .personnel-node-card.search-hit { background: #fff; border-color: #60a5fa; box-shadow: none; cursor: pointer; }
+.personnel-selection-mode > .personnel-node-card.search-hit.selected { background: #eff6ff; border-color: #2563eb; box-shadow: 0 0 0 2px #2563eb; }
+.personnel-selection-mode > .personnel-node-card.search-hit:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
+.personnel-selection-mode > .personnel-node-card[aria-disabled='true'] { cursor: default; }
+.personnel-selection-mode > .personnel-node-card .personnel-name { color: #94a3b8; background: #f8fafc; }
+.personnel-selection-mode > .personnel-node-card .personnel-name.search-hit { color: #1d4ed8; background: #dbeafe; box-shadow: none; }
+.personnel-node-selection { display: grid; place-items: center; flex: none; margin-left: auto; width: 18px; height: 18px; border: 1px solid #93c5fd; border-radius: 4px; background: #fff; }
+.selected > strong .personnel-node-selection { border-color: #2563eb; background: #2563eb; }
+.selected > strong .personnel-node-selection svg { color: #fff; }
 @media (pointer: coarse) { .personnel-name { min-height: 44px; } }
 </style>

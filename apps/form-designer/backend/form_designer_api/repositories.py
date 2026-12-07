@@ -11,7 +11,7 @@ class UserRepository:
     @staticmethod
     def list_active_public(order_by_role=False):
         from .organization import routing_users
-        rows = [(u['username'], u['displayName'], u['role'], u['department'], u['managerUsername'], u['departmentIds'], u['managerUserIds']) for u in routing_users()]
+        rows = [(u['username'], u['displayName'], u['role'], u['department'], u['managerUsername'], u['departmentIds'], u['managerUserIds'], u['approvalManagerUserIds']) for u in routing_users()]
         return sorted(rows, key=lambda row: (row[2], row[1]) if order_by_role else row[1])
 
     list_active_for_routing = list_active_public
@@ -51,6 +51,15 @@ class FormRepository:
 
 
 class WorkflowRepository:
+    @staticmethod
+    def list_schemas_for_ids(workflow_ids) -> list[tuple]:
+        ids = tuple(workflow_ids)
+        if not ids:
+            return []
+        placeholders = ', '.join('?' for _ in ids)
+        with connect_database() as connection:
+            return connection.execute(f'SELECT schema_json FROM workflows WHERE id IN ({placeholders})', ids).fetchall()
+
     @staticmethod
     def lock_definition(workflow_id: str) -> None:
         # Called inside the HTTP transaction. An advisory lock also covers the
@@ -174,6 +183,36 @@ class SubmissionRepository:
 
 
 class WorkflowRunRepository:
+    @staticmethod
+    def get_run(run_id: str) -> tuple | None:
+        with connect_database() as connection:
+            return connection.execute("SELECT result_json FROM workflow_runs WHERE id = ?", (run_id,)).fetchone()
+
+    @staticmethod
+    def list_candidates(user_id: str, scope: str = 'personal') -> list[tuple]:
+        # Coarse, indexed candidate selection only. Services still enforce node,
+        # field and own-record permissions before returning any business data.
+        predicates = [{'applicantUsername': user_id}]
+        if scope == 'personal':
+            predicates.extend([
+                {'submittedByActorId': user_id},
+                {'tasks': [{'assignees': [user_id]}]},
+                {'tasks': [{'decisions': [{'username': user_id}]}]},
+            ])
+        elif scope == 'history':
+            predicates = [{'tasks': [{'decisions': [{'username': user_id}]}]}]
+        elif scope == 'pending':
+            predicates = [{'tasks': [{'assignees': [user_id]}]}]
+        elif scope != 'applications':
+            raise ValueError('Unsupported workflow candidate scope')
+        where = ' OR '.join('result_json::jsonb @> ?::jsonb' for _ in predicates)
+        status_filter = "status = 'pending' AND " if scope == 'pending' else ''
+        with connect_database() as connection:
+            return connection.execute(
+                f"SELECT result_json FROM workflow_runs WHERE {status_filter}({where}) ORDER BY created_at DESC",
+                tuple(json.dumps(value, ensure_ascii=False) for value in predicates),
+            ).fetchall()
+
     @staticmethod
     def list_for_workflow(workflow_id: str) -> list[tuple]:
         with connect_database() as connection:

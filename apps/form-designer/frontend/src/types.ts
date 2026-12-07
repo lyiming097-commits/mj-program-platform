@@ -23,7 +23,7 @@ export interface FormField {
   placeholder: string
   width: 'full' | 'half'
   options: string[]
-  defaultValue?: string
+  defaultValue?: string | DepartmentValue
   max?: number
 }
 
@@ -73,7 +73,9 @@ export interface FormRecord {
   deletedAt?: string | null
 }
 
-export type FormValue = string | number | string[]
+export interface DepartmentValue { deptId: string; name: string; departmentPathText?: string }
+export interface DepartmentOption extends DepartmentValue { parentDeptId?: string; pinyin?: string; pinyinInitials?: string }
+export type FormValue = string | number | string[] | DepartmentValue
 export type FormValues = Record<string, FormValue>
 
 export interface UploadedFileInfo {
@@ -109,7 +111,7 @@ export interface WorkflowBranch {
   name: string
   fieldId?: string
   operator?: ConditionOperator
-  value?: string
+  value?: string | DepartmentValue
   isDefault: boolean
   nodes: WorkflowNode[]
 }
@@ -207,6 +209,10 @@ export interface AuthUser {
   displayName: string
   role: 'admin' | 'general_manager' | 'manager' | 'employee'
   department: string
+  departmentIds?: string[]
+  pinyin?: string
+  pinyinInitials?: string
+  departments?: Array<{ deptId: string; name: string; pinyin?: string; pinyinInitials?: string; departmentPathText?: string }>
   managerUsername?: string | null
   canManagePermissions?: boolean
   canDesign?: boolean
@@ -298,10 +304,10 @@ export interface PersonnelFlow {
 }
 export interface SupervisorDirectory {
   orgRevision: number
-  departments: Array<{ id: string; name: string; children?: SupervisorDirectory['departments'] }>
+  departments: Array<{ id: string; name: string; pinyin?: string; pinyinInitials?: string; children?: SupervisorDirectory['departments'] }>
   employees: Array<{
-    userId: string; name: string; pinyinInitials?: string
-    departments: Array<{ deptId: string; name?: string; pinyinInitials?: string; departmentPathText?: string }>
+    userId: string; name: string; pinyin?: string; pinyinInitials?: string
+    departments: Array<{ deptId: string; name?: string; pinyin?: string; pinyinInitials?: string; departmentPathText?: string }>
   }>
 }
 export interface ApprovalWorkspaceTarget {

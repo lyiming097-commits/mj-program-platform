@@ -4,6 +4,7 @@ from .errors import HTTPException
 from .models import PermissionRule, PermissionState
 from .organization import department_id, organization_snapshot, routing_users
 
+# Keep legacy rule identifiers readable/saveable without granting design access.
 PERMISSIONS = {'admin', 'designer', 'user'}
 SCOPES = {'department', 'departmentSub', 'employee', 'excludedEmployee'}
 
@@ -40,23 +41,20 @@ def rules_list():
 
 
 def capabilities(request):
-    if getattr(request, 'auth_can_use_system_admin', False) is True:
-        return {'admin', 'designer', 'user'}
     user_id = str(getattr(request, 'auth_user_id', ''))
     if not user_id:
         raise HTTPException(401, '请先通过统一身份中心登录')
-    rules = rules_list()
-    categories = managed_categories(user_id)
-    if not rules and not categories:
-        return set()
+    if getattr(request, 'auth_can_use_system_admin', False) is True:
+        return {'admin', 'user'}
+    # Auth owns account/session validity. App grants configure administrators;
+    # every authenticated user can participate under the workflow's own rules.
+    granted = {'user'}
+    rules = [rule for rule in rules_list() if rule['permission'] == 'admin']
+    if not rules:
+        return granted
     departments, employees, _revision = organization_snapshot()
-    granted = {permission for permission in PERMISSIONS if user_id in effective_members(permission, rules, departments, employees)}
-    if categories and any(str(item.get('userId', item.get('id', ''))) == user_id for item in employees):
-        granted.add('user')
-    if 'admin' in granted:
-        granted.update(PERMISSIONS)
-    if 'designer' in granted:
-        granted.add('user')
+    if user_id in effective_members('admin', rules, departments, employees):
+        granted.add('admin')
     return granted
 
 
@@ -67,11 +65,11 @@ def current_user(request, grants):
     if user is None:
         user = {'username': user_id, 'displayName': getattr(request, 'auth_user_name', '') or user_id,
                 'department': '', 'departmentIds': [], 'managerUsername': None, 'role': 'employee'}
-    return {**user, 'role': 'admin' if grants & {'admin', 'designer'} or categories else user['role'],
+    return {**user, 'role': 'admin' if 'admin' in grants or categories else user['role'],
             'actorUserId': getattr(request, 'auth_actor_user_id', '') or user_id,
             'actorName': getattr(request, 'auth_actor_name', '') or user['displayName'],
-            'canManagePermissions': 'admin' in grants, 'canDesignGlobally': bool(grants & {'admin', 'designer'}),
-            'canDesign': bool(grants & {'admin', 'designer'} or categories), 'managedCategories': categories}
+            'canManagePermissions': 'admin' in grants, 'canDesignGlobally': 'admin' in grants,
+            'canDesign': bool('admin' in grants or categories), 'managedCategories': categories}
 
 
 def save_rules(payload):

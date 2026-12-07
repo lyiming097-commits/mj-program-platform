@@ -8,6 +8,9 @@ from .provider_self_views import provider_apply, provider_me
 from .proof_views import midsales_proof_review, midsales_proofs
 from .provider_tag_views import provider_tags
 from .presales_statistics import presales_statistics
+from .presales_overview import presales_overview
+from .presales_project_query import presales_project_query
+from . import presales_tasks
 from .reward_prize_views import reward_prize_item, reward_prizes
 from .settlement_finance import settlement_companies, settlement_projects
 from .views import (
@@ -65,6 +68,18 @@ from .views import (
 
 
 urlpatterns = [
+    path("presales/tasks", presales_tasks.tasks, name="presales-tasks"),
+    path("presales/workload", presales_tasks.workload, name="presales-workload"),
+    path("presales/tasks/options", presales_tasks.options, name="presales-task-options"),
+    path("presales/tasks/statistics", presales_tasks.statistics, name="presales-task-statistics"),
+    path("presales/tasks/export", presales_tasks.export_tasks, name="presales-task-export"),
+    path("presales/tasks/<int:task_id>", presales_tasks.task_item, name="presales-task-item"),
+    path("presales/tasks/<int:task_id>/transition", presales_tasks.task_transition, name="presales-task-transition"),
+    path("presales/tasks/<int:task_id>/reminder", presales_tasks.task_reminder, name="presales-task-reminder"),
+    path("presales/tasks/<int:task_id>/work-logs", presales_tasks.work_logs, name="presales-task-work-logs"),
+    path("presales/tasks/<int:task_id>/work-logs/<int:log_id>", presales_tasks.work_log_item, name="presales-task-work-log-item"),
+    path("presales/project-query", presales_project_query, name="presales-project-query"),
+    path("presales/overview", presales_overview, name="presales-overview"),
     path("presales/statistics", presales_statistics, name="presales-statistics"),
     path("health/", health, name="app-health"),
     path("health/live", health_live, name="app-health-live"),

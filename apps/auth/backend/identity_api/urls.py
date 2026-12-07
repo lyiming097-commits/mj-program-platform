@@ -1,4 +1,5 @@
 from django.urls import path
+from .org.countries import countries, internal_countries
 from .org import business_registry, business_registry_internal, company_entities
 from . import notifications, robot_messages, robot_messages_internal
 from .org.departure_history import internal_users_departure_history
@@ -85,6 +86,7 @@ urlpatterns = [
     path("org/notices/categories/<int:category_id>", notifications.category_detail),
     path("org/notices/history", notifications.history),
     path("org/notices/unread", notifications.unread),
+    path("org/notices/audience-preview", notifications.audience_preview),
     path("org/notices/attachments/<uuid:attachment_id>/download", notifications.download_attachment),
     path("org/notices/attachments/<uuid:attachment_id>", notifications.delete_attachment),
     path("org/notices/<uuid:notice_id>/attachments", notifications.upload_attachments),
@@ -166,6 +168,8 @@ urlpatterns = [
     path("dingtalk/sync_contacts", sync_contacts, name="sync_contacts"),
     path("dingtalk/sync_contacts/status/<uuid:run_id>", sync_contacts_status, name="sync_contacts_status_detail"),
     path("dingtalk/sync_contacts/status", sync_contacts_status, name="sync_contacts_status"),
+    path("directory/countries", countries, name="countries"),
+    path("internal/directory/countries", internal_countries, name="internal_countries"),
     path("directory/administrative-regions", administrative_regions, name="administrative_regions"),
     path(
         "directory/administrative-regions/search",

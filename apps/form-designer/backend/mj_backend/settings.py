@@ -13,6 +13,7 @@ CSRF_TRUSTED_ORIGINS = [x for x in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').
 INSTALLED_APPS = ['form_designer_api']
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'form_designer_api.performance.RequestTimingMiddleware',
     'form_designer_api.platform.SameOriginWriteMiddleware',
     'form_designer_api.platform.AuthTokenMiddleware',
     'form_designer_api.organization.SnapshotMiddleware',
@@ -35,4 +36,5 @@ LANGUAGE_CODE = 'zh-hans'
 TIME_ZONE = 'Asia/Shanghai'
 USE_TZ = True
 APPEND_SLASH = False
+APPROVAL_SLOW_REQUEST_MS = max(1, float(os.getenv('APPROVAL_SLOW_REQUEST_MS', '500')))
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2097152

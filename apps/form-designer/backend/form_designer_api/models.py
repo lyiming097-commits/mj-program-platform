@@ -1,4 +1,7 @@
 from django.db import models
+from django.contrib.postgres.indexes import GinIndex
+from django.db.models.fields.json import KeyTextTransform
+from django.db.models.functions import Cast
 
 class Form(models.Model):
     id = models.CharField(max_length=80, primary_key=True)
@@ -38,6 +41,10 @@ class WorkflowRun(models.Model):
     created_at = models.CharField(max_length=40)
     class Meta:
         db_table = 'workflow_runs'
+        indexes = [
+            GinIndex(Cast('result_json', models.JSONField()), name='workflow_run_people_gin', fastupdate=False),
+            models.Index(KeyTextTransform('applicantUsername', Cast('result_json', models.JSONField())), name='workflow_run_applicant_idx'),
+        ]
 
 class RecordSeeded(models.Model):
     form_id = models.CharField(max_length=80, primary_key=True)

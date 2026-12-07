@@ -1,5 +1,5 @@
 <script setup>
-import { PlatformAttachmentField, PlatformDateField, PlatformDetailDrawer, PlatformDetailEditPicker, PlatformRichTextEditor, matchesDirectorySearchKeyword, sanitizeRichHtml } from "@platform-ui";
+import { PlatformAttachmentField, PlatformDateField, PlatformDetailDrawer, PlatformDetailEditPicker, PlatformNotificationReminder, PlatformRichTextEditor, matchesDirectorySearchKeyword, sanitizeRichHtml } from "@platform-ui";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
   Bell,
@@ -21,14 +21,17 @@ import {
   Users,
   X,
 } from "@lucide/vue";
-import { apiDelete, apiGet, apiPatch, apiPost, apiPut, apiUpload } from "@/api";
+import { apiDelete, apiFetchRaw, apiGet, apiPatch, apiPost, apiPut, apiUpload } from "@/api";
 import { SETTINGS_NOTIFICATIONS_PATH } from "@/config";
 import SettingsOrganizationPermissionsPanel from "@/components/settings/SettingsOrganizationPermissionsPanel.vue";
 import SettingsUnsavedChangesDialog from "@/components/settings/SettingsUnsavedChangesDialog.vue";
 import { useSettingsFeedback } from "./useSettingsFeedback";
 import RobotMessageContent from "./RobotMessageContent.vue";
 import NotificationConfirmationRecord from "./NotificationConfirmationRecord.vue";
+import NotificationAudienceSummary from "./NotificationAudienceSummary.vue";
 import { notificationLevels, notificationLevel } from "@platform-ui/notification-levels.js";
+import PlatformNotificationAttachmentPreview from "@platform-ui/PlatformNotificationAttachmentPreview.vue";
+import { canPreviewNotificationAttachment } from "@platform-ui/notification-attachments.js";
 
 const emit = defineEmits(["dirty-change", "saving-change"]);
 const BASE = "/api/org/notices";
@@ -90,15 +93,24 @@ const editorNoticeId = ref("");
 const editorTitle = ref("");
 const editorCategoryId = ref("");
 const editorLevel = ref("ordinary");
-const originalLevel = ref("ordinary");
-const levelChanged = computed(() => audienceLocked.value && editorLevel.value !== originalLevel.value);
+const emptyGroups = () => Object.fromEntries(notificationLevels.map(item => [item.value, { people: [], departments: [] }]));
+const editorGroups = ref(emptyGroups());
+const frozenRecipients = ref([]);
+const reviewRecipients = ref([]);
+const previewOpen = ref(false);
+const attachmentPreview = ref(null);
+let attachmentPreviewTrigger = null;
+const previewSource = ref(null);
+const previewLevel = ref("ordinary");
+const previewNotice = computed(() => ({ ...previewSource.value, level: previewLevel.value, confirmationStatement: notificationLevel(previewLevel.value).statement }));
+const readerLevel = ref("");
 const editorExpiresAt = ref("");
 const editorHtml = ref("");
 const editorAttachments = ref([]);
 const editorFrozenRecipientCount = ref(0);
 const newFiles = ref([]);
-const editorPeople = ref([]);
-const editorDepartments = ref([]);
+const editorPeople = computed({ get: () => editorGroups.value[editorLevel.value].people, set: value => { editorGroups.value[editorLevel.value].people = value; } });
+const editorDepartments = computed({ get: () => editorGroups.value[editorLevel.value].departments, set: value => { editorGroups.value[editorLevel.value].departments = value; } });
 const directoryEmployees = ref([]);
 const directoryDepartments = ref([]);
 const enabledDepartmentIds = ref(new Set());
@@ -160,7 +172,7 @@ const managementList = computed(() => currentTab.value === "notices" && canPubli
 const canManageDetail = computed(() => canPublish.value && detailNotice.value?.recipientSelection != null);
 const detailTabs = computed(() => [
   { id: "detail", label: "通知详情" },
-  ...(canManageDetail.value ? [{ id: "readers", label: detailNotice.value?.level === "confirm" ? "确认情况" : detailNotice.value?.level === "accept" ? "接受情况" : "已读情况" }] : []),
+  ...(canManageDetail.value ? [{ id: "readers", label: "接收人员与完成情况" }] : []),
 ]);
 function matchDirectoryOption(keyword, option) {
   return matchesDirectorySearchKeyword(keyword, { names: [option.name, option.label, option.path], ids: option.value, pinyin: option.pinyin, pinyinInitials: option.pinyinInitials });
@@ -178,16 +190,21 @@ function setDepartmentIncludeSubDepartments({ value, checked }) {
   if (index >= 0) editorDepartments.value.splice(index, 1, selected);
   else if (checked) editorDepartments.value.push(selected);
 }
-const selectedRecipientCount = computed(() => {
-  if (audienceLocked.value) return editorFrozenRecipientCount.value;
-  const recipients = new Set(editorPeople.value.map((person) => person.userId));
-  editorDepartments.value.forEach((department) => {
-    directoryEmployees.value.forEach((person) => {
-      if (person.departments.some((item) => department.scopeIds.includes(item.id))) recipients.add(person.userId);
+const effectiveRecipients = computed(() => {
+  if (audienceLocked.value) return frozenRecipients.value;
+  const recipients = new Map();
+  notificationLevels.forEach(({ value: level }) => {
+    const group = editorGroups.value[level];
+    directoryEmployees.value.forEach(person => {
+      if (!recipients.has(person.userId) && (group.people.some(item => item.userId === person.userId) || group.departments.some(department => person.departments.some(item => department.scopeIds.includes(item.id))))) {
+        recipients.set(person.userId, { userId: person.userId, name: person.name, departmentNames: person.departments.map(item => item.name), level });
+      }
     });
   });
-  return recipients.size;
+  return [...recipients.values()].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
 });
+const selectedRecipientCount = computed(() => audienceLocked.value ? editorFrozenRecipientCount.value : effectiveRecipients.value.length);
+const levelRecipientCount = level => effectiveRecipients.value.filter(item => item.level === level).length;
 const maxPage = computed(() => Math.max(1, Math.ceil(total.value / PAGE_SIZE)));
 const visibleListPages = computed(() => {
   if (maxPage.value <= 7) return Array.from({ length: maxPage.value }, (_, index) => index + 1);
@@ -214,14 +231,9 @@ function formSnapshot() {
   return JSON.stringify({
     title: editorTitle.value,
     categoryId: String(editorCategoryId.value || ""),
-    level: editorLevel.value,
     expiresAt: editorExpiresAt.value,
     contentHtml: sanitizeRichHtml(editorHtml.value || ""),
-    people: editorPeople.value.map((item) => item.userId).sort(),
-    departments: editorDepartments.value.map((item) => ({
-      id: item.id,
-      includeSubDepartments: item.includeSubDepartments,
-    })).sort((left, right) => left.id.localeCompare(right.id)),
+    recipientSelection: recipientSelection(),
     attachments: editorAttachments.value.map((item) => item.id).sort(),
     newFiles: newFiles.value.map((item) => `${item.name}:${item.size}:${item.lastModified}`).sort(),
   });
@@ -330,9 +342,10 @@ async function loadDirectory() {
       name: String(item.name ?? item.rawName ?? item.userId ?? ""),
       pinyin: item.pinyin || "",
       pinyinInitials: item.pinyinInitials || "",
+      accountStatus: item.accountStatus,
       departments,
     };
-  }).filter((item) => item.userId && item.departments.length);
+  }).filter((item) => item.userId && item.departments.length && item.accountStatus !== "禁用");
 }
 
 async function loadList({ page = listPage.value, reset = false } = {}) {
@@ -430,13 +443,65 @@ async function handleTabKeydown(event, index) {
 }
 
 function recipientSelection() {
-  return {
-    departments: editorDepartments.value.map((item) => ({
-      deptId: Number(item.id),
-      includeSubDepartments: item.includeSubDepartments,
-    })),
-    people: editorPeople.value.map((item) => item.userId),
+  return { groups: Object.fromEntries(notificationLevels.map(({ value }) => [value, {
+    departments: editorGroups.value[value].departments.map(item => ({ deptId: Number(item.id), includeSubDepartments: item.includeSubDepartments })).sort((a, b) => a.deptId - b.deptId),
+    people: editorGroups.value[value].people.map(item => item.userId).sort(),
+  }])) };
+}
+
+async function allRecipients(noticeId) {
+  const items = [];
+  let page = 1;
+  while (true) {
+    const data = await apiGet(`${BASE}/${noticeId}/recipients`, { status: "all", page, pageSize: 100 });
+    items.push(...(data.items || []));
+    if (items.length >= Number(data.total || 0) || !data.items?.length) return items;
+    page++;
+  }
+}
+
+function showPreview(source = null) {
+  previewSource.value = source || {
+    id: "preview", title: editorTitle.value.trim() || "通知标题未填写", contentHtml: sanitizeRichHtml(editorHtml.value),
+    createdAt: new Date().toISOString(), createdBy: { name: "通知发布者" },
+    attachments: [...editorAttachments.value, ...newFiles.value.map((file, index) => ({ id: `pending-${index}`, name: file.name, size: file.size, file }))],
   };
+  previewLevel.value = source ? (source.level === "confirm" ? "accept" : source.level || "ordinary") : editorLevel.value;
+  previewOpen.value = true;
+}
+
+function openAttachmentPreview(attachment, event) {
+  attachmentPreviewTrigger = event.currentTarget;
+  attachmentPreview.value = attachment instanceof Blob ? { name: attachment.name, file: attachment } : attachment;
+}
+
+async function closeAttachmentPreview() {
+  attachmentPreview.value = null;
+  await nextTick();
+  if (attachmentPreviewTrigger?.isConnected) attachmentPreviewTrigger.focus();
+  attachmentPreviewTrigger = null;
+}
+
+async function reviewPublication(source, recipients, resetRead) {
+  reviewRecipients.value = recipients;
+  const deliveryNote = capability.value?.robotNotifications
+    ? " 发布后迈杰小智会向每位接收人发送标题和基础信息，点击进入首页优先查看本条通知。"
+    : " 迈杰小智联动尚未上线；上线后会同步发送标题和基础信息，点击进入首页优先查看本条通知。";
+  const accepted = await askConfirmation((resetRead
+    ? "请核对各级接收人员及发布效果。重新发布会清空完成状态，按原名单及等级重新提醒。"
+    : "请核对各级最终接收人员及发布效果。同一人只按最高等级接收一次。") + deliveryNote, {
+    title: "发布前审核", confirmText: resetRead ? "确认并重新发布" : "确认发布", confirmTone: "primary", review: true, source,
+  });
+  reviewRecipients.value = [];
+  return accepted;
+}
+
+function publicationFeedback(notice, resetRead) {
+  const message = resetRead ? "通知已重新发布，完成状态已重置" : "通知已发布，接收人名单已固定";
+  const delivery = notice.robotDelivery;
+  if (!delivery?.total) return message;
+  if (delivery.failed || delivery.unknown) return `${message}；迈杰小智有 ${delivery.failed + delivery.unknown} 人发送失败或待核实，请查看机器人发送历史`;
+  return `${message}；迈杰小智提醒已提交，可在机器人发送历史查看结果`;
 }
 
 function flattenDepartmentIds(children = [], parentId) {
@@ -445,9 +510,9 @@ function flattenDepartmentIds(children = [], parentId) {
     .flatMap(item => [item.id, ...flattenDepartmentIds(item.children || [], item.id)]);
 }
 
-function askConfirmation(message, { title = "请确认", confirmText = "确认", confirmTone = "danger" } = {}) {
+function askConfirmation(message, { title = "请确认", confirmText = "确认", confirmTone = "danger", review = false, source = null } = {}) {
   if (confirmationResolver) confirmationResolver(false);
-  confirmation.value = { title, message, confirmText, confirmTone };
+  confirmation.value = { title, message, confirmText, confirmTone, review, source };
   return new Promise((resolve) => { confirmationResolver = resolve; });
 }
 
@@ -497,7 +562,6 @@ function noticeFormPayload() {
   return {
     title: editorTitle.value.trim(),
     categoryId: Number(editorCategoryId.value),
-    level: audienceLocked.value ? originalLevel.value : editorLevel.value,
     expiresAt: editorExpiresAt.value,
     contentHtml: sanitizeRichHtml(editorHtml.value || ""),
     recipientSelection: recipientSelection(),
@@ -508,7 +572,6 @@ function validateEditor() {
   const errors = {};
   if (!editorTitle.value.trim()) errors.title = "请填写通知标题";
   if (!editorCategoryId.value) errors.category = "请选择通知分类";
-  if (!notificationLevels.some(item => item.value === editorLevel.value)) errors.level = "请选择通知等级";
   if (!validExpirationDate(editorExpiresAt.value)) errors.expires = "到期日期不能早于今天";
   const body = document.createElement("template");
   body.innerHTML = sanitizeRichHtml(editorHtml.value || "");
@@ -523,7 +586,8 @@ function resetEditor() {
   editorTitle.value = "";
   editorCategoryId.value = "";
   editorLevel.value = "ordinary";
-  originalLevel.value = "ordinary";
+  editorGroups.value = emptyGroups();
+  frozenRecipients.value = [];
   editorExpiresAt.value = "";
   editorHtml.value = "";
   editorAttachments.value = [];
@@ -564,14 +628,16 @@ async function openEditEditor(notice) {
     await loadDirectory();
     editorTitle.value = data.title || "";
     editorCategoryId.value = String(data.category?.id || "");
-    editorLevel.value = data.level || "ordinary";
-    originalLevel.value = editorLevel.value;
+    editorLevel.value = data.level === "confirm" ? "accept" : data.level || "ordinary";
     editorExpiresAt.value = data.expiresOn || expirationDate(data.expiresAt);
     editorHtml.value = data.contentHtml || "";
     editorAttachments.value = data.attachments || [];
     editorFrozenRecipientCount.value = Number(data.recipientCount || 0);
     const selection = data.recipientSelection || { departments: [], people: [] };
-    editorDepartments.value = (selection.departments || []).map((item) => {
+    editorGroups.value = emptyGroups();
+    for (const { value: level } of notificationLevels) {
+      const group = selection.groups?.[level] || (editorLevel.value === level && !selection.groups ? selection : {});
+      editorGroups.value[level].departments = (group.departments || []).map((item) => {
       const id = String(item.deptId ?? item.id);
       const department = flattenDepartments(directoryDepartments.value).find((entry) => entry.id === id);
       return department ? {
@@ -581,7 +647,9 @@ async function openEditEditor(notice) {
       } : null;
     }).filter(Boolean);
     const peopleById = new Map(directoryEmployees.value.map((item) => [item.userId, item]));
-    editorPeople.value = (selection.people || []).map((id) => peopleById.get(String(id))).filter(Boolean);
+      editorGroups.value[level].people = (group.people || []).map((id) => peopleById.get(String(id))).filter(Boolean);
+    }
+    frozenRecipients.value = data.status !== "draft" ? (await allRecipients(data.id)).map(item => ({ ...item, level: item.level || editorLevel.value })) : [];
     newFiles.value = [];
     editorMode.value = data.status === "draft" ? "draft" : "existing";
     detailNotice.value = { ...detailNotice.value, ...data };
@@ -605,7 +673,7 @@ function flattenDepartments(nodes = []) {
 }
 
 async function requestCloseEditor() {
-  if (busy.value || saving.value) return;
+  if (busy.value || saving.value || previewOpen.value) return;
   if (isFormDirty.value) {
     const accepted = await askConfirmation("通知内容尚未保存，确认放弃修改吗？", { title: "是否放弃修改", confirmText: "确认放弃" });
     if (!accepted) return;
@@ -618,10 +686,6 @@ async function requestCloseEditor() {
 
 async function saveEditor({ publishNow = false } = {}) {
   if (busy.value || saving.value) return;
-  if (levelChanged.value && !publishNow) {
-    editorError.value = "修改通知等级后，请保存并重新发布。";
-    return;
-  }
   const invalid = validateEditor();
   if (invalid) {
     editorError.value = invalid;
@@ -630,9 +694,24 @@ async function saveEditor({ publishNow = false } = {}) {
     return;
   }
   const resetRead = publishNow && audienceLocked.value;
-  if (resetRead && !await askConfirmation("将清空所有接收人的已读、确认或接受状态，按原接收名单重新提醒。确定保存并重新发布吗？", {
-    title: "重新发布通知", confirmText: "保存并重新发布",
-  })) return;
+  let audienceToken = "";
+  let publicationPeople = effectiveRecipients.value;
+  if (publishNow && !audienceLocked.value && capability.value?.recipientLevels === true) {
+    busy.value = true;
+    try {
+      const preview = await apiPost(`${BASE}/audience-preview`, { recipientSelection: recipientSelection() });
+      publicationPeople = preview.items || [];
+      audienceToken = preview.audienceToken || "";
+    } catch (error) {
+      editorError.value = error instanceof Error ? error.message : "最终接收名单加载失败，请重试";
+      return;
+    } finally { busy.value = false; }
+  }
+  if (publishNow && !await reviewPublication(null, publicationPeople, resetRead)) return;
+  if (!audienceLocked.value && capability.value?.recipientLevels !== true) {
+    editorError.value = "当前为前端预览，分级接收功能需正式更新后才能保存；可先核对人员并预览发布效果。";
+    return;
+  }
   saving.value = true;
   busy.value = true;
   editorError.value = "";
@@ -657,9 +736,9 @@ async function saveEditor({ publishNow = false } = {}) {
       uploadStatus.value = "附件上传完成";
     }
     if (publishNow) {
-      const published = await apiPost(`${BASE}/${editorNoticeId.value}/publish`, resetRead ? { resetRead: true, level: editorLevel.value } : {});
+      const published = await apiPost(`${BASE}/${editorNoticeId.value}/publish`, resetRead ? { resetRead: true, publicationRevision: data.publicationRevision } : { audienceToken });
       data = { ...data, ...published };
-      showFeedback(resetRead ? "通知已重新发布，完成状态已重置" : "通知已发布，接收人名单已固定");
+      showFeedback(publicationFeedback(data, resetRead));
     } else {
       showFeedback(editorMode.value === "create" ? "通知草稿已保存" : "通知已保存");
     }
@@ -674,6 +753,7 @@ async function saveEditor({ publishNow = false } = {}) {
     dirty.value = false;
     await loadList();
     if (publishNow && data?.id) void loadReaders();
+    if (publishNow) showPreview(data);
   } catch (error) {
     editorError.value = error instanceof Error ? error.message : "通知保存失败，请重试";
     uploadStatus.value = newFiles.value.length ? "附件尚未上传完成，请重试保存" : "";
@@ -681,7 +761,7 @@ async function saveEditor({ publishNow = false } = {}) {
     busy.value = false;
     saving.value = false;
     emit("saving-change", false);
-    if (!editorOpen.value && detailNotice.value) {
+    if (!editorOpen.value && detailNotice.value && !previewOpen.value) {
       await nextTick();
       detailEditButton.value?.focus();
     }
@@ -689,21 +769,35 @@ async function saveEditor({ publishNow = false } = {}) {
 }
 
 async function publishNotice(notice) {
+  if (busy.value || saving.value) return;
   const resetRead = notice.status !== "draft";
-  if (!await askConfirmation(resetRead
-    ? `确定重新发布“${notice.title}”吗？将清空已读、确认或接受状态，按原接收名单重新提醒。`
-    : `确定发布“${notice.title}”吗？发布时会按当前部门成员生成固定接收名单。`, {
-    title: resetRead ? "重新发布通知" : "发布通知", confirmText: resetRead ? "重新发布" : "发布", confirmTone: resetRead ? "danger" : "primary",
-  })) return;
+  let audienceToken = "";
+  let source;
+  busy.value = true;
+  try {
+    source = await apiGet(`${BASE}/${notice.id}`);
+    let people;
+    if (resetRead) people = (await allRecipients(notice.id)).map(item => ({ ...item, level: item.level || source.level }));
+    else {
+      if (capability.value?.recipientLevels !== true) throw new Error("当前为前端预览，分级发布功能需正式更新后使用；可先预览发布效果。");
+      const review = await apiPost(`${BASE}/audience-preview`, { recipientSelection: source.recipientSelection, level: source.level });
+      people = review.items || [];
+      audienceToken = review.audienceToken;
+    }
+    busy.value = false;
+    if (!await reviewPublication(source, people, resetRead)) return;
+  } catch (error) { detailError.value = error instanceof Error ? error.message : "接收名单加载失败"; return; }
+  finally { busy.value = false; }
   busy.value = true;
   errorMessage.value = "";
   detailError.value = "";
   try {
-    const result = await apiPost(`${BASE}/${notice.id}/publish`, resetRead ? { resetRead: true } : {});
+    const result = { ...source, ...await apiPost(`${BASE}/${notice.id}/publish`, resetRead ? { resetRead: true, publicationRevision: source.publicationRevision } : { audienceToken }) };
     detailNotice.value = { ...detailNotice.value, ...result };
-    showFeedback(resetRead ? "通知已重新发布，完成状态已重置" : "通知已发布，接收人名单已固定");
+    showFeedback(publicationFeedback(result, resetRead));
     await loadList();
     void openReaderList(result, "unread");
+    showPreview(result);
   } catch (error) {
     detailError.value = error instanceof Error ? error.message : "通知发布失败";
   } finally {
@@ -757,6 +851,7 @@ function resetDetail() {
   detailNotice.value = null;
   detailTab.value = "detail";
   detailError.value = "";
+  readerLevel.value = "";
 }
 
 function closeDetail() {
@@ -816,13 +911,19 @@ function selectReaderStatus(status) {
   void loadReaders();
 }
 
+function selectReaderLevel(level) {
+  readerLevel.value = level;
+  readerPage.value = 1;
+  void loadReaders();
+}
+
 async function loadReaders() {
   if (!canManageDetail.value || detailTab.value !== "readers") return;
   const sequence = ++readersRequestSequence;
   readersLoading.value = true;
   readersError.value = "";
   try {
-    const data = await apiGet(`${BASE}/${detailNotice.value.id}/recipients`, { status: readerStatus.value, page: readerPage.value, pageSize: PAGE_SIZE });
+    const data = await apiGet(`${BASE}/${detailNotice.value.id}/recipients`, { status: readerStatus.value, level: readerLevel.value, page: readerPage.value, pageSize: PAGE_SIZE });
     if (sequence !== readersRequestSequence) return;
     readers.value = data.items || [];
     readersTotal.value = Number(data.total || 0);
@@ -938,6 +1039,11 @@ watch([editorTitle, editorCategoryId, editorExpiresAt, editorHtml, selectedRecip
 watch(isFormDirty, (value) => {
   dirty.value = value;
 });
+watch(previewOpen, async (open) => {
+  if (open) return;
+  await nextTick();
+  if (!confirmation.value && document.activeElement === document.body) detailEditButton.value?.focus();
+});
 watch([dirty, permissionDirty], ([formDirty, permissionsDirty]) => {
   emit("dirty-change", formDirty || permissionsDirty);
 }, { immediate: true });
@@ -1034,7 +1140,7 @@ defineExpose({
             <tbody>
               <tr v-for="(notice, index) in (managementList ? notices : historyRows)" :key="notice.id" class="notification-record-row" @click="openNoticeRow($event, notice)">
                 <td class="notification-sequence-cell">{{ (listPage - 1) * PAGE_SIZE + index + 1 }}</td>
-                <td><button type="button" class="notification-title-link" :data-notice-id="notice.id" @click.stop="openDetail(notice)">{{ notice.title }}</button><span v-if="notice.readAt" class="notification-read-tag">{{ notificationLevel(notice.level).completed }}</span><span v-else-if="currentTab === 'history'" class="notification-unread-tag">{{ notificationLevel(notice.level).pending }}</span><span v-if="notice.level && notice.level !== 'ordinary'" class="notification-category-badge">{{ notificationLevel(notice.level).label }}</span></td>
+                <td><button type="button" class="notification-title-link" :data-notice-id="notice.id" @click.stop="openDetail(notice)">{{ notice.title }}</button><span v-if="notice.readAt" class="notification-read-tag">{{ notificationLevel(notice.level).completed }}</span><span v-else-if="currentTab === 'history' && notice.level !== 'cc'" class="notification-unread-tag">{{ notificationLevel(notice.level).pending }}</span><span v-if="notice.level && notice.level !== 'ordinary'" class="notification-category-badge">{{ notificationLevel(notice.level).label }}</span></td>
                 <td>{{ notice.category?.name || '—' }}</td><td>{{ formatTime(notice.publishedAt || notice.createdAt) }}</td><td>{{ notice.expiresOn || expirationDate(notice.expiresAt) || '长期有效' }}</td>
                 <td v-if="managementList"><span class="notification-status" :class="`status-${notice.status}`">{{ ({ published: '已发布', draft: '草稿', withdrawn: '已撤回', expired: '已失效' })[notice.status] || notice.status }}</span></td>
                 <td v-if="managementList"></td><td v-if="managementList"></td>
@@ -1098,7 +1204,7 @@ defineExpose({
 
     <PlatformDetailDrawer :open="editorOpen || Boolean(detailNotice)"
       :labelled-by="editorOpen ? 'notification-editor-title' : 'notification-detail-title'"
-      :suspended="Boolean(confirmation)" :close-on-backdrop="!busy" :close-on-escape="!busy"
+      :suspended="Boolean(confirmation) || previewOpen || Boolean(attachmentPreview)" :close-on-backdrop="!busy" :close-on-escape="!busy"
       @close="editorOpen ? requestCloseEditor() : closeDetail()">
       <template v-if="editorOpen">
         <header class="notice-drawer-header" data-notification-editor>
@@ -1111,10 +1217,19 @@ defineExpose({
             <div class="notice-form-grid">
               <div class="notice-field"><p class="notice-field-label"><Tag :size="14" aria-hidden="true" />分类 <b>*</b></p><PlatformDetailEditPicker v-model="editorCategoryId" :options="categoryOptions" required aria-label="通知分类" placeholder="请选择分类" search-placeholder="搜索分类" menu-width-class="w-full" :invalid="Boolean(fieldErrors.category)" :described-by="fieldErrors.category ? 'notice-category-error' : ''" /><p v-if="fieldErrors.category" id="notice-category-error" class="notice-field-error">{{ fieldErrors.category }}</p></div>
               <div class="notice-field"><label for="notice-expires-at"><CalendarDays :size="14" aria-hidden="true" />到期日期</label><PlatformDateField id="notice-expires-at" v-model="editorExpiresAt" class="notice-expiry-field" name="expiresAt" type="date" :invalid="Boolean(fieldErrors.expires)" :described-by="fieldErrors.expires ? 'notice-expiry-error' : 'notice-expiry-note'" /><p id="notice-expiry-note" class="notice-field-note">留空则长期有效；所选日期当天仍有效，次日北京时间零点停止提醒。</p><p v-if="fieldErrors.expires" id="notice-expiry-error" class="notice-field-error">{{ fieldErrors.expires }}</p></div>
-              <div class="notice-field notice-field-full"><p class="notice-field-label"><Bell :size="14" aria-hidden="true" />通知等级 <b>*</b></p><PlatformDetailEditPicker v-model="editorLevel" :options="notificationLevels" required :searchable="false" aria-label="通知等级" placeholder="请选择通知等级" menu-width-class="w-full" :invalid="Boolean(fieldErrors.level)" :described-by="fieldErrors.level ? 'notice-level-error' : 'notice-level-note'" /><p id="notice-level-note" class="notice-field-note">{{ levelChanged ? '修改通知等级后，请保存并重新发布。' : editorLevel === 'ordinary' ? '接收人点击已读即可完成。' : '接收人填写与声明完全一致的内容后完成确认，支持复制粘贴纯文本。' }}</p><p v-if="editorLevel !== 'ordinary'" class="notice-field-note">确认声明：{{ notificationLevel(editorLevel).statement }}</p><p v-if="fieldErrors.level" id="notice-level-error" class="notice-field-error">{{ fieldErrors.level }}</p></div>
-              <div class="notice-field notice-field-full"><p id="notice-audience-heading" class="notice-field-label"><Users :size="14" aria-hidden="true" />通知对象 <b>*</b><span class="notice-audience-count">{{ selectedRecipientCount }} 人</span></p><p id="notice-audience-note" class="notice-field-note">{{ audienceLocked ? '已发布通知使用发布时固定的接收名单。' : '部门默认包含下级部门，发布时固化名单并自动去重。' }}</p></div>
-              <div class="notice-field notice-field-full"><p class="notice-field-label"><Building2 :size="14" aria-hidden="true" />部门</p><PlatformDetailEditPicker v-model="selectedDepartmentIds" :options="departmentOptions" :match-option="matchDirectoryOption" option-toggle-label="包含所有下级部门" option-toggle-badge-label="含下级" @option-toggle="setDepartmentIncludeSubDepartments" multiple :disabled="audienceLocked" :invalid="Boolean(fieldErrors.audience)" aria-label="通知部门" placeholder="请选择部门" search-placeholder="搜索部门名称、ID 或拼音" menu-width-class="w-full" described-by="notice-audience-note" /></div>
-              <div class="notice-field notice-field-full"><p class="notice-field-label"><Users :size="14" aria-hidden="true" />人员</p><PlatformDetailEditPicker v-model="selectedPeopleIds" :options="employeeOptions" :match-option="matchDirectoryOption" multiple :disabled="audienceLocked" :invalid="Boolean(fieldErrors.audience)" aria-label="通知人员" placeholder="请选择人员" search-placeholder="搜索人员姓名、ID 或拼音" menu-width-class="w-full" :described-by="fieldErrors.audience ? 'notice-audience-error' : 'notice-audience-note'" /><p v-if="fieldErrors.audience" id="notice-audience-error" class="notice-field-error">{{ fieldErrors.audience }}</p></div>
+            </div>
+          </section>
+          <section class="notice-info-section" aria-labelledby="notice-audience-heading">
+            <h3 id="notice-audience-heading" class="notice-section-title">分级接收对象<span>去重后 {{ selectedRecipientCount }} 人</span></h3>
+            <p id="notice-audience-note" class="notice-section-note">{{ audienceLocked ? '已发布通知保留发布时的人员及等级，名单不随组织变化。' : '各等级分别选择部门和人员；重复入选时，确认并接受通知 ＞ 普通通知 ＞ 抄送通知。' }}</p>
+            <div class="notice-level-choices" role="group" aria-label="配置通知等级">
+              <button v-for="level in notificationLevels" :key="level.value" type="button" :aria-pressed="editorLevel === level.value" @click="editorLevel = level.value">{{ level.label }}<span>{{ levelRecipientCount(level.value) }} 人</span></button>
+            </div>
+            <p class="notice-level-note">{{ editorLevel === 'cc' ? '抄送通知排在最后提醒，关闭即记为已读，无需填写确认声明。' : editorLevel === 'accept' ? '接收人填写确认声明后，点击“确认并接受”完成。' : '接收人点击“已读”完成。' }}</p>
+            <p v-if="editorLevel === 'accept'" class="notice-field-note">确认声明：{{ notificationLevel(editorLevel).statement }}</p>
+            <div class="notice-form-grid notice-audience-pickers">
+              <div class="notice-field notice-field-full"><p class="notice-field-label"><Building2 :size="14" aria-hidden="true" />部门</p><PlatformDetailEditPicker :key="`departments-${editorLevel}`" v-model="selectedDepartmentIds" :options="departmentOptions" :match-option="matchDirectoryOption" option-toggle-label="包含所有下级部门" option-toggle-badge-label="含下级" @option-toggle="setDepartmentIncludeSubDepartments" multiple :disabled="audienceLocked" :invalid="Boolean(fieldErrors.audience)" aria-label="通知部门" placeholder="请选择部门" search-placeholder="搜索部门名称、ID 或拼音" menu-width-class="w-full" described-by="notice-audience-note" /></div>
+              <div class="notice-field notice-field-full"><p class="notice-field-label"><Users :size="14" aria-hidden="true" />人员</p><PlatformDetailEditPicker :key="`people-${editorLevel}`" v-model="selectedPeopleIds" :options="employeeOptions" :match-option="matchDirectoryOption" multiple :disabled="audienceLocked" :invalid="Boolean(fieldErrors.audience)" aria-label="通知人员" placeholder="请选择人员" search-placeholder="搜索人员姓名、ID 或拼音" menu-width-class="w-full" :described-by="fieldErrors.audience ? 'notice-audience-error' : 'notice-audience-note'" /><p v-if="fieldErrors.audience" id="notice-audience-error" class="notice-field-error">{{ fieldErrors.audience }}</p></div>
             </div>
           </section>
           <section class="notice-info-section" aria-labelledby="notice-content-heading">
@@ -1122,12 +1237,13 @@ defineExpose({
             <div class="notice-form-grid">
               <div class="notice-field notice-field-full"><label for="notification-title-input"><FileText :size="14" aria-hidden="true" />标题 <b>*</b></label><input id="notification-title-input" v-model="editorTitle" aria-label="通知标题" class="notice-text-input" maxlength="200" autocomplete="off" required :aria-invalid="Boolean(fieldErrors.title)" :aria-describedby="fieldErrors.title ? 'notice-title-error' : undefined" data-ai-field="notifications.title" /><p v-if="fieldErrors.title" id="notice-title-error" class="notice-field-error">{{ fieldErrors.title }}</p></div>
               <div class="notice-field notice-field-full"><label for="notification-rich-body"><FileText :size="14" aria-hidden="true" />正文 <b>*</b></label><PlatformRichTextEditor v-model="editorHtml" editor-id="notification-rich-body" aria-label="通知正文" placeholder="请输入通知正文" :show-toolbar="true" :disabled="busy" :invalid="Boolean(fieldErrors.body)" :aria-describedby="fieldErrors.body ? 'notice-body-error' : ''" /><p v-if="fieldErrors.body" id="notice-body-error" class="notice-field-error">{{ fieldErrors.body }}</p></div>
-              <div class="notice-field notice-field-full"><label for="notification-attachments"><Paperclip :size="14" aria-hidden="true" />附件</label><p class="notice-field-note">最多10个附件，每个不超过20 MB。</p><PlatformAttachmentField id="notification-attachments" v-model="attachmentFiles" :disabled="busy" :max-files="10" :max-file-size="20 * 1024 * 1024" :status-text="uploadStatus" @remove-persisted="removeAttachment" @error="editorError = $event" /></div>
+              <div class="notice-field notice-field-full"><label for="notification-attachments"><Paperclip :size="14" aria-hidden="true" />附件</label><p class="notice-field-note">最多10个附件，每个不超过20 MB；PDF 和图片可点击文件名在线预览。</p><PlatformAttachmentField id="notification-attachments" v-model="attachmentFiles" :disabled="busy" :max-files="10" :max-file-size="20 * 1024 * 1024" :status-text="uploadStatus" :can-preview="canPreviewNotificationAttachment" @preview="openAttachmentPreview" @remove-persisted="removeAttachment" @error="editorError = $event" /></div>
             </div>
           </section>
+          <section class="notice-info-section" aria-labelledby="notice-audience-review-heading"><h3 id="notice-audience-review-heading" class="notice-section-title">最终接收人员<span>{{ selectedRecipientCount }} 人</span></h3><p class="notice-section-note">已按等级优先级去重。发布前可逐组核对姓名、人员 ID 和部门。</p><NotificationAudienceSummary :recipients="effectiveRecipients" /></section>
         </form>
         <div v-if="editorError" class="notice-drawer-error" role="alert">{{ editorError }}</div>
-        <footer class="notice-drawer-footer"><p role="status">{{ busy ? (uploadStatus || '正在保存…') : `${audienceLocked ? '固定接收' : '预计接收'} ${selectedRecipientCount} 人` }}</p><div><button type="button" class="notification-button" :disabled="busy" @click="requestCloseEditor">取消</button><button type="submit" form="notification-editor-form" class="notification-button" :disabled="busy || levelChanged">保存</button><button type="button" class="notification-primary" data-ai-action="notifications.publish" :disabled="busy" @click="saveEditor({ publishNow: true })"><LoaderCircle v-if="busy" class="animate-spin" :size="15" /><Send v-else :size="15" />{{ busy ? '正在提交' : audienceLocked ? '保存并重新发布' : '保存并发布' }}</button></div></footer>
+        <footer class="notice-drawer-footer"><p role="status">{{ busy ? (uploadStatus || '正在保存…') : `${audienceLocked ? '固定接收' : '预计接收'} ${selectedRecipientCount} 人` }}</p><div><button type="button" class="notification-button" :disabled="busy" @click="showPreview()">预览发布效果</button><button type="button" class="notification-button" :disabled="busy" @click="requestCloseEditor">取消</button><button type="submit" form="notification-editor-form" class="notification-button" :disabled="busy">保存</button><button type="button" class="notification-primary" data-ai-action="notifications.publish" :disabled="busy" @click="saveEditor({ publishNow: true })"><LoaderCircle v-if="busy" class="animate-spin" :size="15" /><Send v-else :size="15" />{{ busy ? '正在提交' : audienceLocked ? '保存并重新发布' : '保存并发布' }}</button></div></footer>
       </template>
       <template v-else-if="detailNotice">
         <header class="notice-drawer-header"><div class="notice-drawer-heading"><span class="notice-drawer-icon"><Bell :size="20" aria-hidden="true" /></span><div><h2 id="notification-detail-title">{{ detailNotice.title }}</h2><div class="notice-drawer-meta"><span class="notice-meta-badge">通知 #{{ detailNotice.id }}</span><span class="notification-status" :class="`status-${detailNotice.status}`">{{ ({ published: '已发布', draft: '草稿', withdrawn: '已撤回', expired: '已失效' })[detailNotice.status] || detailNotice.status }}</span></div></div></div><button type="button" class="notice-drawer-close" aria-label="关闭通知详情" :disabled="busy" @click="closeDetail"><X :size="20" /></button></header>
@@ -1142,23 +1258,29 @@ defineExpose({
           </div>
         </div>
         <div v-if="detailTab === 'detail'" id="notification-detail-panel-detail" class="notice-drawer-body" role="tabpanel" aria-labelledby="notification-detail-tab-detail" tabindex="0">
-          <section class="notice-info-section"><h3 class="notice-section-title">通知信息</h3><dl class="notice-form-grid notice-detail-fields"><div><dt><CalendarDays :size="14" />发布时间</dt><dd>{{ formatTime(detailNotice.publishedAt || detailNotice.createdAt) }}</dd></div><div><dt><CalendarDays :size="14" />到期日期</dt><dd>{{ detailNotice.expiresOn || expirationDate(detailNotice.expiresAt) || '长期有效' }}</dd></div><div><dt><Tag :size="14" />分类</dt><dd>{{ detailNotice.category?.name }}</dd></div><div><dt><Bell :size="14" />通知等级</dt><dd>{{ notificationLevel(detailNotice.level).label }}</dd></div></dl></section>
+          <section class="notice-info-section"><h3 class="notice-section-title">通知信息</h3><dl class="notice-form-grid notice-detail-fields"><div><dt><CalendarDays :size="14" />发布时间</dt><dd>{{ formatTime(detailNotice.publishedAt || detailNotice.createdAt) }}</dd></div><div><dt><CalendarDays :size="14" />到期日期</dt><dd>{{ detailNotice.expiresOn || expirationDate(detailNotice.expiresAt) || '长期有效' }}</dd></div><div><dt><Tag :size="14" />分类</dt><dd>{{ detailNotice.category?.name }}</dd></div><div><dt><Bell :size="14" />通知等级</dt><dd>{{ detailNotice.recipientSelection?.groups ? '分级通知' : notificationLevel(detailNotice.level).label }}</dd></div></dl></section>
+          <section v-if="canManageDetail && detailNotice.robotDelivery?.total" class="notice-info-section" aria-label="迈杰小智发送情况">
+            <h3 class="notice-section-title">迈杰小智提醒</h3>
+            <p class="notice-section-note" role="status">共 {{ detailNotice.robotDelivery.total }} 人 · 排队或发送中 {{ detailNotice.robotDelivery.pending }} · 钉钉已受理 {{ detailNotice.robotDelivery.accepted }} · 失败 {{ detailNotice.robotDelivery.failed }} · 待核实 {{ detailNotice.robotDelivery.unknown }}</p>
+            <p v-for="message in detailNotice.robotDelivery.errors || []" :key="message" class="notice-section-note" role="alert">{{ message }}</p>
+            <p class="notice-section-note">管理员可在机器人群发的发送历史中核对结果；钉钉受理不代表用户已完成通知。</p>
+          </section>
           <section class="notice-info-section" aria-labelledby="notice-detail-content-heading">
             <h3 id="notice-detail-content-heading" class="notice-section-title">通知内容</h3>
             <dl class="notice-form-grid notice-detail-fields notice-detail-content">
               <div class="notice-field-full"><dt><FileText :size="14" aria-hidden="true" />标题</dt><dd class="notice-content-title">{{ detailNotice.title }}</dd></div>
               <div class="notice-field-full"><dt><FileText :size="14" aria-hidden="true" />正文</dt><dd><RobotMessageContent :html="detailNotice.contentHtml" inline-images /></dd></div>
-              <div class="notice-field-full"><dt><Paperclip :size="14" aria-hidden="true" />附件</dt><dd><ul class="notice-detail-attachments"><li v-for="attachment in detailNotice.attachments || []" :key="attachment.id"><Paperclip :size="14" aria-hidden="true" /><a :href="attachment.url" target="_blank" rel="noopener noreferrer">{{ attachment.name }}</a><span>{{ Math.ceil(attachment.size / 1024) }} KB</span></li><li v-if="!detailNotice.attachments?.length" class="notice-field-note">暂无附件</li></ul></dd></div>
+              <div class="notice-field-full"><dt><Paperclip :size="14" aria-hidden="true" />附件</dt><dd><ul class="notice-detail-attachments"><li v-for="attachment in detailNotice.attachments || []" :key="attachment.id"><Paperclip :size="14" aria-hidden="true" /><button v-if="canPreviewNotificationAttachment(attachment)" type="button" class="notice-attachment-preview" :aria-label="`预览附件：${attachment.name}`" @click="openAttachmentPreview(attachment, $event)">{{ attachment.name }}</button><span v-else class="notice-attachment-name">{{ attachment.name }}</span><span>{{ Math.ceil(attachment.size / 1024) }} KB</span><a :href="attachment.url" :aria-label="`下载附件：${attachment.name}`" target="_blank" rel="noopener noreferrer">下载</a></li><li v-if="!detailNotice.attachments?.length" class="notice-field-note">暂无附件</li></ul></dd></div>
             </dl>
           </section>
           <section v-if="detailNotice.confirmation?.statement" class="notice-info-section"><h3 class="notice-section-title">我的确认记录</h3><NotificationConfirmationRecord :record="detailNotice.confirmation" /></section>
         </div>
         <div v-else-if="canManageDetail && detailTab === 'readers'" id="notification-detail-panel-readers" class="notice-drawer-body" role="tabpanel" aria-labelledby="notification-detail-tab-readers" tabindex="0">
-          <section class="notice-info-section notice-readers-section"><h3 class="notice-section-title">接收名单<span>{{ notificationLevel(detailNotice.level).pending }} {{ detailNotice.unreadCount || 0 }} / 接收 {{ detailNotice.recipientCount || 0 }} 人</span></h3>
-            <div class="notice-reader-toolbar"><div role="group" aria-label="阅读状态"><button v-for="status in [{ id: 'unread', label: notificationLevel(detailNotice.level).pending }, { id: 'read', label: notificationLevel(detailNotice.level).completed }, { id: 'all', label: '全部' }]" :key="status.id" type="button" :aria-pressed="readerStatus === status.id" @click="selectReaderStatus(status.id)">{{ status.label }}</button></div><span>共 {{ readersTotal }} 人</span></div>
+          <section class="notice-info-section notice-readers-section"><h3 class="notice-section-title">接收名单<span>未完成 {{ detailNotice.unreadCount || 0 }} / 接收 {{ detailNotice.recipientCount || 0 }} 人</span></h3>
+            <div class="notice-reader-toolbar"><div role="group" aria-label="阅读状态"><button v-for="status in [{ id: 'unread', label: '未完成' }, { id: 'read', label: '已完成' }, { id: 'all', label: '全部' }]" :key="status.id" type="button" :aria-pressed="readerStatus === status.id" @click="selectReaderStatus(status.id)">{{ status.label }}</button></div><span>共 {{ readersTotal }} 人</span></div><div class="notice-reader-levels" role="group" aria-label="接收等级"><button v-for="level in [{ value: '', label: '全部等级' }, ...notificationLevels]" :key="level.value" type="button" :aria-pressed="readerLevel === level.value" @click="selectReaderLevel(level.value)">{{ level.label }}<template v-if="level.value && detailNotice.recipientLevelCounts">（{{ detailNotice.recipientLevelCounts[level.value] || 0 }}）</template></button></div>
             <div v-if="readersLoading" class="notification-state" role="status"><LoaderCircle class="animate-spin" :size="16" />正在加载阅读名单…</div>
             <div v-else-if="readersError" class="notice-drawer-error" role="alert">{{ readersError }} <button type="button" class="notification-text-button" @click="loadReaders">重试</button></div>
-            <table v-else class="notice-readers-table"><caption class="sr-only">通知接收人的阅读情况</caption><thead><tr><th scope="col">姓名</th><th scope="col">部门</th><th scope="col">完成状态</th></tr></thead><tbody><tr v-for="person in readers" :key="person.userId"><td>{{ person.name }}</td><td>{{ person.departmentNames.join(' / ') || '未分配部门' }}</td><td><span :class="person.readAt ? 'notification-read-tag' : 'notification-unread-tag'">{{ person.readAt ? `${notificationLevel(detailNotice.level).completed} ${formatTime(person.readAt)}` : notificationLevel(detailNotice.level).pending }}</span><NotificationConfirmationRecord v-if="person.readAt && person.confirmation?.statement" :record="person.confirmation" /></td></tr><tr v-if="!readers.length"><td colspan="3" class="notification-empty">没有符合条件的人员</td></tr></tbody></table>
+            <table v-else class="notice-readers-table"><caption class="sr-only">通知接收人的阅读情况</caption><thead><tr><th scope="col">姓名</th><th scope="col">部门</th><th scope="col">通知等级</th><th scope="col">完成状态</th></tr></thead><tbody><tr v-for="person in readers" :key="person.userId"><td>{{ person.name }}</td><td>{{ person.departmentNames.join(' / ') || '未分配部门' }}</td><td>{{ notificationLevel(person.level || detailNotice.level).label }}</td><td><span :class="person.readAt ? 'notification-read-tag' : 'notification-unread-tag'">{{ person.readAt ? `${notificationLevel(person.level || detailNotice.level).completed} ${formatTime(person.readAt)}` : notificationLevel(person.level || detailNotice.level).pending }}</span><NotificationConfirmationRecord v-if="person.readAt && person.confirmation?.statement" :record="person.confirmation" /></td></tr><tr v-if="!readers.length"><td colspan="4" class="notification-empty">没有符合条件的人员</td></tr></tbody></table>
           </section>
         </div>
         <div v-if="detailError" class="notice-drawer-error" role="alert">{{ detailError }}</div>
@@ -1166,6 +1288,7 @@ defineExpose({
           <div v-if="detailTab === 'readers'" role="group" aria-label="阅读名单分页"><button type="button" class="notification-button" :disabled="readerPage <= 1 || readersLoading || Boolean(readersError)" @click="readerPage -= 1; loadReaders()"><ChevronLeft :size="15" />上一页</button><span>第 {{ readerPage }} / {{ Math.max(1, Math.ceil(readersTotal / PAGE_SIZE)) }} 页</span><button type="button" class="notification-button" :disabled="readerPage * PAGE_SIZE >= readersTotal || readersLoading || Boolean(readersError)" @click="readerPage += 1; loadReaders()">下一页<ChevronRight :size="15" /></button></div>
           <p v-else-if="detailNotice.readAt">{{ notificationLevel(detailNotice.level).completed }}于 {{ formatTime(detailNotice.readAt) }}</p>
           <div v-if="canManageDetail" role="group" aria-label="通知操作">
+            <button type="button" class="notification-button" :disabled="busy" @click="showPreview(detailNotice)">预览发布效果</button>
             <button v-if="detailNotice.status === 'published'" type="button" class="notification-button danger" :disabled="busy" @click="withdrawNotice(detailNotice)">撤回</button>
             <button v-if="['draft', 'withdrawn', 'expired'].includes(detailNotice.status)" type="button" class="notification-primary" :disabled="busy" @click="publishNotice(detailNotice)"><Send :size="15" />{{ detailNotice.status === 'draft' ? '发布' : '重新发布' }}</button>
             <button type="button" class="notification-primary danger" :disabled="busy" @click="deleteNotice(detailNotice)"><Trash2 :size="15" />删除</button>
@@ -1175,19 +1298,30 @@ defineExpose({
       </template>
     </PlatformDetailDrawer>
 
+    <PlatformNotificationReminder v-if="previewOpen" preview :preview-notice="previewNotice" @close="previewOpen = false">
+      <template #preview-controls><strong class="notice-preview-heading">发布效果预览</strong><div class="notice-preview-levels" role="group" aria-label="预览通知等级"><button v-for="level in notificationLevels" :key="level.value" type="button" :aria-pressed="previewLevel === level.value" @click="previewLevel = level.value">{{ level.label }}</button></div></template>
+      <template #attachment-preview="{ attachment, close }"><PlatformNotificationAttachmentPreview v-if="attachment" :attachment="attachment" :fetch-attachment="apiFetchRaw" elevated @close="close" /></template>
+    </PlatformNotificationReminder>
+    <PlatformNotificationAttachmentPreview v-if="attachmentPreview" :attachment="attachmentPreview" :fetch-attachment="apiFetchRaw" @close="closeAttachmentPreview" />
     <SettingsUnsavedChangesDialog
       :open="Boolean(confirmation)"
+      :wide="confirmation?.review"
+      :suspended="previewOpen"
+      :confirm-disabled="Boolean(confirmation?.review && !reviewRecipients.length)"
       :title="confirmation?.title"
       :message="confirmation?.message"
       :confirm-text="confirmation?.confirmText"
       :confirm-tone="confirmation?.confirmTone"
+      :cancel-tone="confirmation?.review ? 'secondary' : 'primary'"
       @cancel="resolveConfirmation(false)"
       @confirm="resolveConfirmation(true)"
-    />
+    ><template v-if="confirmation?.review"><div class="notice-review-content"><button type="button" class="notification-button" @click="showPreview(confirmation.source)">预览发布效果</button><NotificationAudienceSummary :recipients="reviewRecipients" /></div></template></SettingsUnsavedChangesDialog>
   </div>
 </template>
 
 <style scoped>
+.notice-level-choices,.notice-preview-levels,.notice-reader-levels{display:flex;flex-wrap:wrap;gap:8px}.notice-level-choices button,.notice-preview-levels button,.notice-reader-levels button{display:inline-flex;align-items:center;gap:8px;min-height:32px;border:1px solid var(--mj-border,#e2e8f0);border-radius:6px;background:var(--mj-surface,#fff);padding:6px 10px;color:var(--mj-body,#475569);font:inherit;font-size:12px;cursor:pointer}.notice-level-choices button[aria-pressed=true],.notice-preview-levels button[aria-pressed=true],.notice-reader-levels button[aria-pressed=true]{border-color:var(--mj-primary,#2563eb);background:var(--mj-primary-soft,#eff6ff);color:var(--mj-primary,#2563eb)}.notice-level-choices button span{font-variant-numeric:tabular-nums}.notice-level-note{margin:14px 0 8px;color:var(--mj-body,#475569);font-size:13px;line-height:1.6}.notice-audience-pickers{margin-top:16px}.notice-review-content{display:grid;gap:16px;margin-top:16px}.notice-preview-heading{display:block;margin-bottom:10px;color:var(--mj-text,#0f172a);font-size:14px}.notice-reader-levels{margin-bottom:16px}
+
 .notification-workspace{--notification-tab-height:32px;--notification-subnav-height:48px;--notification-control-height:36px;--notification-filter-height:32px;--notification-label-size:14px;--notification-table-size:13px;--notification-sequence-width:48px}
 .notification-subnav{min-height:var(--notification-subnav-height)}
 .notification-tab{height:var(--notification-tab-height,32px);font-size:var(--notification-label-size,14px);cursor:pointer}
@@ -1241,6 +1375,7 @@ defineExpose({
 .notice-drawer-footer{display:flex;flex-shrink:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-top:1px solid #e5e7eb;background:#fff;padding:12px 24px;color:#64748b;font-size:12px}.notice-drawer-footer>p{margin:0}.notice-drawer-footer>div{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.notice-drawer-footer .notification-button,.notice-drawer-footer .notification-primary{min-height:36px;border-radius:8px;padding:0 16px;font-size:14px}
 .notice-detail-fields{margin:0}.notice-detail-fields dd{margin:6px 0 0;color:#1f2937;font-size:14px;font-weight:600}.notice-detail-attachments{margin:0;padding:0;list-style:none}.notice-detail-attachments li{display:flex;min-width:0;align-items:center;gap:8px;border-bottom:1px solid #f3f4f6;padding:8px 0;color:#64748b;font-size:12px}.notice-detail-attachments li:last-child{border:0}.notice-detail-attachments a{min-width:0;flex:1;color:#2563eb;overflow-wrap:anywhere}.notice-detail-attachments svg,.notice-detail-attachments span{flex-shrink:0}
 .notice-detail-content dd{font-weight:400;overflow-wrap:anywhere}.notice-detail-content .notice-content-title{font-weight:600}
+.notice-detail-attachments .notice-attachment-preview,.notice-detail-attachments .notice-attachment-name{min-width:0;flex:1;overflow-wrap:anywhere}.notice-attachment-preview{border:0;background:transparent;padding:0;color:var(--mj-primary,#2563eb);font:inherit;text-align:left;cursor:pointer}.notice-attachment-preview:hover{text-decoration:underline}.notice-attachment-preview:focus-visible{outline:2px solid var(--mj-primary,#2563eb);outline-offset:2px}.notice-detail-attachments a{flex:0 0 auto}
 .notice-reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#64748b;font-size:12px}.notice-reader-toolbar>div{display:flex;gap:8px}.notice-reader-toolbar button{height:32px;border:0;border-radius:6px;background:#f1f5f9;padding:0 12px;color:#475569;font-size:14px;cursor:pointer}.notice-reader-toolbar button[aria-pressed=true]{background:#0f172a;color:#fff}
 .notice-readers-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}.notice-readers-table th{height:36px;border-bottom:1px solid #e2e8f0;background:#f1f5f9;padding:0 10px;color:#475569;font-weight:600}.notice-readers-table td{border-bottom:1px solid #edf1f5;padding:10px;color:#334155;overflow-wrap:anywhere}.notice-readers-table tbody tr:nth-child(even){background:#fafcff}
 @media (min-width:768px) and (max-width:1100px){.notice-drawer-body{padding:16px}.notice-info-section{padding:16px}.notice-form-grid{grid-template-columns:minmax(0,1fr)}.notice-drawer-header{padding:16px}.notice-section-title>span{font-size:12px}}

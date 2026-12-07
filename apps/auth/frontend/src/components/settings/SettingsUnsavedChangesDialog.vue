@@ -17,6 +17,8 @@ const props = defineProps({
   confirmDisabled: Boolean,
   confirmTone: { type: String, default: "danger" },
   error: { type: String, default: "" },
+  wide: Boolean,
+  suspended: Boolean,
 });
 const emit = defineEmits(["cancel", "confirm"]);
 
@@ -37,7 +39,7 @@ function confirm() {
 }
 
 function handleKeydown(event) {
-  if (!props.open) return;
+  if (!props.open || props.suspended) return;
   if (event.key === "Escape") {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -45,7 +47,7 @@ function handleKeydown(event) {
     return;
   }
   if (event.key !== "Tab") return;
-  const elements = [...(dialogRef.value?.querySelectorAll('button:not([disabled]), a[href], input:not([disabled])') || [])];
+  const elements = [...(dialogRef.value?.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex="0"]') || [])];
   const first = elements[0];
   const last = elements.at(-1);
   if (!first) { event.preventDefault(); dialogRef.value?.focus(); return; }
@@ -89,10 +91,13 @@ onBeforeUnmount(() => {
       v-if="open"
       class="fixed inset-0 z-[220] flex items-center justify-center bg-slate-950/40 p-4"
       v-backdrop-dismiss="cancel"
+      :inert="suspended ? true : undefined"
+      :aria-hidden="suspended ? 'true' : undefined"
     >
       <div
         ref="dialogRef"
-        class="w-[360px] max-w-[calc(100vw-32px)] rounded-lg border border-slate-200 bg-white shadow-xl"
+        class="max-w-[calc(100vw-32px)] rounded-lg border border-slate-200 bg-white shadow-xl"
+        :class="wide ? 'w-[720px]' : 'w-[360px]'"
         tabindex="-1"
         role="alertdialog"
         aria-modal="true"
@@ -101,7 +106,7 @@ onBeforeUnmount(() => {
         :aria-describedby="descriptionId"
         @click.stop
       >
-        <div class="border-b border-slate-100 px-4 py-4">
+        <div class="border-b border-slate-100 px-4 py-4" :class="wide ? 'max-h-[75dvh] overflow-auto' : ''">
           <h2 :id="titleId" class="text-base font-semibold text-slate-900">{{ title }}</h2>
           <p :id="descriptionId" class="mt-1 whitespace-pre-line text-sm leading-6 text-slate-500">{{ message }}</p>
           <slot />

@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import PersonnelPicker from './PersonnelPicker.vue'
+import DepartmentPicker from './DepartmentPicker.vue'
+import { departmentDisplay } from './department-value'
 import ResizableDetailDrawer from './ResizableDetailDrawer.vue'
+import { PlatformUnsavedChangesDialog } from '@platform-ui'
 import { backdropDismiss as vBackdropDismiss } from "@platform-ui/backdrop-dismiss.js"
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { ArrowLeft, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight, Clock3, FileText, GitFork, Inbox, LayoutGrid, Mail, Megaphone, RefreshCw, UserRound, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight, CircleUserRound, Clock3, FileText, GitFork, Inbox, LayoutGrid, Mail, Megaphone, RefreshCw, UserRound, X } from '@lucide/vue'
 import { actOnTask, listApprovalRecords, listMyWorkflowRuns, listTaskHistory, listTaskInbox, listUserDirectory, listWorkflows, loadApprovalRecord, loadForm, recallWorkflowRun } from './api'
 import type { ApprovalPortalView, ApprovalRecord, ApprovalRecordScope, ApprovalSection, ApprovalWorkspaceTarget, AuthUser, FormField, FormSchema, FormValues, WorkflowRunResult, WorkflowSchema, WorkflowTaskInboxItem } from './types'
 import { portalApplications, portalCategories, type PortalCategory } from './portal-applications'
@@ -15,9 +19,11 @@ import ApprovalNavigation from './ApprovalNavigation.vue'
 import ApprovalWorkspace from './ApprovalWorkspace.vue'
 import './employee-portal.css'
 import './approval-home.css'
+import { isPortalEmbedded, readPortalEntry } from './portal-entry'
 
-const props = defineProps<{ user: AuthUser; managementItems: { id: string; label: string }[] }>()
-const emit = defineEmits<{ logout: []; navigate: [page: string]; configure: [target: ApprovalWorkspaceTarget]; workflowChanged: [workflow: WorkflowSchema]; viewChange: [view: ApprovalPortalView]; categoryChange: [category: PortalCategory] }>()
+const props = defineProps<{ user: AuthUser; managementItems: { id: string; label: string }[]; recordPreview?: boolean;
+  startData?: { workflows: WorkflowSchema[]; people: AuthUser[] } }>()
+const emit = defineEmits<{ logout: []; navigate: [page: string]; configure: [target: ApprovalWorkspaceTarget]; workflowChanged: [workflow: WorkflowSchema]; viewChange: [view: ApprovalPortalView]; categoryChange: [category: PortalCategory]; closePreview: []; previewChanged: []; previewReady: [] }>()
 type PublishedForm = { workflow: WorkflowSchema; form: FormSchema }
 type HistoryEntry = { runId: string; workflowName: string; title: string; applicant: string; runStatus: string; nodeName: string; action: string; comment: string; createdAt: string }
 type RecordTab = 'pending' | 'mine' | 'history' | 'copied'
@@ -26,8 +32,12 @@ const recordSection = ref<HTMLElement | null>(null)
 const applicationSection = ref<HTMLElement | null>(null)
 const catalogSection = ref<HTMLElement | null>(null)
 const applicationCategory = ref<PortalCategory>('产品管理')
-const standalone = import.meta.env.DEV
-const view = ref<ApprovalPortalView>('home')
+const standalone = import.meta.env.VITE_STANDALONE === '1'
+const embeddedInPortal = isPortalEmbedded()
+const initialRecordsEntry = embeddedInPortal && readPortalEntry()?.action === 'records' ? readPortalEntry() : null
+let portalNavigationRequested = false
+const previewTitle = readPortalEntry()?.action === 'start' ? '发起审批' : '申请详情'
+const view = ref<ApprovalPortalView>(initialRecordsEntry ? 'records' : embeddedInPortal ? 'workspace' : 'home')
 const statusOpen = computed(() => view.value === 'records')
 const workspaceOpen = computed(() => view.value === 'workspace')
 const settingsOpen = computed(() => view.value === 'settings')
@@ -41,6 +51,16 @@ const myApplications = ref<WorkflowRunResult[]>([])
 const copiedApplications = ref<ApprovalRecord[]>([])
 const copiedError = ref('')
 const directory = ref<AuthUser[]>([])
+let directoryRequest: Promise<AuthUser[]> | null = null
+let directoryReady = false
+function refreshDirectory(): Promise<AuthUser[]> {
+  if (directoryRequest) return directoryRequest
+  directoryRequest = listUserDirectory().then(users => {
+    if (embeddedInPortal) { directory.value = users; directoryReady = true }
+    return users
+  }).finally(() => { directoryRequest = null })
+  return directoryRequest
+}
 const loading = ref(false)
 const taskUploads = ref<string[]>([])
 function taskUploadBusy(fieldId: string, value: boolean) {
@@ -95,7 +115,7 @@ const recordCounts = computed(() => ({
   copied: copiedApplications.value.length,
 }))
 const recordTitle = computed(() => recordTabs.find(item => item.key === activeTab.value)?.label ?? '')
-const statusScope = ref<ApprovalRecordScope>('pending')
+const statusScope = ref<ApprovalRecordScope>(initialRecordsEntry?.scope ?? 'pending')
 const navigationItem = computed<ApprovalSection>(() => statusOpen.value ? statusScope.value : settingsOpen.value ? 'settings' : 'workspace')
 const navigationCounts = computed(() => ({
   pending: recordCounts.value.pending,
@@ -111,16 +131,30 @@ async function selectAppCategory(category: PortalCategory, scroll = false) {
     applicationSection.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }
 }
-function changeView(next: ApprovalPortalView) {
+async function changeView(next: ApprovalPortalView) {
   if (next === view.value) return true
-  if (!confirmLeaveWorkspace()) return false
+  if (!await confirmLeaveWorkspace()) return false
   view.value = next
   return true
 }
 function openApprovalCenter() { return changeView('workspace') }
-function openApprovalRecords(tab: RecordTab | ApprovalRecordScope) {
-  if (!changeView('records')) return
+async function openApprovalRecords(tab: RecordTab | ApprovalRecordScope) {
+  if (!await changeView('records')) return
   statusScope.value = tab === 'history' ? 'processed' : tab
+}
+async function openPortalRecords(scope: ApprovalRecordScope) {
+  portalNavigationRequested = true
+  if (!await confirmLeaveWorkspace()) return false
+  const wasOpen = statusOpen.value
+  selectedTask.value = null
+  selectedApplication.value = null
+  startDialog.value = null
+  closeSubmission()
+  view.value = 'records'
+  statusScope.value = scope
+  await nextTick()
+  if (wasOpen) await statusPage.value?.refresh()
+  return true
 }
 function selectApprovalSection(item: ApprovalSection) {
   if (item === 'workspace' || item === 'settings') changeView(item)
@@ -146,7 +180,8 @@ function openApplication(run: WorkflowRunResult) {
   recallComment.value = ''
   applicationError.value = ''
 }
-function closeApplication() {
+async function closeApplication() {
+  if (props.recordPreview && !await confirmDiscard(recallDirty.value)) return
   if (!applicationBusy.value) selectedApplication.value = null
 }
 async function readPublishedForm(workflow: WorkflowSchema): Promise<PublishedForm | null> {
@@ -212,19 +247,48 @@ async function openStatusTask(id: string) {
     openTask(task)
   } catch (cause) { const view = workspaceOpen.value ? workspacePage.value : statusPage.value; view?.showError(cause instanceof Error ? cause.message : '无法读取待办') }
 }
-function confirmLeaveWorkspace() {
-  return startApproval.value?.canLeave() !== false && workspacePage.value?.canLeave() !== false
+const taskDirty = computed(() => Boolean(selectedTask.value && (taskComment.value || targetUsername.value ||
+  rejectBehavior.value || JSON.stringify(taskValues.value) !== JSON.stringify(selectedTask.value.values || {}))))
+const recallDirty = computed(() => Boolean(selectedApplication.value && recallPanelOpen.value && recallComment.value))
+const operationBusy = computed(() => actionBusy.value || Boolean(taskUploads.value.length) || applicationBusy.value)
+const discardConfirmOpen = ref(false)
+let resolveDiscard: ((allowed: boolean) => void) | null = null
+function finishDiscard(allowed: boolean) {
+  discardConfirmOpen.value = false
+  const resolve = resolveDiscard
+  resolveDiscard = null
+  resolve?.(allowed && !operationBusy.value)
 }
-function resetHome() {
-  if (!confirmLeaveWorkspace()) return false
-  view.value = 'home'
+async function confirmDiscard(dirty: boolean) {
+  if (operationBusy.value || discardConfirmOpen.value) return false
+  if (!dirty) return true
+  discardConfirmOpen.value = true
+  return new Promise<boolean>(resolve => { resolveDiscard = resolve })
+}
+function hasPendingChanges() { return operationBusy.value || taskDirty.value || recallDirty.value || Boolean(startApproval.value?.hasPendingChanges()) || Boolean(workspacePage.value?.hasPendingChanges()) }
+async function confirmLeaveWorkspace() {
+  if (!await confirmDiscard(taskDirty.value || recallDirty.value)) return false
+  return await startApproval.value?.requestLeave() !== false && await workspacePage.value?.canLeave() !== false
+}
+async function requestPreviewClose() {
+  if (await confirmLeaveWorkspace()) emit('closePreview')
+}
+let previewOpened = false
+watch(() => [selectedApplication.value, selectedTask.value, startDialog.value, submittedRun.value, operationBusy.value, loading.value], () => {
+  if (!props.recordPreview) return
+  if (selectedApplication.value || selectedTask.value || startDialog.value || submittedRun.value) previewOpened = true
+  else if (previewOpened && !operationBusy.value && !loading.value) emit('closePreview')
+}, { flush: 'post' })
+async function resetHome() {
+  if (!await confirmLeaveWorkspace()) return false
+  view.value = embeddedInPortal ? 'workspace' : 'home'
   activeTab.value = 'pending'
   void refresh()
   return true
 }
 function showWorkspaceError(message: string) { workspacePage.value?.showError(message) }
 async function refreshWorkspace() { await Promise.all([refresh(), workspacePage.value?.refresh()]) }
-defineExpose({ resetHome, showWorkspaceError, refreshWorkspace, confirmLeaveWorkspace, selectAppCategory, openApprovalCenter })
+defineExpose({ resetHome, showWorkspaceError, refreshWorkspace, confirmLeaveWorkspace, hasPendingChanges, selectAppCategory, openApprovalCenter, openPortalRecords, requestPreviewClose })
 function formatDate(value: string) {
   return new Date(value).toLocaleString('zh-CN', { hour12: false })
 }
@@ -239,17 +303,27 @@ function toast(message: string) {
   noticeTimer = setTimeout(() => { notice.value = '' }, 2600)
 }
 
+let refreshRequest = 0
 async function refresh() {
+  if (props.recordPreview) { emit('previewChanged'); return }
+  const request = ++refreshRequest
   void refreshWorkflowCategories().catch(() => {})
   loading.value = true
   error.value = ''
+  const catalog = listWorkflows().then(async workflows => {
+    const items = (await Promise.all(workflows.map(workflow => readPublishedForm(workflow).catch(() => null))))
+      .filter((item): item is PublishedForm => item !== null)
+    // The embedded launch catalog is usable before unrelated personal records
+    // and organization requests finish. Standalone/mobile keep their loading order.
+    if (embeddedInPortal && request === refreshRequest) publishedForms.value = items
+    return items
+  })
   const [workflowResult, inboxResult, historyResult, directoryResult, applicationsResult, copiedResult] = await Promise.allSettled([
-    listWorkflows(), listTaskInbox(), listTaskHistory(), listUserDirectory(), listMyWorkflowRuns(), listApprovalRecords('personal'),
+    catalog, listTaskInbox(), listTaskHistory(), refreshDirectory(), listMyWorkflowRuns(), listApprovalRecords('personal'),
   ])
+  if (request !== refreshRequest) return
   if (workflowResult.status === 'fulfilled') {
-    publishedForms.value = (await Promise.all(workflowResult.value.map(workflow =>
-      readPublishedForm(workflow).catch(() => null),
-    ))).filter((item): item is PublishedForm => item !== null)
+    publishedForms.value = workflowResult.value
   } else error.value = workflowResult.reason instanceof Error ? workflowResult.reason.message : '无法读取已发布表单'
   if (inboxResult.status === 'fulfilled') inbox.value = inboxResult.value
   else if (!error.value) error.value = inboxResult.reason instanceof Error ? inboxResult.reason.message : '无法读取待办'
@@ -262,11 +336,27 @@ async function refresh() {
   loading.value = false
 }
 
-function openStart(item: PublishedForm) {
+let startRequest = 0
+async function openStart(item: PublishedForm) {
+  const request = ++startRequest
+  const requestedView = view.value
+  if (embeddedInPortal && !props.recordPreview && !directoryReady && item.form.fields.some(field => field.type === 'member')) {
+    toast('正在加载表单人员…')
+    try { await refreshDirectory() }
+    catch {
+      if (request === startRequest && requestedView === view.value) toast('表单人员加载失败，请重新打开申请重试')
+      return
+    }
+    if (request !== startRequest || requestedView !== view.value) return
+    notice.value = ''
+  }
   startDialog.value = item
 }
 function onSubmitted(run: WorkflowRunResult) {
-  submittedRun.value = run
+  if (props.recordPreview) {
+    openApplication(run)
+    toast('申请已提交')
+  } else submittedRun.value = run
   startDialog.value = null
   void refresh()
   void workspacePage.value?.refresh()
@@ -338,26 +428,108 @@ function taskStatusText(status: string) {
   return ({ pending: '处理中', waiting: '等待前序', unassigned: '待分配', completed: '已完成', rejected: '已拒绝', returned: '已退回', recalled: '已撤回', cancelled: '已取消' } as Record<string, string>)[status] ?? status
 }
 
-function displayValue(value: unknown) {
-  if (Array.isArray(value)) return value.length ? value.map(String).join('、') : '--'
-  return value === undefined || value === null || value === '' ? '--' : String(value)
+const applicationMemberNames = computed(() => {
+  const names = new Map(directory.value.map(person => [person.username, person.displayName]))
+  const run = selectedApplication.value
+  if (run?.applicantUsername && run.applicant) names.set(run.applicantUsername, run.applicant)
+  for (const task of run?.tasks ?? []) {
+    task.assignees.forEach((id, index) => {
+      const name = task.assigneeNames[index]
+      if (name) names.set(id, name)
+    })
+  }
+  return names
+})
+
+function displayValue(value: unknown, field: FormField) {
+  if (field.type === 'department') return departmentDisplay(value) || '--'
+  const display = (item: unknown) => field.type === 'member'
+    ? applicationMemberNames.value.get(String(item)) || String(item)
+    : String(item)
+  if (Array.isArray(value)) return value.length ? value.map(display).join('、') : '--'
+  return value === undefined || value === null || value === '' ? '--' : display(value)
 }
 
-onMounted(() => { emit('categoryChange', applicationCategory.value); void refresh() })
-function closeTask() {
-  if (actionBusy.value || taskUploads.value.length) return
-  if ((taskComment.value || targetUsername.value || JSON.stringify(taskValues.value) !== JSON.stringify(selectedTask.value?.values || {})) && !window.confirm('当前处理内容尚未提交，确定关闭吗？')) return
+let startDataConsumed = false
+async function loadPreviewRecord() {
+  if (loading.value) return
+  loading.value = true
+  error.value = ''
+  try {
+    const entry = readPortalEntry()
+    if (!entry || !['start', 'detail', 'handle'].includes(entry.action)) throw new Error('申请链接无效')
+    if (entry.action === 'start') {
+      // Draft member IDs must be restored against the directory before mounting
+      // the form; record viewing can enrich its names independently below.
+      const initialData = !startDataConsumed ? props.startData : undefined
+      startDataConsumed = true
+      const [workflows, people] = initialData
+        ? [initialData.workflows, initialData.people]
+        : await Promise.all([listWorkflows(), listUserDirectory()])
+      directory.value = people
+      const workflow = workflows.find(item => item.id === entry.id)
+      const item = workflow ? await readPublishedForm(workflow) : null
+      const permissions = item?.form.permissions
+      if (!item || permissions?.canSubmit === false || (permissions?.accessMode === 'members' && !permissions.members.includes(props.user.username))) {
+        throw new Error('此审批流程已下线或当前账号无权发起，请关闭后刷新首页')
+      }
+      openStart(item)
+      return
+    }
+    // Names already present in the record can be shown immediately. The full
+    // directory progressively enriches names and pickers without hiding it.
+    void listUserDirectory().then(people => { directory.value = people }).catch(() => {})
+    if (entry.action === 'handle') {
+      const task = (await listTaskInbox()).find(item => item.runId === entry.id)
+      if (!task) throw new Error('当前审批已更新或已处理，请关闭后刷新首页')
+      openTask(task)
+    } else openApplication(await loadApprovalRecord(entry.id))
+  } catch (cause) { error.value = cause instanceof Error ? cause.message : '无法读取申请，请重试' }
+  finally {
+    loading.value = false
+    await nextTick()
+    emit('previewReady')
+  }
+}
+
+onMounted(async () => {
+  if (props.recordPreview) { await loadPreviewRecord(); return }
+  emit('categoryChange', applicationCategory.value)
+  await refresh()
+  if (portalNavigationRequested) return
+  const entry = readPortalEntry()
+  if (!entry) return
+  if (initialRecordsEntry && entry.action === 'records') return
+  if (entry.action === 'start') {
+    const item = publishedForms.value.find(item => item.workflow.id === entry.id)
+    if (item) openStart(item)
+    else {
+      error.value = '此审批流程已下线或当前账号无权发起，请刷新首页后重试'
+      if (embeddedInPortal) workspacePage.value?.showError(error.value)
+    }
+  } else if (entry.action === 'workspace') openApprovalCenter()
+  else {
+    await openApprovalRecords(entry.scope)
+    await nextTick()
+    if (entry.action === 'handle') await openStatusTask(entry.id)
+    else if (entry.action === 'detail') await openStatusDetail(entry.id)
+  }
+})
+async function closeTask() {
+  if (!await confirmDiscard(taskDirty.value)) return
   selectedTask.value = null
 }
 </script>
 
 <template>
   <div class="employee-app approval-app">
+    <PlatformUnsavedChangesDialog :open="discardConfirmOpen" @cancel="finishDiscard(false)" @confirm="finishDiscard(true)" />
+    <template v-if="!recordPreview">
     <ApprovalNavigation v-if="view !== 'home'" :active="navigationItem" :counts="navigationCounts" @select="selectApprovalSection" />
     <KeepAlive>
       <ApprovalWorkspace v-if="workspaceOpen || settingsOpen" ref="workspacePage" :user="user" :items="publishedForms" :directory="directory" :settings-mode="settingsOpen" @start="openStart" @detail="openStatusDetail" @handle="openStatusTask" @configure="target => emit('configure', target)" @changed="item => { emit('workflowChanged', item); refresh() }" />
     </KeepAlive>
-    <ApprovalStatus v-if="statusOpen" ref="statusPage" :scope="statusScope" @detail="openStatusDetail" @handle="openStatusTask" />
+    <ApprovalStatus v-if="statusOpen" ref="statusPage" :scope="statusScope" :directory="directory" @detail="openStatusDetail" @handle="openStatusTask" />
     <main v-else-if="view === 'home'" class="employee-main approval-home">
       <div v-if="error" class="employee-error" role="alert">{{ error }}</div>
       <div class="portal-overview">
@@ -427,11 +599,21 @@ function closeTask() {
         <p v-else class="portal-app-empty">暂无应用</p>
       </section>
     </main>
+    </template>
 
-    <StartApproval v-if="startDialog" ref="startApproval" :workflow="startDialog.workflow" :form="startDialog.form" :user="user" :directory="directory" :recalled="startDialog.recalled" @close="startDialog = null" @submitted="onSubmitted" />
+    <ResizableDetailDrawer v-if="recordPreview && !selectedApplication && !selectedTask && !startDialog && !submittedRun" open content-first labelled-by="record-preview-title" @close="requestPreviewClose">
+      <section class="employee-dialog employee-drawer-content">
+        <header><h2 id="record-preview-title" class="employee-dialog-heading">{{ previewTitle }}</h2><button class="employee-close" :aria-label="`关闭${previewTitle}`" @click="requestPreviewClose"><X :size="18" /></button></header>
+        <div class="employee-dialog-body"><p :role="error ? 'alert' : 'status'">{{ error || '正在读取申请…' }}</p></div>
+        <footer><button v-if="error" class="employee-primary-button" :disabled="loading" @click="loadPreviewRecord">重试</button><button class="employee-secondary-button" @click="requestPreviewClose">关闭</button></footer>
+      </section>
+    </ResizableDetailDrawer>
 
-    <ResizableDetailDrawer v-if="selectedTask" :open="Boolean(selectedTask)" :suspended="actionBusy || Boolean(taskUploads.length)" @close="closeTask">
-      <section class="employee-dialog task-dialog" role="dialog" aria-modal="true" :aria-label="selectedTask.task.nodeName">
+    <StartApproval v-if="startDialog" ref="startApproval" :workflow="startDialog.workflow" :form="startDialog.form" :user="user" :directory="directory" :recalled="startDialog.recalled"
+      :homepage="recordPreview" :suspended="recordPreview && discardConfirmOpen" :confirm-discard="recordPreview ? confirmDiscard : undefined" @close="startDialog = null" @submitted="onSubmitted" />
+
+    <ResizableDetailDrawer v-if="selectedTask" :open="Boolean(selectedTask)" :content-first="recordPreview" :suspended="actionBusy || Boolean(taskUploads.length) || discardConfirmOpen" @close="closeTask">
+      <section class="employee-dialog employee-drawer-content task-dialog" role="dialog" aria-modal="true" :aria-label="selectedTask.task.nodeName">
         <header><span :class="['employee-dialog-icon', selectedTask.task.nodeType]"><UserRound v-if="selectedTask.task.nodeType === 'approval'" :size="17" /><BadgeCheck v-else :size="17" /></span><span class="employee-dialog-heading"><b>{{ selectedTask.task.nodeName }}</b><small>{{ selectedTask.workflowName }} · {{ selectedTask.task.nodeType === 'approval' ? '审批任务' : '执行任务' }}</small></span><button class="employee-close" aria-label="关闭" @click="closeTask"><X :size="18" /></button></header>
         <div class="task-context"><span>申请事项 <b>{{ selectedTask.title }}</b></span><span>发起人 <b>{{ selectedTask.applicant }}</b></span><span>申请时间 <b>{{ new Date(selectedTask.createdAt).toLocaleString() }}</b></span></div>
         <div class="employee-dialog-body">
@@ -443,6 +625,8 @@ function closeTask() {
               <textarea v-else-if="field.type === 'textarea'" v-model="taskValues[field.id] as string" :readonly="!taskFieldEditable(field)" :placeholder="field.placeholder" rows="3"></textarea>
               <div v-else-if="field.type === 'radio' || field.type === 'checkbox'" class="employee-choice-list"><label v-for="option in field.options" :key="option"><input v-model="taskValues[field.id]" :disabled="!taskFieldEditable(field)" :type="field.type === 'radio' ? 'radio' : 'checkbox'" :name="`${selectedTask.task.id}-${field.id}`" :value="option" />{{ option }}</label></div>
               <select v-else-if="field.type === 'select' || field.type === 'multiSelect'" v-model="taskValues[field.id]" :disabled="!taskFieldEditable(field)" :multiple="field.type === 'multiSelect'"><option v-if="field.type === 'select'" value="" disabled>{{ field.placeholder || '请选择' }}</option><option v-for="option in field.options" :key="option" :value="option">{{ option }}</option></select>
+              <PersonnelPicker v-else-if="field.type === 'member'" :model-value="String(taskValues[field.id] ?? '')" :users="directory" :label="field.label" :required="field.required" :disabled="!taskFieldEditable(field) || actionBusy" @update:model-value="taskValues[field.id] = $event"><div class="employee-input-wrap"><input v-model="taskValues[field.id] as string" :readonly="!taskFieldEditable(field)" :placeholder="field.placeholder" /></div></PersonnelPicker>
+              <DepartmentPicker v-else-if="field.type === 'department'" :model-value="taskValues[field.id]" :label="field.label" :required="field.required" :disabled="!taskFieldEditable(field) || actionBusy" @update:model-value="taskValues[field.id] = $event"><template #default="{ value, update }"><div class="employee-input-wrap"><input :value="value" :readonly="!taskFieldEditable(field) || actionBusy" :placeholder="field.placeholder" @input="update(($event.target as HTMLInputElement).value)" /></div></template></DepartmentPicker>
               <FileUploadField v-else-if="field.type === 'image' || field.type === 'attachment'" :model-value="taskValues[field.id]" :field-id="field.id" :label="field.label" :image="field.type === 'image'" :workflow-id="selectedTask.workflowId" :run-id="selectedTask.runId" :task-id="selectedTask.task.id" :readonly="!taskFieldEditable(field)" :disabled="actionBusy" @update:model-value="taskValues[field.id] = $event" @busy="taskUploadBusy(field.id, $event)" />
               <div v-else class="employee-input-wrap"><input v-model="taskValues[field.id] as string" :readonly="!taskFieldEditable(field)" :type="field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'" :step="field.type === 'number' ? 'any' : undefined" :placeholder="field.placeholder" /></div>
             </div>
@@ -454,15 +638,15 @@ function closeTask() {
             <label><input v-model="rejectBehavior" type="radio" value="end" name="reject-behavior" :disabled="actionBusy" />结束流程</label>
             <div><button class="employee-secondary-button" :disabled="actionBusy" @click="rejectPanelOpen = false; rejectBehavior = ''; currentTaskAction = ''">取消拒绝</button><button class="employee-action-button" :disabled="actionBusy || !rejectBehavior" @click="handleTaskAction('reject', true)">{{ actionBusy ? '处理中…' : '确认拒绝' }}</button></div>
           </div>
-          <label v-if="transferActionAvailable" class="employee-comment-label">转交/加签成员<select v-model="targetUsername"><option value="">选择成员</option><option v-for="person in directory.filter((item) => item.username !== user.username)" :key="person.username" :value="person.username">{{ person.displayName }} · {{ person.department }}</option></select></label>
+          <div v-if="transferActionAvailable" class="employee-comment-label">转交/加签成员<PersonnelPicker v-model="targetUsername" :users="directory.filter(item => item.username !== user.username)" label="转交/加签成员" :disabled="actionBusy"><select v-model="targetUsername"><option value="">选择成员</option><option v-for="person in directory.filter((item) => item.username !== user.username)" :key="person.username" :value="person.username">{{ person.displayName }} · {{ person.department }}</option></select></PersonnelPicker></div>
         </div>
         <footer><button class="employee-secondary-button" :disabled="actionBusy || Boolean(taskUploads.length)" @click="closeTask">关闭</button><button v-for="action in selectedTask.actions" :key="action.key" :class="['employee-action-button', { primary: action.key === 'agree' || action.key === 'complete' }]" :disabled="actionBusy || Boolean(taskUploads.length)" @click="handleTaskAction(action.key)">{{ actionBusy && currentTaskAction === action.key ? '处理中…' : action.name }}</button></footer>
       </section>
     </ResizableDetailDrawer>
 
-    <ResizableDetailDrawer v-if="selectedApplication" :open="Boolean(selectedApplication)" :suspended="applicationBusy" @close="closeApplication">
-      <section class="employee-dialog application-dialog" role="dialog" aria-modal="true" :aria-label="`${selectedApplication.title}流程详情`">
-        <header><span class="employee-dialog-icon"><GitFork :size="17" /></span><span class="employee-dialog-heading"><b>{{ selectedApplication.title }}</b><small>{{ selectedApplication.workflowName }} · 第 {{ selectedApplication.workflowVersion }} 版</small></span><button class="employee-close" aria-label="关闭" :disabled="applicationBusy" @click="closeApplication"><X :size="18" /></button></header>
+    <ResizableDetailDrawer v-if="selectedApplication" :open="Boolean(selectedApplication)" :content-first="recordPreview" :suspended="applicationBusy || (recordPreview && discardConfirmOpen)" @close="closeApplication">
+      <section class="employee-dialog employee-drawer-content application-dialog" role="dialog" aria-modal="true" :aria-label="`${selectedApplication.title}流程详情`">
+        <header><span class="employee-dialog-icon"><CircleUserRound :class="{ 'application-heading-person-desktop': !recordPreview }" :size="20" aria-hidden="true" /><GitFork v-if="!recordPreview" class="application-heading-flow-mobile" :size="17" aria-hidden="true" /></span><span class="employee-dialog-heading"><b>{{ selectedApplication.title }}</b><small>{{ selectedApplication.workflowName }} · 第 {{ selectedApplication.workflowVersion }} 版</small></span><button class="employee-close" aria-label="关闭" :disabled="applicationBusy" @click="closeApplication"><X :size="18" /></button></header>
         <div class="application-context"><span>申请人 <b>{{ selectedApplication.applicant }}</b></span><span>提交时间 <b>{{ new Date(selectedApplication.createdAt).toLocaleString() }}</b></span><span>流程状态 <b>{{ runStatusText(selectedApplication.status) }}</b></span></div>
         <div class="employee-dialog-body application-detail-body">
           <div v-if="applicationError" class="employee-error" role="alert">{{ applicationError }}</div>
@@ -491,7 +675,7 @@ function closeTask() {
                       :model-value="selectedApplication.values?.[field.id]" :field-id="field.id" :label="field.label"
                       :image="field.type === 'image'" :run-id="selectedApplication.id" readonly
                     />
-                    <p v-else class="application-value">{{ displayValue(selectedApplication.values?.[field.id] ?? field.defaultValue) }}</p>
+                    <p v-else class="application-value">{{ displayValue(selectedApplication.values?.[field.id] ?? field.defaultValue, field) }}</p>
                   </dd>
                 </div>
               </dl>

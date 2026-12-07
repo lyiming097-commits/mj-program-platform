@@ -28,11 +28,12 @@ from .services import DomainValidationError, create_project, generated_code, tex
 logger = logging.getLogger(__name__)
 SOURCE_KEYS = ("id", "name", "customerName", "ownerUserId", "owner", "customerProvince",
                "overview", "purchaseNeed", "stage", "status", "orderType", "deleted", "createdAt",
-               "amount", "integrationWorkTypes", "integrationEngineeringArea", "bidTime")
+               "schemePenetrationAt", "amount", "integrationWorkTypes", "integrationEngineeringArea", "bidTime")
 SYNC_LEASE_SECONDS = 90
 # CRM's sales funnel order: service starts at solution penetration. System
 # procurement pools, blank stages and unknown stages are not sales milestones.
-CRM_PRESALES_STAGES = ("方案渗透", "标前准备", "挂网投标", "中标待签", "待审合同", "已签合同")
+CRM_PRESALES_STAGES = ("方案渗透", "标前准备", "挂网投标", "中标待签", "待审合同", "已签合同",
+                       "待开标评审", "中标公示", "项目采购")
 
 
 def _cache_key(request):
@@ -47,23 +48,24 @@ def _cache_key(request):
         identity.append([cookie, request.META.get("HTTP_AUTHORIZATION", "")])
     digest = hashlib.sha256(json.dumps(identity, default=str).encode()).hexdigest()
     # Refresh older snapshots once to include the read-only statistics fields.
-    return "after-sales:crm:v6:" + digest
+    return "after-sales:crm:v7:" + digest
 
 
 def _source_row(row):
     result = {key: row[key] for key in SOURCE_KEYS if key in row}
-    # Only CRM's actual creation timestamp defines a new CRM project. Invalid
-    # or missing timestamps must never fall back to today's local import time.
-    try:
-        created_at = parse_datetime(text(row.get("createdAt")))
-    except (TypeError, ValueError, OverflowError):
-        created_at = None
-    if created_at is not None:
-        if timezone.is_naive(created_at):
-            created_at = timezone.make_aware(created_at, timezone.get_default_timezone())
-        result["createdAt"] = created_at.astimezone(datetime_timezone.utc).isoformat()
-    else:
-        result.pop("createdAt", None)
+    for key in ("createdAt", "schemePenetrationAt"):
+        try:
+            value = parse_datetime(text(row.get(key)))
+        except (TypeError, ValueError, OverflowError):
+            value = None
+        if value is not None:
+            if timezone.is_naive(value):
+                value = timezone.make_aware(value, timezone.get_default_timezone())
+            result[key] = value.astimezone(datetime_timezone.utc).isoformat()
+        else:
+            result.pop(key, None)
+    # Neither CRM creation nor CRM stage-entry time may fall back to an import
+    # or local workflow timestamp when source history is absent.
     return result
 
 
@@ -186,7 +188,9 @@ def crm_opportunities(request):
     if hasattr(request, "_after_sales_crm_rows"):
         return request._after_sales_crm_rows
     started = monotonic()
-    payload = _request_payload(request, "opportunities")
+    # CRM applies its usual current-user visibility filter, then computes stage
+    # entry timestamps in one batch for only those visible opportunities.
+    payload = _request_payload(request, "opportunities?includeStageHistory=1")
     batch = payload.get("items")
     # This endpoint is unpaginated. Never grant access/import from a partial
     # result if an upstream version accidentally starts truncating it.
@@ -313,6 +317,10 @@ def _sync_row(request, row):
     project = ServiceProject.objects.select_for_update().filter(
         service_type=ServiceProject.TYPE_PRESALES, source_crm_id=source_id,
     ).first()
+    if project is not None and "schemePenetrationAt" not in row:
+        previous_date = (project.crm_snapshot or {}).get("schemePenetrationAt")
+        if previous_date:
+            row["schemePenetrationAt"] = previous_date
     if project is None:
         if row.get("stage") not in CRM_PRESALES_STAGES:
             return None

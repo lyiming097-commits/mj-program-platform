@@ -8,6 +8,7 @@ const props = defineProps({
   title: { type: String, default: "" },
   description: { type: String, default: "" },
   wide: { type: Boolean, default: false },
+  maskClass: { type: String, default: "" },
   manageFocus: { type: Boolean, default: false },
   busy: { type: Boolean, default: false },
   suspended: { type: Boolean, default: false },
@@ -49,7 +50,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", handleKeydown, true)
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="as-modal-mask" role="presentation" v-backdrop-dismiss="close" :inert="suspended ? true : undefined" :aria-hidden="suspended ? 'true' : undefined">
+    <div v-if="open" class="as-modal-mask" :class="maskClass" role="presentation" v-backdrop-dismiss="close" :inert="suspended ? true : undefined" :aria-hidden="suspended ? 'true' : undefined">
       <section ref="panel" class="as-modal" :class="{ 'as-modal--wide': wide }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="busy" tabindex="-1">
         <header class="as-modal__head">
           <div class="as-min-width-0">

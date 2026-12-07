@@ -5,6 +5,7 @@ import json
 import os
 import re
 import unicodedata
+import uuid
 from collections import defaultdict
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -12,7 +13,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote
 
 from django.db import IntegrityError, transaction
-from django.db.models import Count, Q
+from django.db.models import Case, Count, IntegerField, Q, When
 from django.http import FileResponse, Http404, JsonResponse
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
@@ -41,6 +42,7 @@ from .org.organization_access import (
 )
 from .org.revision import get_organization_revision
 from .robot_rich_text import MAX_IMAGE_BYTES, MAX_IMAGES, decode_image, parse_send_body
+from .notification_robot import delivery_summary, queue_publication
 
 BASE = "/api/org/notices"
 ROLE_ADMIN = "admin"
@@ -290,8 +292,56 @@ def _normalize_recipient_selection(value):
     return {"departments": normalized_departments, "people": normalized_people}
 
 
-def _resolve_recipients(selection):
+RECIPIENT_LEVELS = ("accept", "ordinary", "cc")
+
+
+def _normalize_audience(value):
+    if isinstance(value, dict) and "groups" in value:
+        groups = value["groups"]
+        if not isinstance(groups, dict) or set(groups) - set(RECIPIENT_LEVELS):
+            raise OrganizationAccessError("通知分级对象格式无效")
+        return {"groups": {level: _normalize_recipient_selection(groups.get(level, {})) for level in RECIPIENT_LEVELS}}
+    return _normalize_recipient_selection(value)
+
+
+def _resolve_audience(selection, default_level="ordinary"):
+    if "groups" not in selection:
+        return [{**item, "level": default_level} for item in _resolve_recipients(selection)]
     directory = _OrganizationDirectory()
+    resolved = {}
+    for level in RECIPIENT_LEVELS:
+        group = selection["groups"].get(level, {})
+        if not group.get("departments") and not group.get("people"):
+            continue
+        for item in _resolve_recipients(group, directory=directory, allow_empty=True):
+            resolved.setdefault(item["user_id"], {**item, "level": level})
+    if not resolved:
+        raise OrganizationAccessError("请至少选择一个通知部门或人员")
+    return list(resolved.values())
+
+
+def _audience_fingerprint(recipients):
+    return hashlib.sha256(json.dumps(sorted(recipients, key=lambda item: item["user_id"]), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+@csrf_exempt
+@require_POST
+def audience_preview(request):
+    if not _can_publish(request):
+        return JsonResponse({"error": "当前账号没有通知发布权限"}, status=403)
+    try:
+        payload = _parse_json_body(request)
+        with transaction.atomic():
+            org = lock_organization_state()
+            selection = _normalize_audience(payload.get("recipientSelection", {}))
+            people = _resolve_audience(selection, _parse_level(payload.get("level", "ordinary")))
+            return JsonResponse({"items": [{"userId": item["user_id"], "name": item["name"], "departmentNames": item["department_names"], "level": item["level"]} for item in people], "audienceToken": _audience_fingerprint(people), "orgRevision": org.revision})
+    except OrganizationAccessError as exc:
+        return _error_response(exc)
+
+
+def _resolve_recipients(selection, *, directory=None, allow_empty=False):
+    directory = directory or _OrganizationDirectory()
     membership_sources = defaultdict(set)
     for selected in selection.get("departments", []):
         dept_id = int(selected["deptId"])
@@ -308,7 +358,7 @@ def _resolve_recipients(selection):
         if user_id not in directory.employees:
             raise OrganizationAccessError(f"人员不存在、已离职或账号已停用：{user_id}", code="INVALID_NOTIFICATION_AUDIENCE")
         membership_sources[user_id].add("单独选择")
-    if not membership_sources:
+    if not membership_sources and not allow_empty:
         raise OrganizationAccessError("请至少选择一个通知部门或人员")
     department_names_by_user = defaultdict(set)
     for department_id, user_ids in directory.members_by_department.items():
@@ -329,6 +379,7 @@ CONFIRMATION_STATEMENTS = {
     PlatformNotification.LEVEL_ORDINARY: "",
     PlatformNotification.LEVEL_CONFIRM: "本人已阅读并知晓本次通知的全部内容",
     PlatformNotification.LEVEL_ACCEPT: "本人已阅读并知晓本次通知的全部内容，并同意按通知要求执行相关规定",
+    PlatformNotification.LEVEL_CC: "",
 }
 
 
@@ -338,10 +389,11 @@ def _parse_level(value):
     return value
 
 
-def _confirmation_version(notice):
-    parts = [str(notice.publication_revision), notice.updated_at.isoformat(), notice.level]
-    if CONFIRMATION_STATEMENTS[notice.level]:
-        parts.append(CONFIRMATION_STATEMENTS[notice.level])
+def _confirmation_version(notice, level=None):
+    level = level or notice.level
+    parts = [str(notice.publication_revision), notice.updated_at.isoformat(), level]
+    if CONFIRMATION_STATEMENTS[level]:
+        parts.append(CONFIRMATION_STATEMENTS[level])
     parts.extend(sorted(str(item.id) for item in notice.attachments.all()))
     return hashlib.sha256("|".join(parts).encode()).hexdigest()
 
@@ -378,13 +430,15 @@ def _attachment_data(attachment):
     }
 
 
-def _notice_data(notice, *, include_content=False, include_stats=False, read_at=None):
+def _notice_data(notice, *, include_content=False, include_stats=False, read_at=None, recipient_level=None):
+    level = recipient_level or notice.level
     data = {
         "id": str(notice.id),
         "title": notice.title,
-        "level": notice.level,
-        "confirmationStatement": CONFIRMATION_STATEMENTS[notice.level],
-        "confirmationVersion": _confirmation_version(notice),
+        "level": level,
+        "confirmationStatement": CONFIRMATION_STATEMENTS[level],
+        "confirmationVersion": _confirmation_version(notice, level),
+        "publicationRevision": notice.publication_revision,
         "category": {"id": notice.category_id, "name": notice.category.name},
         "status": _display_status(notice),
         "expiresAt": notice.expires_at.isoformat() if notice.expires_at else "",
@@ -398,6 +452,8 @@ def _notice_data(notice, *, include_content=False, include_stats=False, read_at=
     }
     if include_content:
         data["contentHtml"] = notice.content_html
+        if include_stats:
+            data["robotDelivery"] = delivery_summary(notice)
     if include_stats:
         data["recipientCount"] = getattr(notice, "recipient_count", None)
         data["unreadCount"] = getattr(notice, "unread_count", None)
@@ -406,6 +462,8 @@ def _notice_data(notice, *, include_content=False, include_stats=False, read_at=
         if data["unreadCount"] is None:
             data["unreadCount"] = notice.recipients.filter(read_at__isnull=True).count()
         data["recipientSelection"] = notice.recipient_selection or {"departments": [], "people": []}
+        counts = {row["level"]: row["total"] for row in notice.recipients.values("level").annotate(total=Count("id"))}
+        data["recipientLevelCounts"] = {level: counts.get(level, 0) for level in RECIPIENT_LEVELS}
     return data
 
 
@@ -439,6 +497,8 @@ def capabilities(request):
         "canManageCategories": role == ROLE_ADMIN,
         "canManagePermissions": role == ROLE_ADMIN,
         "defaultExpirationDays": 30,
+        "recipientLevels": True,
+        "robotNotifications": True,
     })
 
 
@@ -565,9 +625,11 @@ def _notice_payload(payload, *, existing=None):
     if existing and existing.status != PlatformNotification.STATUS_DRAFT:
         selection = existing.recipient_selection or {"departments": [], "people": []}
     else:
-        selection = _normalize_recipient_selection(
+        selection = _normalize_audience(
             payload.get("recipientSelection", existing.recipient_selection if existing else {})
         )
+        if "groups" in selection:
+            level = next((key for key in RECIPIENT_LEVELS if any(selection["groups"][key].values())), "ordinary")
     return {"title": title, "level": level, "content_html": content_html, "category": category,
             "expires_at": expiration, "recipient_selection": selection}
 
@@ -674,6 +736,7 @@ def notice_detail(request, notice_id):
             include_content=True,
             include_stats=_may_manage_notice(request, notice, state),
             read_at=recipient.read_at if recipient else None,
+            recipient_level=recipient.level if recipient and not _may_manage_notice(request, notice, state) else None,
         )
         if recipient:
             data["confirmation"] = _acknowledgement_data(notice.acknowledgements.filter(
@@ -713,8 +776,16 @@ def publish(request, notice_id):
         if not isinstance(reset_read, bool):
             raise OrganizationAccessError("resetRead 必须为布尔值")
         with transaction.atomic():
+            lock_organization_state()
             locked = PlatformNotification.objects.select_for_update().select_related("category").get(pk=notice_id)
+            if not _may_manage_notice(request, locked):
+                raise OrganizationAccessError("通知发布权限已失效", status=403)
+            if reset_read and "publicationRevision" in payload:
+                _expected_revision(payload["publicationRevision"], current=locked.publication_revision,
+                                   field_name="publicationRevision", required_code="REVISION_REQUIRED", conflict_code="REVISION_CONFLICT")
             level = _parse_level(payload.get("level", locked.level))
+            if "groups" in (locked.recipient_selection or {}) and level != locked.level:
+                raise OrganizationAccessError("分级通知使用各接收人的固定等级，请在草稿中配置", status=409)
             if level != locked.level and locked.status != PlatformNotification.STATUS_DRAFT and not reset_read:
                 raise OrganizationAccessError("修改通知等级需要重新发布并清空完成记录", status=409)
             if locked.status == PlatformNotification.STATUS_PUBLISHED and not reset_read:
@@ -724,13 +795,16 @@ def publish(request, notice_id):
             # Resolve the audience only once. Explicit republication resets reads
             # on that same snapshot; ordinary publication preserves existing reads.
             if locked.status == PlatformNotification.STATUS_DRAFT:
-                recipients = _resolve_recipients(locked.recipient_selection or {})
+                recipients = _resolve_audience(locked.recipient_selection or {}, level)
+                if payload.get("audienceToken") and payload["audienceToken"] != _audience_fingerprint(recipients):
+                    raise OrganizationAccessError("接收名单已变化，请重新核对人员后发布", code="NOTIFICATION_AUDIENCE_CHANGED", status=409)
                 NotificationRecipient.objects.bulk_create([
                     NotificationRecipient(
                         notification=locked,
                         user_id=item["user_id"],
                         name=item["name"],
                         department_names=item["department_names"],
+                        level=item["level"],
                     )
                     for item in recipients
                 ], batch_size=500)
@@ -738,12 +812,15 @@ def publish(request, notice_id):
                 raise OrganizationAccessError("通知接收名单不存在，请重新创建通知", status=409)
             if reset_read:
                 locked.recipients.filter(read_at__isnull=False).update(read_at=None)
+                if "groups" not in (locked.recipient_selection or {}):
+                    locked.recipients.update(level=level)
                 locked.publication_revision += 1
             locked.level = level
             locked.status = PlatformNotification.STATUS_PUBLISHED
             locked.published_at = timezone.now()
             locked.withdrawn_at = None
             locked.save(update_fields=["status", "level", "publication_revision", "published_at", "withdrawn_at", "updated_at"])
+            queue_publication(locked, request)
             notice = locked
     except PlatformNotification.DoesNotExist:
         return JsonResponse({"code": "NOTIFICATION_NOT_FOUND", "error": "通知不存在"}, status=404)
@@ -784,6 +861,11 @@ def recipients(request, notice_id):
         return _error_response(exc)
     status_filter = str(request.GET.get("status", "unread") or "unread").strip()
     rows = notice.recipients.all()
+    level_filter = request.GET.get("level", "")
+    if level_filter:
+        if level_filter not in RECIPIENT_LEVELS:
+            return JsonResponse({"error": "通知等级筛选条件无效"}, status=400)
+        rows = rows.filter(level=level_filter)
     if status_filter == "unread":
         rows = rows.filter(read_at__isnull=True)
     elif status_filter == "read":
@@ -800,6 +882,7 @@ def recipients(request, notice_id):
         "userId": item.user_id,
         "name": item.name,
         "departmentNames": item.department_names or [],
+        "level": item.level,
         "readAt": item.read_at.isoformat() if item.read_at else "",
         "confirmation": _acknowledgement_data(acknowledgements.get(item.user_id)),
     } for item in items], "page": page, "pageSize": page_size, "total": total})
@@ -810,17 +893,35 @@ def unread(request):
     now = timezone.now()
     rows = NotificationRecipient.objects.filter(
         user_id=_user_id(request),
-        read_at__isnull=True,
         notification__status=PlatformNotification.STATUS_PUBLISHED,
     ).filter(
         Q(notification__expires_at__isnull=True) | Q(notification__expires_at__gt=now)
     ).select_related("notification__category").prefetch_related("notification__attachments")
+    preferred = None
+    preferred_status = ""
+    requested_id = request.GET.get("noticeId", "")
+    if requested_id:
+        preferred_status = "unavailable"
+        try:
+            requested_id = uuid.UUID(requested_id)
+        except (ValueError, TypeError, AttributeError):
+            pass
+        else:
+            preferred = rows.filter(notification_id=requested_id).first()
+            if preferred:
+                preferred_status = "completed" if preferred.read_at else "available"
+    rows = rows.filter(read_at__isnull=True)
+    # Keep visit-only exclusions compatible with older clients; current clients
+    # save a read receipt when a CC notification is closed.
+    dismissed = str(request.GET.get("dismissedCc", ""))[:40_000].split(",")[:1000]
+    dismissed = [value for value in dismissed if re.fullmatch(r"[0-9a-fA-F-]{36}", value)]
+    rows = rows.exclude(Q(level="cc") & Q(notification_id__in=dismissed))
     total = rows.count()
-    items = rows.order_by("notification__created_at", "notification_id")[:1]
+    items = [preferred] if preferred else rows.annotate(priority=Case(When(level="accept", then=0), When(level="confirm", then=0), When(level="ordinary", then=1), default=2, output_field=IntegerField())).order_by("priority", "notification__created_at", "notification_id")[:1]
     return JsonResponse({"items": [
-        _notice_data(item.notification, include_content=True)
+        _notice_data(item.notification, include_content=True, recipient_level=item.level, read_at=item.read_at)
         for item in items
-    ], "total": total})
+    ], "total": total, "preferredStatus": preferred_status})
 
 
 @csrf_exempt
@@ -839,9 +940,9 @@ def mark_read(request, notice_id):
     try:
         payload = _parse_json_body(request)
         version = payload.get("confirmationVersion")
-        if (notice.level != PlatformNotification.LEVEL_ORDINARY or version is not None) and version != _confirmation_version(notice):
+        if (recipient.level != PlatformNotification.LEVEL_ORDINARY or version is not None) and version != _confirmation_version(notice, recipient.level):
             raise OrganizationAccessError("通知内容已更新，请重新阅读后确认", status=409, code="NOTIFICATION_CONFIRMATION_CHANGED")
-        statement = CONFIRMATION_STATEMENTS[notice.level]
+        statement = CONFIRMATION_STATEMENTS[recipient.level]
         entered = payload.get("statement", "")
         if not isinstance(entered, str) or (statement and entered != statement):
             raise OrganizationAccessError("确认内容需与提示声明完全一致")
@@ -854,7 +955,7 @@ def mark_read(request, notice_id):
             user_id=recipient.user_id, name=recipient.name,
             actor_user_id=str(getattr(request, "auth_actor_user_id", "") or _user_id(request)),
             actor_name=str(getattr(getattr(request, "auth_actor_employee", None), "name", "") or recipient.name),
-            level=notice.level, statement=statement, entered_statement=entered if statement else "",
+            level=recipient.level, statement=statement, entered_statement=entered if statement else "",
             confirmed_at=recipient.read_at,
             content_snapshot={"title": notice.title, "contentHtml": notice.content_html,
                               "attachments": [_attachment_data(item) for item in notice.attachments.all()]},
@@ -891,7 +992,7 @@ def history(request):
         start = (page - 1) * page_size
         items = rows.order_by("-notification__created_at", "-notification_id")[start:start + page_size]
         return JsonResponse({"items": [
-            _notice_data(item.notification, read_at=item.read_at)
+            _notice_data(item.notification, read_at=item.read_at, recipient_level=item.level)
             for item in items
         ], "page": page, "pageSize": page_size, "total": total})
     except OrganizationAccessError as exc:

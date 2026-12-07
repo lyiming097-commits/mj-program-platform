@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
+import { frontendPreviewHmr } from "../../../scripts/frontend-preview-vite.mjs";
 
 const sharedUiPath = path.resolve(__dirname, "../../../packages/platform-ui/src");
 const dockerSharedUiPath = "/platform-ui/src";
@@ -34,7 +35,7 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 5610,
     strictPort: true,
-    hmr: false,
+    hmr: frontendPreviewHmr("cable-mall", false),
     watch: {
       ignored: ["**/dist/**", "**/*.log"],
     },

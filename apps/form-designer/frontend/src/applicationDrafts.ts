@@ -1,3 +1,4 @@
+import { isDepartmentValue } from './department-value'
 import { scopedStorage } from './storage'
 import type { FormField, FormValues } from './types'
 
@@ -12,7 +13,7 @@ const key = (workflowId: string) => `application-draft-${workflowId}`
 const object = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 function validValues(value: unknown): value is FormValues {
   return object(value) && Object.values(value).every(item =>
-    typeof item === 'string' || (typeof item === 'number' && Number.isFinite(item)) ||
+    isDepartmentValue(item) || typeof item === 'string' || (typeof item === 'number' && Number.isFinite(item)) ||
     (Array.isArray(item) && item.every(part => typeof part === 'string')))
 }
 export function readApplicationDraft(workflowId: string, storage = scopedStorage): ApplicationDraft | null {

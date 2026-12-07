@@ -25,6 +25,8 @@ FIELD_SPECS = (
     ("address", "address", "地址", 512),
     ("phone", "phone", "电话", 64),
 )
+BANK_FIELDS = (("bankAccount", "账户", 64), ("bankName", "开户行", 255), ("bankCode", "行号", 64))
+MAX_BANK_ACCOUNTS = 100
 
 
 class CompanyDirectoryError(ValueError):
@@ -55,11 +57,23 @@ def positive_id(value):
     return value
 
 
+def entity_bank_accounts(item):
+    if item.bank_accounts:
+        return item.bank_accounts
+    if item.bank_name or item.bank_account:
+        return [{"bankName": item.bank_name, "bankAccount": item.bank_account, "bankCode": ""}]
+    return []
+
+
 def serialize_entity(item, *, profile=False):
     data = {"id": item.id, "companyName": item.company_name,
             "pinyin": pinyin_text(item.company_name), "pinyinInitials": pinyin_initials(item.company_name)}
     if profile:
         data.update({key: getattr(item, field) for field, key, _, _ in FIELD_SPECS})
+        accounts = entity_bank_accounts(item)
+        first = accounts[0] if accounts else {}
+        data.update(bankAccounts=accounts, bankName=first.get("bankName", ""),
+                    bankAccount=first.get("bankAccount", ""), bankCode=first.get("bankCode", ""))
         data.update(category=item.category, revision=item.revision, updatedAt=item.updated_at.isoformat())
     return data
 
@@ -107,7 +121,8 @@ def directory_query(payload, *, profile=False):
         ):
             items.append(item)
     page = items if return_all else items[paging["offset"]:paging["offset"] + paging["limit"]]
-    return {"ok": True, "directoryRevision": revision, "keyword": keyword,
+    return {"ok": True, **({"capabilities": {"bankAccounts": True}} if profile else {}),
+            "directoryRevision": revision, "keyword": keyword,
             "all": return_all, **paging, "total": len(items), "count": len(page), "items": page}
 
 
@@ -125,15 +140,54 @@ def management_denied(request):
     return None
 
 
-def field_values(payload):
+def normalize_bank_accounts(accounts):
+    if not isinstance(accounts, list) or not 1 <= len(accounts) <= MAX_BANK_ACCOUNTS:
+        raise CompanyDirectoryError(f"请填写1至{MAX_BANK_ACCOUNTS}个银行账户")
+    normalized, seen = [], set()
+    for index, account in enumerate(accounts, 1):
+        if not isinstance(account, dict):
+            raise CompanyDirectoryError(f"第{index}个银行账户格式错误")
+        row = {}
+        for key, label, max_length in BANK_FIELDS:
+            value = account.get(key, "")
+            if not isinstance(value, str) or (key != "bankCode" and not value.strip()):
+                raise CompanyDirectoryError(f"请填写第{index}个银行账户的{label}")
+            value = value.strip()
+            if len(value) > max_length:
+                raise CompanyDirectoryError(f"第{index}个银行账户的{label}不能超过{max_length}个字符")
+            row[key] = value
+        account_number = re.sub(r"\s+", "", row["bankAccount"]).casefold()
+        if account_number in seen:
+            raise CompanyDirectoryError(f"第{index}个银行账户与已有账户重复")
+        seen.add(account_number)
+        normalized.append(row)
+    return normalized
+
+
+def field_values(payload, item=None):
     values = {}
     for field, key, label, max_length in FIELD_SPECS:
+        if field in {"bank_name", "bank_account"}:
+            continue
         value = payload.get(key)
         if not isinstance(value, str) or not value.strip():
             raise CompanyDirectoryError(f"请填写{label}")
         if len(value.strip()) > max_length:
             raise CompanyDirectoryError(f"{label}不能超过{max_length}个字符")
         values[field] = value.strip()
+    if "bankAccounts" in payload:
+        accounts = normalize_bank_accounts(payload["bankAccounts"])
+    else:
+        # Old clients may edit basic company details without deleting additional accounts.
+        accounts = normalize_bank_accounts([{key: payload.get(key, "") for key, _, _ in BANK_FIELDS}])
+        existing = entity_bank_accounts(item) if item is not None else []
+        if existing:
+            if all(accounts[0][key] == existing[0].get(key, "") for key in ("bankName", "bankAccount")):
+                accounts = existing
+            elif len(existing) > 1 or existing[0].get("bankCode"):
+                raise CompanyDirectoryError("银行资料已升级，请刷新页面后通过银行账户子表单修改", status=409,
+                                            code="BANK_ACCOUNTS_REQUIRED")
+    values.update(bank_accounts=accounts, bank_name=accounts[0]["bankName"], bank_account=accounts[0]["bankAccount"])
     return values
 
 
@@ -178,7 +232,7 @@ def company_entity(request, entity_id):
             if request.method == "DELETE":
                 item.deleted_at = timezone.now()
             else:
-                for field, value in field_values(payload).items():
+                for field, value in field_values(payload, item).items():
                     setattr(item, field, value)
             item.updated_by = str(getattr(request, "auth_user_id", "") or "")
             item.revision += 1

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import PersonnelPicker from './PersonnelPicker.vue'
+import { peopleForRecordNames } from './personnel-directory'
 import ResizableDetailDrawer from './ResizableDetailDrawer.vue'
 import CenteredApprovalDialog from './CenteredApprovalDialog.vue'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
@@ -11,6 +13,7 @@ import type { ApprovalRecord, ApprovalWorkspaceTarget, AuthUser, FormRecord, For
 import { categoryLabel, DEFAULT_WORKFLOW_CATEGORIES, recycledCategories, refreshWorkflowCategories, updateWorkflowCategory, workflowCategory, workflowCategoryDefinitions } from './workflow-categories'
 import './approval-workspace.css'
 import './oa-workspace.css'
+import { isPortalEmbedded } from './portal-entry'
 
 type WorkflowAction = 'disable' | 'enable' | 'delete' | 'restore'
 type PublishedItem = { workflow: WorkflowSchema; form: FormSchema }
@@ -19,6 +22,7 @@ type FlowStatus = 'enabled' | 'draft' | 'disabled'
 const flowStatuses = { enabled: '启用', draft: '草稿', disabled: '停用' }
 type Row = { id: string; title: string; applicant: string; category: string; stage: string; createdAt: string; canHandle: boolean; approval: boolean }
 const props = defineProps<{ user: AuthUser; items: PublishedItem[]; directory: AuthUser[]; settingsMode?: boolean }>()
+const embeddedInPortal = isPortalEmbedded()
 const emit = defineEmits<{ start: [item: PublishedItem]; detail: [id: string]; handle: [id: string]; configure: [target: ApprovalWorkspaceTarget]; changed: [workflow: WorkflowSchema] }>()
 const isAdmin = computed(() => props.user.canManagePermissions === true)
 const managedCategories = computed(() => new Set(props.user.managedCategories ?? []))
@@ -87,22 +91,25 @@ const entries = computed<Entry[]>(() => {
     return { key: 'workflow:' + workflow.id, kind: 'workflow', name, formId, workflowId: workflow.id, category: workflowCategory(workflow), published: Boolean(published), disabled: Boolean(workflow.disabledAt), deleted: Boolean(workflow.deletedAt), startItem }
   })
   if (isAdmin.value) for (const form of forms.value) {
-    if (!bound.has(form.id)) result.push({ key: 'form:' + form.id, kind: 'form', name: form.name, formId: form.id, category: '独立表单', published: false, disabled: false, deleted: false })
+    if (!bound.has(form.id)) result.push({ key: 'form:' + form.id, kind: 'form', name: form.name, formId: form.id, category: '常用流程', published: false, disabled: false, deleted: false })
   }
   return result
 })
 const categoryGroups = computed(() => {
   const query = navigationSearch.value.trim().toLowerCase()
-  const workflowEntries = entries.value.filter(entry => entry.kind === 'workflow' && !entry.deleted &&
-    (managing.value ? Boolean(entry.workflowId && workflowById.value.get(entry.workflowId) && canManageWorkflow(workflowById.value.get(entry.workflowId)!)) : entry.startItem))
+  const workflowEntries = entries.value.filter(entry => {
+    if (entry.deleted) return false
+    if (!managing.value) return Boolean(entry.startItem)
+    if (entry.kind === 'form') return isAdmin.value
+    const workflow = entry.workflowId ? workflowById.value.get(entry.workflowId) : undefined
+    return Boolean(workflow && canManageWorkflow(workflow))
+  })
   const categories = [...new Set<string>([...DEFAULT_WORKFLOW_CATEGORIES, ...workflowCategoryDefinitions.value.map(item => item.key), ...workflowEntries.map(entry => entry.category)])]
     .filter(category => !recycledCategories.value.has(category) && (!managing.value || canManageCategory(category)))
   const groups = categories.map(category => ({
     key: category, name: categoryLabel(category), kind: 'workflow' as Entry['kind'],
     entries: workflowEntries.filter(entry => entry.category === category && (!query || categoryLabel(category).toLowerCase().includes(query) || entry.name.toLowerCase().includes(query))),
   }))
-  const standalone = managing.value ? entries.value.filter(entry => entry.kind === 'form') : []
-  if (standalone.length) groups.push({ key: '独立表单', name: '独立表单', kind: 'form', entries: standalone.filter(entry => !query || entry.name.toLowerCase().includes(query) || '独立表单'.includes(query)) })
   return managing.value ? groups : groups.filter(group => !query || group.name.toLowerCase().includes(query) || group.entries.length > 0)
 })
 function firstManagedCategory() { return categoryGroups.value.find(group => group.kind === 'workflow')?.key || categoryGroups.value[0]?.key || '' }
@@ -177,10 +184,12 @@ const recordTitleLabel = computed(() => current.value?.kind === 'form' ? '实例
 const currentRows = computed<Row[]>(() => {
   const entry = current.value
   if (!entry) return []
-  if (entry.kind === 'form') return formRecords.value.map(record => ({ ...record, category: '独立表单', stage: '', canHandle: false, approval: false }))
+  if (entry.kind === 'form') return formRecords.value.map(record => ({ ...record, category: entry.category, stage: '', canHandle: false, approval: false }))
   return records.value.filter(record => record.workflowId === entry.workflowId)
     .map(record => ({ ...record, approval: true }))
 })
+const exactApplicant = ref(false)
+const applicantPeople = computed(() => peopleForRecordNames(currentRows.value.map(record => record.applicant), props.directory))
 const hasFilters = computed(() => Object.values(columnFilters.value).some(value => value.trim()))
 function localDate(value: string) {
   const date = new Date(value)
@@ -191,7 +200,7 @@ const filtered = computed(() => {
   const filters = columnFilters.value
   const contains = (value: string, query: string) => value.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
   return currentRows.value.filter(record => contains(record.title, filters.title)
-    && contains(record.applicant, filters.applicant) && contains(record.category, filters.category)
+    && (!filters.applicant || (exactApplicant.value ? record.applicant === filters.applicant : contains(record.applicant, filters.applicant))) && contains(record.category, filters.category)
     && (!filters.stage || record.stage === filters.stage)
     && (!filters.createdAt || localDate(record.createdAt) === filters.createdAt)
     && contains(record.id, filters.id))
@@ -217,7 +226,7 @@ const pageCount = computed(() => Math.max(1, Math.ceil((recycleMode.value ? recy
 const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize.value, page.value * pageSize.value))
 const allSelected = computed(() => rows.value.length > 0 && rows.value.every(row => selectedIds.value.includes(row.id)))
 const busy = computed(() => loading.value || formLoading.value || statusBusy.value || renameBusy.value || categoryBusy.value)
-let formRequest = 0, noticeTimer: ReturnType<typeof setTimeout> | undefined
+let formRequest = 0, refreshRequest = 0, noticeTimer: ReturnType<typeof setTimeout> | undefined
 function showNotice(message: string) {
   notice.value = message
   if (noticeTimer) clearTimeout(noticeTimer)
@@ -225,15 +234,23 @@ function showNotice(message: string) {
 }
 async function refresh() {
   if (loading.value) return
+  const request = ++refreshRequest
   loading.value = true; error.value = ''
   try {
     void refreshWorkflowCategories().catch(() => {})
-    const [summaries, formList, workflowList, recycleList] = await Promise.all([listApprovalRecords(), canManage.value ? listForms() : Promise.resolve([]), listWorkflows(), isAdmin.value ? listWorkflows(true) : Promise.resolve([])])
-    records.value = isAdmin.value ? summaries : summaries.filter(record => record.mine); forms.value = formList; workflows.value = workflowList; recycledWorkflows.value = recycleList
+    const catalog = Promise.all([canManage.value ? listForms() : Promise.resolve([]), listWorkflows(), isAdmin.value ? listWorkflows(true) : Promise.resolve([])])
+      .then(([formList, workflowList, recycleList]) => {
+        if (embeddedInPortal && request === refreshRequest) { forms.value = formList; workflows.value = workflowList; recycledWorkflows.value = recycleList }
+        return { formList, workflowList, recycleList }
+      })
+    const [summaries, { formList, workflowList, recycleList }] = await Promise.all([listApprovalRecords(), catalog])
+    if (request !== refreshRequest) return
+    records.value = isAdmin.value ? summaries : summaries.filter(record => record.mine)
+    if (!embeddedInPortal) { forms.value = formList; workflows.value = workflowList; recycledWorkflows.value = recycleList }
     if (!recycleMode.value && selected.value && !entries.value.some(entry => entry.key === selected.value)) selected.value = ''
     if (current.value?.kind === 'form') await refreshForm(current.value.formId)
-  } catch (cause) { error.value = cause instanceof Error ? cause.message : '页面加载失败，请重试' }
-  finally { loading.value = false }
+  } catch (cause) { if (request === refreshRequest) error.value = cause instanceof Error ? cause.message : '页面加载失败，请重试' }
+  finally { if (request === refreshRequest) loading.value = false }
 }
 async function refreshForm(id: string) {
   const request = ++formRequest
@@ -380,17 +397,18 @@ watch(pageCount, count => { page.value = Math.min(page.value, count) })
 onActivated(() => { void refresh(); document.addEventListener('pointerdown', closeMenus); document.addEventListener('keydown', onKey) })
 onDeactivated(() => { document.removeEventListener('pointerdown', closeMenus); document.removeEventListener('keydown', onKey) })
 onBeforeUnmount(() => { ++formRequest; if (noticeTimer) clearTimeout(noticeTimer) })
-function canLeave() {
-  return closeRename() && personnelPanel.value?.canLeave() !== false && permissionsPage.value?.canLeave() !== false
+async function canLeave() {
+  return closeRename() && await personnelPanel.value?.canLeave() !== false && await permissionsPage.value?.canLeave() !== false
 }
-function selectSettingsTab(next: typeof settingsTab.value) {
-  if (next !== settingsTab.value && canLeave()) settingsTab.value = next
+async function selectSettingsTab(next: typeof settingsTab.value) {
+  if (next !== settingsTab.value && await canLeave()) settingsTab.value = next
 }
-defineExpose({ refresh, showError, canLeave })
+function hasPendingChanges() { return Boolean(permissionsPage.value?.hasPendingChanges() || personnelPanel.value?.hasPendingChanges()) }
+defineExpose({ refresh, showError, canLeave, hasPendingChanges })
 </script>
 
 <template>
-  <main class="approval-workspace" :aria-label="settingsMode ? '审批设置' : '审批页面管理'">
+  <main class="approval-workspace" :class="{ 'is-settings': settingsMode }" :aria-label="settingsMode ? '审批设置' : '审批页面管理'">
     <div v-if="settingsMode" class="oa-center oa-settings-center">
       <template v-if="isAdmin">
         <nav class="oa-settings-tabs" aria-label="设置分类">
@@ -448,7 +466,7 @@ defineExpose({ refresh, showError, canLeave })
                   <p v-if="renameError" class="aw-error" role="alert">{{ renameError }}</p>
                 </form>
                 <div v-else class="oa-card-title-row">
-                  <button type="button" class="oa-card-open" @click="openEntry(entry)"><span class="oa-card-icon"><component :is="entry.kind === 'workflow' ? FileText : Table2" :size="19" /></span><b>{{ entry.name }}</b></button>
+                  <button type="button" class="oa-card-open" @click="openEntry(entry)"><span class="oa-card-icon"><FileText :size="19" /></span><b>{{ entry.name }}</b></button>
                   <button v-if="managing && entry.workflowId" type="button" class="aw-text-button oa-rename-button" :aria-label="'修改流程名称 ' + entry.name" title="修改流程名称" :disabled="busy" @click="openRename(entry)"><Pencil :size="15" /></button>
                 </div>
               <template v-if="managing">
@@ -529,7 +547,7 @@ defineExpose({ refresh, showError, canLeave })
           <div class="aw-toolbar"><div><button v-if="isAdmin" class="aw-text-button" :disabled="!filtered.length" @click="exportRows"><ArrowDownToLine :size="15" />导出{{ selectedIds.length ? '（' + selectedIds.length + '）' : '' }}</button><span v-if="selectedIds.length" class="aw-selected-count">已选 {{ selectedIds.length }} 条<button aria-label="取消选择" @click="selectedIds = []"><X :size="13" /></button></span></div><div class="aw-table-tools"><button v-if="hasFilters" class="aw-text-button" @click="clearFilters">清空筛选</button><div ref="columnAnchor" class="aw-column-anchor"><button class="aw-text-button" :aria-expanded="columnsOpen" @click="columnsOpen = !columnsOpen"><Columns3 :size="15" />显示列</button><div v-if="columnsOpen" class="aw-column-menu" aria-label="显示列设置"><label v-for="column in optionalColumns" :key="column.key"><input type="checkbox" :checked="visibleColumns.includes(column.key)" @change="toggleColumn(column.key)" />{{ column.name }}</label></div></div><button class="aw-text-button" aria-label="刷新页面记录" :disabled="busy" @click="refresh"><RefreshCw :size="16" /></button></div></div>
           <div class="aw-table-scroll" @pointerdown="dragStart" @pointermove="dragMove" @pointerup="dragEnd" @pointercancel="dragEnd" @pointerleave="event => { if (drag && !drag.active) dragEnd(event) }" @click.capture="captureClick">
             <table class="aw-table"><thead><tr><th class="aw-check"><input type="checkbox" aria-label="选择本页记录" :checked="allSelected" :disabled="!rows.length" @change="selectPage" /></th><th><button @click="sort('title')">{{ recordTitleLabel }}<ArrowUpDown :size="12" /></button></th><th><button @click="sort('applicant')">提交人<ArrowUpDown :size="12" /></button></th><th v-if="visibleColumns.includes('category')">流程分类</th><th v-if="visibleColumns.includes('stage')">流程状态</th><th v-if="visibleColumns.includes('createdAt')"><button @click="sort('createdAt')">创建时间<ArrowUpDown :size="12" /></button></th><th v-if="visibleColumns.includes('id')">实例ID</th><th>操作</th></tr>
-            <tr class="aw-column-filters"><th></th><th><input v-model="columnFilters.title" :aria-label="'筛选' + recordTitleLabel" placeholder="筛选标题" /></th><th><input v-model="columnFilters.applicant" aria-label="筛选提交人" placeholder="筛选提交人" /></th><th v-if="visibleColumns.includes('category')"><input v-model="columnFilters.category" aria-label="筛选流程分类" placeholder="筛选分类" /></th><th v-if="visibleColumns.includes('stage')"><select v-model="columnFilters.stage" aria-label="筛选流程状态"><option value="">全部状态</option><option v-for="(name, key) in statuses" :key="key" :value="key">{{ name }}</option></select></th><th v-if="visibleColumns.includes('createdAt')"><input v-model="columnFilters.createdAt" type="date" aria-label="筛选创建日期" /></th><th v-if="visibleColumns.includes('id')"><input v-model="columnFilters.id" aria-label="筛选实例ID" placeholder="筛选实例ID" /></th><th></th></tr>
+            <tr class="aw-column-filters"><th></th><th><input v-model="columnFilters.title" :aria-label="'筛选' + recordTitleLabel" placeholder="筛选标题" /></th><th><PersonnelPicker v-model="columnFilters.applicant" :users="applicantPeople" label="筛选提交人" placeholder="筛选提交人" @update:model-value="exactApplicant = true"><input v-model="columnFilters.applicant" aria-label="筛选提交人" placeholder="筛选提交人" @input="exactApplicant = false" /></PersonnelPicker></th><th v-if="visibleColumns.includes('category')"><input v-model="columnFilters.category" aria-label="筛选流程分类" placeholder="筛选分类" /></th><th v-if="visibleColumns.includes('stage')"><select v-model="columnFilters.stage" aria-label="筛选流程状态"><option value="">全部状态</option><option v-for="(name, key) in statuses" :key="key" :value="key">{{ name }}</option></select></th><th v-if="visibleColumns.includes('createdAt')"><input v-model="columnFilters.createdAt" type="date" aria-label="筛选创建日期" /></th><th v-if="visibleColumns.includes('id')"><input v-model="columnFilters.id" aria-label="筛选实例ID" placeholder="筛选实例ID" /></th><th></th></tr>
             </thead><tbody><tr v-for="row in rows" :key="row.id" :data-workspace-record="row.id" :class="{ selected: selectedIds.includes(row.id) }"><td class="aw-check"><input type="checkbox" :aria-label="'选择记录' + row.title" :checked="selectedIds.includes(row.id)" @change="selectRow(row.id)" /></td><td><button v-if="row.approval" class="aw-record-link" @click="emit('detail', row.id)">{{ row.title }}</button><span v-else>{{ row.title }}</span></td><td>{{ row.applicant }}</td><td v-if="visibleColumns.includes('category')">{{ row.category }}</td><td v-if="visibleColumns.includes('stage')"><span :class="['aw-status', row.stage]">{{ statuses[row.stage] || '—' }}</span></td><td v-if="visibleColumns.includes('createdAt')">{{ date(row.createdAt) }}</td><td v-if="visibleColumns.includes('id')" class="aw-instance-id" :title="row.id">{{ row.id }}</td><td><div class="aw-row-actions"><button v-if="row.approval" class="aw-record-link" @click="emit('detail', row.id)">查看</button><button v-if="row.canHandle" class="aw-record-link" @click="emit('handle', row.id)">去处理</button></div></td></tr><tr v-if="!rows.length"><td :colspan="4 + visibleColumns.length" class="aw-empty"><FileText :size="28" /><strong>{{ busy ? '正在加载记录…' : error ? '记录加载失败' : !current ? '暂无可查看的流程' : hasFilters ? '没有符合条件的记录' : '暂无提交记录' }}</strong><span v-if="!busy && !error && current && !current.published && !current.disabled && !current.deleted">管理员配置并发布流程后，成员即可发起审批</span></td></tr></tbody></table>
           </div>
           <footer class="aw-pagination"><span>总计：{{ filtered.length }}</span><div><button aria-label="工作台上一页" :disabled="page <= 1" @click="page--"><ChevronLeft :size="14" />上一页</button><strong>{{ page }}</strong><button aria-label="工作台下一页" :disabled="page >= pageCount" @click="page++">下一页<ChevronRight :size="14" /></button><span>共 {{ pageCount }} 页</span><select v-model.number="pageSize" aria-label="工作台每页条数"><option :value="10">每页10条</option><option :value="20">每页20条</option><option :value="50">每页50条</option></select></div></footer>
@@ -562,6 +580,15 @@ defineExpose({ refresh, showError, canLeave })
 .oa-settings-center { max-width: 1120px; }
 .oa-settings-center .oa-settings-tabs { margin-bottom: 12px; }
 .oa-settings-restricted { padding: 22px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #677b92; }
+@media (min-width: 961px) {
+  .approval-workspace.is-settings { overflow: hidden; background: #f1f5f9; }
+  .oa-settings-center { display: flex; max-width: none; height: 100%; min-height: 0; flex-direction: column; padding: 0 12px 12px; }
+  .oa-settings-center .oa-settings-tabs { flex: none; align-items: center; min-height: 48px; margin: 0 -12px 12px; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; background: #fff; }
+  .oa-settings-tabs .aw-button { height: 32px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; color: #475569; background: transparent; }
+  .oa-settings-tabs .aw-button[aria-pressed='true'] { background: #0f172a; color: #fff; }
+  .oa-settings-center > :deep(.personnel-page) { flex: 1; min-height: 0; overflow: auto; }
+  .oa-settings-center > :deep(.personnel-page-desktop) { overflow: hidden; }
+}
 .oa-workspace-toast { z-index: 200; height: auto; min-height: 37px; max-width: calc(100vw - 32px); margin: 0; padding-block: 6px; white-space: normal; overflow-wrap: anywhere; }
 .oa-workspace-toast svg { flex: none; }
 </style>

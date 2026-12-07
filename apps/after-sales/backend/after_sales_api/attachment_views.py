@@ -21,6 +21,7 @@ from .org_client import AuthOrgClientError
 from .permissions import APP_PERMISSION_ADMIN, get_request_app_permission
 from .crm_source import assert_crm_project_access
 from . import access
+from . import presales_task_attachments as task_files
 from .services import DomainValidationError
 
 
@@ -188,6 +189,15 @@ def _target_access(
     if not user_id:
         return None, False, _error("请先登录", status=401, code="AUTH_REQUIRED")
 
+    if target_type in task_files.TYPES:
+        try:
+            target = task_files.target_access(request, target_type, target_id, write)
+            return target, True, None
+        except DomainValidationError as exc:
+            return None, False, _error(str(exc), status=exc.status, code=exc.code)
+        except AuthOrgClientError as exc:
+            return None, False, _error(str(exc), status=exc.status_code, code="AUTH_ORG_UNAVAILABLE")
+
     is_admin, failure = _request_is_admin(request)
     if failure is not None:
         return None, False, failure
@@ -296,6 +306,8 @@ def _target_access(
 
 
 def _management_target_allowed(request, target_type, target, write):
+    if target_type in task_files.TYPES:
+        return task_files.allowed(request, target_type, target, write)
     if target_type == PrivateAttachment.TARGET_PRESALES_PROJECT:
         return (target.service_type == ServiceProject.TYPE_PRESALES
                 and access.can_read_project(request, target)
@@ -367,6 +379,8 @@ def _serialize_attachment(item: PrivateAttachment, request, *, is_admin: bool, t
     )
     if management:
         can_delete = can_delete and _management_target_allowed(request, item.target_type, target, True)
+    if item.target_type == "presales_task":
+        can_delete = can_delete and not task_files.protected_archive(target, item.pk)
     if item.target_type == PrivateAttachment.TARGET_PRESALES_PROJECT:
         can_delete = can_delete and not target.deleted_at
     if node is not None:
@@ -447,6 +461,8 @@ def attachments_collection(request):
     category = _text(values.get("category")) or PrivateAttachment.CATEGORY_GENERAL
     if category not in ATTACHMENT_CATEGORIES:
         return _error("附件分类无效", status=400, code="INVALID_ATTACHMENT_CATEGORY")
+    if target_type in task_files.TYPES and category != PrivateAttachment.CATEGORY_GENERAL:
+        return _error("任务及审核附件仅支持普通附件分类", status=400, code="INVALID_ATTACHMENT_CATEGORY")
     if target_type == PrivateAttachment.TARGET_PRESALES_PROJECT and category != PrivateAttachment.CATEGORY_GENERAL:
         return _error("项目需求文档不支持此附件分类", status=400, code="INVALID_ATTACHMENT_CATEGORY")
     if (target_type == PrivateAttachment.TARGET_PROJECT_NODE
@@ -524,6 +540,8 @@ def attachments_collection(request):
         uploaded_by=user_id,
         uploaded_actor_id=actor_id,
     )
+    if target_type in task_files.TYPES:
+        task_files.changed(request, target_type, target, "上传任务附件", item.pk)
     return JsonResponse(
         {"ok": True, "item": _serialize_attachment(item, request, is_admin=is_admin, target=target)},
         status=201,
@@ -578,6 +596,8 @@ def attachment_item(request, attachment_id: int):
         return _error("历史轮次附件只读，不能删除", status=409, code="PRESALES_ROUND_READ_ONLY")
 
     user_id = _text(getattr(request, "auth_user_id", ""))
+    if item.target_type == "presales_task" and task_files.protected_archive(_target, item.pk):
+        return _error("已提交的存档文件必须保留", status=409, code="TASK_ARCHIVE_SUBMITTED")
     if is_admin and not _serialize_attachment(item, request, is_admin=True, target=_target)["canDelete"]:
         return _error(
             "现场交付附件由现场人员维护，管理端不能删除",
@@ -587,9 +607,15 @@ def attachment_item(request, attachment_id: int):
     if not is_admin and item.uploaded_by != user_id:
         return _error("只能删除自己上传的附件", status=403, code="ATTACHMENT_DELETE_FORBIDDEN")
 
+    if item.target_type in task_files.TYPES:
+        task_files.changed(request, item.target_type, _target, "删除任务附件", item.pk)
+
     storage = item.file.storage
     stored_name = item.file.name
     item.delete()
     if stored_name:
-        storage.delete(stored_name)
+        if item.target_type in task_files.TYPES:
+            transaction.on_commit(lambda: storage.delete(stored_name))
+        else:
+            storage.delete(stored_name)
     return JsonResponse({"ok": True})

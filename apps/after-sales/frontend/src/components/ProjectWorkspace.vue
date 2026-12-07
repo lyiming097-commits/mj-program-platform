@@ -34,6 +34,7 @@ import { personnelAssignmentMembers, personnelAssignmentSelection, personnelMemb
 import { ElOption, ElSelect } from "element-plus/es/components/select/index.mjs";
 import "element-plus/es/components/select/style/css";
 import ModalShell from "@/components/ModalShell.vue";
+import PresalesProjectQuery from "@/components/PresalesProjectQuery.vue";
 import PresalesProgressPanel from "@/components/PresalesProgressPanel.vue";
 import PresalesMaterialsPanel from "@/components/PresalesMaterialsPanel.vue";
 import PresalesProjectFees from "@/components/PresalesProjectFees.vue";
@@ -74,11 +75,14 @@ const props = defineProps({
   focusNodeKey: { type: String, default: "" },
   focusRoundId: { type: String, default: "" },
 });
+const projectQueryRevision = ref(0);
 const emit = defineEmits(["open-settlement", "dirty-change", "busy-change", "project-detail-closed"]);
 const desktopQuery = window.matchMedia("(min-width: 841px)");
 const isDesktop = shallowRef(desktopQuery.matches);
 function updateDesktop() {
+  const previousDesktop = isDesktop.value;
   isDesktop.value = desktopQuery.matches;
+  if (previousDesktop !== isDesktop.value && props.active) void loadProjects();
   if (!isDesktop.value && detailTab.value === "info") detailTab.value = "overview";
   else if (isDesktop.value && detailTab.value === "fees") detailTab.value = "info";
 }
@@ -143,6 +147,7 @@ const PRESALES_FLOW_LAYOUT = Object.freeze({
   construction: { column: 12, lane: "bridge" },
   "project-end": { column: 13, lane: "bridge" },
 });
+const PRESALES_CRM_LIST_STAGES = Object.freeze(["方案渗透", "标前准备", "挂网投标", "中标待签"]);
 
 const config = computed(() => CONFIG[props.serviceType]);
 const currentUserId = computed(() => String(props.session?.userId || "").trim());
@@ -175,12 +180,12 @@ const projectChartOpen = ref(false);
 const projectChartProject = ref(null);
 const selectedNodeId = ref("");
 const stageFilter = ref("all");
-const crmStageFilter = ref("");
-const availableCrmStages = ref([]);
-const crmStageOptions = computed(() => [...new Set([
-  ...availableCrmStages.value,
-  ...(crmStageFilter.value && crmStageFilter.value !== "__empty__" ? [crmStageFilter.value] : []),
-])]);
+const crmStageFilter = ref([]);
+const crmStageSelection = computed({
+  get: () => isDesktop.value ? crmStageFilter.value : crmStageFilter.value[0] || "",
+  set: value => { crmStageFilter.value = Array.isArray(value) ? value : value ? [value] : []; },
+});
+const crmStageOptions = PRESALES_CRM_LIST_STAGES;
 const keyword = ref("");
 const customerKeyword = ref("");
 const ownerKeyword = ref("");
@@ -2169,7 +2174,9 @@ function readListLocation() {
   ownerKeyword.value = params.get("ownerSearch") || "";
   designOwnerKeyword.value = props.serviceType === "presales" ? params.get("designOwnerSearch") || "" : "";
   solutionOwnerKeyword.value = props.serviceType === "presales" ? params.get("solutionOwnerSearch") || "" : "";
-  crmStageFilter.value = props.serviceType === "presales" ? params.get("crmStage") || "" : "";
+  const allowedStages = ["方案渗透", "标前准备", "挂网投标", "中标待签", "__empty__"];
+  crmStageFilter.value = props.serviceType === "presales"
+    ? [...new Set(params.getAll("crmStage").filter(stage => allowedStages.includes(stage)))] : [];
   stageFilter.value = ["all", "completed", ...config.value.stages.map(([key]) => key)].includes(params.get("stage")) ? params.get("stage") : "all";
   changingListState = false;
 }
@@ -2181,10 +2188,14 @@ function writeListLocation() {
     designOwnerSearch: props.serviceType === "presales" ? designOwnerKeyword.value.trim() : "",
     solutionOwnerSearch: props.serviceType === "presales" ? solutionOwnerKeyword.value.trim() : "",
     stage: stageFilter.value === "all" ? "" : stageFilter.value, completion: "",
-    crmStage: props.serviceType === "presales" ? crmStageFilter.value : "" };
+    province: "" };
   for (const [key, value] of Object.entries(state)) {
     if (value === "") url.searchParams.delete(key);
     else url.searchParams.set(key, String(value));
+  }
+  url.searchParams.delete("crmStage");
+  if (props.serviceType === "presales") {
+    crmStageFilter.value.forEach(stage => url.searchParams.append("crmStage", stage));
   }
   window.history.replaceState(window.history.state, "", url);
 }
@@ -2217,7 +2228,7 @@ function projectListParams() {
     customerSearch: customerKeyword.value.trim(), ownerSearch: ownerKeyword.value.trim(),
     designOwnerSearch: props.serviceType === "presales" ? designOwnerKeyword.value.trim() : "",
     solutionOwnerSearch: props.serviceType === "presales" ? solutionOwnerKeyword.value.trim() : "",
-    crmStage: props.serviceType === "presales" ? crmStageFilter.value : "",
+    crmStage: props.serviceType === "presales" ? crmStageFilter.value : [],
     page: page.value, page_size: pageSize.value,
   };
 }
@@ -2230,14 +2241,12 @@ function acceptProjectList(response) {
   crmSyncing.value = Boolean(response.crmSyncing);
   crmSyncError.value = response.crmSyncError || "";
   crmScopeReady.value = response.crmScopeReady !== false;
-  availableCrmStages.value = Array.isArray(response.crmStageOptions) ? response.crmStageOptions : [];
   window.clearTimeout(projectScopeExpiryTimer);
   const expiresAt = Date.parse(response.crmScopeExpiresAt || "");
   if (props.serviceType === "presales" && expiresAt > Date.now()) {
     projectScopeExpiryTimer = window.setTimeout(() => {
       clearProjectListCache();
       projects.value = projects.value.filter((item) => !projectHasCrmSource(item));
-      availableCrmStages.value = [];
       total.value = projects.value.length;
       totalPages.value = 1;
       crmScopeReady.value = false;
@@ -2270,6 +2279,7 @@ function refreshVisibleProjects() {
 }
 
 async function loadProjects({ silent = false } = {}) {
+  if (props.serviceType === "presales" && isDesktop.value) { projectQueryRevision.value++; return; }
   if (!props.active) return;
   window.clearTimeout(projectFilterTimer);
   window.clearTimeout(projectSyncTimer);
@@ -2300,7 +2310,6 @@ async function loadProjects({ silent = false } = {}) {
       clearProjectListCache();
       window.clearTimeout(projectScopeExpiryTimer);
       projects.value = [];
-      availableCrmStages.value = [];
       total.value = 0;
       totalPages.value = 1;
       crmSyncing.value = false;
@@ -3007,8 +3016,7 @@ watch(() => props.serviceType, () => {
   closeMidsalesFeeModal();
   closeAftersalesFeeModal();
   stageFilter.value = "all";
-  crmStageFilter.value = "";
-  availableCrmStages.value = [];
+  crmStageFilter.value = [];
   customerKeyword.value = "";
   ownerKeyword.value = "";
   designOwnerKeyword.value = "";
@@ -3155,12 +3163,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="as-page as-project-page">
+  <div class="as-page as-project-page" :class="{'as-project-query-page':isPresales && isDesktop}">
     <GlobalNotice v-model:error="error" v-model:success="success" />
     <UnsavedChangesDialog :open="discardDraftOpen" :layer="3400" message="重新加载会放弃当前未保存的填写，并读取最新已保存资料。" @cancel="discardDraftOpen = false" @confirm="reloadSavedProject" />
 
     <div class="as-project-layout as-project-layout--list-only">
-      <section class="as-panel as-project-list-panel">
+      <PresalesProjectQuery v-if="isPresales && isDesktop" :session="session" :active="active" :refresh-key="projectQueryRevision" :blocked="drawerOpen || createOpen" @open="loadDetail($event)" @create="openCreate" />
+      <section v-else class="as-panel as-project-list-panel">
          <div class="as-panel-head">
            <div><h2>{{ isAftersales ? '售后服务订单列表' : '项目列表' }}</h2><p>{{ isAftersales ? '显示售后服务订单，点击订单查看对应流程。' : isPresales ? `${total} 个项目 · CRM 同步与本地新增` : `${total} 个项目` }}</p><p v-if="isPresales && crmSyncing" role="status">{{ crmScopeReady ? '正在后台更新 CRM 项目，当前列表仍可使用。' : '正在后台同步 CRM 项目，完成后自动更新列表...' }}</p><p v-if="isPresales && crmSyncError" role="alert">{{ crmSyncError }}；{{ crmScopeReady ? '当前显示已有同步数据，稍后自动重试。' : '本地项目仍可正常使用，稍后自动重试。' }}</p></div>
            <div class="as-project-list-actions">
@@ -3199,7 +3208,15 @@ onBeforeUnmount(() => {
                 <th><label class="as-search"><Search /><input v-model="customerKeyword" type="search" placeholder="搜索客户" aria-label="搜索客户"></label></th>
                 <th><ElSelect v-model="stageFilter" class="as-table-select" popper-class="as-table-select-popper" placeholder="全部节点" aria-label="筛选节点阶段"><ElOption label="全部节点" value="all" /><ElOption label="已完成项目" value="completed" /><ElOption v-for="stage in stageOptions" :key="stage.id" :label="stage.name" :value="stage.id" /></ElSelect></th>
                 <th v-if="!isPresales"><label class="as-search"><Search /><input v-model="ownerKeyword" type="search" placeholder="搜索负责人" aria-label="搜索负责人"></label></th>
-                <th><ElSelect v-if="isPresales" v-model="crmStageFilter" class="as-table-select" popper-class="as-table-select-popper" filterable placeholder="全部阶段" aria-label="筛选 CRM 阶段"><ElOption label="全部阶段" value="" /><ElOption v-for="stage in crmStageOptions" :key="stage" :label="stage" :value="stage" /><ElOption label="无 CRM 阶段" value="__empty__" /></ElSelect></th>
+                <th>
+                  <ElSelect v-if="isPresales" v-model="crmStageSelection" class="as-table-select" :popper-class="['as-table-select-popper', { 'as-crm-stage-popper': isDesktop }]" filterable :multiple="isDesktop" :clearable="isDesktop" placeholder="全部阶段" aria-label="筛选 CRM 阶段">
+                    <template v-if="isDesktop" #tag><span v-if="crmStageFilter.length" class="as-crm-stage-summary" :title="crmStageFilter.map(stage => stage === '__empty__' ? '无 CRM 阶段' : stage).join('、')">{{ crmStageFilter.length === 1 ? (crmStageFilter[0] === '__empty__' ? '无 CRM 阶段' : crmStageFilter[0]) : `已选 ${crmStageFilter.length} 项` }}</span></template>
+                    <ElOption v-if="!isDesktop" label="全部阶段" value="" />
+                    <ElOption v-for="stage in [...crmStageOptions, '__empty__']" :key="stage" :label="stage === '__empty__' ? '无 CRM 阶段' : stage" :value="stage">
+                      <span v-if="isDesktop" class="as-crm-stage-checkbox" :class="{ 'is-checked': crmStageFilter.includes(stage) }" aria-hidden="true"><Check v-if="crmStageFilter.includes(stage)" /></span>{{ stage === '__empty__' ? '无 CRM 阶段' : stage }}
+                    </ElOption>
+                  </ElSelect>
+                </th>
                 <th v-if="isPresales"><label class="as-search"><Search /><input v-model="ownerKeyword" type="search" placeholder="搜索销售负责人" aria-label="搜索销售负责人"></label></th>
                 <th v-if="isPresales"><label class="as-search"><Search /><input v-model="designOwnerKeyword" type="search" placeholder="搜索设计负责人" aria-label="搜索设计负责人"></label></th>
                 <th v-if="isPresales"><label class="as-search"><Search /><input v-model="solutionOwnerKeyword" type="search" placeholder="搜索方案负责人" aria-label="搜索方案负责人"></label></th>
@@ -3705,3 +3722,7 @@ onBeforeUnmount(() => {
     </ModalShell>
   </div>
 </template>
+
+<style>
+@media (min-width:841px) { .as-project-page.as-project-query-page {height:auto!important;max-width:none;} .as-project-query-page .as-project-layout--list-only {height:auto; } }
+</style>

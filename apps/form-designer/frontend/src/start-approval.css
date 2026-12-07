@@ -78,3 +78,12 @@
 .employee-dialog.start-form-dialog.start-form-inline{width:100%;max-width:100%;height:auto;max-height:none;border-radius:0;box-shadow:none;overflow:visible}
 .employee-dialog.start-form-inline>.employee-dialog-body.start-approval-body{overflow:visible;flex:none}
 .employee-dialog.start-form-inline>.start-approval-footer{position:static}
+
+@media(min-width:768px){
+  @container start-approval (max-width:640px){
+    .start-form-dialog:not(.start-form-inline) .start-approval-form-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+    .start-form-dialog:not(.start-form-inline) .start-approval-field.half{grid-column:1/-1}
+    .employee-dialog.start-form-dialog:not(.start-form-inline)>.employee-dialog-body.start-approval-body{padding:16px}
+    .start-form-dialog:not(.start-form-inline) .start-approval-card{padding:20px}
+  }
+}

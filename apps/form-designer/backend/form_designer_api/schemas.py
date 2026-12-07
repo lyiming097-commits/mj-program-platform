@@ -66,7 +66,7 @@ class TaskActionPayload(BaseModel):
 class RecordPayload(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     applicant: str = Field(default="钟小康", max_length=100)
-    values: dict[str, str | int | float | list[str]] = Field(default_factory=dict)
+    values: dict[str, str | int | float | list[str] | dict[str, str]] = Field(default_factory=dict)
 
 
 class ApprovalCreatePayload(BaseModel):

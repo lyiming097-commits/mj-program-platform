@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import PersonnelPicker from './PersonnelPicker.vue'
+import DepartmentPicker from './DepartmentPicker.vue'
+import { departmentDisplay } from './department-value'
+import { peopleForRecordNames } from './personnel-directory'
 import ResizableDetailDrawer from './ResizableDetailDrawer.vue'
 import FileUploadField from './FileUploadField.vue'
 import { backdropDismiss as vBackdropDismiss } from "@platform-ui/backdrop-dismiss.js"
@@ -9,10 +13,10 @@ import {
   Search, SlidersHorizontal, Trash2, Upload, X,
 } from '@lucide/vue'
 import { createFormRecord, deleteFormRecord, listFormRecords, restoreFormRecord, updateFormRecord } from './api'
-import type { FormField, FormRecord, FormSchema, FormValues } from './types'
+import type { AuthUser, FormField, FormRecord, FormSchema, FormValues } from './types'
 import AdminApplications from './AdminApplications.vue'
 
-const props = defineProps<{ form: FormSchema; initialView?: 'applications' | 'records' }>()
+const props = defineProps<{ form: FormSchema; directory: AuthUser[]; initialView?: 'applications' | 'records' }>()
 const dataView = ref<'applications' | 'records'>(props.initialView ?? 'applications')
 const records = ref<FormRecord[]>([])
 const recycleRecords = ref<FormRecord[]>([])
@@ -32,7 +36,7 @@ const pageSize = ref(10)
 const dialogOpen = ref(false)
 let draftSnapshot = ''
 const editingRecordId = ref<string | null>(null)
-const draft = ref({ title: '', applicant: '钟小康', values: {} as FormValues })
+const draft = ref({ title: '', applicant: '', values: {} as FormValues })
 const error = ref('')
 const notice = ref('')
 const busy = ref(false)
@@ -40,6 +44,8 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const visibleColumnIds = ref<string[]>([])
 const moreOpen = ref(false)
 
+const applicantPeople = computed(() => peopleForRecordNames([...props.directory.map(person => person.displayName), draft.value.applicant], props.directory))
+const exactPersonFilter = ref(false)
 const columns = computed(() => [
   { id: '__title', label: '申请标题', sortable: true },
   { id: '__applicant', label: '申请人', sortable: true },
@@ -51,9 +57,9 @@ const filteredRecords = computed(() => {
   const query = searchText.value.trim().toLowerCase()
   const filterValue = filterText.value.trim().toLowerCase()
   const result = activeRecords.value.filter((record) => {
-    const inSearch = !query || [record.title, record.applicant, ...Object.values(record.values)].some((value) => String(value ?? '').toLowerCase().includes(query))
-    const fieldValue = filterFieldId.value ? String(record.values[filterFieldId.value] ?? '').toLowerCase() : ''
-    const inFilter = !filterValue || fieldValue.includes(filterValue)
+    const inSearch = !query || [record.title, record.applicant, ...Object.keys(record.values).map(id => getValue(record, id))].some((value) => String(value ?? '').toLowerCase().includes(query))
+    const fieldValue = filterFieldId.value ? getValue(record, filterFieldId.value) : ''
+    const inFilter = !filterValue || (exactPersonFilter.value && getField(filterFieldId.value)?.type === 'member' ? fieldValue === filterText.value : fieldValue.toLowerCase().includes(filterValue))
     return inSearch && inFilter
   })
   const direction = sortDirection.value === 'asc' ? 1 : -1
@@ -73,6 +79,7 @@ function getValue(record: FormRecord, columnId: string): string {
   if (columnId === '__title') return record.title
   if (columnId === '__applicant') return record.applicant
   const value = record.values[columnId]
+  if (getField(columnId)?.type === 'department') return departmentDisplay(value)
   if (Array.isArray(value)) return ['image', 'attachment'].includes(getField(columnId)?.type ?? '') ? (value.length ? `${value.length} 个文件` : '') : value.join('、')
   return value == null ? '' : String(value)
 }
@@ -108,7 +115,7 @@ async function refresh() {
 }
 function startNew() {
   editingRecordId.value = null
-  draft.value = { title: '', applicant: '钟小康', values: Object.fromEntries(props.form.fields.map((field) => [field.id, field.defaultValue ?? ''])) }
+  draft.value = { title: '', applicant: '', values: Object.fromEntries(props.form.fields.map((field) => [field.id, field.defaultValue ?? ''])) }
   error.value = ''
   draftSnapshot = JSON.stringify(draft.value)
   dialogOpen.value = true
@@ -122,6 +129,7 @@ function editRecord(record: FormRecord) {
 }
 async function saveRecord() {
   if (!draft.value.title.trim()) { error.value = '请填写申请标题'; return }
+  if (!draft.value.applicant.trim()) { error.value = '请选择申请人'; return }
   for (const field of props.form.fields) {
     if (field.required && !String(draft.value.values[field.id] ?? '').trim()) { error.value = `请填写${field.label}`; return }
   }
@@ -187,10 +195,11 @@ function importRecords(event: Event) {
     try {
       const data = JSON.parse(String(reader.result)) as Array<Partial<FormRecord>>
       if (!Array.isArray(data)) throw new Error('文件需为 JSON 记录数组')
+      if (data.some(row => !String(row.applicant ?? '').trim())) throw new Error('导入记录缺少申请人，请补充后重试')
       for (const row of data) {
         const title = String(row.title ?? row.values?.[props.form.fields[0]?.id] ?? '').trim()
         if (!title) continue
-        await createFormRecord(props.form.id, { title, applicant: String(row.applicant ?? '钟小康'), values: Object.fromEntries(Object.entries(row.values ?? {}).map(([key, value]) => [key, String(value ?? '')])) })
+        await createFormRecord(props.form.id, { title, applicant: String(row.applicant), values: Object.fromEntries(Object.entries(row.values ?? {}).map(([key, value]) => [key, String(value ?? '')])) })
       }
       await refresh()
       error.value = ''
@@ -226,6 +235,7 @@ watch(() => props.form.fields.map((field) => `${field.id}:${field.label}`).join(
   visibleColumnIds.value = visibleColumnIds.value.filter((id) => available.has(id))
   visibleColumnIds.value.push(...columns.value.map((column) => column.id).filter((id) => !visibleColumnIds.value.includes(id)))
 })
+watch(filterFieldId, () => { filterText.value = ''; exactPersonFilter.value = false })
 watch([searchText, filterFieldId, filterText], () => { page.value = 1 })
 watch(filteredRecords, () => { if (page.value > pageCount.value) page.value = pageCount.value })
 onMounted(async () => {
@@ -267,7 +277,7 @@ function closeRecord() {
       <div class="records-secondary-actions">
         <button class="records-tool-button analysis-button" @click="showToast('分析视图正在准备中')"><SlidersHorizontal :size="14" />分析 <span>Beta</span></button>
         <label class="records-search"><Search :size="14" /><input v-model="searchText" placeholder="搜索" /><kbd>/</kbd></label>
-        <div class="toolbar-popover-anchor"><button :class="['records-tool-button', { active: filterFieldId && filterText }]" @click="filterOpen = !filterOpen"><Filter :size="14" />筛选</button><div v-if="filterOpen" class="records-popover filter-popover"><strong>筛选记录</strong><select v-model="filterFieldId"><option value="">选择字段</option><option v-for="field in form.fields" :key="field.id" :value="field.id">{{ field.label }}</option></select><input v-model="filterText" placeholder="包含文字" @keydown.enter="applyFilter" /><div class="popover-actions"><button @click="clearFilter">清除</button><button class="popover-apply" @click="applyFilter">应用</button></div></div></div>
+        <div class="toolbar-popover-anchor"><button :class="['records-tool-button', { active: filterFieldId && filterText }]" @click="filterOpen = !filterOpen"><Filter :size="14" />筛选</button><div v-if="filterOpen" class="records-popover filter-popover"><strong>筛选记录</strong><select v-model="filterFieldId"><option value="">选择字段</option><option v-for="field in form.fields" :key="field.id" :value="field.id">{{ field.label }}</option></select><PersonnelPicker v-if="getField(filterFieldId)?.type === 'member'" v-model="filterText" :users="directory" label="筛选成员" @update:model-value="exactPersonFilter = true"><input v-model="filterText" placeholder="包含文字" @input="exactPersonFilter = false" @keydown.enter="applyFilter" /></PersonnelPicker><input v-else v-model="filterText" placeholder="包含文字" @keydown.enter="applyFilter" /><div class="popover-actions"><button @click="clearFilter">清除</button><button class="popover-apply" @click="applyFilter">应用</button></div></div></div>
         <div class="toolbar-popover-anchor"><button class="records-tool-button" @click="columnMenuOpen = !columnMenuOpen"><Columns3 :size="14" />显示列</button><div v-if="columnMenuOpen" class="records-popover column-popover"><strong>显示列</strong><label v-for="column in columns" :key="column.id"><input type="checkbox" :checked="visibleColumnIds.includes(column.id)" :disabled="column.id === '__title'" @change="toggleColumn(column.id)" />{{ column.label }}</label></div></div>
         <button class="records-tool-button sort-button" @click="toggleSort(sortBy)"><ArrowUpDown :size="14" />排序</button>
         <button class="records-icon-button" title="刷新" aria-label="刷新" :disabled="loading" @click="refresh"><RefreshCw :size="15" /></button>
@@ -305,8 +315,8 @@ function closeRecord() {
         <header><div><strong>{{ editingRecordId ? '记录详情' : '新增记录' }}</strong><span>{{ form.name }}</span></div><button class="records-icon-button" aria-label="关闭" @click="closeRecord"><X :size="18" /></button></header>
         <div class="record-dialog-content">
           <div class="record-dialog-field"><label>申请标题 <i>*</i></label><input v-model="draft.title" class="setting-input" placeholder="填写记录标题" /></div>
-          <div class="record-dialog-field"><label>申请人</label><select v-model="draft.applicant" class="setting-input"><option v-for="person in ['钟小康', '张三', '李四', '王经理', '陈主管']" :key="person">{{ person }}</option></select></div>
-          <div v-for="field in form.fields" :key="field.id" class="record-dialog-field"><label>{{ field.label }} <i v-if="field.required">*</i></label><div v-if="field.type === 'description'" class="record-readonly">{{ field.defaultValue || '--' }}</div><FileUploadField v-else-if="field.type === 'image' || field.type === 'attachment'" :model-value="draft.values[field.id]" :field-id="field.id" :label="field.label" :image="field.type === 'image'" :record-id="editingRecordId ?? undefined" readonly /><textarea v-else-if="field.type === 'textarea'" v-model="draft.values[field.id] as string" class="setting-input record-textarea" :placeholder="field.placeholder" rows="3"></textarea><select v-else-if="field.type === 'select' || field.type === 'radio'" v-model="draft.values[field.id]" class="setting-input"><option value="">{{ field.placeholder || '请选择' }}</option><option v-for="option in field.options" :key="option">{{ option }}</option></select><input v-else v-model="draft.values[field.id] as string" class="setting-input" :type="field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'" :placeholder="field.placeholder" /></div>
+          <div class="record-dialog-field"><label>申请人</label><PersonnelPicker v-model="draft.applicant" :users="applicantPeople" label="申请人" :disabled="busy" required><select v-model="draft.applicant" class="setting-input"><option value="">请选择申请人</option><option v-for="person in applicantPeople" :key="person.username" :value="person.username">{{ person.displayName }}</option></select></PersonnelPicker></div>
+          <div v-for="field in form.fields" :key="field.id" class="record-dialog-field"><label>{{ field.label }} <i v-if="field.required">*</i></label><div v-if="field.type === 'description'" class="record-readonly">{{ field.defaultValue || '--' }}</div><FileUploadField v-else-if="field.type === 'image' || field.type === 'attachment'" :model-value="draft.values[field.id]" :field-id="field.id" :label="field.label" :image="field.type === 'image'" :record-id="editingRecordId ?? undefined" readonly /><textarea v-else-if="field.type === 'textarea'" v-model="draft.values[field.id] as string" class="setting-input record-textarea" :placeholder="field.placeholder" rows="3"></textarea><select v-else-if="field.type === 'select' || field.type === 'radio'" v-model="draft.values[field.id]" class="setting-input"><option value="">{{ field.placeholder || '请选择' }}</option><option v-for="option in field.options" :key="option">{{ option }}</option></select><PersonnelPicker v-else-if="field.type === 'member'" :model-value="String(draft.values[field.id] ?? '')" :users="directory" :label="field.label" :required="field.required" :disabled="busy" @update:model-value="draft.values[field.id] = $event"><input v-model="draft.values[field.id] as string" class="setting-input" :placeholder="field.placeholder" /></PersonnelPicker><DepartmentPicker v-else-if="field.type === 'department'" :model-value="draft.values[field.id]" :label="field.label" :required="field.required" :disabled="busy" @update:model-value="draft.values[field.id] = $event" /><input v-else v-model="draft.values[field.id] as string" class="setting-input" :type="field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'" :placeholder="field.placeholder" /></div>
           <p v-if="error" class="record-dialog-error">{{ error }}</p>
         </div>
         <footer><button class="records-tool-button" @click="closeRecord">取消</button><button class="records-add-button" :disabled="busy" @click="saveRecord"><Check :size="14" />{{ busy ? '保存中' : '保存' }}</button></footer>

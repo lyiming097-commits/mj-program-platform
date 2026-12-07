@@ -70,3 +70,46 @@
 @keyframes workflow-button-spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.workflow-toolbar{padding:8px 12px}.workflow-toolbar-actions .save-button,.workflow-toolbar-actions .publish-button{height:36px;padding:0 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.workflow-button-spinner{animation:none}.workflow-toolbar-actions button{transition:none}}
+
+/* Node configuration follows the resized panel width; mobile keeps its existing layout. */
+.node-basic-fields, .node-config-actions { display: contents; }
+@media (min-width: 961px) {
+  .member-node-inspector {
+    --node-settings-inset: 16px;
+    --node-settings-gap: 14px;
+    --node-settings-label-gap: 6px;
+    --node-settings-control-height: 36px;
+    --node-settings-font-size: 13px;
+    --node-settings-label-size: 12px;
+    --node-settings-heading-height: 56px;
+    --node-settings-tabs-height: 40px;
+    container: workflow-node-settings / inline-size;
+  }
+  .member-node-inspector .workflow-inspector-heading { height: var(--node-settings-heading-height); padding: 0 var(--node-settings-inset); gap: 10px; }
+  .member-node-inspector .workflow-inspector-icon { width: 32px; height: 32px; flex: none; }
+  .member-node-inspector .workflow-inspector-title { display: grid; gap: 3px; min-width: 0; }
+  .member-node-inspector .workflow-inspector-title strong { font-size: 14px; }
+  .member-node-inspector .workflow-inspector-title span { font-size: var(--node-settings-label-size); }
+  .member-node-inspector .workflow-inspector-title .is-duplicate { display: none; }
+  .member-node-inspector .approval-config-tabs { display: flex; align-items: stretch; height: var(--node-settings-tabs-height); gap: 2px; padding: 0 12px; overflow-x: auto; flex: none; }
+  .member-node-inspector .approval-config-tabs button { flex: none; padding: 0 6px; font-size: var(--node-settings-label-size); }
+  .member-node-inspector .approval-config-tabs button:focus-visible { outline-offset: -3px; }
+  .member-node-inspector .approval-config-content { padding: var(--node-settings-inset); }
+  .member-node-inspector .node-assignee-settings { display: flex; flex-direction: column; gap: var(--node-settings-gap); }
+  .member-node-inspector .node-assignee-settings > * { flex-shrink: 0; }
+  .member-node-inspector .node-assignee-settings > .approval-section-title { display: none; }
+  .member-node-inspector .node-basic-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--node-settings-gap); }
+  .member-node-inspector .node-basic-fields > .setting-section { display: grid; align-content: start; gap: var(--node-settings-label-gap); margin: 0; min-width: 0; }
+  .member-node-inspector .node-assignee-settings .setting-label { font-size: var(--node-settings-label-size); margin: 0; }
+  .member-node-inspector .node-assignee-settings .setting-input { height: var(--node-settings-control-height); border-radius: 6px; font-size: var(--node-settings-font-size); }
+  .member-node-inspector .workflow-assignee-picker { gap: var(--node-settings-label-gap); margin: 0; }
+  .member-node-inspector .node-assignee-settings > .inspector-tip,
+  .member-node-inspector .node-assignee-settings > .condition-summary-box { margin: 0; padding: 10px 12px; gap: 8px; border-radius: 6px; font-size: var(--node-settings-label-size); line-height: 1.6; align-items: flex-start; }
+  .member-node-inspector .node-assignee-settings > .inspector-tip svg,
+  .member-node-inspector .node-assignee-settings > .condition-summary-box svg { margin-top: 2px; flex: none; }
+  .member-node-inspector .node-config-actions { display: flex; justify-content: flex-end; padding-top: 12px; border-top: 1px solid var(--line); }
+  .member-node-inspector .node-config-actions .danger-action { width: auto; height: 32px; padding: 0 12px; margin: 0; font-size: var(--node-settings-label-size); border-radius: 6px; }
+  @container workflow-node-settings (min-width: 600px) {
+    .member-node-inspector .node-basic-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}

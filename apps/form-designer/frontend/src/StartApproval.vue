@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import PersonnelPicker from './PersonnelPicker.vue'
+import DepartmentPicker from './DepartmentPicker.vue'
+import { isDepartmentValue } from './department-value'
 import ResizableDetailDrawer from './ResizableDetailDrawer.vue'
 import FileUploadField from './FileUploadField.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -16,6 +19,9 @@ const props = defineProps<{
   user: AuthUser
   directory: AuthUser[]
   inline?: boolean
+  homepage?: boolean
+  suspended?: boolean
+  confirmDiscard?: (dirty: boolean) => Promise<boolean>
   recalled?: Pick<WorkflowRunResult, 'id' | 'workflowVersion' | 'formSchema' | 'values'>
 }>()
 const emit = defineEmits<{ close: []; submitted: [run: WorkflowRunResult] }>()
@@ -37,7 +43,7 @@ const invalidFields = ref<string[]>([])
 const draftNotice = ref('')
 
 function initialValue(field: FormField): FormValue {
-  if (field.type === 'dateRange') return field.defaultValue?.match(/\d{4}-\d{2}-\d{2}/g)?.slice(0, 2) ?? ['', '']
+  if (field.type === 'dateRange') return (typeof field.defaultValue === 'string' ? field.defaultValue : '')?.match(/\d{4}-\d{2}-\d{2}/g)?.slice(0, 2) ?? ['', '']
   if (['checkbox', 'multiSelect', 'image', 'attachment'].includes(field.type)) return []
   return field.defaultValue ?? ''
 }
@@ -55,6 +61,8 @@ function restoredValues(entry: Pick<ApplicationDraft, 'fields' | 'values'>): For
       if (Array.isArray(value) && value.every(item => typeof item === 'string')) {
         restored[field.id] = ['image', 'attachment'].includes(field.type) ? value : field.type === 'dateRange' ? [value[0] ?? '', value[1] ?? ''] : value.filter(item => field.options.includes(item))
       }
+    } else if (field.type === 'department' && isDepartmentValue(value)) {
+      restored[field.id] = value
     } else if (typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value))) {
       if (['select', 'radio'].includes(field.type) && value !== '' && !field.options.includes(String(value))) continue
       if (field.type === 'member' && value !== '' && !props.directory.some(person => person.username === value)) continue
@@ -90,7 +98,12 @@ function canLeave(): boolean {
   if (busy.value || uploading.value) return false
   return !dirty.value || window.confirm('有尚未保存的填写内容，确定放弃本次修改吗？')
 }
-function requestClose() { if (canLeave()) emit('close') }
+async function requestLeave(): Promise<boolean> {
+  if (busy.value || uploading.value || props.suspended) return false
+  return props.confirmDiscard ? props.confirmDiscard(dirty.value) : canLeave()
+}
+async function requestClose() { if (await requestLeave()) emit('close') }
+function hasPendingChanges() { return dirty.value || busy.value || uploading.value }
 function beforeUnload(event: BeforeUnloadEvent) {
   if (!dirty.value && !busy.value && !uploading.value) return
   event.preventDefault()
@@ -98,7 +111,7 @@ function beforeUnload(event: BeforeUnloadEvent) {
 }
 onMounted(() => window.addEventListener('beforeunload', beforeUnload))
 onBeforeUnmount(() => window.removeEventListener('beforeunload', beforeUnload))
-defineExpose({ canLeave })
+defineExpose({ canLeave, requestLeave, hasPendingChanges })
 function saveDraft() {
   if (busy.value || uploading.value) return
   try {
@@ -154,8 +167,8 @@ function onSubmitted(run: WorkflowRunResult) {
 </script>
 
 <template>
-  <component :is="inline ? 'div' : ResizableDetailDrawer" :open="inline ? undefined : true" :suspended="busy || uploading" :class="{ 'start-inline-shell': inline }" @close="requestClose">
-    <section class="employee-dialog start-form-dialog" :class="{ 'start-form-inline': inline }" :role="inline ? 'region' : 'dialog'" :aria-modal="inline ? undefined : true" :aria-label="`${recalled ? '重新编辑' : '发起'}${form.name}`">
+  <component :is="inline ? 'div' : ResizableDetailDrawer" :open="inline ? undefined : true" :suspended="busy || uploading || suspended" :content-first="homepage" :class="{ 'start-inline-shell': inline }" @close="requestClose">
+    <section class="employee-dialog start-form-dialog" :class="{ 'start-form-inline': inline, 'employee-drawer-content': !inline }" :role="inline ? 'region' : 'dialog'" :aria-modal="inline ? undefined : true" :aria-label="`${recalled ? '重新编辑' : '发起'}${form.name}`">
       <header class="start-approval-header">
         <span class="start-approval-icon"><FileText :size="24" /></span>
         <div class="start-approval-heading"><h2>{{ recalled ? '重新编辑' : '发起' }}{{ form.name }}</h2><p>{{ recalled ? '提交后将发起一条新的审批' : '填写申请内容后提交审批' }}</p></div>
@@ -179,9 +192,10 @@ function onSubmitted(run: WorkflowRunResult) {
                 <span>至</span>
                 <input :value="rangeValue(field.id, 1)" type="date" :min="rangeValue(field.id, 0) || undefined" :aria-label="field.label + '结束日期'" :aria-required="field.required" :readonly="!editable(field) || busy" @input="updateRange(field.id, 1, $event)" />
               </div>
-              <select v-else-if="field.type === 'member'" :id="`application-${field.id}`" v-model="values[field.id]" :disabled="!editable(field) || busy" :aria-required="field.required">
+              <PersonnelPicker v-else-if="field.type === 'member'" :input-id="`application-${field.id}`" :model-value="String(values[field.id] ?? '')" :users="directory" :label="field.label" :disabled="!editable(field) || busy" :required="field.required" :invalid="invalidFields.includes(field.id)" @update:model-value="values[field.id] = $event"><select :id="`application-${field.id}`" v-model="values[field.id]" :disabled="!editable(field) || busy" :aria-required="field.required">
                 <option value="" disabled>{{ field.placeholder || '请选择成员' }}</option><option v-for="person in directory" :key="person.username" :value="person.username">{{ person.displayName }} · {{ person.department }}（{{ person.username }}）</option>
-              </select>
+              </select></PersonnelPicker>
+              <DepartmentPicker v-else-if="field.type === 'department'" :input-id="`application-${field.id}`" :model-value="values[field.id]" :label="field.label" :disabled="!editable(field) || busy" :required="field.required" :invalid="invalidFields.includes(field.id)" @update:model-value="values[field.id] = $event"><template #default="{ value, update }"><input :id="`application-${field.id}`" :value="value" :readonly="!editable(field) || busy" :aria-required="field.required" :aria-invalid="invalidFields.includes(field.id)" :placeholder="field.placeholder" @input="update(($event.target as HTMLInputElement).value)" /></template></DepartmentPicker>
               <FileUploadField v-else-if="field.type === 'image' || field.type === 'attachment'" :model-value="values[field.id]" :field-id="field.id" :label="field.label" :image="field.type === 'image'" :workflow-id="workflow.id" :run-id="recalled?.id" :readonly="!editable(field)" :disabled="busy" @update:model-value="values[field.id] = $event" @busy="uploadBusy(field.id, $event)" />
               <input v-else :id="`application-${field.id}`" v-model="values[field.id] as string" :readonly="!editable(field) || busy" :type="field.type === 'number' || field.type === 'rating' ? 'number' : field.type === 'date' ? 'date' : 'text'" :min="field.type === 'rating' ? 1 : undefined" :max="field.type === 'rating' ? (field.max || 5) : undefined" :step="field.type === 'number' ? 'any' : field.type === 'rating' ? '1' : undefined" :aria-required="field.required" :aria-invalid="invalidFields.includes(field.id)" :placeholder="field.placeholder" />
             </div>
