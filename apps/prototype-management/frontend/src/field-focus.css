@@ -1,0 +1,122 @@
+/* App-local desktop contract, mirrored in the school and internal frontends.
+ * The first cascade layer owns only field focus paint. Important declarations
+ * deliberately outrank legacy scoped CSS, Tailwind rings and lazy-loaded pages;
+ * component dimensions and backgrounds keep their own cascade.
+ */
+:root {
+    --mj-field-focus-border: #60a5fa;
+    --mj-field-focus-shadow: 0 0 0 3px rgb(96 165 250 / 13%);
+    --mj-field-invalid-border: var(--mj-danger, #dc2626);
+    --mj-field-invalid-shadow: 0 0 0 3px rgb(220 38 38 / 13%);
+    --mj-field-focus-transition: border-color .14s ease, box-shadow .14s ease;
+  }
+@layer mj-field-focus {
+    :where(input:not([type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='hidden']),
+        textarea, select, [contenteditable='true'], [contenteditable=''],
+        .platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]) {
+      --mj-field-state-border: var(--mj-field-focus-border);
+      --mj-field-state-shadow: var(--mj-field-focus-shadow);
+      transition: var(--mj-field-focus-transition) !important;
+    }
+
+    /* Error paint stays red while focused, including composite fields whose
+     * validation marker belongs to the component root or its actual input. */
+    :where(input:not([type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='hidden']),
+        textarea, select, [contenteditable='true'], [contenteditable=''],
+        .platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]):is([aria-invalid='true'], .is-invalid, .invalid),
+    :where(.platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]):has(> [aria-invalid='true']),
+    .people-picker.invalid > .people-picker-field {
+      --mj-field-state-border: var(--mj-field-invalid-border);
+      --mj-field-state-shadow: var(--mj-field-invalid-shadow);
+      border-color: var(--mj-field-invalid-border) !important;
+    }
+
+    :where(input:not([type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='hidden']),
+        textarea, select, [contenteditable='true'], [contenteditable='']):focus,
+    :where(.platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]):is(:focus, :focus-within, .is-open, [aria-expanded='true']),
+    .pd-searchable-filter.is-open > .pd-searchable-filter-control,
+    .requirement-product-directory-filter.is-open > .product-directory-trigger {
+      border-color: var(--mj-field-state-border) !important;
+      box-shadow: var(--mj-field-state-shadow) !important;
+      outline: none !important;
+      outline-offset: 0 !important;
+    }
+
+    /* The enclosing field owns the ring. Keep menu/popover inputs independent:
+     * only direct inputs or the editor's actual content surface are reset. */
+    :where(.platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .app-detail-combo, .app-detail-multi-trigger, .project-search-control,
+        .search-control, .prototype-search, .product-search-field,
+        .product-directory-search, .pd-searchable-filter-control,
+        [data-mj-field-surface]) > :where(input, textarea):focus,
+    .proposal-composer > .voice-proposal-editor > textarea,
+    .preview-selection-comment .voice-proposal-editor > textarea,
+    .project-search-control > .column-text-filter > input:focus,
+    :where(.app-detail-combo-input, .app-detail-multi-search,
+        .platform-rich-editor-content):focus {
+      border-color: transparent !important;
+      box-shadow: none !important;
+      outline: none !important;
+      outline-offset: 0 !important;
+    }
+
+    :where(input:not([type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='hidden']),
+        textarea, select, [contenteditable='true'], [contenteditable='']):disabled,
+    :where(.platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]):is(.is-disabled, .disabled, [aria-disabled='true']),
+    :where(.platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]):has(> :disabled),
+    .people-picker.disabled > .people-picker-field,
+    .platform-rich-editor:has(> .platform-rich-editor-content[contenteditable='false']) {
+      border-color: var(--mj-field-border, var(--mj-border, #e2e8f0)) !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :where(input:not([type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='hidden']),
+        textarea, select, [contenteditable='true'], [contenteditable=''],
+          .platform-search-select-trigger, .school-filter-select-trigger,
+        .platform-feedback-employee-control, .people-picker-field,
+        .platform-rich-editor, .app-detail-combo, .app-detail-multi-trigger,
+        .project-search-control, .search-control, .prototype-search,
+        .product-search-field, .product-directory-search, .pd-searchable-filter-control,
+        .column-filter-trigger, .example-filter-trigger, .product-directory-trigger,
+        [data-mj-field-surface]) { transition: none !important; }
+    }
+  }

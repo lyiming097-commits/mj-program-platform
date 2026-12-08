@@ -1,0 +1,11 @@
+[Unit]
+Description=CRM customer completion reminders
+After=docker.service
+Requires=docker.service
+ConditionPathExists=/etc/mj-crm/customer-completion.env
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/mj-crm/customer-completion.env
+ExecStart=/usr/bin/docker exec mj_crm_backend python manage.py remind_customer_completion --since ${CRM_CUSTOMER_COMPLETION_SINCE} --send
+TimeoutStartSec=240

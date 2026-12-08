@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "id": "task-management",
+  "name": "任务管理系统",
+  "description": "公司、部门与个人任务协同管理",
+  "icon": "ListTodo",
+  "status": "active",
+  "order": 90,
+  "portal": {
+    "visible": true,
+    "path": "/task-management/workspace/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "task-management-backend",
+      "service": "task-management-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "task_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/task-management/",
+      "target": "task-management-backend",
+      "port": 8000
+    },
+    {
+      "path": "/task-management",
+      "exact": true,
+      "target": "task-management-frontend"
+    },
+    {
+      "path": "/task-management/",
+      "target": "task-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "task-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "task-management-timeline-worker",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "task-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "task-management-timeline-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "task-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "task-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/task-management-backend:${APP_VERSION:-local}",
+        "container_name": "mj_task_management_backend",
+        "depends_on": {
+          "task-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "task_management_edge_net",
+          "mj_services",
+          "task_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/task-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "task-management-postgres",
+          "DB_NAME": "task_management_db",
+          "DB_USER": "task_management_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,task-management-backend,localhost,127.0.0.1",
+          "DJANGO_CSRF_TRUSTED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "MEDIA_ROOT": "/app/uploads",
+          "TASK_EXTERNAL_PROVIDERS_FILE": "/app/config/external-task-providers.json",
+          "DATA_UPLOAD_MAX_MEMORY_SIZE": "50331648",
+          "FILE_UPLOAD_MAX_MEMORY_SIZE": "2097152",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "volumes": [
+          "task_management_uploads:/app/uploads"
+        ],
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "task-management-timeline-worker": {
+        "image": "mj_program/task-management-backend:${APP_VERSION:-local}",
+        "container_name": "mj_task_management_timeline_worker",
+        "restart": "unless-stopped",
+        "command": ["python", "manage.py", "rollover_todo_timeline", "--watch"],
+        "depends_on": {
+          "task-management-backend": {"condition": "service_healthy"}
+        },
+        "networks": ["task_management_db_net"],
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "task-management-postgres",
+          "DB_NAME": "task_management_db",
+          "DB_USER": "task_management_user",
+          "RUN_MIGRATIONS": "0",
+          "TASK_EXTERNAL_PROVIDERS_FILE": "/app/config/external-task-providers.json",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/task-timeline-rollover.heartbeat').st_mtime < 180"],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        }
+      },
+      "task-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/task-management-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_task_management_frontend",
+        "networks": [
+          "task_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/task-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "task-management-frontend"
+        }
+      },
+      "task-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_task_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "task_management_user",
+          "POSTGRES_DB": "task_management_db"
+        },
+        "volumes": [
+          "task_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "task_management_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "task_management_edge_net": {
+        "name": "mj_program_task_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.28.0/24",
+              "gateway": "198.19.28.1"
+            }
+          ]
+        }
+      },
+      "task_management_db_net": {
+        "name": "mj_program_task_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.29.0/24",
+              "gateway": "198.19.29.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "task_management_postgres_data": {},
+      "task_management_uploads": {}
+    }
+  }
+}

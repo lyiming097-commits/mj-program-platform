@@ -2,7 +2,7 @@
 import { backdropDismiss as vBackdropDismiss } from '@platform-ui/backdrop-dismiss.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-const props = defineProps<{ label: string; suspended?: boolean }>()
+const props = defineProps<{ label: string; suspended?: boolean; wide?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null)
 
@@ -18,7 +18,7 @@ onBeforeUnmount(() => dialog.value?.close())
   <Teleport to="body">
     <dialog ref="dialog" class="oa-centered-dialog" :aria-label="label" @cancel.prevent="requestClose" @keydown.esc.stop>
       <div class="oa-centered-overlay" v-backdrop-dismiss="requestClose">
-        <div class="oa-centered-panel" @click.stop>
+        <div class="oa-centered-panel" :class="{ 'is-wide': wide }" @click.stop>
           <slot />
         </div>
       </div>
@@ -44,6 +44,7 @@ onBeforeUnmount(() => dialog.value?.close())
 .oa-centered-dialog::backdrop { background: rgb(15 23 42 / 40%); }
 .oa-centered-overlay { display: grid; place-items: center; min-height: 100%; padding: 16px; }
 .oa-centered-panel { width: min(440px, 100%); }
+.oa-centered-panel.is-wide { width: min(760px, 100%); }
 .oa-centered-panel :deep(.employee-dialog) {
   width: 100%;
   max-height: calc(100dvh - 32px);

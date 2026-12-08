@@ -1,0 +1,17 @@
+# Isolated migration/concurrency verification only; never connects to App data.
+services:
+  postgres:
+    image: docker.m.daocloud.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: prototype_sw_test
+      POSTGRES_USER: prototype_sw_test
+      POSTGRES_PASSWORD: isolated-test-only
+    ports:
+      - '127.0.0.1:25439:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U prototype_sw_test -d prototype_sw_test']
+      interval: 1s
+      timeout: 3s
+      retries: 30

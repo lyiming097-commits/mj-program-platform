@@ -1,0 +1,6 @@
+interface:
+  display_name: "迈杰全平台开发规范"
+  short_description: "统一平台工作台、权限页、表格选框与新应用脚手架"
+  default_prompt: "使用 $mj-platform-standards，按迈杰平台规范完成当前应用开发，复用模板与共享组件，并验证交互及授权边界。"
+policy:
+  allow_implicit_invocation: true

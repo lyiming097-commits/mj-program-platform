@@ -1,0 +1,9 @@
+.pm-range-filter { width: 100%; min-width: 0; }
+.pm-range-filter-trigger > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pm-range-filter-panel { position: fixed; z-index: var(--mj-layer-menu, 90); overflow: auto; padding: 12px; box-sizing: border-box; border: 1px solid var(--mj-border); border-radius: 8px; background: #fff; color: var(--mj-body); box-shadow: 0 14px 34px rgb(15 23 42 / 18%); font-size: 12px; }
+.pm-range-filter-panel > strong { display: block; margin-bottom: 10px; font-size: 13px; color: var(--mj-heading); }
+.pm-range-filter-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.pm-range-filter-fields label { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pm-range-filter-panel footer { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.pm-range-filter-panel footer > span { flex: 1; }
+.pm-range-filter-error { color: var(--mj-danger, #dc2626); margin: 8px 0 0; }

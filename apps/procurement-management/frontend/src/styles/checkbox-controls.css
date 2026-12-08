@@ -1,0 +1,19 @@
+/* The procurement document owns these controls, including body-teleported forms.
+   Keep existing phone layouts; this App's maintained workspace is desktop-only. */
+@media (min-width: 768px) {
+  :root { --pm-checkbox-size: 16px; }
+
+  input[type="checkbox"] {
+    /* Box metrics are an App-wide contract. Generic form styles and utility
+       classes must not resize checkboxes or stretch them to a field's width. */
+    width: var(--pm-checkbox-size) !important;
+    min-width: var(--pm-checkbox-size) !important;
+    max-width: var(--pm-checkbox-size) !important;
+    height: var(--pm-checkbox-size) !important;
+    min-height: var(--pm-checkbox-size) !important;
+    max-height: var(--pm-checkbox-size) !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+}

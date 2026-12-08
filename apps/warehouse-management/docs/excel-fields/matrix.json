@@ -1,0 +1,5332 @@
+{
+  "workbook": "仓库业务模块.xlsx",
+  "sheet": "仓库财务-模块",
+  "sha256": "8bb25f12e24c082045d0869b19b1ad24f4141b83e043f9d38071995ca1cf3238",
+  "rules": [
+    "按工作表行号、图片序号、区域与顺序定位；裁切外及无法辨识的字段不推测。",
+    "截图的软件菜单、方案保存/通配符语法不是仓储业务字段，本轮复用现有筛选和配置控件。",
+    "来源审核、作废、记账和红蓝字与本系统真实事件分开。来源打印次数与本系统发起次数分开。",
+    "snapshotKeys引用运行时类型定义；其余沿用现有字段或真实报表事实。",
+    "截图34按已保存会计期间分段提供期初、期间合计、期末和本年累计；日期查询按所选范围汇总，不生成月结或成本重算。",
+    "代码映射不等同逐字段浏览器验收；证据等级和剩余边界见acceptance.md。"
+  ],
+  "contracts": {
+    "party": {
+      "type": "text",
+      "scope": "document",
+      "source": "供应商、车间、客户或去向的真实来源快照",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "code": {
+      "type": "text",
+      "scope": "line",
+      "source": "明细materialCode；即时库存取物料代码",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "name": {
+      "type": "text",
+      "scope": "line",
+      "source": "明细materialName；即时库存取物料名称",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "number": {
+      "type": "text",
+      "scope": "document",
+      "source": "来源或实际单据可读编号；列表筛选参数id，定位仍用真实记录ID",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "date": {
+      "type": "date",
+      "scope": "document",
+      "source": "业务日期；报表发生日期取已记账流水occurredAt",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceApprovalFlag": {
+      "type": "boolean",
+      "scope": "document",
+      "source": "来源快照sourceApprovalFlag；仅表示上游审核，不作为本系统仓库审核事件",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceClosedFlag": {
+      "type": "boolean",
+      "scope": "document",
+      "source": "来源快照sourceClosedFlag；与来源关闭日期并列展示",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "spec": {
+      "type": "text",
+      "scope": "line",
+      "source": "明细specification；即时库存取物料规格",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "unit": {
+      "type": "text",
+      "scope": "line",
+      "source": "基本单位；禁止从第一行套用单位",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "quantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "来源需求/计划或本单登记数量，依视图标明；不作已记账数量",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "receivedQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "来源行progress.received或progress.issued；服务端实时累计已记账量，实际单据不回填动态累计",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "remainingQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "来源行progress.remaining；服务端扣除已记账及占用后的剩余额度，不据此判断完成",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "unitPrice": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "taxInclusiveUnitPrice": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "priceTaxTotal": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceCreatedByName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "buyerName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "projectName": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "note": {
+      "type": "text",
+      "scope": "document",
+      "source": "单据备注",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "closedByName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "departmentName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "transactionType": {
+      "type": "query",
+      "scope": "document",
+      "source": "业务类型；台账取已记账流水sourceTransactionType",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "dateRange": {
+      "type": "query",
+      "scope": "document",
+      "source": "现有dateStart/dateEnd日期筛选",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "sourceVoidFlag": {
+      "type": "boolean",
+      "scope": "document",
+      "source": "来源快照sourceVoidFlag；作废来源禁止普通正向记账",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourcePostedFlag": {
+      "type": "boolean",
+      "scope": "document",
+      "source": "来源快照sourcePostedFlag；与本系统stockPosted独立",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceRedBlue": {
+      "type": "text",
+      "scope": "document",
+      "source": "来源快照sourceRedBlue；仅red/blue，红字来源禁止普通正向记账",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "warehouse": {
+      "type": "text",
+      "scope": "document",
+      "source": "单据warehouseId或明细位置关联的仓库名称",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "actualQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "实收或实发数量；登记和实际记账分开",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "createdByName": {
+      "type": "text",
+      "scope": "document",
+      "source": "本系统记录createdByName；真实制单身份，不复制来源制单人",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceExecutionStatus": {
+      "type": "text",
+      "scope": "document",
+      "source": "来源快照sourceExecutionStatus；不推断本系统办理状态",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceDocumentStatus": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceRequisitionStatus": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "releasedDate": {
+      "type": "date",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "releasedByName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "linkedIssueNo": {
+      "type": "text",
+      "scope": "document",
+      "source": "已有真实领料/出库关联；从关联详情查看，不补造编号",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "batch": {
+      "type": "text",
+      "scope": "line",
+      "source": "真实库存批次/来源批次",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "requiredQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "location": {
+      "type": "text",
+      "scope": "line",
+      "source": "明细locationId关联库位",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "source": {
+      "type": "text",
+      "scope": "document",
+      "source": "真实来源关联及sourceDisplay；不按名称定位",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "unitCost": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "原始已记账流水unit_cost；多种历史成本不合成为一个估算成本",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "costAmount": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "本次真实已记账流水数量与原成本口径；不等同原单金额",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "custodianName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "warehouseReviewer": {
+      "type": "text",
+      "scope": "document",
+      "source": "本系统真实审核事件warehouseReview.by；缺少审核事件时未提供",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "sourcePrintCount": {
+      "type": "decimal",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "documentCategory": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceDocumentTypeName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "purpose": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "lineNo": {
+      "type": "text",
+      "scope": "line",
+      "source": "真实明细行号",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "costObjectName": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "costObjectCode": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "productSpecification": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "requestedQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "领料申请数量",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "availableQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "所选真实库存位置可用量；不写来源快照",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "lineNote": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "warehouseReviewedAt": {
+      "type": "date",
+      "scope": "document",
+      "source": "本系统真实审核事件warehouseReview.date；无审核流程时未提供",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "receiverName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "issuerName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "warehouseReviewFlag": {
+      "type": "boolean",
+      "scope": "document",
+      "source": "本系统真实审核事件是否存在；不新增审核节点",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "productCode": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "productName": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "auxiliaryAttribute": {
+      "type": "text",
+      "scope": "line",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "componentType": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "unitDosage": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "standardDosage": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "lossQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "plannedIssueQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "scrapQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "plannedIssueDate": {
+      "type": "date",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceApprovedByName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "sourceAmount": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "outsourcedType": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "registeredQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "本次登记数量",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "sourceUnitPrice": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "salesMethod": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "summary": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "auxiliaryUnit": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "plannedUnitPrice": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "plannedAmount": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "planningMode": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "postedByName": {
+      "type": "text",
+      "scope": "document",
+      "source": "本系统真实库存记账事件操作人；只读",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "acceptorName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "salespersonName": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "owner": {
+      "type": "text",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "fromWarehouse": {
+      "type": "text",
+      "scope": "document",
+      "source": "调拨fromWarehouseId关联仓库",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "toWarehouse": {
+      "type": "text",
+      "scope": "document",
+      "source": "调拨toWarehouseId关联仓库",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "conversionRate": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "auxiliaryQuantity": {
+      "type": "decimal",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "planningTrackingNo": {
+      "type": "text",
+      "scope": "line",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "仅手工描述可编辑；来源只读",
+      "filter": true,
+      "sort": true,
+      "csv": true,
+      "limit": null
+    },
+    "warehouseCode": {
+      "type": "text",
+      "scope": "line",
+      "source": "真实仓库编码",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "onHandQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "真实库存余额onHandQuantity",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "dateStart": {
+      "type": "date",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "dateEnd": {
+      "type": "date",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "fiscalYear": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "fiscalPeriod": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "fiscalYearEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "fiscalPeriodEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "materialCodeStart": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "materialCodeEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "batchStart": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "batchEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "warehouseCodeStart": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "warehouseCodeEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "locationCodeStart": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "locationCodeEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "planningTrackingNoStart": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "planningTrackingNoEnd": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "includeTransfers": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "auxiliaryDisplay": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "辅助单位仅是来源快照，缺少逐笔可核对辅助数量；报表固定基本单位，不提供无效切换。"
+    },
+    "vmiDisplay": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "没有VMI库存归属事实，显示限制说明。"
+    },
+    "includeInactive": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "documentStatus": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "固定为已记账；来源审批状态不改变报表事实。"
+    },
+    "showNoMovement": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "hideZero": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": null
+    },
+    "mtoDisplay": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "没有独立MTO调整流水类型，显示限制说明。"
+    },
+    "unpostedWarehouseDisplay": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "报表只统计已记账仓库，不将未记账单据作为库存。"
+    },
+    "startPeriod": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用起始年度及期间",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "endPeriod": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用截止年度及期间",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "materialName": {
+      "type": "text",
+      "scope": "line",
+      "source": "物料名称",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "warehouseRange": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用仓库范围",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "locationRange": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用库位范围",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "batchRange": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用批次范围",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "trackingRange": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用跟踪号范围",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "maximumStock": {
+      "type": "decimal(20,6)",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": "沿用已有物料maximumStock，不重算。"
+    },
+    "minimumStock": {
+      "type": "decimal(20,6)",
+      "scope": "document",
+      "source": "同名camelCase类型快照；实际单据创建时冻结，原单后续变化不覆盖",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": "沿用已有物料minimumStock，不重算。"
+    },
+    "specification": {
+      "type": "text",
+      "scope": "line",
+      "source": "物料规格",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "batchNo": {
+      "type": "text",
+      "scope": "line",
+      "source": "实际流水批次",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "documentNo": {
+      "type": "text",
+      "scope": "document",
+      "source": "实际流水sourceDocumentNo，可按真实关联ID打开原单",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "inboundQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "期间正数量流水累计",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "outboundQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "期间负数量流水绝对值累计",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "closingQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "期初＋收入－发出",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "openingQuantity": {
+      "type": "decimal(20,6)",
+      "scope": "line",
+      "source": "期间起点前流水累计",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "periodTotal": {
+      "type": "text",
+      "scope": "document",
+      "source": "完整匹配流水期间合计",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "yearToDate": {
+      "type": "date",
+      "scope": "document",
+      "source": "完整匹配流水本年累计",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "auxiliaryCategory": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "未维护辅助属性类别目录；仅提供有快照依据的辅助属性文本过滤。"
+    },
+    "hierarchicalSummary": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "公司/物料/基本单位聚合；当前物料没有截图目录分级，不生成虚构层级。"
+    },
+    "summaryOnly": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "收发汇总固定汇总行，逐笔明细在库存台账查看。"
+    },
+    "standardMode": {
+      "type": "query",
+      "scope": "document",
+      "source": "报表已应用查询条件；服务端校验",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": true,
+      "sort": false,
+      "csv": false,
+      "limit": "固定基本单位标准模式。"
+    },
+    "materialRange": {
+      "type": "text",
+      "scope": "document",
+      "source": "已应用物料范围",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    },
+    "materialCode": {
+      "type": "text",
+      "scope": "line",
+      "source": "物料编码",
+      "edit": "只读；业务数量/位置仅在既有办理表单输入",
+      "filter": false,
+      "sort": false,
+      "csv": true,
+      "limit": null
+    }
+  },
+  "screenshots": [
+    {
+      "image": 1,
+      "row": 2,
+      "domain": "purchase",
+      "view": "source",
+      "title": "采购订单",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "关闭标志",
+              "key": "sourceClosedFlag",
+              "order": 3
+            },
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 4
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 5
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 6
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 7
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 8
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 9
+            },
+            {
+              "label": "数量",
+              "key": "quantity",
+              "order": 10
+            },
+            {
+              "label": "入库数量",
+              "key": "receivedQuantity",
+              "order": 11
+            },
+            {
+              "label": "未入数量",
+              "key": "remainingQuantity",
+              "order": 12
+            },
+            {
+              "label": "单价",
+              "key": "unitPrice",
+              "order": 13
+            },
+            {
+              "label": "实际含税单价",
+              "key": "taxInclusiveUnitPrice",
+              "order": 14
+            },
+            {
+              "label": "价税合计",
+              "key": "priceTaxTotal",
+              "order": 15
+            },
+            {
+              "label": "制单",
+              "key": "sourceCreatedByName",
+              "order": 16
+            },
+            {
+              "label": "业务员",
+              "key": "buyerName",
+              "order": 17
+            },
+            {
+              "label": "工程项目",
+              "key": "projectName",
+              "order": 18
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 19
+            },
+            {
+              "label": "关闭人",
+              "key": "closedByName",
+              "order": 20
+            },
+            {
+              "label": "部门",
+              "key": "departmentName",
+              "order": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 2,
+      "row": 3,
+      "domain": "purchase",
+      "view": "query",
+      "title": "外购入库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 3,
+      "row": 3,
+      "domain": "purchase",
+      "view": "actual",
+      "title": "外购入库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            },
+            {
+              "label": "收料仓库",
+              "key": "warehouse",
+              "order": 5
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 6
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 7
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 8
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 9
+            },
+            {
+              "label": "实收数量",
+              "key": "actualQuantity",
+              "order": 10
+            },
+            {
+              "label": "工程项目",
+              "key": "projectName",
+              "order": 11
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 12
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 4,
+      "row": 5,
+      "domain": "production",
+      "view": "source",
+      "title": "生产任务单及投料明细",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "执行状态",
+              "key": "sourceExecutionStatus",
+              "order": 1
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 2
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "主表表头",
+          "fields": [
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 1
+            },
+            {
+              "label": "单据状态",
+              "key": "sourceDocumentStatus",
+              "order": 2
+            },
+            {
+              "label": "执行状态",
+              "key": "sourceExecutionStatus",
+              "order": 3
+            },
+            {
+              "label": "领料标记",
+              "key": "sourceRequisitionStatus",
+              "order": 4
+            },
+            {
+              "label": "生产车间",
+              "key": "party",
+              "order": 5
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 6
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 7
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 8
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 9
+            },
+            {
+              "label": "基本计量数量",
+              "key": "quantity",
+              "order": 10
+            },
+            {
+              "label": "合格品入库数量",
+              "key": "receivedQuantity",
+              "order": 11
+            },
+            {
+              "label": "未入库数量",
+              "key": "remainingQuantity",
+              "order": 12
+            },
+            {
+              "label": "制单人",
+              "key": "sourceCreatedByName",
+              "order": 13
+            },
+            {
+              "label": "单据下达日期",
+              "key": "releasedDate",
+              "order": 14
+            },
+            {
+              "label": "下达人",
+              "key": "releasedByName",
+              "order": 15
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 16
+            }
+          ]
+        },
+        {
+          "position": "子表表头",
+          "fields": [
+            {
+              "label": "生产领料单号",
+              "key": "linkedIssueNo",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "子项物料代码",
+              "key": "code",
+              "order": 3
+            },
+            {
+              "label": "子项物料名称",
+              "key": "name",
+              "order": 4
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 5
+            },
+            {
+              "label": "批次",
+              "key": "batch",
+              "order": 6
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 7
+            },
+            {
+              "label": "应发数量",
+              "key": "requiredQuantity",
+              "order": 8
+            },
+            {
+              "label": "已领数量",
+              "key": "receivedQuantity",
+              "order": 9
+            },
+            {
+              "label": "未领数量",
+              "key": "remainingQuantity",
+              "order": 10
+            },
+            {
+              "label": "仓库",
+              "key": "warehouse",
+              "order": 11
+            },
+            {
+              "label": "仓位",
+              "key": "location",
+              "order": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 5,
+      "row": 7,
+      "domain": "production",
+      "view": "query",
+      "title": "产品入库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 6,
+      "row": 7,
+      "domain": "production",
+      "view": "actual",
+      "title": "产品入库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "交货单位",
+              "key": "party",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            },
+            {
+              "label": "收货仓库",
+              "key": "warehouse",
+              "order": 5
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 6
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 7
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 8
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 9
+            },
+            {
+              "label": "实收数量",
+              "key": "actualQuantity",
+              "order": 10
+            },
+            {
+              "label": "单价",
+              "key": "unitCost",
+              "order": 11
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 12
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 13
+            },
+            {
+              "label": "保管",
+              "key": "custodianName",
+              "order": 14
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 15
+            },
+            {
+              "label": "打印次数",
+              "key": "sourcePrintCount",
+              "order": 16
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 7,
+      "row": 8,
+      "domain": "feeding",
+      "view": "form",
+      "title": "生产领料单",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "单据上部",
+          "fields": [
+            {
+              "label": "领料类型",
+              "key": "documentCategory",
+              "order": 1
+            },
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 2
+            },
+            {
+              "label": "领料部门",
+              "key": "departmentName",
+              "order": 3
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 4
+            },
+            {
+              "label": "源单类型",
+              "key": "sourceDocumentTypeName",
+              "order": 5
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 6
+            },
+            {
+              "label": "发料仓库",
+              "key": "warehouse",
+              "order": 7
+            },
+            {
+              "label": "领料用途",
+              "key": "purpose",
+              "order": 8
+            }
+          ]
+        },
+        {
+          "position": "明细表",
+          "fields": [
+            {
+              "label": "行号",
+              "key": "lineNo",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 4
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 5
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 6
+            },
+            {
+              "label": "成本对象",
+              "key": "costObjectName",
+              "order": 7
+            },
+            {
+              "label": "成本对象代码",
+              "key": "costObjectCode",
+              "order": 8
+            },
+            {
+              "label": "产品规格型号",
+              "key": "productSpecification",
+              "order": 9
+            },
+            {
+              "label": "申请数量",
+              "key": "requestedQuantity",
+              "order": 10
+            },
+            {
+              "label": "实发数量",
+              "key": "actualQuantity",
+              "order": 11
+            },
+            {
+              "label": "即时库存",
+              "key": "availableQuantity",
+              "order": 12
+            },
+            {
+              "label": "单价",
+              "key": "unitCost",
+              "order": 13
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 14
+            },
+            {
+              "label": "备注",
+              "key": "lineNote",
+              "order": 15
+            },
+            {
+              "label": "发料仓库",
+              "key": "warehouse",
+              "order": 16
+            }
+          ]
+        },
+        {
+          "position": "单据底部",
+          "fields": [
+            {
+              "label": "审核",
+              "key": "warehouseReviewer",
+              "order": 1
+            },
+            {
+              "label": "审核日期",
+              "key": "warehouseReviewedAt",
+              "order": 2
+            },
+            {
+              "label": "领料",
+              "key": "receiverName",
+              "order": 3
+            },
+            {
+              "label": "发料",
+              "key": "issuerName",
+              "order": 4
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 8,
+      "row": 9,
+      "domain": "feeding",
+      "view": "query",
+      "title": "生产领料条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 9,
+      "row": 9,
+      "domain": "feeding",
+      "view": "actual",
+      "title": "生产领料序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 1
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 2
+            },
+            {
+              "label": "生产任务单号",
+              "key": "source",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "warehouseReviewFlag",
+              "order": 2
+            },
+            {
+              "label": "领料部门",
+              "key": "departmentName",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            },
+            {
+              "label": "发料仓库",
+              "key": "warehouse",
+              "order": 5
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 6
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 7
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 8
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 9
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 10
+            },
+            {
+              "label": "实发数量",
+              "key": "actualQuantity",
+              "order": 11
+            },
+            {
+              "label": "单价",
+              "key": "unitCost",
+              "order": 12
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 13
+            },
+            {
+              "label": "领料",
+              "key": "receiverName",
+              "order": 14
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 15
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 16
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 10,
+      "row": 11,
+      "domain": "feeding",
+      "view": "source",
+      "title": "生产投料单",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "单据上部",
+          "fields": [
+            {
+              "label": "生产/委外订单号",
+              "key": "source",
+              "order": 1
+            },
+            {
+              "label": "生产类型",
+              "key": "documentCategory",
+              "order": 2
+            },
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 3
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 4
+            },
+            {
+              "label": "产品代码",
+              "key": "productCode",
+              "order": 5
+            },
+            {
+              "label": "产品名称",
+              "key": "productName",
+              "order": 6
+            },
+            {
+              "label": "产品规格",
+              "key": "productSpecification",
+              "order": 7
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 8
+            },
+            {
+              "label": "生产车间",
+              "key": "party",
+              "order": 9
+            },
+            {
+              "label": "生产数量",
+              "key": "quantity",
+              "order": 10
+            }
+          ]
+        },
+        {
+          "position": "子项明细",
+          "fields": [
+            {
+              "label": "行号",
+              "key": "lineNo",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 4
+            },
+            {
+              "label": "辅助属性",
+              "key": "auxiliaryAttribute",
+              "order": 5
+            },
+            {
+              "label": "子项类型",
+              "key": "componentType",
+              "order": 6
+            },
+            {
+              "label": "单位用量",
+              "key": "unitDosage",
+              "order": 7
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 8
+            },
+            {
+              "label": "标准用量",
+              "key": "standardDosage",
+              "order": 9
+            },
+            {
+              "label": "损耗数量",
+              "key": "lossQuantity",
+              "order": 10
+            },
+            {
+              "label": "应发数量",
+              "key": "requiredQuantity",
+              "order": 11
+            },
+            {
+              "label": "计划投料数量",
+              "key": "plannedIssueQuantity",
+              "order": 12
+            },
+            {
+              "label": "已领数量",
+              "key": "receivedQuantity",
+              "order": 13
+            },
+            {
+              "label": "报废数量",
+              "key": "scrapQuantity",
+              "order": 14
+            },
+            {
+              "label": "计划发料日期",
+              "key": "plannedIssueDate",
+              "order": 15
+            },
+            {
+              "label": "仓库",
+              "key": "warehouse",
+              "order": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 11,
+      "row": 12,
+      "domain": "feeding",
+      "view": "source",
+      "title": "生产投料序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "子项物料代码",
+              "key": "code",
+              "order": 1
+            },
+            {
+              "label": "产品代码",
+              "key": "productCode",
+              "order": 2
+            },
+            {
+              "label": "生产领料单号",
+              "key": "linkedIssueNo",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "生产领料单号",
+              "key": "linkedIssueNo",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "单据状态",
+              "key": "sourceDocumentStatus",
+              "order": 3
+            },
+            {
+              "label": "生产车间",
+              "key": "party",
+              "order": 4
+            },
+            {
+              "label": "子项物料代码",
+              "key": "code",
+              "order": 5
+            },
+            {
+              "label": "子项物料名称",
+              "key": "name",
+              "order": 6
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 7
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 8
+            },
+            {
+              "label": "产品代码",
+              "key": "productCode",
+              "order": 9
+            },
+            {
+              "label": "产品名称",
+              "key": "productName",
+              "order": 10
+            },
+            {
+              "label": "产品规格型号",
+              "key": "productSpecification",
+              "order": 11
+            },
+            {
+              "label": "应发数量",
+              "key": "requiredQuantity",
+              "order": 12
+            },
+            {
+              "label": "已领数量",
+              "key": "receivedQuantity",
+              "order": 13
+            },
+            {
+              "label": "未领数量",
+              "key": "remainingQuantity",
+              "order": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 12,
+      "row": 13,
+      "domain": "outsourced",
+      "view": "query",
+      "title": "委外订单条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "关闭状态",
+              "key": "sourceClosedFlag",
+              "order": 2
+            },
+            {
+              "label": "审核状态",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "是否作废",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "执行状态",
+              "key": "sourceExecutionStatus",
+              "order": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 13,
+      "row": 13,
+      "domain": "outsourced",
+      "view": "source",
+      "title": "委外订单",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 3
+            },
+            {
+              "label": "关闭标志",
+              "key": "sourceClosedFlag",
+              "order": 4
+            },
+            {
+              "label": "关闭人",
+              "key": "closedByName",
+              "order": 5
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 6
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 7
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 8
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 9
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 10
+            },
+            {
+              "label": "数量",
+              "key": "quantity",
+              "order": 11
+            },
+            {
+              "label": "入库数量",
+              "key": "receivedQuantity",
+              "order": 12
+            },
+            {
+              "label": "未收数量",
+              "key": "remainingQuantity",
+              "order": 13
+            },
+            {
+              "label": "制单",
+              "key": "sourceCreatedByName",
+              "order": 14
+            },
+            {
+              "label": "审核人",
+              "key": "sourceApprovedByName",
+              "order": 15
+            },
+            {
+              "label": "单价",
+              "key": "unitPrice",
+              "order": 16
+            },
+            {
+              "label": "金额",
+              "key": "sourceAmount",
+              "order": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 14,
+      "row": 14,
+      "domain": "outsourced",
+      "view": "query",
+      "title": "委外加工入库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 15,
+      "row": 14,
+      "domain": "outsourced",
+      "view": "actual",
+      "title": "委外加工入库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 1
+            },
+            {
+              "label": "加工材料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "加工单位",
+              "key": "party",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            },
+            {
+              "label": "委外类型",
+              "key": "outsourcedType",
+              "order": 5
+            },
+            {
+              "label": "收料仓库",
+              "key": "warehouse",
+              "order": 6
+            },
+            {
+              "label": "加工材料代码",
+              "key": "code",
+              "order": 7
+            },
+            {
+              "label": "加工材料名称",
+              "key": "name",
+              "order": 8
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 9
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 10
+            },
+            {
+              "label": "收货数量",
+              "key": "registeredQuantity",
+              "order": 11
+            },
+            {
+              "label": "实收数量",
+              "key": "actualQuantity",
+              "order": 12
+            },
+            {
+              "label": "单位成本",
+              "key": "unitCost",
+              "order": 13
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 14
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 15
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 16
+            },
+            {
+              "label": "订单单号",
+              "key": "source",
+              "order": 17
+            },
+            {
+              "label": "加工费单价",
+              "key": "sourceUnitPrice",
+              "order": 18
+            },
+            {
+              "label": "加工费",
+              "key": "sourceAmount",
+              "order": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 16,
+      "row": 15,
+      "domain": "outsourced",
+      "view": "query",
+      "title": "委外加工出库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            },
+            {
+              "label": "关闭标志",
+              "key": "sourceClosedFlag",
+              "order": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 17,
+      "row": 15,
+      "domain": "outsourced",
+      "view": "actual",
+      "title": "委外加工出库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "dateRange",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "发料仓库",
+              "key": "warehouse",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "warehouseReviewFlag",
+              "order": 2
+            },
+            {
+              "label": "加工单位",
+              "key": "party",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            },
+            {
+              "label": "委外类型",
+              "key": "outsourcedType",
+              "order": 5
+            },
+            {
+              "label": "发料仓库",
+              "key": "warehouse",
+              "order": 6
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 7
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 8
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 9
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 10
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 11
+            },
+            {
+              "label": "数量",
+              "key": "quantity",
+              "order": 12
+            },
+            {
+              "label": "单位成本",
+              "key": "unitCost",
+              "order": 13
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 14
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 15
+            },
+            {
+              "label": "订单单号",
+              "key": "source",
+              "order": 16
+            },
+            {
+              "label": "订单投料",
+              "key": "requiredQuantity",
+              "order": 17
+            },
+            {
+              "label": "投料总量",
+              "key": "plannedIssueQuantity",
+              "order": 18
+            },
+            {
+              "label": "已收数量",
+              "key": "receivedQuantity",
+              "order": 19
+            },
+            {
+              "label": "未收数量",
+              "key": "remainingQuantity",
+              "order": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 18,
+      "row": 16,
+      "domain": "outsourced",
+      "view": "query",
+      "title": "委外生产投料条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 19,
+      "row": 16,
+      "domain": "outsourced",
+      "view": "source",
+      "title": "委外投料序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "仓库",
+              "key": "warehouse",
+              "order": 1
+            },
+            {
+              "label": "产品名称",
+              "key": "productName",
+              "order": 2
+            },
+            {
+              "label": "子项物料代码",
+              "key": "code",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "生产领料单号",
+              "key": "linkedIssueNo",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 2
+            },
+            {
+              "label": "委外订单单号",
+              "key": "source",
+              "order": 3
+            },
+            {
+              "label": "委外生产状态",
+              "key": "sourceExecutionStatus",
+              "order": 4
+            },
+            {
+              "label": "子项物料代码",
+              "key": "code",
+              "order": 5
+            },
+            {
+              "label": "子项物料名称",
+              "key": "name",
+              "order": 6
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 7
+            },
+            {
+              "label": "产品代码",
+              "key": "productCode",
+              "order": 8
+            },
+            {
+              "label": "产品名称",
+              "key": "productName",
+              "order": 9
+            },
+            {
+              "label": "基本计量数量",
+              "key": "requiredQuantity",
+              "order": 10
+            },
+            {
+              "label": "已领数量",
+              "key": "receivedQuantity",
+              "order": 11
+            },
+            {
+              "label": "未领数量",
+              "key": "remainingQuantity",
+              "order": 12
+            },
+            {
+              "label": "制单人",
+              "key": "sourceCreatedByName",
+              "order": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 20,
+      "row": 18,
+      "domain": "sales",
+      "view": "query",
+      "title": "销售出库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 21,
+      "row": 18,
+      "domain": "sales",
+      "view": "actual",
+      "title": "销售出库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "购货单位",
+              "key": "party",
+              "order": 1
+            },
+            {
+              "label": "产品代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "warehouseReviewFlag",
+              "order": 2
+            },
+            {
+              "label": "销售方式",
+              "key": "salesMethod",
+              "order": 3
+            },
+            {
+              "label": "购货单位",
+              "key": "party",
+              "order": 4
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 5
+            },
+            {
+              "label": "发货仓库",
+              "key": "warehouse",
+              "order": 6
+            },
+            {
+              "label": "产品代码",
+              "key": "code",
+              "order": 7
+            },
+            {
+              "label": "产品名称",
+              "key": "name",
+              "order": 8
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 9
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 10
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 11
+            },
+            {
+              "label": "实发数量",
+              "key": "actualQuantity",
+              "order": 12
+            },
+            {
+              "label": "单位成本",
+              "key": "unitCost",
+              "order": 13
+            },
+            {
+              "label": "成本",
+              "key": "costAmount",
+              "order": 14
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 15
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 16
+            },
+            {
+              "label": "打印次数",
+              "key": "sourcePrintCount",
+              "order": 17
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 22,
+      "row": 19,
+      "domain": "other",
+      "view": "form",
+      "title": "其他入库单（红字示例）",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "单据上部",
+          "fields": [
+            {
+              "label": "类型",
+              "key": "documentCategory",
+              "order": 1
+            },
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 2
+            },
+            {
+              "label": "部门",
+              "key": "departmentName",
+              "order": 3
+            },
+            {
+              "label": "摘要",
+              "key": "summary",
+              "order": 4
+            },
+            {
+              "label": "源单类型",
+              "key": "sourceDocumentTypeName",
+              "order": 5
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 6
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 7
+            },
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 8
+            },
+            {
+              "label": "收货仓库",
+              "key": "warehouse",
+              "order": 9
+            },
+            {
+              "label": "打印次数",
+              "key": "sourcePrintCount",
+              "order": 10
+            },
+            {
+              "label": "红字",
+              "key": "sourceRedBlue",
+              "order": 11
+            }
+          ]
+        },
+        {
+          "position": "明细表",
+          "fields": [
+            {
+              "label": "行号",
+              "key": "lineNo",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 4
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 5
+            },
+            {
+              "label": "实收数量",
+              "key": "actualQuantity",
+              "order": 6
+            },
+            {
+              "label": "辅助单位",
+              "key": "auxiliaryUnit",
+              "order": 7
+            },
+            {
+              "label": "计划单价",
+              "key": "plannedUnitPrice",
+              "order": 8
+            },
+            {
+              "label": "计划价金额",
+              "key": "plannedAmount",
+              "order": 9
+            },
+            {
+              "label": "单价",
+              "key": "unitCost",
+              "order": 10
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 11
+            },
+            {
+              "label": "备注",
+              "key": "lineNote",
+              "order": 12
+            },
+            {
+              "label": "收货仓库",
+              "key": "warehouse",
+              "order": 13
+            },
+            {
+              "label": "计划模式",
+              "key": "planningMode",
+              "order": 14
+            }
+          ]
+        },
+        {
+          "position": "单据底部",
+          "fields": [
+            {
+              "label": "审核",
+              "key": "warehouseReviewer",
+              "order": 1
+            },
+            {
+              "label": "审核日期",
+              "key": "warehouseReviewedAt",
+              "order": 2
+            },
+            {
+              "label": "记账",
+              "key": "postedByName",
+              "order": 3
+            },
+            {
+              "label": "验收",
+              "key": "acceptorName",
+              "order": 4
+            },
+            {
+              "label": "保管",
+              "key": "custodianName",
+              "order": 5
+            },
+            {
+              "label": "业务员",
+              "key": "salespersonName",
+              "order": 6
+            },
+            {
+              "label": "负责人",
+              "key": "owner",
+              "order": 7
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 23,
+      "row": 19,
+      "domain": "other",
+      "view": "form",
+      "title": "其他入库单（已审核示例）",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "单据上部",
+          "fields": [
+            {
+              "label": "类型",
+              "key": "documentCategory",
+              "order": 1
+            },
+            {
+              "label": "供应商",
+              "key": "party",
+              "order": 2
+            },
+            {
+              "label": "部门",
+              "key": "departmentName",
+              "order": 3
+            },
+            {
+              "label": "摘要",
+              "key": "summary",
+              "order": 4
+            },
+            {
+              "label": "源单类型",
+              "key": "sourceDocumentTypeName",
+              "order": 5
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 6
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 7
+            },
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 8
+            },
+            {
+              "label": "收货仓库",
+              "key": "warehouse",
+              "order": 9
+            },
+            {
+              "label": "打印次数",
+              "key": "sourcePrintCount",
+              "order": 10
+            },
+            {
+              "label": "已审核",
+              "key": "warehouseReviewFlag",
+              "order": 11
+            }
+          ]
+        },
+        {
+          "position": "明细表",
+          "fields": [
+            {
+              "label": "行号",
+              "key": "lineNo",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 4
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 5
+            },
+            {
+              "label": "实收数量",
+              "key": "actualQuantity",
+              "order": 6
+            },
+            {
+              "label": "辅助单位",
+              "key": "auxiliaryUnit",
+              "order": 7
+            },
+            {
+              "label": "计划单价",
+              "key": "plannedUnitPrice",
+              "order": 8
+            },
+            {
+              "label": "计划价金额",
+              "key": "plannedAmount",
+              "order": 9
+            },
+            {
+              "label": "单价",
+              "key": "unitCost",
+              "order": 10
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 11
+            },
+            {
+              "label": "备注",
+              "key": "lineNote",
+              "order": 12
+            },
+            {
+              "label": "收货仓库",
+              "key": "warehouse",
+              "order": 13
+            },
+            {
+              "label": "计划模式",
+              "key": "planningMode",
+              "order": 14
+            }
+          ]
+        },
+        {
+          "position": "单据底部",
+          "fields": [
+            {
+              "label": "审核",
+              "key": "warehouseReviewer",
+              "order": 1
+            },
+            {
+              "label": "审核日期",
+              "key": "warehouseReviewedAt",
+              "order": 2
+            },
+            {
+              "label": "记账",
+              "key": "postedByName",
+              "order": 3
+            },
+            {
+              "label": "验收",
+              "key": "acceptorName",
+              "order": 4
+            },
+            {
+              "label": "保管",
+              "key": "custodianName",
+              "order": 5
+            },
+            {
+              "label": "业务员",
+              "key": "salespersonName",
+              "order": 6
+            },
+            {
+              "label": "负责人",
+              "key": "owner",
+              "order": 7
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 24,
+      "row": 20,
+      "domain": "other",
+      "view": "query",
+      "title": "其他入库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 25,
+      "row": 20,
+      "domain": "other",
+      "view": "actual",
+      "title": "其他入库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "入库类型",
+              "key": "documentCategory",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "warehouseReviewFlag",
+              "order": 2
+            },
+            {
+              "label": "入库类型",
+              "key": "documentCategory",
+              "order": 3
+            },
+            {
+              "label": "打印次数",
+              "key": "sourcePrintCount",
+              "order": 4
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 5
+            },
+            {
+              "label": "收货仓库",
+              "key": "warehouse",
+              "order": 6
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 7
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 8
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 9
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 10
+            },
+            {
+              "label": "实收数量",
+              "key": "actualQuantity",
+              "order": 11
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 12
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 13
+            },
+            {
+              "label": "单价",
+              "key": "unitCost",
+              "order": 14
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 26,
+      "row": 21,
+      "domain": "other",
+      "view": "form",
+      "title": "其他出库单",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "单据上部",
+          "fields": [
+            {
+              "label": "用途",
+              "key": "purpose",
+              "order": 1
+            },
+            {
+              "label": "部门",
+              "key": "departmentName",
+              "order": 2
+            },
+            {
+              "label": "摘要",
+              "key": "summary",
+              "order": 3
+            },
+            {
+              "label": "客户",
+              "key": "party",
+              "order": 4
+            },
+            {
+              "label": "工程项目",
+              "key": "projectName",
+              "order": 5
+            },
+            {
+              "label": "源单类型",
+              "key": "sourceDocumentTypeName",
+              "order": 6
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 7
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 8
+            },
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 9
+            },
+            {
+              "label": "发货仓库",
+              "key": "warehouse",
+              "order": 10
+            },
+            {
+              "label": "打印次数",
+              "key": "sourcePrintCount",
+              "order": 11
+            }
+          ]
+        },
+        {
+          "position": "明细表",
+          "fields": [
+            {
+              "label": "行号",
+              "key": "lineNo",
+              "order": 1
+            },
+            {
+              "label": "产品代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "产品名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 4
+            },
+            {
+              "label": "辅助属性",
+              "key": "auxiliaryAttribute",
+              "order": 5
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 6
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 7
+            },
+            {
+              "label": "数量",
+              "key": "quantity",
+              "order": 8
+            },
+            {
+              "label": "即时库存",
+              "key": "availableQuantity",
+              "order": 9
+            },
+            {
+              "label": "金额",
+              "key": "costAmount",
+              "order": 10
+            },
+            {
+              "label": "备注",
+              "key": "lineNote",
+              "order": 11
+            },
+            {
+              "label": "发货仓库",
+              "key": "warehouse",
+              "order": 12
+            },
+            {
+              "label": "计划模式",
+              "key": "planningMode",
+              "order": 13
+            }
+          ]
+        },
+        {
+          "position": "单据底部",
+          "fields": [
+            {
+              "label": "审核",
+              "key": "warehouseReviewer",
+              "order": 1
+            },
+            {
+              "label": "审核日期",
+              "key": "warehouseReviewedAt",
+              "order": 2
+            },
+            {
+              "label": "记账",
+              "key": "postedByName",
+              "order": 3
+            },
+            {
+              "label": "业务员",
+              "key": "salespersonName",
+              "order": 4
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 5
+            },
+            {
+              "label": "领料",
+              "key": "receiverName",
+              "order": 6
+            },
+            {
+              "label": "发料",
+              "key": "issuerName",
+              "order": 7
+            },
+            {
+              "label": "负责人",
+              "key": "owner",
+              "order": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 27,
+      "row": 22,
+      "domain": "other",
+      "view": "query",
+      "title": "其他出库条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 28,
+      "row": 22,
+      "domain": "other",
+      "view": "actual",
+      "title": "其他出库序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "出库类型",
+              "key": "documentCategory",
+              "order": 1
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 2
+            },
+            {
+              "label": "产品代码",
+              "key": "code",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "warehouseReviewFlag",
+              "order": 2
+            },
+            {
+              "label": "领料部门",
+              "key": "departmentName",
+              "order": 3
+            },
+            {
+              "label": "出库类型",
+              "key": "documentCategory",
+              "order": 4
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 5
+            },
+            {
+              "label": "发货仓库",
+              "key": "warehouse",
+              "order": 6
+            },
+            {
+              "label": "产品代码",
+              "key": "code",
+              "order": 7
+            },
+            {
+              "label": "产品名称",
+              "key": "name",
+              "order": 8
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 9
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 10
+            },
+            {
+              "label": "数量",
+              "key": "quantity",
+              "order": 11
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 12
+            },
+            {
+              "label": "审核人",
+              "key": "warehouseReviewer",
+              "order": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 29,
+      "row": 24,
+      "domain": "transfer",
+      "view": "form",
+      "title": "仓间调拨单",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "单据上部",
+          "fields": [
+            {
+              "label": "源单类型",
+              "key": "sourceDocumentTypeName",
+              "order": 1
+            },
+            {
+              "label": "源单单号",
+              "key": "source",
+              "order": 2
+            },
+            {
+              "label": "编号",
+              "key": "number",
+              "order": 3
+            },
+            {
+              "label": "调出仓库",
+              "key": "fromWarehouse",
+              "order": 4
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 5
+            },
+            {
+              "label": "调入仓库",
+              "key": "toWarehouse",
+              "order": 6
+            }
+          ]
+        },
+        {
+          "position": "明细表",
+          "fields": [
+            {
+              "label": "行号",
+              "key": "lineNo",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 4
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 5
+            },
+            {
+              "label": "辅助属性",
+              "key": "auxiliaryAttribute",
+              "order": 6
+            },
+            {
+              "label": "批号",
+              "key": "batch",
+              "order": 7
+            },
+            {
+              "label": "数量",
+              "key": "quantity",
+              "order": 8
+            },
+            {
+              "label": "即时库存",
+              "key": "availableQuantity",
+              "order": 9
+            },
+            {
+              "label": "辅助单位",
+              "key": "auxiliaryUnit",
+              "order": 10
+            },
+            {
+              "label": "换算率",
+              "key": "conversionRate",
+              "order": 11
+            },
+            {
+              "label": "辅助数量",
+              "key": "auxiliaryQuantity",
+              "order": 12
+            },
+            {
+              "label": "计划单价",
+              "key": "plannedUnitPrice",
+              "order": 13
+            },
+            {
+              "label": "计划价金额",
+              "key": "plannedAmount",
+              "order": 14
+            },
+            {
+              "label": "单位成本",
+              "key": "unitCost",
+              "order": 15
+            },
+            {
+              "label": "成本",
+              "key": "costAmount",
+              "order": 16
+            },
+            {
+              "label": "备注",
+              "key": "lineNote",
+              "order": 17
+            }
+          ]
+        },
+        {
+          "position": "单据底部",
+          "fields": [
+            {
+              "label": "部门",
+              "key": "departmentName",
+              "order": 1
+            },
+            {
+              "label": "验收",
+              "key": "acceptorName",
+              "order": 2
+            },
+            {
+              "label": "业务员",
+              "key": "salespersonName",
+              "order": 3
+            },
+            {
+              "label": "保管",
+              "key": "custodianName",
+              "order": 4
+            },
+            {
+              "label": "记账",
+              "key": "postedByName",
+              "order": 5
+            },
+            {
+              "label": "制单",
+              "key": "createdByName",
+              "order": 6
+            },
+            {
+              "label": "审核",
+              "key": "warehouseReviewer",
+              "order": 7
+            },
+            {
+              "label": "审核日期",
+              "key": "warehouseReviewedAt",
+              "order": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 30,
+      "row": 25,
+      "domain": "transfer",
+      "view": "query",
+      "title": "仓间调拨条件过滤",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 1
+            },
+            {
+              "label": "时间",
+              "key": "dateRange",
+              "order": 2
+            },
+            {
+              "label": "审核标志",
+              "key": "sourceApprovalFlag",
+              "order": 3
+            },
+            {
+              "label": "作废标志",
+              "key": "sourceVoidFlag",
+              "order": 4
+            },
+            {
+              "label": "记账标志",
+              "key": "sourcePostedFlag",
+              "order": 5
+            },
+            {
+              "label": "红蓝字",
+              "key": "sourceRedBlue",
+              "order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 31,
+      "row": 25,
+      "domain": "transfer",
+      "view": "actual",
+      "title": "仓间调拨序时簿",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"自动化业务回归；尚未逐图人工签收"},
+      "groups": [
+        {
+          "position": "顶部查询",
+          "fields": [
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 1
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 3
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 1
+            },
+            {
+              "label": "审核标志",
+              "key": "warehouseReviewFlag",
+              "order": 2
+            },
+            {
+              "label": "单据编号",
+              "key": "number",
+              "order": 3
+            },
+            {
+              "label": "调出仓库",
+              "key": "fromWarehouse",
+              "order": 4
+            },
+            {
+              "label": "调入仓库",
+              "key": "toWarehouse",
+              "order": 5
+            },
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 6
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 7
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 8
+            },
+            {
+              "label": "单位",
+              "key": "unit",
+              "order": 9
+            },
+            {
+              "label": "调拨数量",
+              "key": "quantity",
+              "order": 10
+            },
+            {
+              "label": "成本",
+              "key": "costAmount",
+              "order": 11
+            },
+            {
+              "label": "单位成本",
+              "key": "unitCost",
+              "order": 12
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 32,
+      "row": 26,
+      "domain": "inventory",
+      "view": "instant",
+      "title": "即时库存",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "表头",
+          "fields": [
+            {
+              "label": "物料代码",
+              "key": "code",
+              "order": 1
+            },
+            {
+              "label": "物料名称",
+              "key": "name",
+              "order": 2
+            },
+            {
+              "label": "规格型号",
+              "key": "spec",
+              "order": 3
+            },
+            {
+              "label": "计划跟踪号",
+              "key": "planningTrackingNo",
+              "order": 4
+            },
+            {
+              "label": "仓库代码",
+              "key": "warehouseCode",
+              "order": 5
+            },
+            {
+              "label": "仓库名称",
+              "key": "warehouse",
+              "order": 6
+            },
+            {
+              "label": "基本计量单位",
+              "key": "unit",
+              "order": 7
+            },
+            {
+              "label": "基本单位数量",
+              "key": "onHandQuantity",
+              "order": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 33,
+      "row": 27,
+      "domain": "inventory",
+      "view": "report-query",
+      "title": "库存台账条件",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "起始日期",
+              "key": "dateStart",
+              "order": 1
+            },
+            {
+              "label": "截止日期",
+              "key": "dateEnd",
+              "order": 2
+            },
+            {
+              "label": "起始会计年",
+              "key": "fiscalYear",
+              "order": 3
+            },
+            {
+              "label": "起始期间",
+              "key": "fiscalPeriod",
+              "order": 4
+            },
+            {
+              "label": "截止会计年",
+              "key": "fiscalYearEnd",
+              "order": 5
+            },
+            {
+              "label": "截止期间",
+              "key": "fiscalPeriodEnd",
+              "order": 6
+            },
+            {
+              "label": "物料代码起始",
+              "key": "materialCodeStart",
+              "order": 7
+            },
+            {
+              "label": "物料代码截止",
+              "key": "materialCodeEnd",
+              "order": 8
+            },
+            {
+              "label": "批次起始",
+              "key": "batchStart",
+              "order": 9
+            },
+            {
+              "label": "批次截止",
+              "key": "batchEnd",
+              "order": 10
+            },
+            {
+              "label": "仓库代码起始",
+              "key": "warehouseCodeStart",
+              "order": 11
+            },
+            {
+              "label": "仓库代码截止",
+              "key": "warehouseCodeEnd",
+              "order": 12
+            },
+            {
+              "label": "仓位代码起始",
+              "key": "locationCodeStart",
+              "order": 13
+            },
+            {
+              "label": "仓位代码截止",
+              "key": "locationCodeEnd",
+              "order": 14
+            },
+            {
+              "label": "计划跟踪号起始",
+              "key": "planningTrackingNoStart",
+              "order": 15
+            },
+            {
+              "label": "计划跟踪号截止",
+              "key": "planningTrackingNoEnd",
+              "order": 16
+            }
+          ]
+        },
+        {
+          "position": "显示选项",
+          "fields": [
+            {
+              "label": "显示仓库间调拨单数据",
+              "key": "includeTransfers",
+              "order": 1
+            },
+            {
+              "label": "显示辅助单位数量",
+              "key": "auxiliaryDisplay",
+              "order": 2
+            },
+            {
+              "label": "显示VMI仓数据",
+              "key": "vmiDisplay",
+              "order": 3
+            },
+            {
+              "label": "显示禁用物料",
+              "key": "includeInactive",
+              "order": 4
+            },
+            {
+              "label": "单据状态",
+              "key": "documentStatus",
+              "order": 5
+            },
+            {
+              "label": "无发生额不显示",
+              "key": "showNoMovement",
+              "order": 6
+            },
+            {
+              "label": "期末无余额不显示",
+              "key": "hideZero",
+              "order": 7
+            },
+            {
+              "label": "显示MTO数量调整单数据",
+              "key": "mtoDisplay",
+              "order": 8
+            },
+            {
+              "label": "显示非核算仓库数据",
+              "key": "unpostedWarehouseDisplay",
+              "order": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 34,
+      "row": 27,
+      "domain": "inventory",
+      "view": "ledger",
+      "title": "库存台账报表",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "报表表头",
+          "fields": [
+            {
+              "label": "起始期间",
+              "key": "startPeriod",
+              "order": 1
+            },
+            {
+              "label": "截止期间",
+              "key": "endPeriod",
+              "order": 2
+            },
+            {
+              "label": "物料名称",
+              "key": "materialName",
+              "order": 3
+            },
+            {
+              "label": "基本计量单位",
+              "key": "unit",
+              "order": 4
+            },
+            {
+              "label": "仓库代码范围",
+              "key": "warehouseRange",
+              "order": 5
+            },
+            {
+              "label": "仓位范围",
+              "key": "locationRange",
+              "order": 6
+            },
+            {
+              "label": "批次范围",
+              "key": "batchRange",
+              "order": 7
+            },
+            {
+              "label": "计划跟踪号范围",
+              "key": "trackingRange",
+              "order": 8
+            },
+            {
+              "label": "最高存量",
+              "key": "maximumStock",
+              "order": 9
+            },
+            {
+              "label": "最低存量",
+              "key": "minimumStock",
+              "order": 10
+            },
+            {
+              "label": "规格型号",
+              "key": "specification",
+              "order": 11
+            }
+          ]
+        },
+        {
+          "position": "表格",
+          "fields": [
+            {
+              "label": "会计期间",
+              "key": "fiscalPeriod",
+              "order": 1
+            },
+            {
+              "label": "日期",
+              "key": "date",
+              "order": 2
+            },
+            {
+              "label": "批次",
+              "key": "batchNo",
+              "order": 3
+            },
+            {
+              "label": "事务类型",
+              "key": "transactionType",
+              "order": 4
+            },
+            {
+              "label": "单据号码",
+              "key": "documentNo",
+              "order": 5
+            },
+            {
+              "label": "收入数量",
+              "key": "inboundQuantity",
+              "order": 6
+            },
+            {
+              "label": "发出数量",
+              "key": "outboundQuantity",
+              "order": 7
+            },
+            {
+              "label": "结存单价",
+              "key": "unitCost",
+              "order": 8
+            },
+            {
+              "label": "结存数量",
+              "key": "closingQuantity",
+              "order": 9
+            },
+            {
+              "label": "备注",
+              "key": "note",
+              "order": 10
+            }
+          ]
+        },
+        {
+          "position": "汇总行",
+          "fields": [
+            {
+              "label": "期初结存",
+              "key": "openingQuantity",
+              "order": 1
+            },
+            {
+              "label": "本期合计",
+              "key": "periodTotal",
+              "order": 2
+            },
+            {
+              "label": "期末结存",
+              "key": "closingQuantity",
+              "order": 3
+            },
+            {
+              "label": "本年累计",
+              "key": "yearToDate",
+              "order": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 35,
+      "row": 28,
+      "domain": "inventory",
+      "view": "report-query",
+      "title": "物料收发汇总条件",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "条件区",
+          "fields": [
+            {
+              "label": "起始日期",
+              "key": "dateStart",
+              "order": 1
+            },
+            {
+              "label": "截止日期",
+              "key": "dateEnd",
+              "order": 2
+            },
+            {
+              "label": "起始会计年",
+              "key": "fiscalYear",
+              "order": 3
+            },
+            {
+              "label": "起始期间",
+              "key": "fiscalPeriod",
+              "order": 4
+            },
+            {
+              "label": "截止会计年",
+              "key": "fiscalYearEnd",
+              "order": 5
+            },
+            {
+              "label": "截止期间",
+              "key": "fiscalPeriodEnd",
+              "order": 6
+            },
+            {
+              "label": "物料代码起始",
+              "key": "materialCodeStart",
+              "order": 7
+            },
+            {
+              "label": "物料代码截止",
+              "key": "materialCodeEnd",
+              "order": 8
+            },
+            {
+              "label": "批次起始",
+              "key": "batchStart",
+              "order": 9
+            },
+            {
+              "label": "批次截止",
+              "key": "batchEnd",
+              "order": 10
+            },
+            {
+              "label": "仓库代码起始",
+              "key": "warehouseCodeStart",
+              "order": 11
+            },
+            {
+              "label": "仓库代码截止",
+              "key": "warehouseCodeEnd",
+              "order": 12
+            },
+            {
+              "label": "仓位代码起始",
+              "key": "locationCodeStart",
+              "order": 13
+            },
+            {
+              "label": "仓位代码截止",
+              "key": "locationCodeEnd",
+              "order": 14
+            },
+            {
+              "label": "计划跟踪号起始",
+              "key": "planningTrackingNoStart",
+              "order": 15
+            },
+            {
+              "label": "计划跟踪号截止",
+              "key": "planningTrackingNoEnd",
+              "order": 16
+            },
+            {
+              "label": "辅助属性类别",
+              "key": "auxiliaryCategory",
+              "order": 17
+            },
+            {
+              "label": "辅助属性",
+              "key": "auxiliaryAttribute",
+              "order": 18
+            }
+          ]
+        },
+        {
+          "position": "显示选项",
+          "fields": [
+            {
+              "label": "分级汇总",
+              "key": "hierarchicalSummary",
+              "order": 1
+            },
+            {
+              "label": "仅显示汇总行",
+              "key": "summaryOnly",
+              "order": 2
+            },
+            {
+              "label": "标准模式",
+              "key": "standardMode",
+              "order": 3
+            },
+            {
+              "label": "无发生额不显示",
+              "key": "showNoMovement",
+              "order": 4
+            },
+            {
+              "label": "期末无余额不显示",
+              "key": "hideZero",
+              "order": 5
+            },
+            {
+              "label": "显示仓库间调拨单数据",
+              "key": "includeTransfers",
+              "order": 6
+            },
+            {
+              "label": "显示辅助单位数量",
+              "key": "auxiliaryDisplay",
+              "order": 7
+            },
+            {
+              "label": "显示禁用物料",
+              "key": "includeInactive",
+              "order": 8
+            },
+            {
+              "label": "显示VMI仓数据",
+              "key": "vmiDisplay",
+              "order": 9
+            },
+            {
+              "label": "显示非核算仓库数据",
+              "key": "unpostedWarehouseDisplay",
+              "order": 10
+            },
+            {
+              "label": "显示MTO数量调整单数据",
+              "key": "mtoDisplay",
+              "order": 11
+            },
+            {
+              "label": "单据状态",
+              "key": "documentStatus",
+              "order": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": 36,
+      "row": 28,
+      "domain": "inventory",
+      "view": "receipts-issues",
+      "title": "物料收发汇总表",
+      "verification": {"mapping":"字段定义已核对","evidence":"acceptance.md#图片与证据索引","visual":"代表场景截图；尚未逐字段人工签收"},
+      "groups": [
+        {
+          "position": "报表表头",
+          "fields": [
+            {
+              "label": "起始日期",
+              "key": "dateStart",
+              "order": 1
+            },
+            {
+              "label": "截止日期",
+              "key": "dateEnd",
+              "order": 2
+            },
+            {
+              "label": "物料代码范围",
+              "key": "materialRange",
+              "order": 3
+            },
+            {
+              "label": "批次范围",
+              "key": "batchRange",
+              "order": 4
+            },
+            {
+              "label": "仓库代码范围",
+              "key": "warehouseRange",
+              "order": 5
+            },
+            {
+              "label": "计划跟踪号范围",
+              "key": "trackingRange",
+              "order": 6
+            }
+          ]
+        },
+        {
+          "position": "表格",
+          "fields": [
+            {
+              "label": "物料代码",
+              "key": "materialCode",
+              "order": 1
+            },
+            {
+              "label": "物料名称",
+              "key": "materialName",
+              "order": 2
+            },
+            {
+              "label": "规格型号",
+              "key": "specification",
+              "order": 3
+            },
+            {
+              "label": "单位（基本）",
+              "key": "unit",
+              "order": 4
+            },
+            {
+              "label": "期初结存数量",
+              "key": "openingQuantity",
+              "order": 5
+            },
+            {
+              "label": "本期收入数量",
+              "key": "inboundQuantity",
+              "order": 6
+            },
+            {
+              "label": "本期发出数量",
+              "key": "outboundQuantity",
+              "order": 7
+            },
+            {
+              "label": "期末结存数量",
+              "key": "closingQuantity",
+              "order": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

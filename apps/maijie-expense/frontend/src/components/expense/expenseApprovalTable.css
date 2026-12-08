@@ -1,0 +1,67 @@
+/* Both desktop approval views use the department review's compact table layout.
+   Direct-child selectors keep the expanded invoice table independent. */
+@media (min-width: 768px) {
+  .expense-approval-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-top: 1px solid var(--color-slate-200);
+    border-left: 1px solid var(--color-slate-200);
+    color: var(--color-slate-600);
+    font-size: 13px;
+  }
+  .expense-approval-table > thead {
+    position: sticky;
+    top: var(--expense-heading-top, 0px);
+    z-index: 3;
+    color: var(--color-slate-500);
+    background: var(--color-slate-50);
+    box-shadow: 0 1px 0 var(--color-slate-200);
+  }
+  .expense-approval-table > thead > tr > th,
+  .expense-approval-table > tbody > tr > td {
+    border-right: 1px solid #e5edf6;
+    border-bottom: 1px solid #e5edf6;
+    padding-inline: 5px;
+    text-align: left;
+  }
+  .expense-approval-table > thead > tr > th {
+    height: 38px;
+    padding-block: 0;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 18px;
+    color: var(--color-slate-500);
+    white-space: nowrap;
+  }
+  .expense-approval-table > tbody > tr > td {
+    min-height: 48px;
+    padding-block: 6px;
+    vertical-align: middle;
+    line-height: 19.5px;
+    overflow-wrap: anywhere;
+  }
+  .expense-approval-table > :is(thead, tbody) > tr > .text-right {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .expense-approval-table > :is(thead, tbody) > tr > :is(.expense-detail-item-review, .expense-detail-item-actions) {
+    position: static;
+    box-shadow: none;
+  }
+  .expense-approval-table > thead > tr > .expense-detail-item-review :deep(button) { gap: 4px; padding-inline: 5px; font-size: 11px; }
+  .expense-approval-table > thead > tr > .expense-detail-item-review :deep(button svg) { width: 12px; height: 12px; }
+  .expense-approval-table > tbody > tr > td :deep(.expense-category-label) { gap: 4px; }
+  .expense-approval-table > tbody > tr > td :deep(.expense-category-label > span:last-child) { white-space: normal; overflow: visible; text-overflow: clip; }
+  .expense-approval-table .expense-detail-view-button {
+    min-height: 30px;
+    border-radius: 6px;
+    padding: 0 5px;
+    color: var(--color-blue-600);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .expense-approval-table .expense-detail-view-button:hover { background: var(--color-blue-50); }
+}

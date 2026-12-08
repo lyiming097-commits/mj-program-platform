@@ -24,7 +24,7 @@ from .session import (
 from .tokens import delete_auth_cookie, public_token_metadata, set_auth_cookie
 from ..dingtalk.client import DingTalkAPIError, login_with_scan_code, login_with_workbench_code
 from ..models import Employee
-from ..org.revision import advance_organization_revision, lock_organization_state
+from ..org.revision import advance_organization_revision, get_organization_revision, lock_organization_state
 from ..org.organization_access import can_manage_organization
 from ..org.queries import (
     employee_matches_keyword,
@@ -337,6 +337,9 @@ def auth_token_introspect(request):
             code="MISSING_AUTH_TOKEN",
         )
 
+    # Read before validating so a concurrent update can't pair an older
+    # session decision with a newer organization revision.
+    org_revision = get_organization_revision() if request.internal_service_app_id == "crm" else None
     try:
         session = validate_auth_token(token)
     except AuthSessionError as exc:
@@ -355,6 +358,7 @@ def auth_token_introspect(request):
             "actorUserId": session.actor_user_id,
             "isProxying": session.is_proxy,
             "claims": session.claims,
+            **({"orgRevision": org_revision} if org_revision is not None else {}),
         }
     )
 

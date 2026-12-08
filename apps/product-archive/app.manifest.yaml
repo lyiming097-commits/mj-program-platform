@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "product-archive",
+  "name": "产品档案",
+  "description": "产品资料、参数、证书管理",
+  "icon": "Archive",
+  "status": "active",
+  "order": 30,
+  "portal": {
+    "visible": true,
+    "path": "/product-archive/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "product-archive-backend",
+      "service": "product-archive-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "product_archive_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/product-archive/",
+      "target": "product-archive-backend",
+      "port": 8000
+    },
+    {
+      "path": "/files/product_archive/",
+      "target": "product-archive-backend",
+      "port": 8000
+    },
+    {
+      "path": "/product-archive",
+      "exact": true,
+      "target": "product-archive-frontend"
+    },
+    {
+      "path": "/product-archive/",
+      "target": "product-archive-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "product-archive-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "product-archive-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "product-archive-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "product-archive-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/product-archive-backend:domain-options-20261204",
+        "container_name": "mj_product_archive_backend",
+        "depends_on": {
+          "product-archive-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "volumes": [
+          "product_archive_media_files:/app/files"
+        ],
+        "networks": [
+          "product_archive_edge_net",
+          "mj_services",
+          "product_archive_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/product-archive/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "APT_MIRROR": "${APT_MIRROR:-mirrors.aliyun.com}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "product-archive-postgres",
+          "DB_NAME": "product_archive_db",
+          "DB_USER": "product_archive_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,localhost,127.0.0.1",
+          "CORS_ALLOWED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "DJANGO_CSRF_TRUSTED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "PRODUCT_ARCHIVE_INTERNAL_ALLOWED_HOSTS": "product-archive-backend",
+          "PRODUCT_ARCHIVE_CATALOG_ALLOWED_SERVICES": "cable-mall-backend,crm-backend,competitive-backend,maijie-mall-backend,production-order-new-backend,dev-management-backend,after-sales-backend,after-sales-2-backend,procurement-management-backend",
+          "PRODUCT_ARCHIVE_PRODUCT_CREATE_ALLOWED_SERVICES": "dev-management-backend,maijie-mall-backend",
+          "DJANGO_DISABLE_LOCAL_APP_MIGRATIONS": "0",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        }
+      },
+      "product-archive-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/product-archive-frontend:domain-options-20261204",
+        "container_name": "mj_product_archive_frontend",
+        "networks": [
+          "product_archive_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/product-archive/frontend/Dockerfile",
+          "args": {
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "ALPINE_MIRROR": "${ALPINE_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "product-archive-frontend"
+        }
+      },
+      "product-archive-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_product_archive_postgres",
+        "environment": {
+          "POSTGRES_USER": "product_archive_user",
+          "POSTGRES_DB": "product_archive_db"
+        },
+        "volumes": [
+          "product_archive_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "product_archive_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "product_archive_edge_net": {
+        "name": "mj_program_product_archive_edge"
+      },
+      "product_archive_db_net": {
+        "name": "mj_program_product_archive_db",
+        "internal": true
+      }
+    },
+    "volumes": {
+      "product_archive_postgres_data": {},
+      "product_archive_media_files": {}
+    }
+  }
+}

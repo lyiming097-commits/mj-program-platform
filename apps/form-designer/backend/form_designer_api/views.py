@@ -17,6 +17,7 @@ from .organization import department_tree, organization_snapshot, routing_users
 from .permissions import capabilities, current_user, effective_members, rules_list, save_rules
 from .workflow_personnel import personnel_impact, replace_current_person, replace_template_person
 from .uploads import create_upload, read_upload
+from .departments import department_directory, legacy_department_payload
 
 ROUTES = json.loads(Path(__file__).with_name('route_specs.json').read_text(encoding='utf-8'))
 SCOPED_DESIGN_ACTIONS = {'get_workflow', 'put_workflow', 'publish_workflow', 'put_form',
@@ -68,6 +69,15 @@ def canonicalize_ids(payload):
 
 
 def endpoint(request, resource=''):
+    response = _endpoint(request, resource)
+    if (request.headers.get('X-Approval-Department-Values') != 'reference'
+            and 200 <= response.status_code < 300 and not response.streaming
+            and response.get('Content-Type', '').startswith('application/json')):
+        response.content = json.dumps(legacy_department_payload(json.loads(response.content)), ensure_ascii=False)
+    return response
+
+
+def _endpoint(request, resource=''):
     resource = resource.rstrip('/')
     if resource in {'health', 'health/live', 'health/ready'}:
         return health(request)
@@ -88,7 +98,9 @@ def endpoint(request, resource=''):
             if 'admin' not in grants:
                 raise HTTPException(403, '只有应用管理员可以配置权限')
             if resource.endswith('/directory') and request.method == 'GET':
-                departments, employees, revision = organization_snapshot(refresh=True)
+                # capabilities() may already have checked this request's fresh
+                # Auth revision; do not fetch the same directory a second time.
+                departments, employees, revision = organization_snapshot()
                 return JsonResponse({'departments': department_tree(departments), 'employees': employees,
                                      'roles': [], 'directorySource': 'auth', 'orgRevision': revision})
             if resource == 'permissions' and request.method == 'GET':
@@ -97,15 +109,22 @@ def endpoint(request, resource=''):
                     items = rules_list()
                     revision = str(state.revision)
                 departments, employees, org_revision = organization_snapshot()
-                effective = {p: sorted(effective_members(p, items, departments, employees)) for p in ['admin', 'designer', 'user']}
-                return JsonResponse({'items': items, 'revision': revision, 'effectiveMembers': effective, 'orgRevision': org_revision})
+                effective = {
+                    'admin': sorted(effective_members('admin', items, departments, employees)),
+                    'designer': [],
+                    'user': sorted({str(item.get('userId', item.get('id', ''))) for item in employees}),
+                }
+                return JsonResponse({'items': items, 'revision': revision, 'effectiveMembers': effective,
+                                     'defaultAccess': 'authenticated', 'orgRevision': org_revision})
             if resource == 'permissions' and request.method == 'POST':
                 result = save_rules(body(request))
                 audit(request, 'permissions.save')
                 return JsonResponse(result)
             raise HTTPException(405, '请求方法不支持')
         if not grants:
-            raise HTTPException(403, '尚未获得表单设计应用的使用权限，请联系应用管理员')
+            raise HTTPException(403, '当前账号无法使用审批中心，请重新登录')
+        if resource == 'departments/directory' and request.method == 'GET':
+            return JsonResponse(department_directory())
         if resource == 'workflow-categories':
             if request.method == 'GET':
                 return JsonResponse(list_categories(include_deleted=True), safe=False)
@@ -160,6 +179,11 @@ def endpoint(request, resource=''):
                 for event in events
             ], safe=False)
         user = current_user(request, grants)
+        if resource == 'portal/home':
+            if request.method != 'GET':
+                raise HTTPException(405, '请求方法不支持')
+            from .portal_home import homepage
+            return JsonResponse(homepage(user))
         if resource == 'uploads':
             if request.method != 'POST':
                 raise HTTPException(405, '请求方法不支持')
@@ -175,7 +199,7 @@ def endpoint(request, resource=''):
                                  bool(upload_route[2]), request.GET.get('inline') == 'true')
             return result if upload_route[2] else JsonResponse(result)
         categories = set(user.get('managedCategories') or [])
-        scoped_user = bool(categories) and not grants & {'admin', 'designer'}
+        scoped_user = bool(categories) and 'admin' not in grants
         rename_route = re.fullmatch(r'workflows/([^/]+)/name', resource)
         if rename_route and request.method == 'PATCH':
             workflow_id = rename_route[1]
@@ -237,8 +261,8 @@ def endpoint(request, resource=''):
             match = re.fullmatch(pattern, resource)
             if not match or request.method != method:
                 continue
-            if admin and not grants & {'admin', 'designer'} and not (scoped_user and name in SCOPED_DESIGN_ACTIONS):
-                raise HTTPException(403, '只有应用管理员或设计员可以执行此操作')
+            if admin and 'admin' not in grants and not (scoped_user and name in SCOPED_DESIGN_ACTIONS):
+                raise HTTPException(403, '只有总管理员或对应分组管理员可以执行此操作')
             if name == 'restore_workflow' and 'admin' not in grants:
                 raise HTTPException(403, '只有应用管理员可以管理流程状态')
             # Full business-data administration is separate from design permission.

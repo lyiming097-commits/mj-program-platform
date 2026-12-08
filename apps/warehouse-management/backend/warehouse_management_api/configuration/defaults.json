@@ -1,0 +1,263 @@
+{
+  "movementTypes": {
+    "inbound": [
+      "采购入库",
+      "生产完工入库",
+      "委外入库",
+      "退料入库",
+      "其他入库"
+    ],
+    "outbound": [
+      "销售出库",
+      "生产领料",
+      "仓间调拨出库",
+      "其他出库"
+    ]
+  },
+  "statuses": {
+    "inbound": [
+      "草稿",
+      "待上架",
+      "已完成"
+    ],
+    "outbound": [
+      "待审核",
+      "待拣货",
+      "已出库",
+      "已完成"
+    ],
+    "transfer": [
+      "待审核",
+      "运输中",
+      "已完成"
+    ],
+    "count": [
+      "待开始",
+      "盘点中",
+      "已完成"
+    ]
+  },
+  "inventoryQueryFields": [
+    {
+      "key": "warehouse",
+      "label": "按仓库",
+      "fieldLabel": "仓库",
+      "sourceKey": "warehouse",
+      "description": "按物料存放的仓库过滤",
+      "enabled": true,
+      "order": 1,
+      "builtIn": true
+    },
+    {
+      "key": "product",
+      "label": "按产品型号",
+      "fieldLabel": "产品型号",
+      "sourceKey": "product",
+      "description": "按产品型号关联的物料筛选库存记录",
+      "enabled": true,
+      "order": 2,
+      "builtIn": true
+    },
+    {
+      "key": "material",
+      "label": "按名称 / 编码",
+      "fieldLabel": "物料名称或编码",
+      "sourceKey": "name",
+      "description": "支持物料名称、编码和条码",
+      "enabled": true,
+      "order": 3,
+      "builtIn": true
+    },
+    {
+      "key": "category",
+      "label": "按物料种类",
+      "fieldLabel": "物料种类",
+      "sourceKey": "category",
+      "description": "按成品、半成品、原材料等分类",
+      "enabled": true,
+      "order": 4,
+      "builtIn": true
+    },
+    {
+      "key": "status",
+      "label": "按库存状态",
+      "fieldLabel": "库存状态",
+      "sourceKey": "status",
+      "description": "筛选正常、预警、锁定或封存库存",
+      "enabled": true,
+      "order": 5,
+      "builtIn": true
+    },
+    {
+      "key": "location",
+      "label": "按库位",
+      "fieldLabel": "库位",
+      "sourceKey": "location",
+      "description": "按具体库位定位",
+      "enabled": true,
+      "order": 6,
+      "builtIn": true
+    },
+    {
+      "key": "quantity",
+      "label": "按可用数量",
+      "fieldLabel": "可用数量",
+      "sourceKey": "available",
+      "description": "输入数量上下限定位缺料或积压",
+      "enabled": true,
+      "order": 7,
+      "builtIn": true
+    },
+    {
+      "key": "batch",
+      "label": "按批次",
+      "fieldLabel": "批次",
+      "sourceKey": "batch",
+      "description": "追踪指定批次的库存分布",
+      "enabled": false,
+      "order": 8,
+      "builtIn": true
+    },
+    {
+      "key": "lastMovement",
+      "label": "按最近变动",
+      "fieldLabel": "最近变动",
+      "sourceKey": "last",
+      "description": "按最近变动时间筛选",
+      "enabled": false,
+      "order": 9,
+      "builtIn": true
+    }
+  ],
+  "movementListFields": [
+    {
+      "key": "party",
+      "label": "往来方 / 去向",
+      "sourceKey": "party",
+      "description": "入库显示往来方，出库显示去向",
+      "enabled": true,
+      "order": 1,
+      "builtIn": true
+    },
+    {
+      "key": "warehouse",
+      "label": "仓库 / 库位",
+      "sourceKey": "warehouse",
+      "description": "显示执行仓库和当前作业位置",
+      "enabled": true,
+      "order": 2,
+      "builtIn": true
+    },
+    {
+      "key": "quantity",
+      "label": "数量",
+      "sourceKey": "quantity",
+      "description": "显示单据汇总数量",
+      "enabled": true,
+      "order": 3,
+      "builtIn": true
+    },
+    {
+      "key": "status",
+      "label": "状态",
+      "sourceKey": "status",
+      "description": "显示单据当前处理节点",
+      "enabled": true,
+      "order": 4,
+      "builtIn": true
+    },
+    {
+      "key": "source",
+      "label": "来源单据",
+      "sourceKey": "source",
+      "description": "显示采购、销售、生产等来源单据",
+      "enabled": false,
+      "order": 5,
+      "builtIn": true
+    },
+    {
+      "key": "owner",
+      "label": "负责人",
+      "sourceKey": "owner",
+      "description": "显示负责处理的人",
+      "enabled": false,
+      "order": 6,
+      "builtIn": true
+    },
+    {
+      "key": "itemCount",
+      "label": "物料数",
+      "sourceKey": "itemCount",
+      "description": "显示单据包含几种物料",
+      "enabled": false,
+      "order": 7,
+      "builtIn": true
+    }
+  ],
+  "dashboardMetrics": [
+    {
+      "id": "stockValue",
+      "label": "库存金额",
+      "note": "全部仓库",
+      "icon": "coins",
+      "tone": "blue",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "todayInbound",
+      "label": "今日入库",
+      "note": "件 / 套",
+      "icon": "arrow-down-to-line",
+      "tone": "green",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "todayOutbound",
+      "label": "今日出库",
+      "note": "件 / 套",
+      "icon": "arrow-up-from-line",
+      "tone": "violet",
+      "enabled": true,
+      "builtIn": true
+    },
+    {
+      "id": "agingRisk",
+      "label": "库龄异常",
+      "note": "库存预警",
+      "icon": "triangle-alert",
+      "tone": "red",
+      "enabled": true,
+      "builtIn": true
+    }
+  ],
+  "parameters": {
+    "agingRules": [
+      {
+        "name": "短库龄高频",
+        "scope": "库龄分析",
+        "value": "库龄不超过 45 天且近 30 天出入库不少于 10 次。",
+        "status": "启用",
+        "icon": "activity",
+        "builtIn": true
+      },
+      {
+        "name": "长库龄低频",
+        "scope": "库龄分析",
+        "value": "库龄不少于 120 天且近 30 天出入库不超过 2 次。",
+        "status": "启用",
+        "icon": "timer",
+        "builtIn": true
+      },
+      {
+        "name": "高金额异常",
+        "scope": "库龄分析",
+        "value": "库存金额不少于 50,000 元的 SKU 进入异常关注。",
+        "status": "启用",
+        "icon": "badge-alert",
+        "builtIn": true
+      }
+    ]
+  }
+}

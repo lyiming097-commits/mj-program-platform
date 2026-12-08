@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "portal",
+  "name": "平台门户",
+  "description": "统一应用入口与注册表展示",
+  "icon": "PanelsTopLeft",
+  "status": "active",
+  "order": 1,
+  "portal": {
+    "visible": false,
+    "path": ""
+  },
+  "auth": {
+    "internalService": {
+      "name": "portal-backend",
+      "service": "portal-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "portal_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/portal/",
+      "target": "portal-backend",
+      "port": 8000
+    },
+    {
+      "path": "/assets/",
+      "target": "portal-frontend"
+    },
+    {
+      "path": "/",
+      "target": "portal-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "portal-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "portal-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "portal-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "portal-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/portal-backend:${APP_VERSION:-local}",
+        "container_name": "mj_portal_backend",
+        "depends_on": {
+          "portal-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "volumes": [
+          "portal_media_images:/app/images",
+          "portal_media_files:/app/files",
+          "portal_thumb_cache:/app/.thumb_cache"
+        ],
+        "networks": [
+          "portal_edge_net",
+          "mj_services",
+          "portal_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/portal/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "APT_MIRROR": "${APT_MIRROR:-mirrors.aliyun.com}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "portal-postgres",
+          "DB_NAME": "portal_db",
+          "DB_USER": "portal_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "1",
+          "RUN_SYNC_APP_REGISTRY": "1",
+          "COLLECT_STATIC": "1"
+        }
+      },
+      "portal-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/portal-frontend:commerce-independent-20261201-064410",
+        "container_name": "mj_portal_frontend",
+        "networks": [
+          "portal_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/portal/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "ALPINE_MIRROR": "${ALPINE_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "portal-frontend"
+        }
+      },
+      "portal-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_portal_postgres",
+        "environment": {
+          "POSTGRES_USER": "portal_user",
+          "POSTGRES_DB": "portal_db"
+        },
+        "volumes": [
+          "portal_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "portal_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "portal_edge_net": {
+        "name": "mj_program_portal_edge"
+      },
+      "portal_db_net": {
+        "name": "mj_program_portal_db",
+        "internal": true
+      }
+    },
+    "volumes": {
+      "portal_postgres_data": {},
+      "portal_media_images": {},
+      "portal_media_files": {},
+      "portal_thumb_cache": {}
+    }
+  }
+}

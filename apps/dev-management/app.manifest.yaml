@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-management",
+  "name": "产品开发管理系统",
+  "description": "需求、进度与版本管理",
+  "icon": "BriefcaseBusiness",
+  "status": "active",
+  "order": 70,
+  "portal": {
+    "visible": true,
+    "path": "/dev-management/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "dev-management-backend",
+      "service": "dev-management-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "dev_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/dev-management/",
+      "target": "dev-management-backend",
+      "port": 8000,
+      "clientMaxBodySize": "501m",
+      "proxyRequestBuffering": false
+    },
+    {
+      "path": "/dev-management",
+      "exact": true,
+      "target": "dev-management-frontend"
+    },
+    {
+      "path": "/dev-management/",
+      "target": "dev-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "dev-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "catalog-runtime-django-secret",
+      "file": "catalog-runtime-django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "dev-management-catalog-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "dev-management-catalog-scheduler",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "catalog-refresh-token",
+      "file": "catalog-refresh-token.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "dev-management-backend",
+          "env": "DEV_MANAGEMENT_CATALOG_REFRESH_TOKEN"
+        },
+        {
+          "service": "dev-management-catalog-worker",
+          "env": "DEV_MANAGEMENT_CATALOG_REFRESH_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "maintenance-token",
+      "file": "maintenance-token.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "dev-management-backend",
+          "env": "DEV_MANAGEMENT_MAINTENANCE_TOKEN"
+        },
+        {
+          "service": "dev-management-catalog-worker",
+          "env": "DEV_MANAGEMENT_MAINTENANCE_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "dev-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "dev-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "dev-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/dev-management-backend:${APP_VERSION:-local}",
+        "container_name": "mj_dev_management_backend",
+        "depends_on": {
+          "dev-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "volumes": [
+          "dev_management_media:/app/media"
+        ],
+        "networks": [
+          "dev_management_edge_net",
+          "mj_services",
+          "dev_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/dev-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "dev-management-postgres",
+          "DB_NAME": "dev_management_db",
+          "DB_USER": "dev_management_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,dev-management-backend,localhost,127.0.0.1",
+          "DJANGO_CSRF_TRUSTED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "CORS_ALLOWED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "SERVICE_NAME": "dev-management-backend",
+          "PRODUCT_ARCHIVE_CATALOG_URL": "http://product-archive-backend:8000/api/internal/product-catalog/",
+          "PRODUCT_ARCHIVE_CATALOG_TIMEOUT_SECONDS": "8",
+          "REDIS_URL": "redis://redis:6379/0",
+          "DEV_MANAGEMENT_ATTACHMENT_MAX_UPLOAD_BYTES": "524288000",
+          "DEV_MANAGEMENT_ATTACHMENT_TRANSFER_RATE_BYTES_PER_SECOND": "10485760",
+          "DEV_MANAGEMENT_PRODUCT_CATALOG_REFRESH_DEADLINE_SECONDS": "90",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "dev-management-catalog-worker": {
+        "image": "mj_program/dev-management-backend:${APP_VERSION:-local}",
+        "container_name": "mj_dev_management_catalog_worker",
+        "restart": "unless-stopped",
+        "read_only": true,
+        "cap_drop": [
+          "ALL"
+        ],
+        "cap_add": [
+          "DAC_OVERRIDE",
+          "SETGID",
+          "SETUID"
+        ],
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "tmpfs": [
+          "/tmp:size=64m,mode=1777"
+        ],
+        "depends_on": {
+          "dev-management-backend": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "command": [
+          "celery",
+          "-A",
+          "mj_backend",
+          "worker",
+          "--loglevel=INFO",
+          "--concurrency=1",
+          "--queues=dev_management_catalog,dev_management_maintenance",
+          "--hostname=dev-management-catalog@%h"
+        ],
+        "networks": [
+          "mj_services"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/dev-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "SERVICE_NAME": "dev-management-catalog-worker",
+          "PYTHONPATH": "/app",
+          "RUN_AS_UID": "65534",
+          "RUN_AS_GID": "65534",
+          "WAIT_FOR_DB": "0",
+          "DEV_MANAGEMENT_RUNTIME_ROLE": "catalog-worker",
+          "CELERY_BROKER_URL": "redis://redis:6379/3",
+          "DEV_MANAGEMENT_CATALOG_REFRESH_URL": "http://dev-management-backend:8000/internal/dev-management/product-catalog/refresh",
+          "DEV_MANAGEMENT_ATTACHMENT_PURGE_URL": "http://dev-management-backend:8000/internal/dev-management/version-attachments/purge",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        }
+      },
+      "dev-management-catalog-scheduler": {
+        "image": "mj_program/dev-management-backend:${APP_VERSION:-local}",
+        "container_name": "mj_dev_management_catalog_scheduler",
+        "restart": "unless-stopped",
+        "read_only": true,
+        "cap_drop": [
+          "ALL"
+        ],
+        "cap_add": [
+          "DAC_OVERRIDE",
+          "SETGID",
+          "SETUID"
+        ],
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "tmpfs": [
+          "/tmp:size=32m,mode=1777"
+        ],
+        "depends_on": {
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "command": [
+          "celery",
+          "-A",
+          "mj_backend",
+          "beat",
+          "--loglevel=INFO",
+          "--schedule=/tmp/celerybeat-schedule",
+          "--pidfile=/tmp/celerybeat.pid"
+        ],
+        "networks": [
+          "mj_services"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/dev-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "SERVICE_NAME": "dev-management-catalog-scheduler",
+          "PYTHONPATH": "/app",
+          "RUN_AS_UID": "65534",
+          "RUN_AS_GID": "65534",
+          "WAIT_FOR_DB": "0",
+          "DEV_MANAGEMENT_RUNTIME_ROLE": "catalog-scheduler",
+          "CELERY_BROKER_URL": "redis://redis:6379/3",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        }
+      },
+      "dev-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/dev-management-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_dev_management_frontend",
+        "networks": [
+          "dev_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/dev-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "dev-management-frontend"
+        }
+      },
+      "dev-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_dev_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "dev_management_user",
+          "POSTGRES_DB": "dev_management_db"
+        },
+        "volumes": [
+          "dev_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "dev_management_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "dev_management_edge_net": {
+        "name": "mj_program_dev_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.30.0/24",
+              "gateway": "198.19.30.1"
+            }
+          ]
+        }
+      },
+      "dev_management_db_net": {
+        "name": "mj_program_dev_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.31.0/24",
+              "gateway": "198.19.31.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "dev_management_postgres_data": {},
+      "dev_management_media": {}
+    }
+  }
+}

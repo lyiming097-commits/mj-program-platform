@@ -1,0 +1,1981 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-06T13:49:09.629460+08:00",
+  "sourceApp": "after-sales",
+  "cloneApp": "after-sales-2",
+  "sourceGitHead": "c26832bfe443a09fa789fb69f4f84402bdb68096",
+  "source": "current working tree, including uncommitted source changes",
+  "replacements": [
+    {
+      "from": "after-sales",
+      "to": "after-sales-2"
+    },
+    {
+      "from": "after_sales",
+      "to": "after_sales_2"
+    },
+    {
+      "from": "迈杰服务",
+      "to": "迈杰服务2"
+    }
+  ],
+  "exceptions": {
+    "app.manifest.yaml": "Unique App ID, service/container/volume/Secret/cache namespaces, allocated network pair, order 121, portal hidden pending frontend review.",
+    "README.md": "Clone status and development entry points prepended."
+  },
+  "files": [
+    {
+      "source": "PRESALES_PREVIEW.md",
+      "target": "PRESALES_PREVIEW.md",
+      "sourceSha256": "5cfd4edcf5362420e3c802240ee07cec49cb5e5d72670a224e60a1b88e0f3483",
+      "cloneSha256": "cb3b205d0b5d2736997cc59ab69aa61fbc38d16189684930320cf584ea0d8d98"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0033_task_center_functions.py",
+      "target": "backend/after_sales_2_api/migrations/0033_task_center_functions.py",
+      "sourceSha256": "7f23dae5b6ce6878f789d1c0e0519fab6ba68f3b4b3d9c83e859aacf68c25e96",
+      "cloneSha256": "f21d2a7a3a796c304359e181b2831e3c43f7b94470da53dd79d11a1fa6ec7864"
+    },
+    {
+      "source": "backend/after_sales_api/presales_overview.py",
+      "target": "backend/after_sales_2_api/presales_overview.py",
+      "sourceSha256": "88de03646f3b376c9b5447bdfac5fbb65cfaa77449b7011881ddd4b53ac52fa8",
+      "cloneSha256": "15caf92f24d279f594119ce91ef8ab0ab1cf7b57840bf59d3a4be116aef2fef2"
+    },
+    {
+      "source": "backend/after_sales_api/presales_project_query.py",
+      "target": "backend/after_sales_2_api/presales_project_query.py",
+      "sourceSha256": "1847782c1f1a56a9d5b507597b4d36725c43b94a207eaef1390acdbf34f54cd4",
+      "cloneSha256": "96612643c967c58dc42659c8ea081acf40f7cf24686b9e5e440079d5a058c500"
+    },
+    {
+      "source": "backend/after_sales_api/presales_task_attachments.py",
+      "target": "backend/after_sales_2_api/presales_task_attachments.py",
+      "sourceSha256": "8a90f3d5d7f7845e3c5b2d326ae3d9791fd0f90a1377e95c5c40068a60810c51",
+      "cloneSha256": "8a90f3d5d7f7845e3c5b2d326ae3d9791fd0f90a1377e95c5c40068a60810c51"
+    },
+    {
+      "source": "backend/after_sales_api/presales_task_reporting.py",
+      "target": "backend/after_sales_2_api/presales_task_reporting.py",
+      "sourceSha256": "05b84c69f61e2bfde09ac2cc1d3a726d6f8d157f0727505e2c0136fd222c5ae7",
+      "cloneSha256": "05b84c69f61e2bfde09ac2cc1d3a726d6f8d157f0727505e2c0136fd222c5ae7"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_project_query.py",
+      "target": "backend/after_sales_2_api/test_presales_project_query.py",
+      "sourceSha256": "0261b6ce543abc149ae7757877744c236bfd234e59fa84b6c546e7c75e3e0a0a",
+      "cloneSha256": "699aecfaf2ac0fcc00513770c8a5d2073e25a64eb1e10a7eaafd31d0a62588a0"
+    },
+    {
+      "source": "docs/presales-overview-api-2026-11-06.md",
+      "target": "docs/presales-overview-api-2026-11-06.md",
+      "sourceSha256": "429f35bd01df5d3ff5c45b89ac2fca257340a0421557b592a1c2236031fb8986",
+      "cloneSha256": "74d6ad7e5af1c9549bae7564ca6e3767484346739be0cf33782ff565f63df7f9"
+    },
+    {
+      "source": "docs/presales-project-query-2026-11-05.md",
+      "target": "docs/presales-project-query-2026-11-05.md",
+      "sourceSha256": "4a71849ca1210f7f1160a9994e3913c5fffd9f4c82ca9851d6c24a4ef977dc0b",
+      "cloneSha256": "3b0bc8250bfe36a08bfb37019f574561e391ad427a31a6bffafa795e3039ca85"
+    },
+    {
+      "source": "docs/presales-project-task-initialization-2026-11-05.md",
+      "target": "docs/presales-project-task-initialization-2026-11-05.md",
+      "sourceSha256": "c8ac8869c291b4221603780a6ded2c6c6069bdbe214f75ce3c304be03381234a",
+      "cloneSha256": "1664bba490454c4453f54f0faf3ab8daffb26b76a4e0a2df1eea3e127b090b19"
+    },
+    {
+      "source": "docs/presales-reminder-release-2026-11-06.md",
+      "target": "docs/presales-reminder-release-2026-11-06.md",
+      "sourceSha256": "3b42182666ba548b1acafd6f9ddbbed29df41e09a36a46c2c4ccdc0fad169772",
+      "cloneSha256": "a1865a8722a9a33a0f96fd14bd363c4c794517ce594833929df0a33db7809bab"
+    },
+    {
+      "source": "docs/presales-task-summary-preview-2026-11-06.md",
+      "target": "docs/presales-task-summary-preview-2026-11-06.md",
+      "sourceSha256": "fbeaf2f4d33f0fa90cec62aec235b126b33540184c436fd80e0e241ecf7cde73",
+      "cloneSha256": "d7adc17e6bafe9ac7d2526254b872bca7f6f4bbfbd7c76c46be91c7616dbd252"
+    },
+    {
+      "source": "docs/presales-tasks-preview-2026-11-05.md",
+      "target": "docs/presales-tasks-preview-2026-11-05.md",
+      "sourceSha256": "d2dd8a7c0de720ec6f02391d26a738e09b9eb05d59b1ef35f1a2f434d53ada34",
+      "cloneSha256": "5313fd99c04901e914fedb07dc426bd2580213913e7a79ec9c165d0221a264c6"
+    },
+    {
+      "source": "frontend/src/components/PresalesOverview.vue",
+      "target": "frontend/src/components/PresalesOverview.vue",
+      "sourceSha256": "c736264ddc51794f4534896d84d68be5fd24b26a6a8a00a3415381b280434696",
+      "cloneSha256": "c736264ddc51794f4534896d84d68be5fd24b26a6a8a00a3415381b280434696"
+    },
+    {
+      "source": "frontend/src/components/PresalesProjectDetailPage.vue",
+      "target": "frontend/src/components/PresalesProjectDetailPage.vue",
+      "sourceSha256": "4da22fcdc8ca17d269bf4dcd98ab8e82d57b4e11800a47646c96c915755af2e5",
+      "cloneSha256": "4da22fcdc8ca17d269bf4dcd98ab8e82d57b4e11800a47646c96c915755af2e5"
+    },
+    {
+      "source": "frontend/src/components/PresalesProjectQuery.vue",
+      "target": "frontend/src/components/PresalesProjectQuery.vue",
+      "sourceSha256": "750f96ba88557cbe01c78c390f2f0025d1f7619aada9c872702ea8ebfc00b234",
+      "cloneSha256": "989908eb4b34a4ec1d78566df35ff0814467ad1ac0632f57e6d1dabf0e29e040"
+    },
+    {
+      "source": "frontend/src/components/PresalesProjectTag.vue",
+      "target": "frontend/src/components/PresalesProjectTag.vue",
+      "sourceSha256": "d14ce48bf433fae9cd560148d344f926952023ecad2042268b0ae6c36756c986",
+      "cloneSha256": "d14ce48bf433fae9cd560148d344f926952023ecad2042268b0ae6c36756c986"
+    },
+    {
+      "source": "frontend/src/components/PresalesProjectTasks.vue",
+      "target": "frontend/src/components/PresalesProjectTasks.vue",
+      "sourceSha256": "0839a13ad2d73b22a3fe3f5a646ab5d33d8aeaf542e8a905f3e8301a5b1b49f8",
+      "cloneSha256": "0839a13ad2d73b22a3fe3f5a646ab5d33d8aeaf542e8a905f3e8301a5b1b49f8"
+    },
+    {
+      "source": "frontend/src/components/PresalesWorkload.vue",
+      "target": "frontend/src/components/PresalesWorkload.vue",
+      "sourceSha256": "8f5490690ddb24bb16d12ec909601a7bbcaec1a45f72309c47aaf380b433b33f",
+      "cloneSha256": "8f5490690ddb24bb16d12ec909601a7bbcaec1a45f72309c47aaf380b433b33f"
+    },
+    {
+      "source": "frontend/src/presales-project-detail.css",
+      "target": "frontend/src/presales-project-detail.css",
+      "sourceSha256": "c5896d1780ef0b7686877680be79fa2c2b3161deb71aee2e57f96de917cb92f8",
+      "cloneSha256": "c5896d1780ef0b7686877680be79fa2c2b3161deb71aee2e57f96de917cb92f8"
+    },
+    {
+      "source": "frontend/src/presalesProjectDetail.js",
+      "target": "frontend/src/presalesProjectDetail.js",
+      "sourceSha256": "24f5697881c7de0932db7dbc6957cc12aa6d787b8267a744e2f7b4a67317a751",
+      "cloneSha256": "24f5697881c7de0932db7dbc6957cc12aa6d787b8267a744e2f7b4a67317a751"
+    },
+    {
+      "source": "frontend/tests/presalesProjectDetail.browser.test.mjs",
+      "target": "frontend/tests/presalesProjectDetail.browser.test.mjs",
+      "sourceSha256": "1a4f4daa393bf7f3c10a32f182f40df7d4ed14e867458d274dbbdff1c8e03e95",
+      "cloneSha256": "666be982ceeb1c4ad7beeed6b9f85e8d7aac2ff5d54e30340b7a1ee14f374155"
+    },
+    {
+      "source": "frontend/tests/presalesProjectQuery.browser.test.mjs",
+      "target": "frontend/tests/presalesProjectQuery.browser.test.mjs",
+      "sourceSha256": "f58815c95c2af3bad0bb7c163ea9e6165b717f82577368f957df369412c20406",
+      "cloneSha256": "175f1cc68cb8aba0713aa831cb300d28e4d67e14e9f71f2126fd0b7b763a5c6c"
+    },
+    {
+      "source": "frontend/tests/previewConnection.browser.test.mjs",
+      "target": "frontend/tests/previewConnection.browser.test.mjs",
+      "sourceSha256": "0d2d0fb8942f757740afcefc1d7a39d10163fc92c270c13f2cc92d529f69854e",
+      "cloneSha256": "7c3e64d52602a72858451c7e30244390b0b320020573c87713c3c71f84f6d489"
+    },
+    {
+      "source": "AGENTS.md",
+      "target": "AGENTS.md",
+      "sourceSha256": "b00ec072fcc732ae3e94d6468bb3dbe8d4b22458ff26e8cb56a3cba9bfddc0da",
+      "cloneSha256": "98e0e015ea4650e13af2378db7d8796bbab5b4093bb7b434a7e9ff362f68ad56"
+    },
+    {
+      "source": "DEPLOYMENT.md",
+      "target": "DEPLOYMENT.md",
+      "sourceSha256": "26df12a59c884234d6dfd19f90f9baafafe754ab7dc7bb523637621f13767a41",
+      "cloneSha256": "8b61de51ff79d5d40f272176840d6f8410143087027b80c3110eb99e89326301"
+    },
+    {
+      "source": "README.md",
+      "target": "README.md",
+      "sourceSha256": "f04bf44967a7d438f8b71821f33abad7a33aa04ab99acfb200097886d6dda167",
+      "cloneSha256": "5fd591b720f1d9a45c7450fe9dc4afc69af374df71a23fbd5a6c868db538960c"
+    },
+    {
+      "source": "app.manifest.yaml",
+      "target": "app.manifest.yaml",
+      "sourceSha256": "b618cb08a02e8ebab063f0a6d8eac84c67ea5a2f94df636c6e78b2ff4fa9fd07",
+      "cloneSha256": "cb772283fc76213d653be4ba214c9d382870f1598a52c307b3b3a0abb9a5bb34"
+    },
+    {
+      "source": "backend/Dockerfile",
+      "target": "backend/Dockerfile",
+      "sourceSha256": "34f692d8fe7347e8536f5a494ff3af9d60c588aee23f0cd4316ce675a0a128de",
+      "cloneSha256": "fbba5c7275187b3b516fc5137e3dcdc48242372240fe6978fe24dc9e27af85ac"
+    },
+    {
+      "source": "backend/after_sales_api/__init__.py",
+      "target": "backend/after_sales_2_api/__init__.py",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cloneSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "backend/after_sales_api/access.py",
+      "target": "backend/after_sales_2_api/access.py",
+      "sourceSha256": "897c73f30ed25d2a5e32737b88b9829335dcce40588f7b891146bf43158028ef",
+      "cloneSha256": "e2acc004e08d7cc8f899d1f1ae695a1a783bce05a0f88ecc7d5bccd16bd9d0f5"
+    },
+    {
+      "source": "backend/after_sales_api/access_middleware.py",
+      "target": "backend/after_sales_2_api/access_middleware.py",
+      "sourceSha256": "4531df681bbd1cb9fd76c86c5e621a8a90bdaa663b7ed9b0d758be54b8a2c4a1",
+      "cloneSha256": "1882fc57a1e5534204f4f23797442b61f899341896d65a6e56133b69b3ae018d"
+    },
+    {
+      "source": "backend/after_sales_api/approval_models.py",
+      "target": "backend/after_sales_2_api/approval_models.py",
+      "sourceSha256": "b8a9d69edeeeedb034413454eb742c31c5fc9efcf83f6cf021fac1a2e394d298",
+      "cloneSha256": "be47be50531a88ea21f6162da12dc2ea42650925ce0086ef3e74686dd870ae32"
+    },
+    {
+      "source": "backend/after_sales_api/approval_serializers.py",
+      "target": "backend/after_sales_2_api/approval_serializers.py",
+      "sourceSha256": "f8618694432b1068e5ba22f26083ddfca47f64366943c25f824803d4f7ac4940",
+      "cloneSha256": "f8618694432b1068e5ba22f26083ddfca47f64366943c25f824803d4f7ac4940"
+    },
+    {
+      "source": "backend/after_sales_api/approval_services.py",
+      "target": "backend/after_sales_2_api/approval_services.py",
+      "sourceSha256": "8ffb4e53208cd52f6dffe3a7ad4afd0de213df504a705024125adf30a051b60f",
+      "cloneSha256": "8ffb4e53208cd52f6dffe3a7ad4afd0de213df504a705024125adf30a051b60f"
+    },
+    {
+      "source": "backend/after_sales_api/approval_views.py",
+      "target": "backend/after_sales_2_api/approval_views.py",
+      "sourceSha256": "ff0403e6f4d0f187581d1b96aea326eba9fb5e2d45037ccd70b4fb73416ed68f",
+      "cloneSha256": "ff0403e6f4d0f187581d1b96aea326eba9fb5e2d45037ccd70b4fb73416ed68f"
+    },
+    {
+      "source": "backend/after_sales_api/apps.py",
+      "target": "backend/after_sales_2_api/apps.py",
+      "sourceSha256": "2be61c5b43527a3d5afe7106ee6c82e17cc3393c2d50656b2e79b03572021152",
+      "cloneSha256": "0d0e2b951c301b25705ed39d341aca00d5e53650075d9c1f42150360dc6c5bbe"
+    },
+    {
+      "source": "backend/after_sales_api/attachment_views.py",
+      "target": "backend/after_sales_2_api/attachment_views.py",
+      "sourceSha256": "5e8233ed3da300b863cf954f84c8d274fcc18fc4535aa1211bbc835bb50ce1d3",
+      "cloneSha256": "2a7e1abf093dfe25dd028ef8ab32500acfc415644db8cce9a540c2c34c70d179"
+    },
+    {
+      "source": "backend/after_sales_api/capability_views.py",
+      "target": "backend/after_sales_2_api/capability_views.py",
+      "sourceSha256": "e46968276ec20ad21d15b76756c277a1b548419255d0ab86b534a94526dd1b73",
+      "cloneSha256": "e46968276ec20ad21d15b76756c277a1b548419255d0ab86b534a94526dd1b73"
+    },
+    {
+      "source": "backend/after_sales_api/crm_source.py",
+      "target": "backend/after_sales_2_api/crm_source.py",
+      "sourceSha256": "239759ecf221eaeff16cf72392279de86975fb6392b37ce82d43442d0bc57b14",
+      "cloneSha256": "5dc9ee209a3fa82ec66d9ea09558b0044652480e2bf46b3c32aed930e7a1a4eb"
+    },
+    {
+      "source": "backend/after_sales_api/manual_renderer.py",
+      "target": "backend/after_sales_2_api/manual_renderer.py",
+      "sourceSha256": "fdc5090844da73cc28bbac10b69640a7668967eb1ef5c8c9b7fdf6ce26159088",
+      "cloneSha256": "e6a72bda409bdb687b513bf892aeaef6c1a548890ddd2fa174b1bd50bec4109e"
+    },
+    {
+      "source": "backend/after_sales_api/midsales_handover.py",
+      "target": "backend/after_sales_2_api/midsales_handover.py",
+      "sourceSha256": "c0207b64a539a59783f60f92c8c638154bbad48a9ad706472e1d6f8b7f0686fc",
+      "cloneSha256": "c0207b64a539a59783f60f92c8c638154bbad48a9ad706472e1d6f8b7f0686fc"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0001_initial.py",
+      "target": "backend/after_sales_2_api/migrations/0001_initial.py",
+      "sourceSha256": "83aba4b956ca8841d697d258c9b9a1f304de1124ec82284c488cf16c6a57458b",
+      "cloneSha256": "83aba4b956ca8841d697d258c9b9a1f304de1124ec82284c488cf16c6a57458b"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0002_service_domain.py",
+      "target": "backend/after_sales_2_api/migrations/0002_service_domain.py",
+      "sourceSha256": "78d63258df3a6f6e89c23d1b666daa3fc3466f75e32c3830c4fcc6d7f1b85a32",
+      "cloneSha256": "ae0c1c01b91e2d88ce29a599ef8783b1d449936e1557c295ca6b33877424ed09"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0003_seed_service_data.py",
+      "target": "backend/after_sales_2_api/migrations/0003_seed_service_data.py",
+      "sourceSha256": "1231f5667904c2b8b25e704584b6c42ff2d5627db23d293f4f88b80a24a6451d",
+      "cloneSha256": "b9902e0d4a623d4e214809c0df08fad16b29b53c9ac1238a8bc7815c7a404254"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0004_privateattachment.py",
+      "target": "backend/after_sales_2_api/migrations/0004_privateattachment.py",
+      "sourceSha256": "3cb1e6206e217817d43d9e6036fdc18d2a6a09c9ae17bcb121cfd6b7fb5122dc",
+      "cloneSha256": "d8529f7d441e6cae2244827548dc45a382d28df9ef9f877a31bfa19b90d23b8c"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0005_privateattachment_category.py",
+      "target": "backend/after_sales_2_api/migrations/0005_privateattachment_category.py",
+      "sourceSha256": "7f8511fd04b890349cae6651bf64245b0ce4e3dd2621f14aa8cd7943ee813bb4",
+      "cloneSha256": "73c5d26b1550ff7cf00a015abfcaeb48afc4c0059bc4517897f32d56ae5b06e3"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0006_projectmessage_projectmessageread_and_more.py",
+      "target": "backend/after_sales_2_api/migrations/0006_projectmessage_projectmessageread_and_more.py",
+      "sourceSha256": "6742c9274ebcaae6250322f979a7681852cb0d168d7979257e0345f51c3bec4d",
+      "cloneSha256": "7daf3905769b25ae8356c6e23da99effc62823f26a677406a19502251cac68e3"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0007_fieldfeedback_title_and_more.py",
+      "target": "backend/after_sales_2_api/migrations/0007_fieldfeedback_title_and_more.py",
+      "sourceSha256": "fa4f5f910977ef4c94ed5ae316b3ff26bc67250663e9771ce0239096556e6c2a",
+      "cloneSha256": "df7cc09e6c8b1432d7766f2ea111293ccdcad7c372798c91b3241b3dd642edc0"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0008_projectassignment_planned_start_date_and_more.py",
+      "target": "backend/after_sales_2_api/migrations/0008_projectassignment_planned_start_date_and_more.py",
+      "sourceSha256": "7002e916790e8bec4058f6885ede746d5e4bab65fab7c8e7803b56e1a38bc371",
+      "cloneSha256": "4cf29a621112ef54396500cbe271035f06744a30af89a61c734cf0e4208928d2"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0009_presales_approval_records.py",
+      "target": "backend/after_sales_2_api/migrations/0009_presales_approval_records.py",
+      "sourceSha256": "5fcf3c89a76b20811411ee53fec9a0a39d44f31d86e5b93b49d89ee861f74c5e",
+      "cloneSha256": "4ce5b21f06b331ab282816e1affd81a132681fc43cfd90cdd9d66d3e039d8edf"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0010_service_capability_tags.py",
+      "target": "backend/after_sales_2_api/migrations/0010_service_capability_tags.py",
+      "sourceSha256": "e51ccdec4011c39eb7c47da313ebbc81bb50232b2eae6939605ee23ac242e636",
+      "cloneSha256": "39cb3fd03d6a469a90117a59c68a404127e1a6b5a694286f17e35b68b17d1a51"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0011_privateattachment_fee_categories.py",
+      "target": "backend/after_sales_2_api/migrations/0011_privateattachment_fee_categories.py",
+      "sourceSha256": "0132ed690b28a2ea49710a38e78749f09eccfc8017f57bd58fe2891463786f0e",
+      "cloneSha256": "7ecd3f0a231fa84d438c6c5f523594ef8d60510ffed06037a6934d20ec4925c9"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0012_privateattachment_scheme_category.py",
+      "target": "backend/after_sales_2_api/migrations/0012_privateattachment_scheme_category.py",
+      "sourceSha256": "aba051fa3d15e2b85441d83361e222d76a14ce2d7c9a0bfb90c240ea53f4390d",
+      "cloneSha256": "44b5b8037c8f526574f716c4d0768817c98989b70ae51bb39743c70caf260350"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0013_settlement_related_project.py",
+      "target": "backend/after_sales_2_api/migrations/0013_settlement_related_project.py",
+      "sourceSha256": "a76790abe139c7ff9075ec9b39d94a346562ab29572cc9b7bb8dfc726336e428",
+      "cloneSha256": "d4cdba31f3b87ff6902102ae79ba4cccbe639c3f560fdc24972a61ca6e59dd38"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0014_collapse_closed_ticket_status.py",
+      "target": "backend/after_sales_2_api/migrations/0014_collapse_closed_ticket_status.py",
+      "sourceSha256": "83d7fc3f307bc42b7ecaac01b178a22ab5b7f842a783067c36040e3eafd95e02",
+      "cloneSha256": "e363b63f4d76e571ca0da54a41ba4ee889ef06e0fcf175fafd431c6d07f54f73"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0015_gate_midsales_node_start.py",
+      "target": "backend/after_sales_2_api/migrations/0015_gate_midsales_node_start.py",
+      "sourceSha256": "c0aa299610032c87f0de45318bc68b6f36db83660af4312774d7867611940f7d",
+      "cloneSha256": "6022ea3c0877741305d8d6e22d4fe1baacd3d3f3b7d1d3163da72aca09bc51ec"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0016_recalculate_midsales_planned_end.py",
+      "target": "backend/after_sales_2_api/migrations/0016_recalculate_midsales_planned_end.py",
+      "sourceSha256": "6b2e2605cd0951b711dde98e3b4496b467d9a2c8b328a7ecd111ba8db42381e1",
+      "cloneSha256": "e99339c49a66032ba34c95f1c433eae1cdd3d460ac1687d032571335f255a704"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0017_sync_presales_project_filing_schedule.py",
+      "target": "backend/after_sales_2_api/migrations/0017_sync_presales_project_filing_schedule.py",
+      "sourceSha256": "b98c8fdfe85c398d7f13ea8f64107b44e559b0276676a7070c8ad9c2ccafe02f",
+      "cloneSha256": "c1cc243e4fcc86c9dc8376494dc422c0a261fc96a047144c614b57b6625cedae"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0018_separate_service_ratings.py",
+      "target": "backend/after_sales_2_api/migrations/0018_separate_service_ratings.py",
+      "sourceSha256": "0d67d2616fb283a322687c408fc8e458343adf31f34c328859d388b80a467830",
+      "cloneSha256": "f1bff1e4164b2ce602cb88018e91acad638a533f84a1f4675cdda5c4dbb7269f"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0019_provider_tags.py",
+      "target": "backend/after_sales_2_api/migrations/0019_provider_tags.py",
+      "sourceSha256": "ca63da07164b3102758d6ad575a1b75404be26ad6269c5ad0e888168d02fb0a4",
+      "cloneSha256": "6af26ede8d1f00e599b4fd67a54ba4ff009a5c0fb6424acbfa13780fddc67745"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0020_service_provider_identity_source.py",
+      "target": "backend/after_sales_2_api/migrations/0020_service_provider_identity_source.py",
+      "sourceSha256": "41893865ca5d498a4e7f9f3a95c392aa8e17602c533b704241cea4f122e5de63",
+      "cloneSha256": "0a90ceca05f85d7b53064f967654ed8523d3a78c54be2332f9490057b5943ba1"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0021_rewardprize.py",
+      "target": "backend/after_sales_2_api/migrations/0021_rewardprize.py",
+      "sourceSha256": "c84e933c44e03598b4d8eb899fcf6a7187e4274a539b2525f14a0d471d04703f",
+      "cloneSha256": "353eea2c1b73fddf4a8c8542d07497ac3348305370828862e885cfbb3f4223ca"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0022_crm_presales_source.py",
+      "target": "backend/after_sales_2_api/migrations/0022_crm_presales_source.py",
+      "sourceSha256": "b0cffe0242f51fe35de69b2b6786a92f7619801d24d2dd9557f397811169a69b",
+      "cloneSha256": "53048fd888a26724bf565747302db0e5e9fbe44412519817871ae46a8eb12a57"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0023_presales_auto_start.py",
+      "target": "backend/after_sales_2_api/migrations/0023_presales_auto_start.py",
+      "sourceSha256": "9a7af94f13479fea69f34caedebdf12343800bf7502cb4568d0df8db0e449e02",
+      "cloneSha256": "78669f85829efbaae2bd41100416d25f726cf54e156e7e17a6c92bdcf87eee6e"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0024_presales_task_schedules.py",
+      "target": "backend/after_sales_2_api/migrations/0024_presales_task_schedules.py",
+      "sourceSha256": "2f04b627b7d1bf320bd0d51df447a307ef75ef92f064388c5015beb0bf979c6e",
+      "cloneSha256": "3ab3a1cdebcc3d041d92b0ed6f3081e09fd9705433df37b8ee08b5a9ac5f1179"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0025_presales_midsales_handover.py",
+      "target": "backend/after_sales_2_api/migrations/0025_presales_midsales_handover.py",
+      "sourceSha256": "ff300e3caddef20f3ceb635e72005e403b4a0efe7d821e07efb901e6a3c8db09",
+      "cloneSha256": "2bdf64b22bf8f76dd797bb91e3901c62f7c4855ce3912521defb79b3e2c0334a"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0026_settlement_finance_ledger.py",
+      "target": "backend/after_sales_2_api/migrations/0026_settlement_finance_ledger.py",
+      "sourceSha256": "f90763a5029ca5962399618e7e242495e147ad14ac81cd64d0ed99e70e4efdd8",
+      "cloneSha256": "cf118106cb98d2bca50051ad3d5d3bd36497736318a68fae63d883a615982a9f"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0027_settlement_history_opening.py",
+      "target": "backend/after_sales_2_api/migrations/0027_settlement_history_opening.py",
+      "sourceSha256": "77f34e83c1dcc2a747a4b601e7e7063964246ddb1676e28a3300196e03155072",
+      "cloneSha256": "ea7901f0e50543dfea0866cb8237868234381c696342fd68ab34edc7ac487308"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0028_service_business_permissions.py",
+      "target": "backend/after_sales_2_api/migrations/0028_service_business_permissions.py",
+      "sourceSha256": "6e801547734478a23121b48faa203367e56e5350032fa5e8be95c54d1bcebd43",
+      "cloneSha256": "4a75a790f1a514fde1582037527890be4bdbf64b2f4020e68d5e2351c931ad8a"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0029_management_roles.py",
+      "target": "backend/after_sales_2_api/migrations/0029_management_roles.py",
+      "sourceSha256": "7ac5a910198d9cba49346fc465ae61714b098c5027e7fc2c3877d6800fb25ff7",
+      "cloneSha256": "1c8cf8fb057b3f4f2a7b4e2fd2b47d16ac30b87c9c306cdfd3f6a5dec757347b"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0030_alter_privateattachment_target_type.py",
+      "target": "backend/after_sales_2_api/migrations/0030_alter_privateattachment_target_type.py",
+      "sourceSha256": "7ad8e8e60b9a37002073efa837cbb867199526fe3389a4f99d8283027cc69ce2",
+      "cloneSha256": "0ca964dcb3d5055e3a2ea464b284659e9e6b99eadc8a36b2b0a56319460a1d95"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0031_rename_complaint_label_to_proposal.py",
+      "target": "backend/after_sales_2_api/migrations/0031_rename_complaint_label_to_proposal.py",
+      "sourceSha256": "0ce5decd4d705c3dd2319ae6a3dc16462507d11d323a5c950f9fba66ff3a0547",
+      "cloneSha256": "3166d1334cfa23913d0dde52006a13161c33b8f3dcb8b86fe27650abb60c91eb"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/0032_independent_presales_tasks.py",
+      "target": "backend/after_sales_2_api/migrations/0032_independent_presales_tasks.py",
+      "sourceSha256": "b10bc7b4f1af9d759d47968873ff0b3b2fc0686e6e161d505e0d245edf596a83",
+      "cloneSha256": "3e1b03495afd43947973e678781f8d2b8cd54417d552b7703921d9bb17ab3e17"
+    },
+    {
+      "source": "backend/after_sales_api/migrations/__init__.py",
+      "target": "backend/after_sales_2_api/migrations/__init__.py",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cloneSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "backend/after_sales_api/mobile_task_views.py",
+      "target": "backend/after_sales_2_api/mobile_task_views.py",
+      "sourceSha256": "0ff7cb1ec332b5346c8435d3799c6a0797e293089e2121ff44161f8dc8ebae7e",
+      "cloneSha256": "0ff7cb1ec332b5346c8435d3799c6a0797e293089e2121ff44161f8dc8ebae7e"
+    },
+    {
+      "source": "backend/after_sales_api/models.py",
+      "target": "backend/after_sales_2_api/models.py",
+      "sourceSha256": "307fe663e2befc1233bbcfa8b0599a268145b8cb653d1f2667c10b98175a0f55",
+      "cloneSha256": "307fe663e2befc1233bbcfa8b0599a268145b8cb653d1f2667c10b98175a0f55"
+    },
+    {
+      "source": "backend/after_sales_api/org_client.py",
+      "target": "backend/after_sales_2_api/org_client.py",
+      "sourceSha256": "ae6576d10d2ec0e81a3aca66fa757d9261516586205f76dfcb2b84b301c9636a",
+      "cloneSha256": "0d671a440fa7ae5968ff621970fcaa075cb2fda0b3ec9ab1486fda31312cd931"
+    },
+    {
+      "source": "backend/after_sales_api/permissions.py",
+      "target": "backend/after_sales_2_api/permissions.py",
+      "sourceSha256": "e8a85916aa00f8828ea00ae2dd1e3ba5a2ab9919092055b31b303248b1aa1d44",
+      "cloneSha256": "2c6f43f247b90ce96d64496e8f0b15834cd8ea018b635cf25cb290172be053b6"
+    },
+    {
+      "source": "backend/after_sales_api/platform.py",
+      "target": "backend/after_sales_2_api/platform.py",
+      "sourceSha256": "56cdd2e38d77893a6f611600826261bc98aaebf1902fd895288221956195cb41",
+      "cloneSha256": "79fe66b0639871e8353dfbb3458cc4af051cbe36417f79c56e5f903a179fe975"
+    },
+    {
+      "source": "backend/after_sales_api/presales_round_actions.py",
+      "target": "backend/after_sales_2_api/presales_round_actions.py",
+      "sourceSha256": "0e76d7d750ea056d573851e96e8cd356b3036dbe3a0bbab00be969e5a18d6246",
+      "cloneSha256": "0e76d7d750ea056d573851e96e8cd356b3036dbe3a0bbab00be969e5a18d6246"
+    },
+    {
+      "source": "backend/after_sales_api/presales_statistics.py",
+      "target": "backend/after_sales_2_api/presales_statistics.py",
+      "sourceSha256": "a004d4014893a1f20ec06ea56b0565eecd3556aa39ba59e3bc25d67e8bbb3b93",
+      "cloneSha256": "2b743ac07bb8b9004934dec6f800cb1513c36323e4f427d759306dc5da10521f"
+    },
+    {
+      "source": "backend/after_sales_api/presales_task_models.py",
+      "target": "backend/after_sales_2_api/presales_task_models.py",
+      "sourceSha256": "d275944ab14d9210feb5258bc51572f12edf9b329a103f21ace73ba6e704d2c8",
+      "cloneSha256": "d275944ab14d9210feb5258bc51572f12edf9b329a103f21ace73ba6e704d2c8"
+    },
+    {
+      "source": "backend/after_sales_api/presales_task_schedule.py",
+      "target": "backend/after_sales_2_api/presales_task_schedule.py",
+      "sourceSha256": "b00ff8f0782fb410952989536fc3f471b9f78f0b152d4d691560f779a91fbc8a",
+      "cloneSha256": "b00ff8f0782fb410952989536fc3f471b9f78f0b152d4d691560f779a91fbc8a"
+    },
+    {
+      "source": "backend/after_sales_api/presales_tasks.py",
+      "target": "backend/after_sales_2_api/presales_tasks.py",
+      "sourceSha256": "014cd863460cd31cdfbb4c18f24f32749229cdfd3a69d51fbdb010e471437302",
+      "cloneSha256": "88817672e098c3f5bc4529b3c6463f21fd38c97935ab115ebadbb30d4bea229c"
+    },
+    {
+      "source": "backend/after_sales_api/product_catalog_client.py",
+      "target": "backend/after_sales_2_api/product_catalog_client.py",
+      "sourceSha256": "a8073072a38d9ec0c1f0d79b9b3c9c8c93a76dfb2cf8314f8fff8efac69d0f4d",
+      "cloneSha256": "41d011877e8b20c2ff322a555060aaffa43a8bb39ac0917238bff7a4d9c2981b"
+    },
+    {
+      "source": "backend/after_sales_api/product_search.py",
+      "target": "backend/after_sales_2_api/product_search.py",
+      "sourceSha256": "4c2cb0206cac35456bbe4827c11a609e4e49581b674165f42b123ec1ce1adf55",
+      "cloneSha256": "4c2cb0206cac35456bbe4827c11a609e4e49581b674165f42b123ec1ce1adf55"
+    },
+    {
+      "source": "backend/after_sales_api/project_areas.py",
+      "target": "backend/after_sales_2_api/project_areas.py",
+      "sourceSha256": "c98546fe73d3dced70189ee0bc700db80a5c384e7008b670530b594e44b66d01",
+      "cloneSha256": "c98546fe73d3dced70189ee0bc700db80a5c384e7008b670530b594e44b66d01"
+    },
+    {
+      "source": "backend/after_sales_api/project_personnel.py",
+      "target": "backend/after_sales_2_api/project_personnel.py",
+      "sourceSha256": "0c8f1d6b414876b16c640b2c289f5358333088657ca67d527454039314cc99ab",
+      "cloneSha256": "0c8f1d6b414876b16c640b2c289f5358333088657ca67d527454039314cc99ab"
+    },
+    {
+      "source": "backend/after_sales_api/proof_views.py",
+      "target": "backend/after_sales_2_api/proof_views.py",
+      "sourceSha256": "3807d35f97afdf0d5f3f2aa48963cb47254d4d5861129ab2842d15032ff2ed1b",
+      "cloneSha256": "3807d35f97afdf0d5f3f2aa48963cb47254d4d5861129ab2842d15032ff2ed1b"
+    },
+    {
+      "source": "backend/after_sales_api/provider_self_views.py",
+      "target": "backend/after_sales_2_api/provider_self_views.py",
+      "sourceSha256": "73d360b30c98736ac8926b9ce8c6051de1492c6915e547068681c634a33c6367",
+      "cloneSha256": "5ea328e76b6a799d25def5f2e9f201e26ac3c369677030454c10eafc022ab3e3"
+    },
+    {
+      "source": "backend/after_sales_api/provider_tag_views.py",
+      "target": "backend/after_sales_2_api/provider_tag_views.py",
+      "sourceSha256": "ce5e9032c8bb2d738da8b5060ba80681ba5e5a05e4bb16b460ae819f740b94ab",
+      "cloneSha256": "ce5e9032c8bb2d738da8b5060ba80681ba5e5a05e4bb16b460ae819f740b94ab"
+    },
+    {
+      "source": "backend/after_sales_api/reward_prize_views.py",
+      "target": "backend/after_sales_2_api/reward_prize_views.py",
+      "sourceSha256": "9b49f82ad802f3229fea003675d8d76640b9568b0431994e8a055d5b058b15ba",
+      "cloneSha256": "9b49f82ad802f3229fea003675d8d76640b9568b0431994e8a055d5b058b15ba"
+    },
+    {
+      "source": "backend/after_sales_api/serializers.py",
+      "target": "backend/after_sales_2_api/serializers.py",
+      "sourceSha256": "cd181526e82cf5aaa2d6801a4de683f494f901aa1f89e1a680cbd9e56088c9d3",
+      "cloneSha256": "cd181526e82cf5aaa2d6801a4de683f494f901aa1f89e1a680cbd9e56088c9d3"
+    },
+    {
+      "source": "backend/after_sales_api/services.py",
+      "target": "backend/after_sales_2_api/services.py",
+      "sourceSha256": "057a9df67faad359d2bf77bb4f84fe580e4c288e3e39703e830f7bd930c80e07",
+      "cloneSha256": "057a9df67faad359d2bf77bb4f84fe580e4c288e3e39703e830f7bd930c80e07"
+    },
+    {
+      "source": "backend/after_sales_api/settlement_finance.py",
+      "target": "backend/after_sales_2_api/settlement_finance.py",
+      "sourceSha256": "95d38fc910e2e657e9bbe33da2424e6f1aa7882b464e458da8bbb9535ac5cf71",
+      "cloneSha256": "95d38fc910e2e657e9bbe33da2424e6f1aa7882b464e458da8bbb9535ac5cf71"
+    },
+    {
+      "source": "backend/after_sales_api/test_attachments.py",
+      "target": "backend/after_sales_2_api/test_attachments.py",
+      "sourceSha256": "14ff035cf1d9d6b844bdce2eb890e3dcfd7821ae982617333b7d9661294ee538",
+      "cloneSha256": "751243f81d14476f07c6e01e0e64f8dab4eddfad196169044743b8c3491ec1d3"
+    },
+    {
+      "source": "backend/after_sales_api/test_auth_channels.py",
+      "target": "backend/after_sales_2_api/test_auth_channels.py",
+      "sourceSha256": "f96e8b2c9ecb70270f371a399310a150717187170a6d8ef1a3b364561a448bee",
+      "cloneSha256": "066e415c6cbe85aa3e6c70341603412a496e880cf744763fb82089ff2f12aff9"
+    },
+    {
+      "source": "backend/after_sales_api/test_business_access.py",
+      "target": "backend/after_sales_2_api/test_business_access.py",
+      "sourceSha256": "40718d6550a222a7b52444f335cc28d1416c01fe05c9aedad778f25d9c2245df",
+      "cloneSha256": "be24420000bdf5fbe6278ccbd13c71ffe30b73883a2fe49fad8fec884c8972d7"
+    },
+    {
+      "source": "backend/after_sales_api/test_capabilities.py",
+      "target": "backend/after_sales_2_api/test_capabilities.py",
+      "sourceSha256": "b7fc314fc2738f4a2567e6cdf75186c5d1acdaa2f3e68c2a59629dac91521675",
+      "cloneSha256": "286501eb10dfbdfe28351d044d8ff7d3b0b7e161a6e390f2ac73802fa42168f2"
+    },
+    {
+      "source": "backend/after_sales_api/test_crm_source.py",
+      "target": "backend/after_sales_2_api/test_crm_source.py",
+      "sourceSha256": "c36bdcf6cbb6e341a220b2cbf8073b7d985d962e9f72fd50a0121fc133f9eaad",
+      "cloneSha256": "40febe59cf3242145ed734ed309958007a1e10ec2ac97465e5ecfb501f8fa7ad"
+    },
+    {
+      "source": "backend/after_sales_api/test_independent_presales_tasks.py",
+      "target": "backend/after_sales_2_api/test_independent_presales_tasks.py",
+      "sourceSha256": "60fe29970763dc9f90624400b5c058d5c25a1d3759f69e42ff1849819d2d4530",
+      "cloneSha256": "5f82757246b0754902584c96378ca16bb6155418b19c4c46833cb40ba9b735fb"
+    },
+    {
+      "source": "backend/after_sales_api/test_manual_renderer.py",
+      "target": "backend/after_sales_2_api/test_manual_renderer.py",
+      "sourceSha256": "e5363867b3e13497697457cc52ba8a262b6e93d99089dfc54da9917d462cbb67",
+      "cloneSha256": "5b69f621c91d5b5339c215442f1263f71ef72105e2f04caff2daf4c0e98bbb05"
+    },
+    {
+      "source": "backend/after_sales_api/test_messages_settlements.py",
+      "target": "backend/after_sales_2_api/test_messages_settlements.py",
+      "sourceSha256": "1edd54613e88d65988443825f51070ee32169e682a08d9ec53b4750b4a14123d",
+      "cloneSha256": "30db5b077f3d1f8bbea3f5b90aeaabedc41efeb786c5caedbb37cd8d746690e8"
+    },
+    {
+      "source": "backend/after_sales_api/test_midsales_handover.py",
+      "target": "backend/after_sales_2_api/test_midsales_handover.py",
+      "sourceSha256": "ff17edf6af48d62ff6bbe21ad589f2ac74d1a83f11a2208cdb7feadc8fd9e36f",
+      "cloneSha256": "7739eb7311a81775cf5313b718572c45a0722c72a1fc7b186974458f12ffe9e3"
+    },
+    {
+      "source": "backend/after_sales_api/test_mobile_tasks.py",
+      "target": "backend/after_sales_2_api/test_mobile_tasks.py",
+      "sourceSha256": "6c29d065858c18e05050edc129d325b25490970c600df0a73acfd158d4d2b722",
+      "cloneSha256": "78a682bc0d358109c54e3d435e088ad9a2c78bdd989943ac83fd3f3c94a6b4da"
+    },
+    {
+      "source": "backend/after_sales_api/test_parallel_node_summary.py",
+      "target": "backend/after_sales_2_api/test_parallel_node_summary.py",
+      "sourceSha256": "d5d616a1a4e2c38ba62218c87c8490b03e04eff6b5ed8bac14b80c1e4a06ff6c",
+      "cloneSha256": "f24a4c5ed23f65d2f2c4b812a4da0581f54df3dbbc8c52056db5f70e3aab1f31"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_approvals.py",
+      "target": "backend/after_sales_2_api/test_presales_approvals.py",
+      "sourceSha256": "8c67af78cf989f29eb542605d09fcc80aaa03a6c3e4d2e3a6a680fc5b2ec44b9",
+      "cloneSha256": "f4d911474c5921b58b850b1b9544fae33c6383af8151957af76115b276836028"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_auto_start.py",
+      "target": "backend/after_sales_2_api/test_presales_auto_start.py",
+      "sourceSha256": "7709e289864cbec5ffca380ab831fa8c8e2434c2bbb41a3b40de19ff376651d8",
+      "cloneSha256": "81219fbf683b44c985798faa9e3bc5c986baa3fd768b200ce2f1e156e4558d05"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_project_areas.py",
+      "target": "backend/after_sales_2_api/test_presales_project_areas.py",
+      "sourceSha256": "b94064982795daa6bb281f44cb7960909f8ae2663a76a17fc10ec9ed11cd7d0e",
+      "cloneSha256": "126f3be72a5857a5a661dd101721f7b11756a7db267a25fa1964d7e1d6ddf1d0"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_project_leads.py",
+      "target": "backend/after_sales_2_api/test_presales_project_leads.py",
+      "sourceSha256": "2b7502564cbf583d75e39136f10383ac5dc60fe1d8cedbbcaad64f9cb227711e",
+      "cloneSha256": "2b7502564cbf583d75e39136f10383ac5dc60fe1d8cedbbcaad64f9cb227711e"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_requirement_documents.py",
+      "target": "backend/after_sales_2_api/test_presales_requirement_documents.py",
+      "sourceSha256": "12e0a305a5718d47aa596ac3e02cbe728d7d4a9dafe6570e28e744e093070641",
+      "cloneSha256": "12e0a305a5718d47aa596ac3e02cbe728d7d4a9dafe6570e28e744e093070641"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_round_actions.py",
+      "target": "backend/after_sales_2_api/test_presales_round_actions.py",
+      "sourceSha256": "b7948a8aa3a1b1cc25bce9d3eaa54d53ec302a1d3ec47f44bacc102afdfb49ae",
+      "cloneSha256": "934359e9bc30c362ea3817cb418cabbc36dba3477d671dd00517f687254a4641"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_statistics.py",
+      "target": "backend/after_sales_2_api/test_presales_statistics.py",
+      "sourceSha256": "36a65677d11a09198ba0c06cac672af8428c25753dd4ab651bea2ec1bfda25ea",
+      "cloneSha256": "ed9cbbfb7cf8286ab8d88da18cf73f7e8282f3115f889fed6b91a9bd52fabb03"
+    },
+    {
+      "source": "backend/after_sales_api/test_presales_task_schedule.py",
+      "target": "backend/after_sales_2_api/test_presales_task_schedule.py",
+      "sourceSha256": "96d26d1ca72901f29ac07cdc8c9e59f33d5e4849d0cb9924f20692f750962615",
+      "cloneSha256": "95daa537c1740ba8089b2eca78cc6d74b485b6454e9c1cd42434078939689287"
+    },
+    {
+      "source": "backend/after_sales_api/test_proofs.py",
+      "target": "backend/after_sales_2_api/test_proofs.py",
+      "sourceSha256": "46636f2fe87232fc1a2c7fbd334f019a04fc5a1688b465e115ba49ea08d768ac",
+      "cloneSha256": "923b08a2a1830843fd57d4961de294d513780fd3d8decdcdd52d34ce33328cfc"
+    },
+    {
+      "source": "backend/after_sales_api/test_provider_tags.py",
+      "target": "backend/after_sales_2_api/test_provider_tags.py",
+      "sourceSha256": "fd2ac160f8ff42a1a38efcde68bdfe7f3b7f223a5ee2446d0b4bcb11737a63b0",
+      "cloneSha256": "255733e15a5c8d7398c97fef46674fab91135af76b7e205a76b65f17024132d1"
+    },
+    {
+      "source": "backend/after_sales_api/test_related_products.py",
+      "target": "backend/after_sales_2_api/test_related_products.py",
+      "sourceSha256": "3eccc6f819617200d6fea9e02d8b9d5791c527ddd7bf25b6c7dfaf465ca3a9b0",
+      "cloneSha256": "4ebec9694a00727338aeca5143a9de85aa5a3594a68106ddb89ebf0bab8c73f2"
+    },
+    {
+      "source": "backend/after_sales_api/test_review_regressions.py",
+      "target": "backend/after_sales_2_api/test_review_regressions.py",
+      "sourceSha256": "6f118961e2a728ae6b48f1558208a6af4ee0e3ab1ef89d4f59870db12eb4bfae",
+      "cloneSha256": "6f118961e2a728ae6b48f1558208a6af4ee0e3ab1ef89d4f59870db12eb4bfae"
+    },
+    {
+      "source": "backend/after_sales_api/test_reward_prizes.py",
+      "target": "backend/after_sales_2_api/test_reward_prizes.py",
+      "sourceSha256": "b9de2a288383fcd3795f69990d0588001bcf335caaac332288bc78460dcfb995",
+      "cloneSha256": "f8af39c688f26143522a0067b22cd3addd59f6e04051eb08829627cc7cbc7a38"
+    },
+    {
+      "source": "backend/after_sales_api/test_settlement_finance.py",
+      "target": "backend/after_sales_2_api/test_settlement_finance.py",
+      "sourceSha256": "75b5cacb4e613ad74e261302f3bf0fd990d13880ca0e20240c14143f94c77cd5",
+      "cloneSha256": "d99a1abb30a5d921613751d1e6fb70216f07e08f06aa6223cef7426ffdcd4b51"
+    },
+    {
+      "source": "backend/after_sales_api/test_workflow_cases.py",
+      "target": "backend/after_sales_2_api/test_workflow_cases.py",
+      "sourceSha256": "8adaa670d30bf59913e1504303dd78d13db0455940be8cab448c19e3960377e5",
+      "cloneSha256": "6210dc5faeb5e29379f28d122c7d1261c16b3d3795551cad59910a09f734fcf7"
+    },
+    {
+      "source": "backend/after_sales_api/tests.py",
+      "target": "backend/after_sales_2_api/tests.py",
+      "sourceSha256": "2db588406c4d4ebe4cff778ea50cbe4fe3990edae712ff81015b9c7e63571dd1",
+      "cloneSha256": "0af29e481724b008e4ba972843160d9c4647ce724e823abbb1b47c9b449388c9"
+    },
+    {
+      "source": "backend/after_sales_api/urls.py",
+      "target": "backend/after_sales_2_api/urls.py",
+      "sourceSha256": "5947b8359d37dc6b5a7a18df1b2b28df2df54de9000143559a972007b495ba3d",
+      "cloneSha256": "5947b8359d37dc6b5a7a18df1b2b28df2df54de9000143559a972007b495ba3d"
+    },
+    {
+      "source": "backend/after_sales_api/views.py",
+      "target": "backend/after_sales_2_api/views.py",
+      "sourceSha256": "0c5f02a8ab685c45ebea5a3af37b532470eee9a6e4cb9608b996ac1fa76b8b3a",
+      "cloneSha256": "0b8077e569085e17711b61725fcaa2b0a364fb8366d347083d4313b05bc02365"
+    },
+    {
+      "source": "backend/after_sales_api/workflow_rules.py",
+      "target": "backend/after_sales_2_api/workflow_rules.py",
+      "sourceSha256": "9dd2da4a085295ac0cbef785d252e396acc10a35bef7f82057abc71ebd9076ff",
+      "cloneSha256": "9dd2da4a085295ac0cbef785d252e396acc10a35bef7f82057abc71ebd9076ff"
+    },
+    {
+      "source": "backend/manage.py",
+      "target": "backend/manage.py",
+      "sourceSha256": "cec95d8701d3cb7e0237c5e9fcd7c9ab4bdeb3fa8576e345d459e1841f2db77f",
+      "cloneSha256": "cec95d8701d3cb7e0237c5e9fcd7c9ab4bdeb3fa8576e345d459e1841f2db77f"
+    },
+    {
+      "source": "backend/mj_backend/__init__.py",
+      "target": "backend/mj_backend/__init__.py",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cloneSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "backend/mj_backend/asgi.py",
+      "target": "backend/mj_backend/asgi.py",
+      "sourceSha256": "b5e87244f98452eaa95bb9fd24c53a07dc10873eb32ec82f7fe58dfc46d2952d",
+      "cloneSha256": "b5e87244f98452eaa95bb9fd24c53a07dc10873eb32ec82f7fe58dfc46d2952d"
+    },
+    {
+      "source": "backend/mj_backend/settings.py",
+      "target": "backend/mj_backend/settings.py",
+      "sourceSha256": "2dfafebd6a19e845b7f722de146428d74150a58bbd38e1cb9f5604fae8f15b6f",
+      "cloneSha256": "123a3b65d508d42f65021adb804bcb2ccda69dc6b7a8b1f78d01d2ffd653998e"
+    },
+    {
+      "source": "backend/mj_backend/urls.py",
+      "target": "backend/mj_backend/urls.py",
+      "sourceSha256": "2d18cec0a50b039f28c430724a3fe64f0b9e6003fc82fc7cf7dcd3705fe94c75",
+      "cloneSha256": "f17ae291c017d84a07b49197e182fca7d3fa34f2bb85ca2fd47868452852b467"
+    },
+    {
+      "source": "backend/mj_backend/wsgi.py",
+      "target": "backend/mj_backend/wsgi.py",
+      "sourceSha256": "cde8d1a68e8c5e9ed544c89e3aaef2be06a8a1e0bf0a9b91d9cbbd118471a024",
+      "cloneSha256": "cde8d1a68e8c5e9ed544c89e3aaef2be06a8a1e0bf0a9b91d9cbbd118471a024"
+    },
+    {
+      "source": "backend/requirements.txt",
+      "target": "backend/requirements.txt",
+      "sourceSha256": "5fbae0068e470fddc6cb29d6f104974e88f5ec4ef50bd37d89525c2231be8bee",
+      "cloneSha256": "5fbae0068e470fddc6cb29d6f104974e88f5ec4ef50bd37d89525c2231be8bee"
+    },
+    {
+      "source": "docs/presales-tasks-api-2026-11-03.md",
+      "target": "docs/presales-tasks-api-2026-11-03.md",
+      "sourceSha256": "d6a77d2e6fe59449c18231e7f8a775f0677f7b5e7ad2192b72115924aec15c3d",
+      "cloneSha256": "1cb3582a457a5ddacf159172e25e0c7d53cf138ebb0da05e11c253c1c3d0ba73"
+    },
+    {
+      "source": "frontend/Dockerfile",
+      "target": "frontend/Dockerfile",
+      "sourceSha256": "8e3ae78b77393cf4dae06ecace6212eb991c1a5f13683d870b7b2e1e59e2b489",
+      "cloneSha256": "e6162e24940682a9b8885e9f5cb7ad468ff3846fb5eb778a650657d61e57eb17"
+    },
+    {
+      "source": "frontend/index.html",
+      "target": "frontend/index.html",
+      "sourceSha256": "1ab28332b65eb2caabc60f9cdbd1421cd85c71f711e1a62c670957fa7d9ae1e2",
+      "cloneSha256": "4aa7484c6dd3b14446805511e92a2e35d49c1ed63f8f1e7ae39c11514b224536"
+    },
+    {
+      "source": "frontend/nginx.conf",
+      "target": "frontend/nginx.conf",
+      "sourceSha256": "0a843aaddcf617153da96ab865b9b0514ace38eb6715aba197523f28cb754b8e",
+      "cloneSha256": "2c667a99917b0cf70df245505bd9fddbc920cf2498ebbd6463997ecb6a386ef7"
+    },
+    {
+      "source": "frontend/package-lock.json",
+      "target": "frontend/package-lock.json",
+      "sourceSha256": "8640e58d0b3d717c1a16c59d5dd364a6c03997a9f643c0d340710f303624df19",
+      "cloneSha256": "ec601a0a075308673fc2d438121ba33c68a2d6d5983238c9e3e54385d9745862"
+    },
+    {
+      "source": "frontend/package.json",
+      "target": "frontend/package.json",
+      "sourceSha256": "cb5568b991be864f1de18237791ab71aba7bc45d51e6e1042e2d52fc28918c51",
+      "cloneSha256": "3219b1ed1598981dfc91657616ab7762da2b60b259e5e7ab805e3eb64f068440"
+    },
+    {
+      "source": "frontend/public/open-manual.html",
+      "target": "frontend/public/open-manual.html",
+      "sourceSha256": "2faf85a179a299e252b408ca7631da125e8cfeb3b567c7c869a9f46ae5e20ce1",
+      "cloneSha256": "45c2b6d4a74efd210629ae6a6e49e487cae8bc5100de6fc08739888146f23914"
+    },
+    {
+      "source": "frontend/public/open-manual.js",
+      "target": "frontend/public/open-manual.js",
+      "sourceSha256": "f3006e8c690423798db0af472dfce38c006ae9d4a7130f6699d686e3feb250e9",
+      "cloneSha256": "f3006e8c690423798db0af472dfce38c006ae9d4a7130f6699d686e3feb250e9"
+    },
+    {
+      "source": "frontend/public/round-share.png",
+      "target": "frontend/public/round-share.png",
+      "sourceSha256": "bb3f5cf8fc5ad1a721aa598cd7fe8819d815c0114fa110f0cae8d281a804a8b8",
+      "cloneSha256": "bb3f5cf8fc5ad1a721aa598cd7fe8819d815c0114fa110f0cae8d281a804a8b8"
+    },
+    {
+      "source": "frontend/public/round-share.svg",
+      "target": "frontend/public/round-share.svg",
+      "sourceSha256": "bec2b4e9d7ae3b70a06cab7bede462a4a1c4542a260c1f32825aaf2fae6e1e98",
+      "cloneSha256": "bec2b4e9d7ae3b70a06cab7bede462a4a1c4542a260c1f32825aaf2fae6e1e98"
+    },
+    {
+      "source": "frontend/src/App.vue",
+      "target": "frontend/src/App.vue",
+      "sourceSha256": "6b3dc6605418923c82f6fa2818d09f47cfe25b4249223fd18e54de67a42aba0f",
+      "cloneSha256": "2f4c2b1115f3c89dc3f0daeedc0e926f7120640610d35e21f1501f705fc8ef1f"
+    },
+    {
+      "source": "frontend/src/api.js",
+      "target": "frontend/src/api.js",
+      "sourceSha256": "45e0b35eb68d5a0246db5ded10ef027d8797c0644519cd124dfb0deb7de71e4f",
+      "cloneSha256": "45e0b35eb68d5a0246db5ded10ef027d8797c0644519cd124dfb0deb7de71e4f"
+    },
+    {
+      "source": "frontend/src/attachmentLimits.js",
+      "target": "frontend/src/attachmentLimits.js",
+      "sourceSha256": "6ff4619a1e551c4fe455bc5d575db1e5ba95f4978e3cc3150608ba98d13bafd2",
+      "cloneSha256": "6ff4619a1e551c4fe455bc5d575db1e5ba95f4978e3cc3150608ba98d13bafd2"
+    },
+    {
+      "source": "frontend/src/collectionPagination.js",
+      "target": "frontend/src/collectionPagination.js",
+      "sourceSha256": "66b4647ecce49d5acada0cbeb8b236f8933c5b27c5c69d88110adfcfb7bbf4b1",
+      "cloneSha256": "66b4647ecce49d5acada0cbeb8b236f8933c5b27c5c69d88110adfcfb7bbf4b1"
+    },
+    {
+      "source": "frontend/src/components/AdminPermissionSettings.vue",
+      "target": "frontend/src/components/AdminPermissionSettings.vue",
+      "sourceSha256": "efd23edda9da683b83fa543737cfdf090a86474843fce8a8c420f5f410688ee6",
+      "cloneSha256": "f6b13d312a5bd9d9e7b4ee962226435b54d9dab733f78847cb4add485c3de7f0"
+    },
+    {
+      "source": "frontend/src/components/AttachmentPanel.vue",
+      "target": "frontend/src/components/AttachmentPanel.vue",
+      "sourceSha256": "9326278a8ee4ff7e5a53a5ad85ebfaf4ea1ea2d69f43d583120f850512571a75",
+      "cloneSha256": "9326278a8ee4ff7e5a53a5ad85ebfaf4ea1ea2d69f43d583120f850512571a75"
+    },
+    {
+      "source": "frontend/src/components/CreateRewardModal.vue",
+      "target": "frontend/src/components/CreateRewardModal.vue",
+      "sourceSha256": "b0f36880b927b2a6b828c548f8685664d006a2c80718809f7ebe9982b8baa23d",
+      "cloneSha256": "b0f36880b927b2a6b828c548f8685664d006a2c80718809f7ebe9982b8baa23d"
+    },
+    {
+      "source": "frontend/src/components/DashboardView.vue",
+      "target": "frontend/src/components/DashboardView.vue",
+      "sourceSha256": "c7f0f4c6c3dc58514086f4758b223ba69fb83180a9c133fc236300ace51ac79e",
+      "cloneSha256": "c7f0f4c6c3dc58514086f4758b223ba69fb83180a9c133fc236300ace51ac79e"
+    },
+    {
+      "source": "frontend/src/components/DateField.vue",
+      "target": "frontend/src/components/DateField.vue",
+      "sourceSha256": "a990438b8c2586058684fc8bf3b8233318ebc9d6f92b3d8767fb119e05284c24",
+      "cloneSha256": "a990438b8c2586058684fc8bf3b8233318ebc9d6f92b3d8767fb119e05284c24"
+    },
+    {
+      "source": "frontend/src/components/FileSelectionPanel.vue",
+      "target": "frontend/src/components/FileSelectionPanel.vue",
+      "sourceSha256": "bccdeebf5eb4eae1235e6cb0a552add6f2b6ae292cb39ea1c0d0f44e15ccd971",
+      "cloneSha256": "bccdeebf5eb4eae1235e6cb0a552add6f2b6ae292cb39ea1c0d0f44e15ccd971"
+    },
+    {
+      "source": "frontend/src/components/GlobalNotice.vue",
+      "target": "frontend/src/components/GlobalNotice.vue",
+      "sourceSha256": "fa544ed791ff94f5222653de77558802dd8bac0cc42b00d60c4c9636d5415120",
+      "cloneSha256": "fa544ed791ff94f5222653de77558802dd8bac0cc42b00d60c4c9636d5415120"
+    },
+    {
+      "source": "frontend/src/components/ImagePreviewDialog.vue",
+      "target": "frontend/src/components/ImagePreviewDialog.vue",
+      "sourceSha256": "1737b41223c3b17a3f0e30ac42b0fcca390b6d2fa6beb542a0de0fa0e7a8a676",
+      "cloneSha256": "1737b41223c3b17a3f0e30ac42b0fcca390b6d2fa6beb542a0de0fa0e7a8a676"
+    },
+    {
+      "source": "frontend/src/components/ListPagination.vue",
+      "target": "frontend/src/components/ListPagination.vue",
+      "sourceSha256": "99c8ffdf7963cde9dfa0f07e6c9103af7679e1317bdb6a5517ce15dc8c8672f0",
+      "cloneSha256": "99c8ffdf7963cde9dfa0f07e6c9103af7679e1317bdb6a5517ce15dc8c8672f0"
+    },
+    {
+      "source": "frontend/src/components/MallSolutionEntry.vue",
+      "target": "frontend/src/components/MallSolutionEntry.vue",
+      "sourceSha256": "caad08d22435063e402de453c944b56fcf76215d4901a3c931d84aba51c4aa28",
+      "cloneSha256": "4b1dd1fbf7d309de8beb542cd7713411fed6bca0b649a40c160e4490dab1a62d"
+    },
+    {
+      "source": "frontend/src/components/MidsalesNodeSelection.vue",
+      "target": "frontend/src/components/MidsalesNodeSelection.vue",
+      "sourceSha256": "e54c983036d3e41faf9a714007e714bb7106c60da4b7b653c47abb0e473303b6",
+      "cloneSha256": "e54c983036d3e41faf9a714007e714bb7106c60da4b7b653c47abb0e473303b6"
+    },
+    {
+      "source": "frontend/src/components/MidsalesProjectGantt.vue",
+      "target": "frontend/src/components/MidsalesProjectGantt.vue",
+      "sourceSha256": "9bdc6783087d11bc36eea993bb6b6befe829603962f86f1f7504e83199d0b4b6",
+      "cloneSha256": "9bdc6783087d11bc36eea993bb6b6befe829603962f86f1f7504e83199d0b4b6"
+    },
+    {
+      "source": "frontend/src/components/MobileSubmissionHistory.vue",
+      "target": "frontend/src/components/MobileSubmissionHistory.vue",
+      "sourceSha256": "60f87bc89b24943a5d3a2c9abf9211da4c87800dc8e9d3953cb375708eaed50c",
+      "cloneSha256": "60f87bc89b24943a5d3a2c9abf9211da4c87800dc8e9d3953cb375708eaed50c"
+    },
+    {
+      "source": "frontend/src/components/MobileTaskMaterials.vue",
+      "target": "frontend/src/components/MobileTaskMaterials.vue",
+      "sourceSha256": "2f1f2bc02b3a0042edd7ffa8528319f78e94ffe6170b18fdd24a7a154f621e9b",
+      "cloneSha256": "2f1f2bc02b3a0042edd7ffa8528319f78e94ffe6170b18fdd24a7a154f621e9b"
+    },
+    {
+      "source": "frontend/src/components/MobileWorkspace.vue",
+      "target": "frontend/src/components/MobileWorkspace.vue",
+      "sourceSha256": "bd5cb8841c5ed2c7db1775a65d75adf90e5c6922a56b2a2eaf763f26794f22e2",
+      "cloneSha256": "bd5cb8841c5ed2c7db1775a65d75adf90e5c6922a56b2a2eaf763f26794f22e2"
+    },
+    {
+      "source": "frontend/src/components/ModalShell.vue",
+      "target": "frontend/src/components/ModalShell.vue",
+      "sourceSha256": "eaaf73e05729f309542f50aa0fc3e155e3d058cc41ccaf496136dfb3f9d89639",
+      "cloneSha256": "eaaf73e05729f309542f50aa0fc3e155e3d058cc41ccaf496136dfb3f9d89639"
+    },
+    {
+      "source": "frontend/src/components/PdfPreview.vue",
+      "target": "frontend/src/components/PdfPreview.vue",
+      "sourceSha256": "acf0d50514686a21e17c076a3a556a734d8e0f4d47d11c1b1e57231b058f68c8",
+      "cloneSha256": "acf0d50514686a21e17c076a3a556a734d8e0f4d47d11c1b1e57231b058f68c8"
+    },
+    {
+      "source": "frontend/src/components/PersonnelSelectButton.vue",
+      "target": "frontend/src/components/PersonnelSelectButton.vue",
+      "sourceSha256": "18b152b43746e2e1ad87d6c8afc2ebf4b6efba79555f7c04378819818a0de3a0",
+      "cloneSha256": "18b152b43746e2e1ad87d6c8afc2ebf4b6efba79555f7c04378819818a0de3a0"
+    },
+    {
+      "source": "frontend/src/components/PresalesMaterialsPanel.vue",
+      "target": "frontend/src/components/PresalesMaterialsPanel.vue",
+      "sourceSha256": "1e8dc3fe77e61abbc32a317b10d51cd6a174fbd1e25b700a865cf8d7197f10ac",
+      "cloneSha256": "1e8dc3fe77e61abbc32a317b10d51cd6a174fbd1e25b700a865cf8d7197f10ac"
+    },
+    {
+      "source": "frontend/src/components/PresalesPersonnelTable.vue",
+      "target": "frontend/src/components/PresalesPersonnelTable.vue",
+      "sourceSha256": "55317577130dccfc3e6237847309e63f0b48a7276d1235d407f6eac51b659637",
+      "cloneSha256": "55317577130dccfc3e6237847309e63f0b48a7276d1235d407f6eac51b659637"
+    },
+    {
+      "source": "frontend/src/components/PresalesProgressPanel.vue",
+      "target": "frontend/src/components/PresalesProgressPanel.vue",
+      "sourceSha256": "33252798dba655c7c9695b7a7d178f1fc4ad39d75c70bd51dabcc0ae9e7d51dc",
+      "cloneSha256": "33252798dba655c7c9695b7a7d178f1fc4ad39d75c70bd51dabcc0ae9e7d51dc"
+    },
+    {
+      "source": "frontend/src/components/PresalesProjectFees.vue",
+      "target": "frontend/src/components/PresalesProjectFees.vue",
+      "sourceSha256": "134b566a29f67a0720b1dd006b3d7ee4abf394dee9195140018419b4ddaeb4e8",
+      "cloneSha256": "b349bc10542801ec24e7a7e9bfa8e776d8570deb53a89211d703b09c144bb49f"
+    },
+    {
+      "source": "frontend/src/components/PresalesProjectInfo.vue",
+      "target": "frontend/src/components/PresalesProjectInfo.vue",
+      "sourceSha256": "6a6a7328621b438638245a5e44b8a1f75a06ab34751f4debc1a9cf64117434e5",
+      "cloneSha256": "6a6a7328621b438638245a5e44b8a1f75a06ab34751f4debc1a9cf64117434e5"
+    },
+    {
+      "source": "frontend/src/components/PresalesRequirementDocuments.vue",
+      "target": "frontend/src/components/PresalesRequirementDocuments.vue",
+      "sourceSha256": "1f67c363d07e0cf60ab6415de503867d6b2b20ba07695f29b9f2a152396e32b1",
+      "cloneSha256": "1f67c363d07e0cf60ab6415de503867d6b2b20ba07695f29b9f2a152396e32b1"
+    },
+    {
+      "source": "frontend/src/components/PresalesStatistics.vue",
+      "target": "frontend/src/components/PresalesStatistics.vue",
+      "sourceSha256": "82e8cc5033b0f3dfdb16dbc9b58b6f3ae562bec0dc67796cc4859814c132b367",
+      "cloneSha256": "82e8cc5033b0f3dfdb16dbc9b58b6f3ae562bec0dc67796cc4859814c132b367"
+    },
+    {
+      "source": "frontend/src/components/PresalesStatisticsGroups.vue",
+      "target": "frontend/src/components/PresalesStatisticsGroups.vue",
+      "sourceSha256": "0fcf4bca7ea3863ecf148cd1caa5b87107fc695748e42a13d418f4fda5b4a0b4",
+      "cloneSha256": "0fcf4bca7ea3863ecf148cd1caa5b87107fc695748e42a13d418f4fda5b4a0b4"
+    },
+    {
+      "source": "frontend/src/components/PresalesStatisticsProjects.vue",
+      "target": "frontend/src/components/PresalesStatisticsProjects.vue",
+      "sourceSha256": "9a81ed2c9a431309cef203c0076a5f4f563153a0fb6e950eddb436c6791dc045",
+      "cloneSha256": "9a81ed2c9a431309cef203c0076a5f4f563153a0fb6e950eddb436c6791dc045"
+    },
+    {
+      "source": "frontend/src/components/PresalesTaskDrawer.vue",
+      "target": "frontend/src/components/PresalesTaskDrawer.vue",
+      "sourceSha256": "e5f094813fb171a6fb71e7d982ffeea33359cced86116efc761ee756edfc634f",
+      "cloneSha256": "e5f094813fb171a6fb71e7d982ffeea33359cced86116efc761ee756edfc634f"
+    },
+    {
+      "source": "frontend/src/components/PresalesTaskWorkspace.vue",
+      "target": "frontend/src/components/PresalesTaskWorkspace.vue",
+      "sourceSha256": "3017ee3558108e2fc6bd9454f7289f04695b2db3b7c8ce899608e274d582800d",
+      "cloneSha256": "3017ee3558108e2fc6bd9454f7289f04695b2db3b7c8ce899608e274d582800d"
+    },
+    {
+      "source": "frontend/src/components/PresalesWorkspace.vue",
+      "target": "frontend/src/components/PresalesWorkspace.vue",
+      "sourceSha256": "10c9d2fb9ada5ae790616c842f4d4b8f6c43d256bd45e4b5e769770cd15d3053",
+      "cloneSha256": "10c9d2fb9ada5ae790616c842f4d4b8f6c43d256bd45e4b5e769770cd15d3053"
+    },
+    {
+      "source": "frontend/src/components/ProductImageGallery.vue",
+      "target": "frontend/src/components/ProductImageGallery.vue",
+      "sourceSha256": "eb319fa93cb034027462b261f43a332335bd1f88ecae9e0cc344a272f72f5bd2",
+      "cloneSha256": "eb319fa93cb034027462b261f43a332335bd1f88ecae9e0cc344a272f72f5bd2"
+    },
+    {
+      "source": "frontend/src/components/ProjectCollaborationPanel.vue",
+      "target": "frontend/src/components/ProjectCollaborationPanel.vue",
+      "sourceSha256": "41df2a05296dbabd1061d5c1817e6d199be4d7316d640fb9d375e4ea6f088cf5",
+      "cloneSha256": "41df2a05296dbabd1061d5c1817e6d199be4d7316d640fb9d375e4ea6f088cf5"
+    },
+    {
+      "source": "frontend/src/components/ProjectDetailDrawer.vue",
+      "target": "frontend/src/components/ProjectDetailDrawer.vue",
+      "sourceSha256": "8e1c828de4979e8a142b02710bafda859740f8f6dc9f2c387ce2f19edd90a22b",
+      "cloneSha256": "8e1c828de4979e8a142b02710bafda859740f8f6dc9f2c387ce2f19edd90a22b"
+    },
+    {
+      "source": "frontend/src/components/ProjectMaterialGroup.vue",
+      "target": "frontend/src/components/ProjectMaterialGroup.vue",
+      "sourceSha256": "469e035d2ecd30de8b8d63b8a3e79e3f007cbbc5146853fcdf608fd04aed9ec2",
+      "cloneSha256": "469e035d2ecd30de8b8d63b8a3e79e3f007cbbc5146853fcdf608fd04aed9ec2"
+    },
+    {
+      "source": "frontend/src/components/ProjectName.vue",
+      "target": "frontend/src/components/ProjectName.vue",
+      "sourceSha256": "741aee9876711a71f795e3fd05bb5b17e913887b69a35bc6120ecd3a2e3b959f",
+      "cloneSha256": "741aee9876711a71f795e3fd05bb5b17e913887b69a35bc6120ecd3a2e3b959f"
+    },
+    {
+      "source": "frontend/src/components/ProjectNodeSummary.vue",
+      "target": "frontend/src/components/ProjectNodeSummary.vue",
+      "sourceSha256": "445ce4f5ce08e2a376a105eda2fcbf34ee3d1dd9c9985d11a279fe8c2864f9d7",
+      "cloneSha256": "445ce4f5ce08e2a376a105eda2fcbf34ee3d1dd9c9985d11a279fe8c2864f9d7"
+    },
+    {
+      "source": "frontend/src/components/ProjectWorkspace.vue",
+      "target": "frontend/src/components/ProjectWorkspace.vue",
+      "sourceSha256": "7223f250af2278d7b343baae6234ad238f80355b9683aeeb68e0c02a6960751e",
+      "cloneSha256": "d4307362435a4de5299c8fbf441ec13858114e668e9811802dccb8404040be53"
+    },
+    {
+      "source": "frontend/src/components/PublicDemo.vue",
+      "target": "frontend/src/components/PublicDemo.vue",
+      "sourceSha256": "83471df68d7e63a794e6e663445e8bee94cb4b649def4fef6d2fb314005361ae",
+      "cloneSha256": "7c6e2fbe3cfb8c1c92d89b59005a71c6833c6019684a629f530cc6e0755fcd02"
+    },
+    {
+      "source": "frontend/src/components/RelatedProductDetailDrawer.vue",
+      "target": "frontend/src/components/RelatedProductDetailDrawer.vue",
+      "sourceSha256": "f791412990ef982c3bbd91cec3ebbf08b1c5071c7e12f4ba0dfbf910fdb14b6d",
+      "cloneSha256": "f791412990ef982c3bbd91cec3ebbf08b1c5071c7e12f4ba0dfbf910fdb14b6d"
+    },
+    {
+      "source": "frontend/src/components/RelatedProductPicker.vue",
+      "target": "frontend/src/components/RelatedProductPicker.vue",
+      "sourceSha256": "a8f6ad37f2c8fbfe05d922e1d55d18d87ed62427bd7671f82e160a41eb67f03c",
+      "cloneSha256": "a8f6ad37f2c8fbfe05d922e1d55d18d87ed62427bd7671f82e160a41eb67f03c"
+    },
+    {
+      "source": "frontend/src/components/RelatedProductsPanel.vue",
+      "target": "frontend/src/components/RelatedProductsPanel.vue",
+      "sourceSha256": "42f9a07a015d7199aa92cba486e216a800ec2a2ab08438577643af74ca9322c6",
+      "cloneSha256": "a33c747ef985e499c5beb3d7d54d12ad4196a88008279b018757d625b4a47aa0"
+    },
+    {
+      "source": "frontend/src/components/ResourceWorkspace.vue",
+      "target": "frontend/src/components/ResourceWorkspace.vue",
+      "sourceSha256": "2c3388a9011121ff37e3f5c1a1ac9f21bf06d7afcc0edeb94ef2544e35bd7e37",
+      "cloneSha256": "2c3388a9011121ff37e3f5c1a1ac9f21bf06d7afcc0edeb94ef2544e35bd7e37"
+    },
+    {
+      "source": "frontend/src/components/RewardCatalogSettings.vue",
+      "target": "frontend/src/components/RewardCatalogSettings.vue",
+      "sourceSha256": "653b95e2401df543301c3ea3850f01e0884156a99b939cd274302c57210a2668",
+      "cloneSha256": "653b95e2401df543301c3ea3850f01e0884156a99b939cd274302c57210a2668"
+    },
+    {
+      "source": "frontend/src/components/RewardWorkspace.vue",
+      "target": "frontend/src/components/RewardWorkspace.vue",
+      "sourceSha256": "c5a0583a7d38bcda47a6313652122998e70565c030581fcb40df15c09a938003",
+      "cloneSha256": "c5a0583a7d38bcda47a6313652122998e70565c030581fcb40df15c09a938003"
+    },
+    {
+      "source": "frontend/src/components/ServiceCoverageMap.vue",
+      "target": "frontend/src/components/ServiceCoverageMap.vue",
+      "sourceSha256": "dd6852a518d43a46967b152d16074face1988513ab2021e26b58368ecd0c6171",
+      "cloneSha256": "83335b00178c83770d31238d06b6a564feab335a0a233b535c268fdfe987148e"
+    },
+    {
+      "source": "frontend/src/components/SettingsWorkspace.vue",
+      "target": "frontend/src/components/SettingsWorkspace.vue",
+      "sourceSha256": "9979f9f6481dff64573dafbe05fc23a625189c41ec73e9417aba2499fba744a8",
+      "cloneSha256": "9979f9f6481dff64573dafbe05fc23a625189c41ec73e9417aba2499fba744a8"
+    },
+    {
+      "source": "frontend/src/components/SettlementLedger.vue",
+      "target": "frontend/src/components/SettlementLedger.vue",
+      "sourceSha256": "01828d84e19430615ea3e0cc321daf74394ccc8dec7be1bc6c7a58b68697c059",
+      "cloneSha256": "01828d84e19430615ea3e0cc321daf74394ccc8dec7be1bc6c7a58b68697c059"
+    },
+    {
+      "source": "frontend/src/components/SettlementWorkspace.vue",
+      "target": "frontend/src/components/SettlementWorkspace.vue",
+      "sourceSha256": "71f0f590f5f09b7437350f9518a5978bc103717893e4204f6262fef1281c6421",
+      "cloneSha256": "71f0f590f5f09b7437350f9518a5978bc103717893e4204f6262fef1281c6421"
+    },
+    {
+      "source": "frontend/src/components/TeamWorkspace.vue",
+      "target": "frontend/src/components/TeamWorkspace.vue",
+      "sourceSha256": "40b61afac43f4e605206186c3706902d14e103bbd5ffa9a6e9abf6b4433dd3ef",
+      "cloneSha256": "40b61afac43f4e605206186c3706902d14e103bbd5ffa9a6e9abf6b4433dd3ef"
+    },
+    {
+      "source": "frontend/src/components/UnsavedChangesDialog.vue",
+      "target": "frontend/src/components/UnsavedChangesDialog.vue",
+      "sourceSha256": "1a1cc8be7c705d33cc65ad75a5b906f14ed37fcb203d85a18dd514152a4c97c4",
+      "cloneSha256": "1a1cc8be7c705d33cc65ad75a5b906f14ed37fcb203d85a18dd514152a4c97c4"
+    },
+    {
+      "source": "frontend/src/components/manualNavigation.js",
+      "target": "frontend/src/components/manualNavigation.js",
+      "sourceSha256": "999fb5eb7bccb7c5e956c3e751be4b6f330d2e958782a3fd7db924978c0b4f63",
+      "cloneSha256": "2dbbbffeb742f26e86394000cdb5a16a51ef47e30e399753c180c6631db51a2c"
+    },
+    {
+      "source": "frontend/src/components/presalesProgressRounds.js",
+      "target": "frontend/src/components/presalesProgressRounds.js",
+      "sourceSha256": "90df491e87976d710fc40b2ce5cee04aa87893ee3ad07d42ecb263abba7313e6",
+      "cloneSha256": "90df491e87976d710fc40b2ce5cee04aa87893ee3ad07d42ecb263abba7313e6"
+    },
+    {
+      "source": "frontend/src/components/presalesRoundForward.js",
+      "target": "frontend/src/components/presalesRoundForward.js",
+      "sourceSha256": "c14970919ff0e3ae421e906f73e4b98224ae35aa5b85812c0bda09b1693891ae",
+      "cloneSha256": "f0a4a014f8ca0939bd66a952234785678f22485b87b91ea69aef3b471caf3aa3"
+    },
+    {
+      "source": "frontend/src/composables/useDebouncedAutosave.js",
+      "target": "frontend/src/composables/useDebouncedAutosave.js",
+      "sourceSha256": "fec90cdd071b60749be2d05668149af3a5c3aefce604cb8a01cb3dd5adfadd0f",
+      "cloneSha256": "fec90cdd071b60749be2d05668149af3a5c3aefce604cb8a01cb3dd5adfadd0f"
+    },
+    {
+      "source": "frontend/src/composables/useLocalPagination.js",
+      "target": "frontend/src/composables/useLocalPagination.js",
+      "sourceSha256": "be4ce3d09e97599e4c43bd377bd01203d9d46646deddc35a91d29f158485bdd6",
+      "cloneSha256": "be4ce3d09e97599e4c43bd377bd01203d9d46646deddc35a91d29f158485bdd6"
+    },
+    {
+      "source": "frontend/src/composables/usePresalesProjectInfo.js",
+      "target": "frontend/src/composables/usePresalesProjectInfo.js",
+      "sourceSha256": "db0d30039f4b738e9d0614137849ab908539e1ece7de34e22ca4c2dc6299f099",
+      "cloneSha256": "db0d30039f4b738e9d0614137849ab908539e1ece7de34e22ca4c2dc6299f099"
+    },
+    {
+      "source": "frontend/src/composables/usePresalesStatistics.js",
+      "target": "frontend/src/composables/usePresalesStatistics.js",
+      "sourceSha256": "c2662ffe8fc6fcc895c22135ee4986a080a8baa9dfb0a0ab3dc58c17fd9cf612",
+      "cloneSha256": "c2662ffe8fc6fcc895c22135ee4986a080a8baa9dfb0a0ab3dc58c17fd9cf612"
+    },
+    {
+      "source": "frontend/src/config.js",
+      "target": "frontend/src/config.js",
+      "sourceSha256": "ca2cde24cf42361805d3fad6075dfbd5a4d1ab19db36c5b63d48c71bcaaa00ea",
+      "cloneSha256": "ca2cde24cf42361805d3fad6075dfbd5a4d1ab19db36c5b63d48c71bcaaa00ea"
+    },
+    {
+      "source": "frontend/src/data/china.json",
+      "target": "frontend/src/data/china.json",
+      "sourceSha256": "d392f651a48e6213c9bfc83f406711069de296c17f426cffc0ad1148078ee226",
+      "cloneSha256": "d392f651a48e6213c9bfc83f406711069de296c17f426cffc0ad1148078ee226"
+    },
+    {
+      "source": "frontend/src/data/chinaRegions.js",
+      "target": "frontend/src/data/chinaRegions.js",
+      "sourceSha256": "da590866b003af304c984f93a2cbb8893afba231e965e7a6fa6dd2e4ac875648",
+      "cloneSha256": "da590866b003af304c984f93a2cbb8893afba231e965e7a6fa6dd2e4ac875648"
+    },
+    {
+      "source": "frontend/src/data/providerTagLibrary.js",
+      "target": "frontend/src/data/providerTagLibrary.js",
+      "sourceSha256": "b3cd1c339096021b5079edf58b021097e837162f83f2c55d604ad56573393886",
+      "cloneSha256": "b3cd1c339096021b5079edf58b021097e837162f83f2c55d604ad56573393886"
+    },
+    {
+      "source": "frontend/src/features/dingTalkSessionRecovery.js",
+      "target": "frontend/src/features/dingTalkSessionRecovery.js",
+      "sourceSha256": "7c2e0bbcbafc29912de85bc9e1628b6a9a34ddd1c70c5aee67d379ce3f52efc4",
+      "cloneSha256": "b11fd9cd4bb0cab6fb2bfce7dc8f5729c7a819eb7208cca70669e4c3dd494060"
+    },
+    {
+      "source": "frontend/src/features/dingTalkSessionRecoveryCore.js",
+      "target": "frontend/src/features/dingTalkSessionRecoveryCore.js",
+      "sourceSha256": "9984ee610a4a80cb7301009b34db8dbf3f14be33774e00932ec324c26e55333a",
+      "cloneSha256": "9984ee610a4a80cb7301009b34db8dbf3f14be33774e00932ec324c26e55333a"
+    },
+    {
+      "source": "frontend/src/features/dingTalkSessionRecoveryCore.test.js",
+      "target": "frontend/src/features/dingTalkSessionRecoveryCore.test.js",
+      "sourceSha256": "86251c201842e1c7a2f1ba8fbe9a8be5420dd8aee2c1562783fc8fed831c13bf",
+      "cloneSha256": "86251c201842e1c7a2f1ba8fbe9a8be5420dd8aee2c1562783fc8fed831c13bf"
+    },
+    {
+      "source": "frontend/src/main.js",
+      "target": "frontend/src/main.js",
+      "sourceSha256": "94b703fafecdc89fecf5dea411938d3854d191d3eed8314265a16ce53dfe84b3",
+      "cloneSha256": "94b703fafecdc89fecf5dea411938d3854d191d3eed8314265a16ce53dfe84b3"
+    },
+    {
+      "source": "frontend/src/managementAccess.js",
+      "target": "frontend/src/managementAccess.js",
+      "sourceSha256": "8deec8d6799ff84e767b452409cfa744ae4550fc1b67991782303e78c29ba902",
+      "cloneSha256": "8deec8d6799ff84e767b452409cfa744ae4550fc1b67991782303e78c29ba902"
+    },
+    {
+      "source": "frontend/src/midsalesNodes.js",
+      "target": "frontend/src/midsalesNodes.js",
+      "sourceSha256": "23934df6ae1756b9ff42633b1cafdc9eed59905f7d3d9abf9f8b149bcd70333f",
+      "cloneSha256": "23934df6ae1756b9ff42633b1cafdc9eed59905f7d3d9abf9f8b149bcd70333f"
+    },
+    {
+      "source": "frontend/src/presales-tasks.css",
+      "target": "frontend/src/presales-tasks.css",
+      "sourceSha256": "b9488bf9967fa5d7c0d60aa23cbb1080184e617a691a4c664f270fa89db5f9e2",
+      "cloneSha256": "b9488bf9967fa5d7c0d60aa23cbb1080184e617a691a4c664f270fa89db5f9e2"
+    },
+    {
+      "source": "frontend/src/presalesFeeCache.js",
+      "target": "frontend/src/presalesFeeCache.js",
+      "sourceSha256": "4ba1a387905c86da22f0dbdcdef510eab78a14df4def5cb4578fc130549a6bfb",
+      "cloneSha256": "4ba1a387905c86da22f0dbdcdef510eab78a14df4def5cb4578fc130549a6bfb"
+    },
+    {
+      "source": "frontend/src/presalesProjectInfo.js",
+      "target": "frontend/src/presalesProjectInfo.js",
+      "sourceSha256": "82001206983afc3106ed96b23f870d26b17ef20cb8fbb8ceb430efebb5343631",
+      "cloneSha256": "82001206983afc3106ed96b23f870d26b17ef20cb8fbb8ceb430efebb5343631"
+    },
+    {
+      "source": "frontend/src/presalesStatistics.js",
+      "target": "frontend/src/presalesStatistics.js",
+      "sourceSha256": "340f49be70bcbac59d33bc2bde315b889043d3b44b10af77b5cd8becd85cd112",
+      "cloneSha256": "340f49be70bcbac59d33bc2bde315b889043d3b44b10af77b5cd8becd85cd112"
+    },
+    {
+      "source": "frontend/src/presalesTasksApi.js",
+      "target": "frontend/src/presalesTasksApi.js",
+      "sourceSha256": "253416de0c876d71e2d0aad12024ac5776dbc0f4b4822882f8a02c5f8d7f3176",
+      "cloneSha256": "882d830c89272d15544e4ec153962ee1c346c018a15ba172cca93ceb3519272d"
+    },
+    {
+      "source": "frontend/src/privateAttachment.js",
+      "target": "frontend/src/privateAttachment.js",
+      "sourceSha256": "5e16534e72dad2d59387ddf328d681d79a6dd083b03f86085973094c4cd4a89e",
+      "cloneSha256": "5e16534e72dad2d59387ddf328d681d79a6dd083b03f86085973094c4cd4a89e"
+    },
+    {
+      "source": "frontend/src/productSearch.js",
+      "target": "frontend/src/productSearch.js",
+      "sourceSha256": "d159c68b508079f864b2195345bd559843f58c6da276f779c00de2c6b090a028",
+      "cloneSha256": "d159c68b508079f864b2195345bd559843f58c6da276f779c00de2c6b090a028"
+    },
+    {
+      "source": "frontend/src/projectActiveNodes.js",
+      "target": "frontend/src/projectActiveNodes.js",
+      "sourceSha256": "23d38a815fdbab83ccf18c20f824df45b5b9eac2492a748374235da536e0fc62",
+      "cloneSha256": "23d38a815fdbab83ccf18c20f824df45b5b9eac2492a748374235da536e0fc62"
+    },
+    {
+      "source": "frontend/src/projectListCache.js",
+      "target": "frontend/src/projectListCache.js",
+      "sourceSha256": "9a506338017d2d1229ec784b8a476aff776c97b2291de80f01887b9cf9277f3d",
+      "cloneSha256": "aa65fc5f0305317be7f88d07ad94b4b1b1a59bb46c0ce33681f464d89b7c5dc5"
+    },
+    {
+      "source": "frontend/src/projectPersonnel.js",
+      "target": "frontend/src/projectPersonnel.js",
+      "sourceSha256": "990974127e9b497891c9da3ac7d6d7144314424556024fffaaf0181802c4fc47",
+      "cloneSha256": "990974127e9b497891c9da3ac7d6d7144314424556024fffaaf0181802c4fc47"
+    },
+    {
+      "source": "frontend/src/serviceApi.js",
+      "target": "frontend/src/serviceApi.js",
+      "sourceSha256": "80db32c8b2a18740c67a6c6e2edefbbbfc84f4c2c0aa2c4625bab48f1d8b34d8",
+      "cloneSha256": "edaafde0d375c8e783ea27f2b008a658b6c5ee6075c2a0593d650330764e6233"
+    },
+    {
+      "source": "frontend/src/session.js",
+      "target": "frontend/src/session.js",
+      "sourceSha256": "273a8e5af9a993702ab2ac130a4f0d8bf99020f3e855d1b131e8cdb3aaf8c9c2",
+      "cloneSha256": "273a8e5af9a993702ab2ac130a4f0d8bf99020f3e855d1b131e8cdb3aaf8c9c2"
+    },
+    {
+      "source": "frontend/src/styles.css",
+      "target": "frontend/src/styles.css",
+      "sourceSha256": "56201113765025ad9a1dd690bb0e28e3e8d218af64e14149eb4aa47e1b4cfadf",
+      "cloneSha256": "56201113765025ad9a1dd690bb0e28e3e8d218af64e14149eb4aa47e1b4cfadf"
+    },
+    {
+      "source": "frontend/src/workflowSchedule.js",
+      "target": "frontend/src/workflowSchedule.js",
+      "sourceSha256": "d3d8a85ed549a7c7b103c06b41e3e11b24ed085f930c0371e45cab0e0a8eec68",
+      "cloneSha256": "d3d8a85ed549a7c7b103c06b41e3e11b24ed085f930c0371e45cab0e0a8eec68"
+    },
+    {
+      "source": "frontend/tests/autosaveAndPagination.test.mjs",
+      "target": "frontend/tests/autosaveAndPagination.test.mjs",
+      "sourceSha256": "2bc908553e5828823f9c1f611ce5b0e7b808f3a4ebe8823335c5056f4befc79e",
+      "cloneSha256": "2bc908553e5828823f9c1f611ce5b0e7b808f3a4ebe8823335c5056f4befc79e"
+    },
+    {
+      "source": "frontend/tests/businessPermissions.browser.test.mjs",
+      "target": "frontend/tests/businessPermissions.browser.test.mjs",
+      "sourceSha256": "15af78e18ff7dcaeec7254320a011fe1ec21c2298d6a34b9420dc6a8e37ea092",
+      "cloneSha256": "938aa12feb0efe50aae53d1740cb877569321fbd1a6e6723f4dc87376e14ea07"
+    },
+    {
+      "source": "frontend/tests/columnFilters.browser.test.mjs",
+      "target": "frontend/tests/columnFilters.browser.test.mjs",
+      "sourceSha256": "ece9588295457ba69107a2f9e4c8b2842014838c755e59450f0e0b610f0624f2",
+      "cloneSha256": "cfded5e709835d7aae183f7bc8cec03fbe08f0539893a5c454a929f30620a750"
+    },
+    {
+      "source": "frontend/tests/crmPresales.browser.test.mjs",
+      "target": "frontend/tests/crmPresales.browser.test.mjs",
+      "sourceSha256": "947824b79c01c2869e18e15abfd1154a30486757f41746096c4812251250a31c",
+      "cloneSha256": "c8d8a35eaa7fefdb3b70b840aa69a8c8227b7c64449e360388a9964455f202af"
+    },
+    {
+      "source": "frontend/tests/dashboard.browser.test.mjs",
+      "target": "frontend/tests/dashboard.browser.test.mjs",
+      "sourceSha256": "7799bd0a0abbfbe74071770ed695e0b5562698855dfb348b802260c47e632ccd",
+      "cloneSha256": "e829478b9887b4bc5d5cb06261322d9a4e908b9112e0bce540e2422a6798db79"
+    },
+    {
+      "source": "frontend/tests/imagePreview.browser.test.mjs",
+      "target": "frontend/tests/imagePreview.browser.test.mjs",
+      "sourceSha256": "b966e18393e221923c1f20c8558bb0adf7aa374142fe6d41f71e7d4f2035e0c6",
+      "cloneSha256": "8a901195d43ee7de9dcf2e4ed54e11157b9fc0273c2887aaaa4634f1ed1c768f"
+    },
+    {
+      "source": "frontend/tests/mallSolution.browser.test.mjs",
+      "target": "frontend/tests/mallSolution.browser.test.mjs",
+      "sourceSha256": "491b6d39941b97afc99eab6ec181e05b8addcfbabeca57fa59ac98b93d969fda",
+      "cloneSha256": "38e23337030bc5270fe71748c6ab3584b9ad4d34d457d06cdfe28f09ad34e962"
+    },
+    {
+      "source": "frontend/tests/midsalesGantt.browser.test.mjs",
+      "target": "frontend/tests/midsalesGantt.browser.test.mjs",
+      "sourceSha256": "c2a160de8acda87225a609d70241854df2164f19c3bc897dfd1440cc5eff7493",
+      "cloneSha256": "66627f55967782202f964936b93dbd323d1cab4175cf6b5c6c5cf646c36792ca"
+    },
+    {
+      "source": "frontend/tests/midsalesHandover.browser.test.mjs",
+      "target": "frontend/tests/midsalesHandover.browser.test.mjs",
+      "sourceSha256": "82fa0854718d879dd51b9c902a7f12dd57190daf76bcedbb24ad3b279e93ad47",
+      "cloneSha256": "d9bd323282f25a49bddd0f229ed67b2c941b1f69787f6009e2864319aa17d8fb"
+    },
+    {
+      "source": "frontend/tests/pdfPreview.browser.test.mjs",
+      "target": "frontend/tests/pdfPreview.browser.test.mjs",
+      "sourceSha256": "f9e87d91f9be0fe4b267ba8865f96cb47542dd9f9021d0baf4309cb91f573870",
+      "cloneSha256": "a73c33c7a6eea88e6f8d6a561e448126ec1f36142291d122643a98f2511aaded"
+    },
+    {
+      "source": "frontend/tests/personnelSelection.browser.test.mjs",
+      "target": "frontend/tests/personnelSelection.browser.test.mjs",
+      "sourceSha256": "4ebc681ecf6136e245e18603eb0d92490d608a66cba6500b5221ebbab4c5f290",
+      "cloneSha256": "f9f1cb08561e4b2388df1940d20d576c4fbc1525f1e757a58a8b555661bef96d"
+    },
+    {
+      "source": "frontend/tests/presalesFeeCache.test.mjs",
+      "target": "frontend/tests/presalesFeeCache.test.mjs",
+      "sourceSha256": "801b6ac9fdfec406c8de004ba6eda9edee536fb527f4b4690fd4ce6f659cc530",
+      "cloneSha256": "801b6ac9fdfec406c8de004ba6eda9edee536fb527f4b4690fd4ce6f659cc530"
+    },
+    {
+      "source": "frontend/tests/presalesProgressRounds.test.mjs",
+      "target": "frontend/tests/presalesProgressRounds.test.mjs",
+      "sourceSha256": "99d598299625fdcd843068f55d6a620b4134bf96b26406addc8f0ee8f84bbba3",
+      "cloneSha256": "99d598299625fdcd843068f55d6a620b4134bf96b26406addc8f0ee8f84bbba3"
+    },
+    {
+      "source": "frontend/tests/presalesProjectAreas.browser.test.mjs",
+      "target": "frontend/tests/presalesProjectAreas.browser.test.mjs",
+      "sourceSha256": "b8f4eb48085fc61f88c1eee029a8c63bae081eb02e727da8bc47766173a29fe5",
+      "cloneSha256": "718fda47cbbd12c268478baf2d82389c1101d3565ebe450472d811b884edad2f"
+    },
+    {
+      "source": "frontend/tests/presalesProjectFees.browser.test.mjs",
+      "target": "frontend/tests/presalesProjectFees.browser.test.mjs",
+      "sourceSha256": "d7475331bd2e28a8293cab279ad919d3c3da44b9297b7ac63e49e531578b002d",
+      "cloneSha256": "33b24942640f651558d71250bf1ae96c4adc67a08c3c98356d6880d65a5838f0"
+    },
+    {
+      "source": "frontend/tests/presalesRoundForward.browser.test.mjs",
+      "target": "frontend/tests/presalesRoundForward.browser.test.mjs",
+      "sourceSha256": "c72acad05e7a4c0550f822ecaebfa67836fd40742f1dd7ba5e1c6f7d296dbf86",
+      "cloneSha256": "8afcdc31e0bf17cecfbba9e7dfc59e975e3a708865b9012ccb3a81f3c276bedf"
+    },
+    {
+      "source": "frontend/tests/presalesRoundForward.test.mjs",
+      "target": "frontend/tests/presalesRoundForward.test.mjs",
+      "sourceSha256": "1aa8bd03ba6c59ba54f1600baf9aebb8e310d305a6612c254fe7b951af0de981",
+      "cloneSha256": "cecea81eb11e5582d21d14269ea784e14b10d7f51689783364448e33e7c659a0"
+    },
+    {
+      "source": "frontend/tests/presalesStatistics.browser.test.mjs",
+      "target": "frontend/tests/presalesStatistics.browser.test.mjs",
+      "sourceSha256": "e4af317bdef1aec92258abc11eb9dbfc556f930fd39305415d4bf9bad5c7c32e",
+      "cloneSha256": "d721170032899d493d5ba788588fca64fe22c9aef24549bc7c57600e36c7f5b1"
+    },
+    {
+      "source": "frontend/tests/presalesStatistics.test.mjs",
+      "target": "frontend/tests/presalesStatistics.test.mjs",
+      "sourceSha256": "3facca2af2ac64a86ef35771159a66b8b1a600dcb5ca9016392acb90f6b55415",
+      "cloneSha256": "3facca2af2ac64a86ef35771159a66b8b1a600dcb5ca9016392acb90f6b55415"
+    },
+    {
+      "source": "frontend/tests/presalesTasks.browser.test.mjs",
+      "target": "frontend/tests/presalesTasks.browser.test.mjs",
+      "sourceSha256": "c6c28151d4dc13418056198e8ad73515620ab2187a85e4efcb0a369dd80584c7",
+      "cloneSha256": "3d77e0a45c47c801f325c6b84cf31dd30f14b1f02cede1feed4cca1887d2ef5b"
+    },
+    {
+      "source": "frontend/tests/privateAttachment.test.mjs",
+      "target": "frontend/tests/privateAttachment.test.mjs",
+      "sourceSha256": "08164eb4aeaa18b86928af165919792324936a17ff3a4ae19869877a56fc86c5",
+      "cloneSha256": "1a14b75be784ea1d4224d580d9cea70b65a6e242d5799c2864698377e4f7ef5e"
+    },
+    {
+      "source": "frontend/tests/productSearch.test.mjs",
+      "target": "frontend/tests/productSearch.test.mjs",
+      "sourceSha256": "a691e7077a820ace730e8543c8f59a8e614173d1ec0b196932eda32b7f997d82",
+      "cloneSha256": "a691e7077a820ace730e8543c8f59a8e614173d1ec0b196932eda32b7f997d82"
+    },
+    {
+      "source": "frontend/tests/projectDetailScope.browser.test.mjs",
+      "target": "frontend/tests/projectDetailScope.browser.test.mjs",
+      "sourceSha256": "b617aea057a38995fb9738d88aa3256da87f6db30e82eea8cdaf331fc537a30c",
+      "cloneSha256": "145c95a9f432da88a35fe531c37d4dcb24b78d235f9b3137bf05bcf5b208a5c1"
+    },
+    {
+      "source": "frontend/tests/projectPersonnel.test.mjs",
+      "target": "frontend/tests/projectPersonnel.test.mjs",
+      "sourceSha256": "75a9f5f9e772a746160e4867a0fec8ba33a44de559f073d38ed15961edbfce39",
+      "cloneSha256": "75a9f5f9e772a746160e4867a0fec8ba33a44de559f073d38ed15961edbfce39"
+    },
+    {
+      "source": "frontend/tests/relatedProductDetail.test.mjs",
+      "target": "frontend/tests/relatedProductDetail.test.mjs",
+      "sourceSha256": "9bd1811c5dab0e6804c29d295f9d4a652ecc7919a842ce36670d2ac035d70ffb",
+      "cloneSha256": "1375a7c437990854d3658e736dc8a9e048a77ce1876eb64c14fbc0a87b1de576"
+    },
+    {
+      "source": "frontend/tests/relatedProductGallery.browser.test.mjs",
+      "target": "frontend/tests/relatedProductGallery.browser.test.mjs",
+      "sourceSha256": "fdc29d84ba0060fa58c5c11f7da5477005859a42a55f7724dbf6184d7401f9c6",
+      "cloneSha256": "8637d87260e2ee521134336fdfc2a3c4281957598eb7dfb56b8741f5607ba24f"
+    },
+    {
+      "source": "frontend/tests/reviewRegressions.browser.test.mjs",
+      "target": "frontend/tests/reviewRegressions.browser.test.mjs",
+      "sourceSha256": "391e2258f7f5e215208d1854e0cdc5d29e4cba384b62234c6f6d5396c723e278",
+      "cloneSha256": "e12b61242d8b0b0e810a0cd1bb128ec77114f2acbd7d8064f7a75cfa2a0a00e6"
+    },
+    {
+      "source": "frontend/tests/rewardCatalog.browser.test.mjs",
+      "target": "frontend/tests/rewardCatalog.browser.test.mjs",
+      "sourceSha256": "6a2b85731519927a77582a2812446a9bcd6fcb23696754d1dd0f6a5b0a24aab1",
+      "cloneSha256": "d19fbf5b0fe019aa6b7fd3e66cbde63025d9cc57e4c849949b0c9b306fa20e96"
+    },
+    {
+      "source": "frontend/tests/sessionRenewal.browser.test.mjs",
+      "target": "frontend/tests/sessionRenewal.browser.test.mjs",
+      "sourceSha256": "18dcac631359ee793d40290de1ae295ee085774ba75ce3c22b46ed4fe37c2990",
+      "cloneSha256": "e76b24481acd62d71e92c7bdfaf58fa0666d7614a27e7bea00ced19ea9e51c07"
+    },
+    {
+      "source": "frontend/tests/settlementFinance.browser.test.mjs",
+      "target": "frontend/tests/settlementFinance.browser.test.mjs",
+      "sourceSha256": "9527a4df16c15868fff6e8dffb1c7cf44f37268cf70846a41531b85bc47a7ccc",
+      "cloneSha256": "c27375540f448c3d2692916dc14af36252888ae8f18f64738c7f8f029ff854fb"
+    },
+    {
+      "source": "frontend/tests/sidebar.browser.test.mjs",
+      "target": "frontend/tests/sidebar.browser.test.mjs",
+      "sourceSha256": "a6f4280dcbebd40e0254280a4c1e30acb24514f4651352f5c6336d4191e417fb",
+      "cloneSha256": "b5e071a161b32f98e53262023b289e571f2a4fe57c694f611fda9714ccdbf5e2"
+    },
+    {
+      "source": "frontend/tests/workflowSchedule.test.mjs",
+      "target": "frontend/tests/workflowSchedule.test.mjs",
+      "sourceSha256": "70040fb7438eb687e9ef8fd995eda5e64448f5c6c4c4411935eb23f7d17550ca",
+      "cloneSha256": "70040fb7438eb687e9ef8fd995eda5e64448f5c6c4c4411935eb23f7d17550ca"
+    },
+    {
+      "source": "frontend/vite.config.ts",
+      "target": "frontend/vite.config.ts",
+      "sourceSha256": "7f3f794e4abc1e988737b7ea13ad65ec949f0fbaa233aff5d05204aaab02549e",
+      "cloneSha256": "d33b306344ba0923623eda7ee027d863c2b9ebac541bb16eefbcd606c7aa6aff"
+    },
+    {
+      "source": "manual-renderer/Dockerfile",
+      "target": "manual-renderer/Dockerfile",
+      "sourceSha256": "fb82cc1f50d28ef81af1bb5f2077bbfd68c52b5989115cbb37bc764e28519cc0",
+      "cloneSha256": "58be29586cae0073b11a81f3cdd395d9e2a575a34bb889aea6feea72d8166b3c"
+    },
+    {
+      "source": "manual-renderer/package-lock.json",
+      "target": "manual-renderer/package-lock.json",
+      "sourceSha256": "48f359bb90639ba3cccf226239cf7bfd540471b36e7ffa9036e69490d6fadb5e",
+      "cloneSha256": "ca776c529857a97af16addb739ac97f1c57490bbe9e0118a501ef045019fe867"
+    },
+    {
+      "source": "manual-renderer/package.json",
+      "target": "manual-renderer/package.json",
+      "sourceSha256": "b7913a5878e0aa3047cf4cc5561665d14768b76a257e2aa9ce89889a6dbf755d",
+      "cloneSha256": "37a5a587a7a2ae848f0f976d0cbaad44c9eadc456b1902a3ea28c33eaa889514"
+    },
+    {
+      "source": "manual-renderer/renderer.js",
+      "target": "manual-renderer/renderer.js",
+      "sourceSha256": "263e92380f064a1d82887230278d2ec44d76b423ee1afd4909dc74e70944e065",
+      "cloneSha256": "263e92380f064a1d82887230278d2ec44d76b423ee1afd4909dc74e70944e065"
+    },
+    {
+      "source": "manual-renderer/renderer.test.js",
+      "target": "manual-renderer/renderer.test.js",
+      "sourceSha256": "c8c032c198ddd01d7b3fcee7de3d9b8c8876f690bd810297039e0cab93e82496",
+      "cloneSha256": "c8c032c198ddd01d7b3fcee7de3d9b8c8876f690bd810297039e0cab93e82496"
+    },
+    {
+      "source": "miniapp/.gitignore",
+      "target": "miniapp/.gitignore",
+      "sourceSha256": "222f9ae2e55609f1ba5295772a0896860a5823d8eae409352e8365245b5040d8",
+      "cloneSha256": "222f9ae2e55609f1ba5295772a0896860a5823d8eae409352e8365245b5040d8"
+    },
+    {
+      "source": "miniapp/README.md",
+      "target": "miniapp/README.md",
+      "sourceSha256": "2e5fb708f0f9a359ebb890005e850bbbef71da63d670a865f404b798753a6726",
+      "cloneSha256": "84fa2438b13cddda899ab7530608edcfcdb0233e7c2bba2c73527b706a2c5af2"
+    },
+    {
+      "source": "miniapp/index.html",
+      "target": "miniapp/index.html",
+      "sourceSha256": "bbb0f496d78de9a9d053729fbb785e834cfc49ab343d5c31078d991d6f854f2f",
+      "cloneSha256": "bbb0f496d78de9a9d053729fbb785e834cfc49ab343d5c31078d991d6f854f2f"
+    },
+    {
+      "source": "miniapp/package-lock.json",
+      "target": "miniapp/package-lock.json",
+      "sourceSha256": "8c0b1a7f6015a8300fccb5d2c1837bc89761618d510db2dabfff26fe6dcc0b86",
+      "cloneSha256": "98fb81c2c4059ea4e7c5c6745722e1c61426c69e547605fdde5e1725bee7eed5"
+    },
+    {
+      "source": "miniapp/package.json",
+      "target": "miniapp/package.json",
+      "sourceSha256": "eb013e4d79f5ae08f7882dae639c6816a147f2f5083bd95bf1070186979aeaa2",
+      "cloneSha256": "8159107bd00ac646f71094ec9afb182a83d3119ceefd4c302ec2861e9922533a"
+    },
+    {
+      "source": "miniapp/src/App.vue",
+      "target": "miniapp/src/App.vue",
+      "sourceSha256": "37521d096d8b4542925b7f0b0c09acea3b881d205ba12009be2747dc8388f176",
+      "cloneSha256": "37521d096d8b4542925b7f0b0c09acea3b881d205ba12009be2747dc8388f176"
+    },
+    {
+      "source": "miniapp/src/api/client.ts",
+      "target": "miniapp/src/api/client.ts",
+      "sourceSha256": "9b37215443871bce8febb29a511d9dc8ee691748610ba4f27387f993d02ba97e",
+      "cloneSha256": "1c38e53d023cd88acbd10a47da6dd55d6548987297f1688d6878a38bbb18e4a8"
+    },
+    {
+      "source": "miniapp/src/api/mobile.ts",
+      "target": "miniapp/src/api/mobile.ts",
+      "sourceSha256": "39bf5253e065bc5b0e5f2f04157cae27a81b39e047b59e3f74eca146fd1b577b",
+      "cloneSha256": "be16a77b80c04fd93391291e2597d2fd0c67ba1cf4bd9b436584f3297378ba01"
+    },
+    {
+      "source": "miniapp/src/api/types.ts",
+      "target": "miniapp/src/api/types.ts",
+      "sourceSha256": "9471699ce2f7e2917cd29b45717c1832f50c6c6dc73099d7b1a4a3ebb2fbb682",
+      "cloneSha256": "9471699ce2f7e2917cd29b45717c1832f50c6c6dc73099d7b1a4a3ebb2fbb682"
+    },
+    {
+      "source": "miniapp/src/attachmentLimits.ts",
+      "target": "miniapp/src/attachmentLimits.ts",
+      "sourceSha256": "6ff4619a1e551c4fe455bc5d575db1e5ba95f4978e3cc3150608ba98d13bafd2",
+      "cloneSha256": "6ff4619a1e551c4fe455bc5d575db1e5ba95f4978e3cc3150608ba98d13bafd2"
+    },
+    {
+      "source": "miniapp/src/components/CollapsibleSection.vue",
+      "target": "miniapp/src/components/CollapsibleSection.vue",
+      "sourceSha256": "4a32eb869df5a9752f0432f370df7c3231d50bd7ac3ee8eaa239bbd9093c2a64",
+      "cloneSha256": "4a32eb869df5a9752f0432f370df7c3231d50bd7ac3ee8eaa239bbd9093c2a64"
+    },
+    {
+      "source": "miniapp/src/components/DateTimeField.vue",
+      "target": "miniapp/src/components/DateTimeField.vue",
+      "sourceSha256": "5223e420f62f89fab7352a3586b414796c62a5936fb0ea098aafc46e7a5268d1",
+      "cloneSha256": "5223e420f62f89fab7352a3586b414796c62a5936fb0ea098aafc46e7a5268d1"
+    },
+    {
+      "source": "miniapp/src/components/FieldPageHeader.vue",
+      "target": "miniapp/src/components/FieldPageHeader.vue",
+      "sourceSha256": "54c19a1205cde2465ed0da3b176c9b8fbea066506f5766ab7dcccbc169c5ba58",
+      "cloneSha256": "54c19a1205cde2465ed0da3b176c9b8fbea066506f5766ab7dcccbc169c5ba58"
+    },
+    {
+      "source": "miniapp/src/components/MidsalesDeliveryContent.vue",
+      "target": "miniapp/src/components/MidsalesDeliveryContent.vue",
+      "sourceSha256": "ba13a10dd8ba9ea2729ed5d151096b90fcf5315dba3913e527deb0013d75a55c",
+      "cloneSha256": "ba13a10dd8ba9ea2729ed5d151096b90fcf5315dba3913e527deb0013d75a55c"
+    },
+    {
+      "source": "miniapp/src/components/MobileAttachmentPanel.vue",
+      "target": "miniapp/src/components/MobileAttachmentPanel.vue",
+      "sourceSha256": "f01aa10a46fd7b2e06627c367136f410bb0c5c0e19afd93d70d60f5947e95371",
+      "cloneSha256": "f01aa10a46fd7b2e06627c367136f410bb0c5c0e19afd93d70d60f5947e95371"
+    },
+    {
+      "source": "miniapp/src/components/PendingFilePicker.vue",
+      "target": "miniapp/src/components/PendingFilePicker.vue",
+      "sourceSha256": "afd47d6db6eebc54a12b89cc99febd7537ff88c0568fa1772bbdefb4f74a6223",
+      "cloneSha256": "afd47d6db6eebc54a12b89cc99febd7537ff88c0568fa1772bbdefb4f74a6223"
+    },
+    {
+      "source": "miniapp/src/components/TaskCard.vue",
+      "target": "miniapp/src/components/TaskCard.vue",
+      "sourceSha256": "5ea27abe8cad92e87a13766ed3c15cb5c23dcf4c849970f5a6fe1e7bd3e810dc",
+      "cloneSha256": "5ea27abe8cad92e87a13766ed3c15cb5c23dcf4c849970f5a6fe1e7bd3e810dc"
+    },
+    {
+      "source": "miniapp/src/components/TaskDetailManuals.vue",
+      "target": "miniapp/src/components/TaskDetailManuals.vue",
+      "sourceSha256": "ef0ee4d082f697efa83958b6185aaeb2cff86e4063932344dc23fba5878a6de0",
+      "cloneSha256": "ef0ee4d082f697efa83958b6185aaeb2cff86e4063932344dc23fba5878a6de0"
+    },
+    {
+      "source": "miniapp/src/components/TaskExecutionForm.vue",
+      "target": "miniapp/src/components/TaskExecutionForm.vue",
+      "sourceSha256": "1752c3922ff1141df8392f40015a62a6d8780e2e0566397fd12f8c61584b6a82",
+      "cloneSha256": "1752c3922ff1141df8392f40015a62a6d8780e2e0566397fd12f8c61584b6a82"
+    },
+    {
+      "source": "miniapp/src/components/TaskRelatedProductMaterials.vue",
+      "target": "miniapp/src/components/TaskRelatedProductMaterials.vue",
+      "sourceSha256": "28ff2a85f3d08278961bfc3f60458379df602d6e1e259d35837a618e5bff94c1",
+      "cloneSha256": "ad4a0d5210b9e0be966d23ce019110c3caf4102244cfafd4c1d99332ded38450"
+    },
+    {
+      "source": "miniapp/src/components/TaskSelectorField.vue",
+      "target": "miniapp/src/components/TaskSelectorField.vue",
+      "sourceSha256": "d3819bba1974319392f5cb12bcc9b211342a7487c15bf1b0962eeef0580049b4",
+      "cloneSha256": "d3819bba1974319392f5cb12bcc9b211342a7487c15bf1b0962eeef0580049b4"
+    },
+    {
+      "source": "miniapp/src/composables/backdropTap.ts",
+      "target": "miniapp/src/composables/backdropTap.ts",
+      "sourceSha256": "558129136ab059e07078b88c9589a1344136db16baf186f620470e3678ed0d0d",
+      "cloneSha256": "558129136ab059e07078b88c9589a1344136db16baf186f620470e3678ed0d0d"
+    },
+    {
+      "source": "miniapp/src/composables/useAccordionState.ts",
+      "target": "miniapp/src/composables/useAccordionState.ts",
+      "sourceSha256": "869e80e7c5bcbb1d5580d770a4449f2d57e9abd4cc4b48ef9578496fec09a211",
+      "cloneSha256": "869e80e7c5bcbb1d5580d770a4449f2d57e9abd4cc4b48ef9578496fec09a211"
+    },
+    {
+      "source": "miniapp/src/composables/useAccountDeletion.ts",
+      "target": "miniapp/src/composables/useAccountDeletion.ts",
+      "sourceSha256": "becfa6797bdf81e2eaeb31dce813ff45a99d06905c997fd77765f75441779a5f",
+      "cloneSha256": "becfa6797bdf81e2eaeb31dce813ff45a99d06905c997fd77765f75441779a5f"
+    },
+    {
+      "source": "miniapp/src/composables/useFeedbackIntent.ts",
+      "target": "miniapp/src/composables/useFeedbackIntent.ts",
+      "sourceSha256": "a741e6bf57fe881e94a607eddafa8def7bced003086c973c920d9e127501b326",
+      "cloneSha256": "f9734941866de8fd14b0be010074e33c7c9457f424ef5dc7604a63708563104d"
+    },
+    {
+      "source": "miniapp/src/composables/useMobileTasks.ts",
+      "target": "miniapp/src/composables/useMobileTasks.ts",
+      "sourceSha256": "5681ab92501ae9cfa0b11d24b38069ea48d178003397bdd966bfd272e21f0914",
+      "cloneSha256": "5681ab92501ae9cfa0b11d24b38069ea48d178003397bdd966bfd272e21f0914"
+    },
+    {
+      "source": "miniapp/src/composables/usePagedRecords.ts",
+      "target": "miniapp/src/composables/usePagedRecords.ts",
+      "sourceSha256": "30c0ad1296c485debc7e15a4d86bb034882541e96b24fe7c58f5b9ba6f8ac04d",
+      "cloneSha256": "30c0ad1296c485debc7e15a4d86bb034882541e96b24fe7c58f5b9ba6f8ac04d"
+    },
+    {
+      "source": "miniapp/src/composables/useProviderTags.ts",
+      "target": "miniapp/src/composables/useProviderTags.ts",
+      "sourceSha256": "876e3289bbebb1c7c46d6aa0d1140fdc8763cf35219dc9d61fa4a52d070f9b14",
+      "cloneSha256": "876e3289bbebb1c7c46d6aa0d1140fdc8763cf35219dc9d61fa4a52d070f9b14"
+    },
+    {
+      "source": "miniapp/src/composables/useServiceRegistrationForm.ts",
+      "target": "miniapp/src/composables/useServiceRegistrationForm.ts",
+      "sourceSha256": "828c2b90c410f8ff52514065bf3c7d3e96228f7637e8c614e5373be7c472a877",
+      "cloneSha256": "828c2b90c410f8ff52514065bf3c7d3e96228f7637e8c614e5373be7c472a877"
+    },
+    {
+      "source": "miniapp/src/composables/useSession.ts",
+      "target": "miniapp/src/composables/useSession.ts",
+      "sourceSha256": "01432f9d47c115a892b0ec0132150a9fce03f6247cb8efd6e0e06f36edbae608",
+      "cloneSha256": "01432f9d47c115a892b0ec0132150a9fce03f6247cb8efd6e0e06f36edbae608"
+    },
+    {
+      "source": "miniapp/src/env.d.ts",
+      "target": "miniapp/src/env.d.ts",
+      "sourceSha256": "40be859ba356f657aae1e01ac99e399b02ebde2ead20c7828096d00f03db4f02",
+      "cloneSha256": "40be859ba356f657aae1e01ac99e399b02ebde2ead20c7828096d00f03db4f02"
+    },
+    {
+      "source": "miniapp/src/main.ts",
+      "target": "miniapp/src/main.ts",
+      "sourceSha256": "e2a30ff9ed2300a59947b8e809eb079bd70ebd60d979f7d180849ea4d984abe7",
+      "cloneSha256": "e2a30ff9ed2300a59947b8e809eb079bd70ebd60d979f7d180849ea4d984abe7"
+    },
+    {
+      "source": "miniapp/src/manifest.json",
+      "target": "miniapp/src/manifest.json",
+      "sourceSha256": "fae29009d23b6e365965a7e20f9fe42b5af670d01d31bf224b97f5adaea27476",
+      "cloneSha256": "e8783cee77ebff3eff1b464185a87b912c562162e3a190e8d07281fd61637c8c"
+    },
+    {
+      "source": "miniapp/src/pages.json",
+      "target": "miniapp/src/pages.json",
+      "sourceSha256": "192df37e8f181bd09bfb6deda81c044e21cd7a8a2a88625f738c987fe2610c61",
+      "cloneSha256": "192df37e8f181bd09bfb6deda81c044e21cd7a8a2a88625f738c987fe2610c61"
+    },
+    {
+      "source": "miniapp/src/pages/feedback/index.vue",
+      "target": "miniapp/src/pages/feedback/index.vue",
+      "sourceSha256": "04b78aef8756c231c00eb45151ab38df126bcc47f575e07d5b668d59b568464d",
+      "cloneSha256": "04b78aef8756c231c00eb45151ab38df126bcc47f575e07d5b668d59b568464d"
+    },
+    {
+      "source": "miniapp/src/pages/login/index.vue",
+      "target": "miniapp/src/pages/login/index.vue",
+      "sourceSha256": "7deb328fc4370921c1cd2ba5af8010ca9b7f71ac21568e5207198702b8ded4e9",
+      "cloneSha256": "7deb328fc4370921c1cd2ba5af8010ca9b7f71ac21568e5207198702b8ded4e9"
+    },
+    {
+      "source": "miniapp/src/pages/pending/index.vue",
+      "target": "miniapp/src/pages/pending/index.vue",
+      "sourceSha256": "b88a9e4b1525ab13a52a53cb302a1c5d10bd080604c5d35d8996d5f43aa8eb2b",
+      "cloneSha256": "b88a9e4b1525ab13a52a53cb302a1c5d10bd080604c5d35d8996d5f43aa8eb2b"
+    },
+    {
+      "source": "miniapp/src/pages/privacy/index.vue",
+      "target": "miniapp/src/pages/privacy/index.vue",
+      "sourceSha256": "9d69fddaa0898aad8b35288b76e1ab5560b4531fbdc8dbea8921530a4b072dbe",
+      "cloneSha256": "d4d6a1164c79ac380473ed7bf49a281451f9a8372d2dc0da1bb0164ab12765c9"
+    },
+    {
+      "source": "miniapp/src/pages/profile/index.vue",
+      "target": "miniapp/src/pages/profile/index.vue",
+      "sourceSha256": "fec8349431dc2eb3a5bae8d9527cdf49a9b982d115a7e34dab368c8123d266b5",
+      "cloneSha256": "fec8349431dc2eb3a5bae8d9527cdf49a9b982d115a7e34dab368c8123d266b5"
+    },
+    {
+      "source": "miniapp/src/pages/reward-detail/index.vue",
+      "target": "miniapp/src/pages/reward-detail/index.vue",
+      "sourceSha256": "14cd756e81587803c6e428a903c9dd49c62ffa545e9d2d7fc9aad8ad646a2c66",
+      "cloneSha256": "14cd756e81587803c6e428a903c9dd49c62ffa545e9d2d7fc9aad8ad646a2c66"
+    },
+    {
+      "source": "miniapp/src/pages/task-detail/index.vue",
+      "target": "miniapp/src/pages/task-detail/index.vue",
+      "sourceSha256": "7a675d33406377ee6c31dc62552c0f7709bbbbb57475b8e18a0398d20dba9a63",
+      "cloneSha256": "7a675d33406377ee6c31dc62552c0f7709bbbbb57475b8e18a0398d20dba9a63"
+    },
+    {
+      "source": "miniapp/src/pages/tasks/index.vue",
+      "target": "miniapp/src/pages/tasks/index.vue",
+      "sourceSha256": "4af197aa69ec821e3cedb70248b41e794f3cfc6f2204cea761ff3b11d78d35e0",
+      "cloneSha256": "4af197aa69ec821e3cedb70248b41e794f3cfc6f2204cea761ff3b11d78d35e0"
+    },
+    {
+      "source": "miniapp/src/static/tabbar/feedback-active.png",
+      "target": "miniapp/src/static/tabbar/feedback-active.png",
+      "sourceSha256": "30ee28ec1941f44f30ef5742501a5ba56ce73ef60f98f4d55b44e7ff33917fb3",
+      "cloneSha256": "30ee28ec1941f44f30ef5742501a5ba56ce73ef60f98f4d55b44e7ff33917fb3"
+    },
+    {
+      "source": "miniapp/src/static/tabbar/feedback.png",
+      "target": "miniapp/src/static/tabbar/feedback.png",
+      "sourceSha256": "0646fa84a57e7ee923433d166b3b29529a9356a3f25344d14f23ca0408f983b3",
+      "cloneSha256": "0646fa84a57e7ee923433d166b3b29529a9356a3f25344d14f23ca0408f983b3"
+    },
+    {
+      "source": "miniapp/src/static/tabbar/profile-active.png",
+      "target": "miniapp/src/static/tabbar/profile-active.png",
+      "sourceSha256": "0f9170b4478ca722b076d097f42f430416b9bc48bb668c0f1a91e105207ef742",
+      "cloneSha256": "0f9170b4478ca722b076d097f42f430416b9bc48bb668c0f1a91e105207ef742"
+    },
+    {
+      "source": "miniapp/src/static/tabbar/profile.png",
+      "target": "miniapp/src/static/tabbar/profile.png",
+      "sourceSha256": "444cd96216e3d98fdd027abcab5dc6068746f2f79d360975c16e0ee020b7e740",
+      "cloneSha256": "444cd96216e3d98fdd027abcab5dc6068746f2f79d360975c16e0ee020b7e740"
+    },
+    {
+      "source": "miniapp/src/static/tabbar/tasks-active.png",
+      "target": "miniapp/src/static/tabbar/tasks-active.png",
+      "sourceSha256": "bb65f749c290b87436d2cf0083116dd368ff630a81cb973823da60f7915979c1",
+      "cloneSha256": "bb65f749c290b87436d2cf0083116dd368ff630a81cb973823da60f7915979c1"
+    },
+    {
+      "source": "miniapp/src/static/tabbar/tasks.png",
+      "target": "miniapp/src/static/tabbar/tasks.png",
+      "sourceSha256": "341a4354a2d781349bd5e457371e51988a4fd06c67c8549b56bee8152405fdeb",
+      "cloneSha256": "341a4354a2d781349bd5e457371e51988a4fd06c67c8549b56bee8152405fdeb"
+    },
+    {
+      "source": "miniapp/tests/session-races.test.mjs",
+      "target": "miniapp/tests/session-races.test.mjs",
+      "sourceSha256": "beaa9ffc319cf117e9f7ed87fb6676b3be19e3affe537aa08708834751248d01",
+      "cloneSha256": "c1aa3cdc3344255d899858bcb5125c5ea01e90c1f9e3d053bbb37ea06214764b"
+    },
+    {
+      "source": "miniapp/tools/devtools-automation/automation-runner.cjs",
+      "target": "miniapp/tools/devtools-automation/automation-runner.cjs",
+      "sourceSha256": "882e28c0c63f5a696b62ace20f443f4df6586757a48864b785daf08cb5055ddc",
+      "cloneSha256": "6b0f7983e5aec7a9206427c47dd8ef539fc9b6e1616544b1e26e83371d99bfe1"
+    },
+    {
+      "source": "miniapp/tools/devtools-automation/package-lock.json",
+      "target": "miniapp/tools/devtools-automation/package-lock.json",
+      "sourceSha256": "07da66a73e23e827777c36ea255a188adddb3b81c7d14e17bfa828fdc173c081",
+      "cloneSha256": "5e9f330289035b187f1eab26d590239adb6d04e58ced4e510007dc24fd0ea7f8"
+    },
+    {
+      "source": "miniapp/tools/devtools-automation/package.json",
+      "target": "miniapp/tools/devtools-automation/package.json",
+      "sourceSha256": "ca037293fcff4b8af1fe244eed15688483668571d1904131a32d7db818043ac5",
+      "cloneSha256": "295fdc4993fad30afcca8b56e07f51bef471c848b5f6e088d9bf6ea60d7e6c2e"
+    },
+    {
+      "source": "miniapp/tools/stage-devtools-bridge.mjs",
+      "target": "miniapp/tools/stage-devtools-bridge.mjs",
+      "sourceSha256": "65eea1203e632a514839b6703a68ee30f7a18726d1f7570abc0ce3bf60d51a0f",
+      "cloneSha256": "65eea1203e632a514839b6703a68ee30f7a18726d1f7570abc0ce3bf60d51a0f"
+    },
+    {
+      "source": "miniapp/tools/windows/Start-MjWechatBridge.ps1",
+      "target": "miniapp/tools/windows/Start-MjWechatBridge.ps1",
+      "sourceSha256": "b5dd241e66b86d45794e7a4526f2a00c1b4f7d91847e55ca999cb817e42d0d40",
+      "cloneSha256": "41414a7ac37905b2d800d491b19faee191bb7b184362e3c0d6c9ba6fc5c838e1"
+    },
+    {
+      "source": "miniapp/tsconfig.json",
+      "target": "miniapp/tsconfig.json",
+      "sourceSha256": "0fb4fe5c60dcb2ed9eada6d962359c23ac78dd746d73f4994124a49e94f99c92",
+      "cloneSha256": "0fb4fe5c60dcb2ed9eada6d962359c23ac78dd746d73f4994124a49e94f99c92"
+    },
+    {
+      "source": "miniapp/vite.config.ts",
+      "target": "miniapp/vite.config.ts",
+      "sourceSha256": "53e76af6375961190ee888cebf55edbc602ed87a606d7838e11ade72f9033d76",
+      "cloneSha256": "53e76af6375961190ee888cebf55edbc602ed87a606d7838e11ade72f9033d76"
+    },
+    {
+      "source": "scripts/presales-isolated.py",
+      "target": "scripts/presales-isolated.py",
+      "sourceSha256": "98c25679cd33b54b372f302fdc5c07e5bcd54c05be781d98a7f6388589a8d234",
+      "cloneSha256": "5729b7c24a760d536a09971c6b86b1e9f3bab4506b1270bcde037af47937eb76"
+    },
+    {
+      "source": "项目交接文档.md",
+      "target": "项目交接文档.md",
+      "sourceSha256": "a1ac509e8503e0068dd56b06cdb5e460f70c3b315ce7557cb0f9a881ddd794d1",
+      "cloneSha256": "341d3d991a54649300b3128c44611a6b71b2bc667dda9fb3a9e362c3a7931223"
+    }
+  ],
+  "excludedFiles": [
+    {
+      "source": ".codegraph/.gitignore",
+      "target": ".codegraph/.gitignore",
+      "sourceSha256": "47c0dacebca9f56c9020b68584470dfc51f07650a3719904e98f4b447a5dd003",
+      "cloneSha256": "47c0dacebca9f56c9020b68584470dfc51f07650a3719904e98f4b447a5dd003",
+      "reason": "CodeGraph local index metadata is not part of the business clone."
+    }
+  ]
+}

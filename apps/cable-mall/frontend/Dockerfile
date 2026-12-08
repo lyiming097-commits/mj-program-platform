@@ -19,6 +19,7 @@ RUN npm config set registry "${NPM_REGISTRY}" \
 
 COPY apps/cable-mall/frontend ./
 COPY packages/platform-ui /platform-ui
+COPY scripts/frontend-preview-vite.mjs /scripts/frontend-preview-vite.mjs
 
 ARG VITE_API_BASE_URL=
 ARG VITE_DING_CLIENT_ID=

@@ -1,0 +1,45 @@
+/* Stock registration follows the compact desktop intake forms. */
+.pm-dialog.pm-stock-call-dialog.pm-dialog-wide { width: 840px; }
+.pm-stock-call-dialog .pm-dialog-header > div { min-width: 0; }
+.pm-stock-call-dialog .pm-dialog-header p { overflow-wrap: anywhere; }
+.pm-stock-call-dialog .pm-dialog-body { background: var(--mj-workspace); }
+.pm-stock-call-form { display: grid; gap: 12px; min-width: 0; }
+.pm-stock-call-card {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--mj-border) 78%, var(--mj-body));
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+.pm-stock-call-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.pm-stock-call-heading h3 { margin: 0; color: var(--mj-text); font-size: 14px; line-height: 20px; }
+.pm-stock-call-heading > span, .pm-stock-call-heading h3 span { color: var(--mj-muted); font-size: 12px; font-weight: 400; overflow-wrap: anywhere; }
+.pm-stock-call-heading > span { text-align: right; }
+.pm-stock-call-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.pm-stock-call-summary > div { min-width: 0; }
+.pm-stock-call-summary dt { color: var(--mj-muted); font-size: 12px; line-height: 18px; }
+.pm-stock-call-summary dd { margin: 3px 0 0; color: var(--mj-text); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pm-stock-call-summary small { color: var(--mj-muted); font-size: 12px; font-weight: 400; }
+.pm-stock-call-summary .pm-stock-call-remaining dd { color: var(--mj-primary); }
+.pm-stock-call-dialog .pm-stock-call-grid { gap: 10px 16px; margin-bottom: 12px; }
+.pm-stock-call-dialog .pm-stock-call-grid > .pm-field { margin: 0; }
+.pm-stock-call-quantity { position: relative; }
+.pm-stock-call-quantity > input { padding-right: 42px; }
+.pm-stock-call-quantity > span { position: absolute; top: 0; right: 28px; display: flex; align-items: center; height: var(--mj-control-height); color: var(--mj-muted); pointer-events: none; }
+.pm-stock-call-registered { display: flex; align-items: center; min-height: var(--mj-control-height); color: var(--mj-text); }
+.pm-stock-call-dialog .pm-stock-call-note, .pm-stock-call-attachments { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 4px 12px; margin: 0 0 10px; }
+.pm-stock-call-note > span, .pm-stock-call-attachments > span { padding-top: 8px; font-size: 12px; color: var(--mj-muted); }
+.pm-stock-call-note textarea { min-height: 64px; }
+.pm-stock-call-attachments > div { min-width: 0; }
+.pm-stock-call-file-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pm-stock-call-file-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.pm-stock-call-file-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pm-stock-call-file-list li span { min-width: 0; overflow-wrap: anywhere; }
+.pm-stock-call-file-list .pm-link { flex-shrink: 0; }
+.pm-stock-call-form .pm-stock-call-help { margin: 0; color: var(--mj-muted); font-size: 12px; line-height: 18px; }
+.pm-stock-call-history .pm-stock-call-heading { margin-bottom: 4px; }
+.pm-stock-call-history summary { width: fit-content; padding: 4px 0; color: var(--mj-muted); cursor: pointer; }
+.pm-stock-call-records { display: grid; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.pm-stock-call-records li { min-width: 0; padding-top: 10px; border-top: 1px solid var(--mj-border); }
+.pm-stock-call-record-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
+.pm-stock-call-record-note { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }

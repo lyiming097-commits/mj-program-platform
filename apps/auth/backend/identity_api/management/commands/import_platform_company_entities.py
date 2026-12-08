@@ -79,12 +79,14 @@ class Command(BaseCommand):
                     pending.append(row)
                 if options["apply"]:
                     for row in pending:
-                        item = PlatformCompanyEntity.objects.create(id=row["id"], **{field: row[field] for field in FIELDS})
+                        accounts = [{"bankName": row["bank_name"], "bankAccount": row["bank_account"], "bankCode": ""}] if row["bank_name"] or row["bank_account"] else []
+                        item = PlatformCompanyEntity.objects.create(id=row["id"], bank_accounts=accounts,
+                                                                    **{field: row[field] for field in FIELDS})
                         PlatformCompanyEntity.objects.filter(pk=item.pk).update(
                             created_at=parse_datetime(row["created_at"]), updated_at=parse_datetime(row["updated_at"]))
                         PlatformCompanyEntityHistory.objects.create(
                             entity_id=item.id, action="import", actor_user_id="platform-data-import",
-                            effective_user_id="platform-data-import", after={**row, "importFingerprint": fingerprint})
+                            effective_user_id="platform-data-import", after={**row, "bankAccounts": accounts, "importFingerprint": fingerprint})
                     with connection.cursor() as cursor:
                         for statement in connection.ops.sequence_reset_sql(no_style(), [PlatformCompanyEntity]):
                             cursor.execute(statement)

@@ -1,0 +1,10 @@
+Django>=5.2.16,<5.3
+pypinyin>=0.55,<1
+django-cors-headers>=4.9.0,<5
+djangorestframework>=3.16.0,<4
+psycopg[binary]>=3.3.4,<4
+gunicorn==23.0.0
+redis>=5.2.1,<6
+celery[redis]>=5.5,<6
+Pillow>=12.3.0,<13
+openpyxl==3.1.5

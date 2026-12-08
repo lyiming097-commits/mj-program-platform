@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "maijie-mall",
+  "name": "迈杰商城",
+  "description": "企业商品、商机与方案管理",
+  "icon": "ShoppingCart",
+  "status": "active",
+  "order": 25,
+  "portal": {
+    "visible": true,
+    "path": "/maijie-mall/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "maijie-mall-backend",
+      "service": "maijie-mall-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "maijie_mall_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/maijie-mall/",
+      "target": "maijie-mall-backend",
+      "port": 8000,
+      "clientMaxBodySize": "201m"
+    },
+    {
+      "path": "/maijie-mall-media/",
+      "target": "maijie-mall-backend",
+      "port": 8000
+    },
+    {
+      "path": "/maijie-mall",
+      "exact": true,
+      "target": "maijie-mall-frontend"
+    },
+    {
+      "path": "/maijie-mall/",
+      "target": "maijie-mall-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "maijie-mall-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "maijie-mall-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "maijie-mall-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "maijie-mall-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/maijie-mall-backend:domain-options-20261204",
+        "container_name": "mj_maijie_mall_backend",
+        "depends_on": {
+          "maijie-mall-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "maijie_mall_edge_net",
+          "mj_services",
+          "maijie_mall_db_net"
+        ],
+        "volumes": [
+          "maijie_mall_media:/app/images"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/maijie-mall/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "maijie-mall-postgres",
+          "DB_NAME": "maijie_mall_db",
+          "DB_USER": "maijie_mall_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,maijie-mall-backend,localhost,127.0.0.1",
+          "MEDIA_ROOT": "/app/images",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "PRODUCT_ARCHIVE_CATALOG_URL": "${PRODUCT_ARCHIVE_CATALOG_URL:-http://product-archive-backend:8000/api/internal/product-catalog/}",
+          "PRODUCT_ARCHIVE_CATALOG_SYNC_INTERVAL_SECONDS": "${PRODUCT_ARCHIVE_CATALOG_SYNC_INTERVAL_SECONDS:-300}",
+          "PRODUCT_ARCHIVE_PRODUCT_CREATE_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_PRODUCT_CREATE_TIMEOUT_SECONDS:-120}",
+          "MALL_ANOMALY_REVIEW_SERVICES": "${MAIJIE_MALL_ANOMALY_REVIEW_SERVICES:-crm-backend}",
+          "CRM_PROJECT_SOURCE_URL": "${CRM_PROJECT_SOURCE_URL:-http://crm-backend:8000/api/crm/}",
+          "CRM_PROJECT_WRITEBACK_URL": "${CRM_PROJECT_WRITEBACK_URL:-http://crm-backend:8000/api/internal/crm/v1/mall-projects}",
+          "DEV_MANAGEMENT_REQUIREMENTS_URL": "${DEV_MANAGEMENT_REQUIREMENTS_URL:-http://dev-management-backend:8000/internal/dev-management/v1/mall-requirements}"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "maijie-mall-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/maijie-mall-frontend:domain-options-20261204",
+        "container_name": "mj_maijie_mall_frontend",
+        "networks": [
+          "maijie_mall_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/maijie-mall/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}",
+            "VITE_DING_CORP_ID": "${VITE_DING_CORP_ID:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "maijie-mall-frontend"
+        }
+      },
+      "maijie-mall-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_maijie_mall_postgres",
+        "environment": {
+          "POSTGRES_USER": "maijie_mall_user",
+          "POSTGRES_DB": "maijie_mall_db"
+        },
+        "volumes": [
+          "maijie_mall_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "maijie_mall_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "maijie_mall_edge_net": {
+        "name": "mj_program_maijie_mall_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.24.0/24",
+              "gateway": "198.19.24.1"
+            }
+          ]
+        }
+      },
+      "maijie_mall_db_net": {
+        "name": "mj_program_maijie_mall_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.25.0/24",
+              "gateway": "198.19.25.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "maijie_mall_postgres_data": {},
+      "maijie_mall_media": {}
+    }
+  }
+}

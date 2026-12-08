@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "prototype-management",
+  "name": "原型版本管理",
+  "description": "学校项目原型迭代与校方提议管理",
+  "icon": "Files",
+  "status": "active",
+  "order": 100,
+  "portal": {
+    "visible": true,
+    "path": "/prototype-management/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "prototype-management-backend",
+      "service": "prototype-management-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "prototype_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/prototype-management/",
+      "target": "prototype-management-backend",
+      "port": 8000,
+      "clientMaxBodySize": "2550m",
+      "proxyRequestBuffering": false
+    },
+    {
+      "path": "/prototype-management",
+      "exact": true,
+      "target": "prototype-management-frontend"
+    },
+    {
+      "path": "/prototype-management/",
+      "target": "prototype-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "prototype-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "prototype-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "prototype-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    },
+    {
+      "id": "linked-account-permission",
+      "file": "linked-account-permission.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "prototype-management-backend",
+          "env": "PLATFORM_PERMISSION_SECRET"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "prototype-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/prototype-management-backend:${APP_VERSION:-local}",
+        "container_name": "mj_prototype_management_backend",
+        "depends_on": {
+          "prototype-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "prototype_management_edge_net",
+          "mj_services",
+          "prototype_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/prototype-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "prototype-management-postgres",
+          "DB_NAME": "prototype_management_db",
+          "DB_USER": "prototype_management_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "PROTOTYPE_MEDIA_ROOT": "/app/media",
+          "SCHOOL_PROPOSAL_API_BASE_URL": "${SCHOOL_PROPOSAL_API_BASE_URL:-http://school-proposal-backend:8000/api/internal/prototype-proposal/v1/}",
+          "PROTOTYPE_LEGACY_ENABLED": "false"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        },
+        "volumes": [
+          "prototype_management_software_media:/app/media"
+        ]
+      },
+      "prototype-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/prototype-management-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_prototype_management_frontend",
+        "networks": [
+          "prototype_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/prototype-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}",
+            "VITE_SCHOOL_ENTRY_URL": "${VITE_SCHOOL_ENTRY_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "prototype-management-frontend"
+        }
+      },
+      "prototype-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_prototype_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "prototype_management_user",
+          "POSTGRES_DB": "prototype_management_db"
+        },
+        "volumes": [
+          "prototype_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "prototype_management_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "prototype_management_edge_net": {
+        "name": "mj_program_prototype_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.34.0/24",
+              "gateway": "198.19.34.1"
+            }
+          ]
+        }
+      },
+      "prototype_management_db_net": {
+        "name": "mj_program_prototype_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.35.0/24",
+              "gateway": "198.19.35.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "prototype_management_postgres_data": {},
+      "prototype_management_software_media": {}
+    }
+  }
+}

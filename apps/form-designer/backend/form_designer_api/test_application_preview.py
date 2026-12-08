@@ -72,7 +72,8 @@ class ApplicationPreviewTests(unittest.TestCase):
         run = self.mocks[2].call_args.args[0]
         approval, copy = run["tasks"]
         self.assertEqual(copy["status"], "waiting")
-        with patch.object(services, "approval_record_schemas", return_value=[run]):
+        with patch.object(services, "approval_record_schemas", return_value=[run]), \
+             patch.object(services, "approval_record_schema", side_effect=lambda _: deepcopy(run)):
             self.assertEqual(services.list_approval_records(recipient, "personal"), [])
             with self.assertRaises(HTTPException):
                 services.get_approval_record(run["id"], recipient)
@@ -99,7 +100,8 @@ class ApplicationPreviewTests(unittest.TestCase):
         )
         run = self.mocks[2].call_args.args[0]
         self.assertNotIn("submittedByActorId", result)
-        with patch.object(services, "approval_record_schemas", return_value=[run]):
+        with patch.object(services, "approval_record_schemas", return_value=[run]), \
+             patch.object(services, "approval_record_schema", side_effect=lambda _: deepcopy(run)):
             self.assertEqual(services.list_approval_records(proxy), [])
             record, = services.list_approval_records(proxy, "personal")
             self.assertTrue(record["delegated"])

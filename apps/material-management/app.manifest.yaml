@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "material-management",
+  "name": "物料管理",
+  "description": "物料档案、标准 BOM 与生产资料管理",
+  "icon": "Boxes",
+  "status": "active",
+  "order": 110,
+  "portal": {
+    "visible": true,
+    "path": "/material-management/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "material-management-backend",
+      "service": "material-management-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "material_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/material-management/",
+      "target": "material-management-backend",
+      "port": 8000
+    },
+    {
+      "path": "/material-management",
+      "exact": true,
+      "target": "material-management-frontend"
+    },
+    {
+      "path": "/material-management/",
+      "target": "material-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "material-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "material-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "material-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "material-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/material-management-backend:bom-split-20261201-071455-hostfix",
+        "container_name": "mj_material_management_backend",
+        "depends_on": {
+          "material-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "material_management_edge_net",
+          "mj_services",
+          "material_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/material-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "material-management-postgres",
+          "DB_NAME": "material_management_db",
+          "DB_USER": "material_management_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "material-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/material-management-frontend:bom-split-20261201-071455",
+        "container_name": "mj_material_management_frontend",
+        "networks": [
+          "material_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/material-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "material-management-frontend"
+        }
+      },
+      "material-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_material_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "material_management_user",
+          "POSTGRES_DB": "material_management_db"
+        },
+        "volumes": [
+          "material_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "material_management_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "material_management_edge_net": {
+        "name": "mj_program_material_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.46.0/24",
+              "gateway": "198.19.46.1"
+            }
+          ]
+        }
+      },
+      "material_management_db_net": {
+        "name": "mj_program_material_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.47.0/24",
+              "gateway": "198.19.47.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "material_management_postgres_data": {}
+    }
+  }
+}

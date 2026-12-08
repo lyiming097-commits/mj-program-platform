@@ -1,0 +1,65 @@
+.wm-outbound-batch-scope,
+.wm-outbound-batch-query,
+.wm-outbound-batch-bulk,
+.wm-outbound-batch-group-heading,
+.wm-outbound-batch-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.wm-outbound-batch-scope > label,
+.wm-outbound-batch-query > label,
+.wm-outbound-batch-bulk > label {
+  display: grid;
+  min-width: 140px;
+  gap: 7px;
+}
+.wm-outbound-batch-editor,
+.wm-outbound-batch-candidates,
+.wm-outbound-batch-lines {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+.wm-outbound-batch-group {
+  min-width: 0;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--wm-panel-radius, 8px);
+  padding: 7px;
+}
+.wm-outbound-batch-group-heading { justify-content: space-between; }
+.wm-outbound-batch-lines .wm-product-style-table tbody tr td { height: auto; max-height: none; overflow: visible; }
+.wm-outbound-batch-lines td:first-child { overflow-wrap: anywhere; }
+.wm-outbound-batch-lines td > input { min-width: 90px; width: 100%; }
+.wm-outbound-batch-lines td .wm-entity-select { min-width: 210px; }
+.wm-outbound-batch-candidates small,
+.wm-outbound-batch-lines small { display: block; color: var(--mj-muted); }
+.wm-outbound-batch-scope,
+.wm-outbound-batch-query { align-items: flex-end; }
+.wm-outbound-batch-query > label > input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid var(--mj-border);
+  border-radius: 7px;
+  background: var(--mj-surface);
+  padding: 0 9px;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+.wm-outbound-batch-candidate-table .wm-batch-select-col { width: 44px; }
+.wm-outbound-batch-candidate-table .wm-batch-document-col { width: 38%; }
+.wm-outbound-batch-candidate-table .wm-batch-status-col { width: 110px; }
+.wm-outbound-batch-candidate-table .wm-batch-count-col { width: 80px; }
+.wm-outbound-batch-candidate-table input[type="checkbox"] {
+  display: inline-block;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+}
+.wm-outbound-batch-candidate-table :is(strong, small),
+.wm-outbound-batch-candidate-table td:last-child { overflow-wrap: anywhere; }

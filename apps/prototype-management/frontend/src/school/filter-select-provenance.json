@@ -1,0 +1,12 @@
+{
+  "source": "mj_prototype_proposal/frontend/src/ui/PlatformSearchSelect.vue",
+  "sourceSha256": "5af60dabac3c2b4326e8a3c78edbc7f548b55f7a0dceefbb61da17632c23ae58",
+  "adaptations": [
+    "App-local class names and inherited filter metrics",
+    "Existing ariaDescribedby prop contract",
+    "Named menu layer below confirmations",
+    "No duplicate selection events",
+    "Close on history navigation and hidden hosts",
+    "Compact clear control in narrow table columns"
+  ]
+}

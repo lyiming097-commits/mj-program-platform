@@ -1,0 +1,1090 @@
+{
+  "origin": "仓管(1).html / centralized prototype fixtures",
+  "master": {
+    "businessDate": "2026-09-12",
+    "people": [
+      "李强",
+      "沈洁",
+      "陈楠",
+      "周工",
+      "刘洋",
+      "管理员"
+    ],
+    "materialCategories": [
+      "原材料",
+      "电子件",
+      "辅料",
+      "半成品",
+      "成品"
+    ],
+    "warehouses": [
+      {
+        "code": "WH-01",
+        "name": "原材料一库",
+        "type": "原材料库",
+        "location": "杭州工厂北区",
+        "capacity": 72,
+        "manager": "李强",
+        "status": "在用"
+      },
+      {
+        "code": "WH-02",
+        "name": "半成品库",
+        "type": "半成品库",
+        "location": "杭州工厂中区",
+        "capacity": 58,
+        "manager": "沈洁",
+        "status": "在用"
+      },
+      {
+        "code": "WH-03",
+        "name": "成品库",
+        "type": "成品库",
+        "location": "杭州工厂南区",
+        "capacity": 81,
+        "manager": "陈楠",
+        "status": "在用"
+      },
+      {
+        "code": "WH-04",
+        "name": "不良品隔离区",
+        "type": "隔离库",
+        "location": "杭州工厂东区",
+        "capacity": 26,
+        "manager": "周工",
+        "status": "在用"
+      },
+      {
+        "code": "WH-05",
+        "name": "待处理仓库",
+        "type": "待处理库",
+        "location": "杭州工厂东区",
+        "capacity": 18,
+        "manager": "陈楠",
+        "status": "在用"
+      },
+      {
+        "code": "WH-06",
+        "name": "封存仓库",
+        "type": "封存库",
+        "location": "杭州工厂东区",
+        "capacity": 12,
+        "manager": "周工",
+        "status": "在用"
+      }
+    ],
+    "locations": [
+      {
+        "code": "A-02-06",
+        "warehouse": "原材料一库",
+        "zone": "A 区",
+        "category": "辅料常规位",
+        "carrier": "料架位",
+        "strategy": "高频补货",
+        "smart": "电子标签 / 条码",
+        "route": "拣选路径 02",
+        "capacity": 70,
+        "occupied": 58,
+        "status": "在用"
+      },
+      {
+        "code": "A-03-02",
+        "warehouse": "原材料一库",
+        "zone": "A 区",
+        "category": "板材托盘位",
+        "carrier": "托盘位",
+        "strategy": "先进先出",
+        "smart": "RFID / 叉车指引",
+        "route": "上架路径 01",
+        "capacity": 120,
+        "occupied": 92,
+        "status": "预警"
+      },
+      {
+        "code": "A-04-02",
+        "warehouse": "原材料一库",
+        "zone": "A 区",
+        "category": "板材托盘位",
+        "carrier": "托盘位",
+        "strategy": "安全库存优先",
+        "smart": "RFID / 叉车指引",
+        "route": "上架路径 01",
+        "capacity": 100,
+        "occupied": 96,
+        "status": "预警"
+      },
+      {
+        "code": "A-05-01",
+        "warehouse": "原材料一库",
+        "zone": "A 区",
+        "category": "电子件防静电位",
+        "carrier": "周转箱位",
+        "strategy": "批次追溯",
+        "smart": "温湿度 / 条码",
+        "route": "拣选路径 03",
+        "capacity": 88,
+        "occupied": 64,
+        "status": "在用"
+      },
+      {
+        "code": "A-05-04",
+        "warehouse": "原材料一库",
+        "zone": "A 区",
+        "category": "电子件防静电位",
+        "carrier": "周转箱位",
+        "strategy": "锁定优先复核",
+        "smart": "温湿度 / 条码",
+        "route": "拣选路径 03",
+        "capacity": 72,
+        "occupied": 69,
+        "status": "在用"
+      },
+      {
+        "code": "B-01-06",
+        "warehouse": "半成品库",
+        "zone": "B 区",
+        "category": "半成品暂存位",
+        "carrier": "地堆位",
+        "strategy": "按工单齐套",
+        "smart": "电子看板 / 条码",
+        "route": "线边配送 01",
+        "capacity": 60,
+        "occupied": 42,
+        "status": "在用"
+      },
+      {
+        "code": "B-03-01",
+        "warehouse": "半成品库",
+        "zone": "B 区",
+        "category": "半成品待检位",
+        "carrier": "料架位",
+        "strategy": "质检后释放",
+        "smart": "条码",
+        "route": "质检路径 01",
+        "capacity": 45,
+        "occupied": 38,
+        "status": "在用"
+      },
+      {
+        "code": "C-01-02",
+        "warehouse": "成品库",
+        "zone": "C 区",
+        "category": "成品快出位",
+        "carrier": "托盘位",
+        "strategy": "高周转优先",
+        "smart": "RFID / AGV 可达",
+        "route": "发货路径 01",
+        "capacity": 96,
+        "occupied": 52,
+        "status": "在用"
+      },
+      {
+        "code": "C-02-04",
+        "warehouse": "成品库",
+        "zone": "C 区",
+        "category": "成品常规位",
+        "carrier": "托盘位",
+        "strategy": "先进先出",
+        "smart": "RFID / AGV 可达",
+        "route": "发货路径 02",
+        "capacity": 108,
+        "occupied": 81,
+        "status": "在用"
+      },
+      {
+        "code": "C-03-02",
+        "warehouse": "成品库",
+        "zone": "C 区",
+        "category": "成品安全库存位",
+        "carrier": "托盘位",
+        "strategy": "低库存预警",
+        "smart": "RFID / AGV 可达",
+        "route": "发货路径 02",
+        "capacity": 84,
+        "occupied": 73,
+        "status": "在用"
+      },
+      {
+        "code": "D-01-01",
+        "warehouse": "不良品隔离区",
+        "zone": "D 区",
+        "category": "质量隔离位",
+        "carrier": "封闭料架",
+        "strategy": "禁止自动分配",
+        "smart": "权限锁 / 条码",
+        "route": "质检隔离",
+        "capacity": 24,
+        "occupied": 8,
+        "status": "锁定"
+      },
+      {
+        "code": "E-01-01",
+        "warehouse": "待处理仓库",
+        "zone": "E 区",
+        "category": "异常待处理位",
+        "carrier": "托盘位",
+        "strategy": "人工确认后释放",
+        "smart": "条码 / 任务提醒",
+        "route": "异常处理",
+        "capacity": 36,
+        "occupied": 11,
+        "status": "在用"
+      },
+      {
+        "code": "F-01-01",
+        "warehouse": "封存仓库",
+        "zone": "F 区",
+        "category": "封存位",
+        "carrier": "封闭料架",
+        "strategy": "只读锁定",
+        "smart": "权限锁 / RFID",
+        "route": "封存路径",
+        "capacity": 30,
+        "occupied": 6,
+        "status": "锁定"
+      }
+    ],
+    "materials": [
+      {
+        "code": "RM-1008",
+        "name": "ABS板材 3mm 白色",
+        "category": "原材料",
+        "spec": "2440 x 1220mm",
+        "unit": "张",
+        "safety": 500,
+        "defaultWarehouse": "原材料一库",
+        "status": "启用"
+      },
+      {
+        "code": "RM-1016",
+        "name": "透明亚克力板 5mm",
+        "category": "原材料",
+        "spec": "2440 x 1220mm",
+        "unit": "张",
+        "safety": 500,
+        "defaultWarehouse": "原材料一库",
+        "status": "启用"
+      },
+      {
+        "code": "RM-2011",
+        "name": "USB-C 数据线 1m",
+        "category": "电子件",
+        "spec": "黑色编织款",
+        "unit": "根",
+        "safety": 600,
+        "defaultWarehouse": "原材料一库",
+        "status": "启用"
+      },
+      {
+        "code": "RM-2018",
+        "name": "多功能控制板",
+        "category": "电子件",
+        "spec": "MJ-CTRL-V2",
+        "unit": "块",
+        "safety": 220,
+        "defaultWarehouse": "原材料一库",
+        "status": "启用"
+      },
+      {
+        "code": "RM-1022",
+        "name": "硅胶脚垫",
+        "category": "辅料",
+        "spec": "黑色 20mm",
+        "unit": "包",
+        "safety": 300,
+        "defaultWarehouse": "原材料一库",
+        "status": "启用"
+      },
+      {
+        "code": "SF-3010",
+        "name": "实验柜体木作半成品",
+        "category": "半成品",
+        "spec": "项目定制",
+        "unit": "组",
+        "safety": 30,
+        "defaultWarehouse": "半成品库",
+        "status": "启用"
+      },
+      {
+        "code": "SF-3018",
+        "name": "柜门组件半成品",
+        "category": "半成品",
+        "spec": "项目定制",
+        "unit": "组",
+        "safety": 12,
+        "defaultWarehouse": "半成品库",
+        "status": "启用"
+      },
+      {
+        "code": "FG-2003",
+        "name": "科学实验套装 V3",
+        "category": "成品",
+        "spec": "标准版",
+        "unit": "套",
+        "safety": 120,
+        "defaultWarehouse": "成品库",
+        "status": "启用"
+      },
+      {
+        "code": "FG-2012",
+        "name": "教师演示箱 V2",
+        "category": "成品",
+        "spec": "标准版",
+        "unit": "套",
+        "safety": 60,
+        "defaultWarehouse": "成品库",
+        "status": "启用"
+      },
+      {
+        "code": "FG-2041",
+        "name": "实验耗材补充包",
+        "category": "成品",
+        "spec": "基础耗材",
+        "unit": "套",
+        "safety": 80,
+        "defaultWarehouse": "成品库",
+        "status": "启用"
+      }
+    ],
+    "barcodeRules": [
+      {
+        "type": "物料条码",
+        "prefix": "MAT",
+        "format": "MAT-{物料编码}",
+        "scene": "物料档案、库存台账、领料扫描",
+        "template": "50x30mm 物料标签",
+        "binding": "一物料一码",
+        "status": "启用"
+      },
+      {
+        "type": "批次条码",
+        "prefix": "LOT",
+        "format": "LOT-{物料编码}-{批次}",
+        "scene": "收货登记、上架、出库复核",
+        "template": "60x40mm 批次标签",
+        "binding": "物料 + 批次",
+        "status": "启用"
+      },
+      {
+        "type": "库位条码",
+        "prefix": "LOC",
+        "format": "LOC-{仓库编码}-{库位编码}",
+        "scene": "上架、拣货、盘点、调拨",
+        "template": "70x35mm 库位标签",
+        "binding": "一库位一码",
+        "status": "启用"
+      },
+      {
+        "type": "单据条码",
+        "prefix": "DOC",
+        "format": "DOC-{单据号}",
+        "scene": "收货、发货、复核交接",
+        "template": "80x40mm 单据标签",
+        "binding": "一单一码",
+        "status": "启用"
+      }
+    ],
+    "barcodeLabels": [
+      {
+        "code": "MAT-RM-1008",
+        "type": "物料条码",
+        "target": "RM-1008 · ABS板材 3mm 白色",
+        "scene": "物料档案",
+        "printed": "2026-09-10 09:20",
+        "status": "已打印"
+      },
+      {
+        "code": "LOT-RM-1008-HL260805D",
+        "type": "批次条码",
+        "target": "RM-1008 · HL260805D",
+        "scene": "入库上架",
+        "printed": "2026-09-11 16:42",
+        "status": "已绑定"
+      },
+      {
+        "code": "LOC-WH-01-A-03-02",
+        "type": "库位条码",
+        "target": "原材料一库 · A-03-02",
+        "scene": "库位设置",
+        "printed": "2026-09-08 10:18",
+        "status": "已打印"
+      },
+      {
+        "code": "DOC-RK-2026-0912-001",
+        "type": "单据条码",
+        "target": "RK-2026-0912-001",
+        "scene": "采购入库",
+        "printed": "2026-09-12 09:12",
+        "status": "已绑定"
+      },
+      {
+        "code": "DOC-CK-2026-0912-003",
+        "type": "单据条码",
+        "target": "CK-2026-0912-003",
+        "scene": "销售出库",
+        "printed": "",
+        "status": "待打印"
+      }
+    ]
+  },
+  "inventory": {
+    "stock": [
+      {
+        "id": "ST-001",
+        "code": "RM-1008",
+        "name": "ABS板材 3mm 白色",
+        "category": "原材料",
+        "spec": "2440 x 1220mm",
+        "warehouse": "原材料一库",
+        "location": "A-03-02",
+        "batch": "HL260805D",
+        "unit": "张",
+        "onHand": 1420,
+        "locked": 180,
+        "safety": 500,
+        "status": "正常",
+        "last": "2026-09-11 16:40",
+        "trend": 12,
+        "unitCost": 18.6,
+        "receivedDate": "2026-08-05",
+        "movement30d": 18
+      },
+      {
+        "id": "ST-002",
+        "code": "RM-1016",
+        "name": "透明亚克力板 5mm",
+        "category": "原材料",
+        "spec": "2440 x 1220mm",
+        "warehouse": "原材料一库",
+        "location": "A-04-02",
+        "batch": "HL260902B",
+        "unit": "张",
+        "onHand": 534,
+        "locked": 96,
+        "safety": 500,
+        "status": "低于安全线",
+        "last": "2026-09-10 14:18",
+        "trend": -8,
+        "unitCost": 27.5,
+        "receivedDate": "2026-03-18",
+        "movement30d": 2
+      },
+      {
+        "id": "ST-003",
+        "code": "RM-2011",
+        "name": "USB-C 数据线 1m",
+        "category": "电子件",
+        "spec": "黑色编织款",
+        "warehouse": "原材料一库",
+        "location": "A-05-01",
+        "batch": "RD260901A",
+        "unit": "根",
+        "onHand": 1500,
+        "locked": 240,
+        "safety": 600,
+        "status": "正常",
+        "last": "2026-09-12 08:42",
+        "trend": 16,
+        "unitCost": 7.8,
+        "receivedDate": "2026-09-01",
+        "movement30d": 24
+      },
+      {
+        "id": "ST-004",
+        "code": "RM-2018",
+        "name": "多功能控制板",
+        "category": "电子件",
+        "spec": "MJ-CTRL-V2",
+        "warehouse": "原材料一库",
+        "location": "A-05-04",
+        "batch": "RD260911B",
+        "unit": "块",
+        "onHand": 258,
+        "locked": 72,
+        "safety": 220,
+        "status": "低于安全线",
+        "last": "2026-09-11 14:30",
+        "trend": -14,
+        "unitCost": 86,
+        "receivedDate": "2025-12-20",
+        "movement30d": 1
+      },
+      {
+        "id": "ST-005",
+        "code": "RM-1022",
+        "name": "硅胶脚垫",
+        "category": "辅料",
+        "spec": "黑色 20mm",
+        "warehouse": "原材料一库",
+        "location": "A-02-06",
+        "batch": "HL260812B",
+        "unit": "包",
+        "onHand": 950,
+        "locked": 60,
+        "safety": 300,
+        "status": "正常",
+        "last": "2026-09-12 08:42",
+        "trend": 6,
+        "unitCost": 1.25,
+        "receivedDate": "2026-08-12",
+        "movement30d": 16
+      },
+      {
+        "id": "ST-006",
+        "code": "SF-3010",
+        "name": "实验柜体木作半成品",
+        "category": "半成品",
+        "spec": "项目定制",
+        "warehouse": "半成品库",
+        "location": "B-01-06",
+        "batch": "MZ260910A",
+        "unit": "组",
+        "onHand": 120,
+        "locked": 48,
+        "safety": 30,
+        "status": "正常",
+        "last": "2026-09-11 16:50",
+        "trend": 20,
+        "unitCost": 138,
+        "receivedDate": "2026-09-10",
+        "movement30d": 12
+      },
+      {
+        "id": "ST-007",
+        "code": "SF-3018",
+        "name": "柜门组件半成品",
+        "category": "半成品",
+        "spec": "项目定制",
+        "warehouse": "半成品库",
+        "location": "B-03-01",
+        "batch": "MZ260911A",
+        "unit": "组",
+        "onHand": 20,
+        "locked": 6,
+        "safety": 12,
+        "status": "正常",
+        "last": "2026-09-11 16:50",
+        "trend": 5,
+        "unitCost": 96,
+        "receivedDate": "2026-02-26",
+        "movement30d": 1
+      },
+      {
+        "id": "ST-008",
+        "code": "FG-2003",
+        "name": "科学实验套装 V3",
+        "category": "成品",
+        "spec": "标准版",
+        "warehouse": "成品库",
+        "location": "C-02-04",
+        "batch": "FG260911A",
+        "unit": "套",
+        "onHand": 440,
+        "locked": 112,
+        "safety": 120,
+        "status": "正常",
+        "last": "2026-09-12 09:18",
+        "trend": -4,
+        "unitCost": 286,
+        "receivedDate": "2026-09-05",
+        "movement30d": 21
+      },
+      {
+        "id": "ST-009",
+        "code": "FG-2012",
+        "name": "教师演示箱 V2",
+        "category": "成品",
+        "spec": "标准版",
+        "warehouse": "成品库",
+        "location": "C-03-02",
+        "batch": "FG260906A",
+        "unit": "套",
+        "onHand": 76,
+        "locked": 30,
+        "safety": 60,
+        "status": "低于安全线",
+        "last": "2026-09-11 13:40",
+        "trend": -12,
+        "unitCost": 342,
+        "receivedDate": "2026-01-15",
+        "movement30d": 2
+      },
+      {
+        "id": "ST-010",
+        "code": "FG-2041",
+        "name": "实验耗材补充包",
+        "category": "成品",
+        "spec": "基础耗材",
+        "warehouse": "成品库",
+        "location": "C-01-02",
+        "batch": "RT260908B",
+        "unit": "套",
+        "onHand": 266,
+        "locked": 18,
+        "safety": 80,
+        "status": "正常",
+        "last": "2026-09-08 11:26",
+        "trend": 4,
+        "unitCost": 58,
+        "receivedDate": "2026-06-06",
+        "movement30d": 5
+      }
+    ],
+    "productTree": [
+      {
+        "code": "FG-2003",
+        "name": "科学实验套装 V3",
+        "children": [
+          "SF-3010",
+          "SF-3018",
+          "RM-2011",
+          "RM-1008",
+          "RM-1022"
+        ]
+      },
+      {
+        "code": "FG-2012",
+        "name": "教师演示箱 V2",
+        "children": [
+          "SF-3018",
+          "RM-2011",
+          "RM-1022"
+        ]
+      },
+      {
+        "code": "FG-2041",
+        "name": "实验耗材补充包",
+        "children": [
+          "RM-1022"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "purchaseOrders": [
+      {
+        "id": "PO-260911-08",
+        "taskNo": "CG-RW-260911-03",
+        "supplier": "宁波恒力塑胶",
+        "date": "2026-09-11",
+        "dueDate": "2026-09-12",
+        "buyer": "王敏",
+        "note": "分批送货",
+        "lines": [
+          {
+            "id": "PO8-1",
+            "code": "RM-1008",
+            "name": "ABS板材 3mm 白色",
+            "spec": "2440 x 1220mm",
+            "unit": "张",
+            "quantity": 1600,
+            "historicalReceived": 720
+          },
+          {
+            "id": "PO8-2",
+            "code": "RM-1016",
+            "name": "透明亚克力板 5mm",
+            "spec": "2440 x 1220mm",
+            "unit": "张",
+            "quantity": 800,
+            "historicalReceived": 360
+          },
+          {
+            "id": "PO8-3",
+            "code": "RM-1022",
+            "name": "硅胶脚垫",
+            "spec": "黑色 20mm",
+            "unit": "包",
+            "quantity": 400,
+            "historicalReceived": 0
+          }
+        ]
+      },
+      {
+        "id": "PO-260912-12",
+        "taskNo": "CG-RW-260912-01",
+        "supplier": "杭州瑞达电子",
+        "date": "2026-09-12",
+        "dueDate": "2026-09-15",
+        "buyer": "王敏",
+        "note": "控制板需防静电包装",
+        "lines": [
+          {
+            "id": "PO12-1",
+            "code": "RM-2018",
+            "name": "多功能控制板",
+            "spec": "MJ-CTRL-V2",
+            "unit": "块",
+            "quantity": 300,
+            "historicalReceived": 0
+          },
+          {
+            "id": "PO12-2",
+            "code": "RM-2011",
+            "name": "USB-C 数据线 1m",
+            "spec": "黑色编织款",
+            "unit": "根",
+            "quantity": 600,
+            "historicalReceived": 0
+          }
+        ]
+      }
+    ],
+    "productionTasks": [
+      {
+        "id": "MO-260912-06",
+        "workshop": "装配车间 A",
+        "date": "2026-09-12",
+        "dueDate": "2026-09-13",
+        "owner": "周工",
+        "status": "待入库",
+        "sourceValid": true,
+        "lines": [
+          {
+            "id": "MO6-1",
+            "code": "FG-2003",
+            "name": "科学实验套装 V3",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 80
+          }
+        ],
+        "feedingLines": [
+          {
+            "id": "MO6-F1",
+            "code": "RM-1008",
+            "name": "ABS板材 3mm 白色",
+            "spec": "2440 x 1220mm",
+            "unit": "张",
+            "quantity": 160
+          },
+          {
+            "id": "MO6-F2",
+            "code": "RM-2011",
+            "name": "USB-C 数据线 1m",
+            "spec": "黑色编织款",
+            "unit": "根",
+            "quantity": 80
+          }
+        ]
+      },
+      {
+        "id": "MO-260912-02",
+        "workshop": "装配车间 A",
+        "date": "2026-09-12",
+        "dueDate": "2026-09-14",
+        "owner": "周工",
+        "status": "待领料",
+        "sourceValid": true,
+        "lines": [
+          {
+            "id": "MO2-O1",
+            "code": "FG-2003",
+            "name": "科学实验套装 V3",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 90
+          }
+        ],
+        "feedingLines": [
+          {
+            "id": "MO2-F1",
+            "code": "RM-1008",
+            "name": "ABS板材 3mm 白色",
+            "spec": "2440 x 1220mm",
+            "unit": "张",
+            "quantity": 400
+          },
+          {
+            "id": "MO2-F2",
+            "code": "RM-2011",
+            "name": "USB-C 数据线 1m",
+            "spec": "黑色编织款",
+            "unit": "根",
+            "quantity": 180
+          },
+          {
+            "id": "MO2-F3",
+            "code": "RM-1022",
+            "name": "硅胶脚垫",
+            "spec": "黑色 20mm",
+            "unit": "包",
+            "quantity": 160
+          }
+        ]
+      },
+      {
+        "id": "MO-260910-12",
+        "workshop": "装配车间 A",
+        "date": "2026-09-10",
+        "dueDate": "2026-09-11",
+        "owner": "沈洁",
+        "status": "部分入库",
+        "sourceValid": true,
+        "lines": [
+          {
+            "id": "MO10-1",
+            "code": "FG-2003",
+            "name": "科学实验套装 V3",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 120
+          },
+          {
+            "id": "MO10-2",
+            "code": "FG-2012",
+            "name": "教师演示箱 V2",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 40
+          }
+        ],
+        "feedingLines": []
+      }
+    ],
+    "salesRequests": [
+      {
+        "id": "XS-SQ-260912-01",
+        "salesOrderNo": "SO-260904-15",
+        "customer": "杭州市育才实验学校",
+        "applicant": "刘洋",
+        "date": "2026-09-12",
+        "approvalStatus": "已通过",
+        "approver": "销售主管",
+        "approvalDate": "2026-09-12 09:00",
+        "approvalOpinion": "同意优先发货。",
+        "sourceValid": true,
+        "revision": 1,
+        "lines": [
+          {
+            "id": "XS1-1",
+            "code": "FG-2003",
+            "name": "科学实验套装 V3",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 120
+          },
+          {
+            "id": "XS1-2",
+            "code": "FG-2012",
+            "name": "教师演示箱 V2",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "id": "XS-SQ-260912-02",
+        "salesOrderNo": "SO-260912-04",
+        "customer": "嘉兴实验中学",
+        "applicant": "刘洋",
+        "date": "2026-09-12",
+        "approvalStatus": "待主管审批",
+        "approver": "",
+        "approvalDate": "",
+        "approvalOpinion": "",
+        "sourceValid": true,
+        "revision": 1,
+        "lines": [
+          {
+            "id": "XS2-1",
+            "code": "FG-2041",
+            "name": "实验耗材补充包",
+            "spec": "基础耗材",
+            "unit": "套",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "id": "XS-SQ-260910-03",
+        "salesOrderNo": "SO-260910-09",
+        "customer": "杭州科教中心",
+        "applicant": "刘洋",
+        "date": "2026-09-10",
+        "approvalStatus": "已退回",
+        "approver": "销售主管",
+        "approvalDate": "2026-09-10 15:20",
+        "approvalOpinion": "收货信息不完整。",
+        "sourceValid": true,
+        "revision": 1,
+        "lines": [
+          {
+            "id": "XS3-1",
+            "code": "FG-2003",
+            "name": "科学实验套装 V3",
+            "spec": "标准版",
+            "unit": "套",
+            "quantity": 20
+          }
+        ]
+      }
+    ],
+    "outsourcedReceipts": [
+      {
+        "id": "WW-260912-01",
+        "supplier": "嘉兴精密外协",
+        "date": "2026-09-12",
+        "status": "待入库",
+        "warehouse": "半成品库",
+        "lines": [
+          {
+            "id": "WW1-1",
+            "code": "SF-3010",
+            "name": "实验柜体木作半成品",
+            "spec": "柜体组件",
+            "unit": "组",
+            "quantity": 24
+          }
+        ],
+        "note": "外协件完成检验后办理入库。"
+      }
+    ],
+    "returnReceipts": [
+      {
+        "id": "TL-260912-01",
+        "source": "领料单 LL-260911-06",
+        "party": "装配车间 B",
+        "date": "2026-09-12",
+        "status": "待入库",
+        "warehouse": "原材料一库",
+        "lines": [
+          {
+            "id": "TL1-1",
+            "code": "RM-1008",
+            "name": "ABS板材 3mm 白色",
+            "spec": "2440 x 1220mm",
+            "unit": "张",
+            "quantity": 36
+          }
+        ],
+        "note": "生产余料退回，待复核批次。"
+      }
+    ]
+  },
+  "operations": {
+    "counts": [
+      {
+        "id": "PD-2026-0912-001",
+        "warehouse": "原材料一库",
+        "scope": "A 区高频物料",
+        "planDate": "2026-09-12",
+        "status": "盘点中",
+        "owner": "李强",
+        "difference": 2,
+        "note": "先盘 ABS 板材、电子件和辅料。",
+        "records": [
+          {
+            "time": "2026-09-12 09:05",
+            "by": "李强",
+            "text": "开始盘点。"
+          }
+        ]
+      },
+      {
+        "id": "PD-2026-0911-002",
+        "warehouse": "成品库",
+        "scope": "C 区成品",
+        "planDate": "2026-09-11",
+        "status": "待开始",
+        "owner": "沈洁",
+        "difference": 0,
+        "note": "配合周末发货计划。",
+        "records": []
+      },
+      {
+        "id": "PD-2026-0906-003",
+        "warehouse": "半成品库",
+        "scope": "全库",
+        "planDate": "2026-09-06",
+        "status": "已完成",
+        "owner": "陈楠",
+        "difference": -1,
+        "note": "差异已确认并生成调整记录。",
+        "records": [
+          {
+            "time": "2026-09-06 17:20",
+            "by": "陈楠",
+            "text": "盘点完成。"
+          }
+        ]
+      }
+    ],
+    "transfers": [
+      {
+        "id": "DB-2026-0912-001",
+        "type": "仓间调拨",
+        "from": "原材料一库",
+        "to": "半成品库",
+        "item": "ABS板材 3mm 白色",
+        "code": "RM-1008",
+        "quantity": 120,
+        "status": "待审核",
+        "date": "2026-09-12",
+        "owner": "陈楠",
+        "note": "为装配车间 B 备料。",
+        "items": [
+          {
+            "stockId": "ST-001",
+            "code": "RM-1008",
+            "name": "ABS板材 3mm 白色",
+            "batch": "HL260805D",
+            "fromLocation": "A-03-02",
+            "toLocation": "B-01-06",
+            "quantity": 120,
+            "unit": "张"
+          }
+        ],
+        "records": []
+      },
+      {
+        "id": "DB-2026-0911-002",
+        "type": "仓间调拨",
+        "from": "半成品库",
+        "to": "成品库",
+        "item": "实验柜体木作半成品",
+        "code": "SF-3010",
+        "quantity": 48,
+        "status": "运输中",
+        "date": "2026-09-11",
+        "owner": "沈洁",
+        "note": "预计今日 11:30 到达成品库。",
+        "transferDispatched": true,
+        "items": [
+          {
+            "stockId": "ST-006",
+            "code": "SF-3010",
+            "name": "实验柜体木作半成品",
+            "batch": "MZ260910A",
+            "fromLocation": "B-01-06",
+            "toLocation": "C-02-04",
+            "quantity": 48,
+            "unit": "组"
+          }
+        ],
+        "records": [
+          {
+            "time": "2026-09-11 16:50",
+            "by": "沈洁",
+            "text": "调拨已发出。"
+          }
+        ]
+      },
+      {
+        "id": "DB-2026-0909-004",
+        "type": "库位调整",
+        "from": "A-02-06",
+        "to": "A-03-02",
+        "item": "硅胶脚垫",
+        "code": "RM-1022",
+        "quantity": 80,
+        "status": "已完成",
+        "date": "2026-09-09",
+        "owner": "李强",
+        "note": "同库位整理，批次不变。",
+        "records": []
+      }
+    ]
+  }
+}

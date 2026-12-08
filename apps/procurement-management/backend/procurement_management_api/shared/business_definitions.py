@@ -1,0 +1,46 @@
+"""Fixed business dictionaries and standard templates, independent of app settings.
+
+IDs stay stable so existing documents and built-in template choices remain valid.
+These definitions have no settings write endpoint.
+"""
+BUSINESS_OPTIONS = {'purchaseExpenseCategories': [{'id': 'expense-1', 'label': '运输费用', 'enabled': True, 'sortOrder': 0},
+                               {'id': 'expense-2', 'label': '搬运费用', 'enabled': True, 'sortOrder': 1},
+                               {'id': 'expense-3', 'label': '卸货费用', 'enabled': True, 'sortOrder': 2},
+                               {'id': 'expense-4', 'label': '检测费用', 'enabled': True, 'sortOrder': 3},
+                               {'id': 'expense-5', 'label': '包装费用', 'enabled': True, 'sortOrder': 4},
+                               {'id': 'expense-6', 'label': '仓储费用', 'enabled': True, 'sortOrder': 5},
+                               {'id': 'expense-7', 'label': '安装调试费用', 'enabled': True, 'sortOrder': 6},
+                               {'id': 'expense-8', 'label': '其他采购辅助费用', 'enabled': True, 'sortOrder': 7}],
+ 'paymentMethods': [{'id': 'payment-1', 'label': '银行转账', 'enabled': True, 'sortOrder': 0},
+                    {'id': 'payment-2', 'label': '网银支付', 'enabled': True, 'sortOrder': 1},
+                    {'id': 'payment-3', 'label': '承兑汇票', 'enabled': True, 'sortOrder': 2},
+                    {'id': 'payment-4', 'label': '现金', 'enabled': True, 'sortOrder': 3},
+                    {'id': 'payment-5', 'label': '其他', 'enabled': True, 'sortOrder': 4}],
+ 'paymentTerms': [{'id': 'term-1', 'label': '款到发货', 'enabled': True, 'sortOrder': 0},
+                  {'id': 'term-2', 'label': '货到验收后付款', 'enabled': True, 'sortOrder': 1},
+                  {'id': 'term-3', 'label': '月结30天', 'enabled': True, 'sortOrder': 2},
+                  {'id': 'term-4', 'label': '按采购节点付款', 'enabled': True, 'sortOrder': 3},
+                  {'id': 'term-5', 'label': '按合同约定', 'enabled': True, 'sortOrder': 4}],
+ 'invoiceTypes': [{'id': 'invoice-1', 'label': '增值税专用发票', 'enabled': True, 'sortOrder': 0},
+                  {'id': 'invoice-2', 'label': '增值税普通发票', 'enabled': True, 'sortOrder': 1},
+                  {'id': 'invoice-3', 'label': '电子发票', 'enabled': True, 'sortOrder': 2},
+                  {'id': 'invoice-4', 'label': '其他', 'enabled': True, 'sortOrder': 3}]}
+
+ORDER_TEMPLATES = [{'id': 'standard',
+  'name': '标准采购明细',
+  'enabled': True,
+  'columns': ['productCode',
+              'brand',
+              'productName',
+              'model',
+              'unitPrice',
+              'unit',
+              'quantity',
+              'arrivalDate',
+              'amount',
+              'supplierContact',
+              'note']},
+ {'id': 'simple',
+  'name': '简版物料明细',
+  'enabled': True,
+  'columns': ['productName', 'model', 'unit', 'quantity', 'note']}]

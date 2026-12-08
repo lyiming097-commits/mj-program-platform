@@ -1,0 +1,73 @@
+# RETIRED 2026-11-25: isolated development data and credentials removed. Use platform /__preview/start instead.
+# App-local development services; never starts or changes platform production DBs.
+name: mj-prototype-management-dev
+services:
+  postgres:
+    image: ${INTERNAL_DEV_POSTGRES_IMAGE:-postgres:17.4-alpine3.21}
+    environment:
+      POSTGRES_DB: prototype_management_dev
+      POSTGRES_USER: prototype_management_dev
+      POSTGRES_PASSWORD: ${INTERNAL_DEV_DB_PASSWORD:?Use this App's .env.development}
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [database]
+  backend:
+    container_name: mj-proposal-ui-dev-bff
+    image: ${INTERNAL_DEV_BACKEND_IMAGE:?Set the verified backend image}
+    environment:
+      APP_ENV: development
+      DB_ENGINE: postgresql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_CONN_MAX_AGE: "0"
+      DB_NAME: prototype_management_dev
+      DB_USER: prototype_management_dev
+      DB_PASSWORD: ${INTERNAL_DEV_DB_PASSWORD:?Use this App's .env.development}
+      DJANGO_SECRET_KEY: ${INTERNAL_DEV_DJANGO_SECRET_KEY:?Generate an independent development key}
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,172.16.100.21,mj-proposal-ui-dev-bff,prototype-management-dev-backend
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://172.16.100.21:5197,http://127.0.0.1:5197,http://localhost:5197
+      RUN_MIGRATIONS: "0"
+      COLLECT_STATIC: "0"
+      PROTOTYPE_MEDIA_ROOT: /app/media
+      PROTOTYPE_LEGACY_ENABLED: "false"
+      SCHOOL_PROPOSAL_API_BASE_URL: http://school-proposal-dev-backend:8000/api/internal/prototype-proposal/v1/
+      PLATFORM_PERMISSION_SECRET_FILE: /run/secrets/development_linked_permission
+      AUTH_INTROSPECTION_URL: http://auth-backend:8000/api/internal/auth/introspect
+      AUTH_ORG_INTERNAL_URL: http://auth-backend:8000/api/internal/org
+      AUTH_SERVICE_INTROSPECTION_SECRET_FILE: /run/secrets/auth_introspection
+    volumes:
+      - ./backend:/app
+      - ../../packages/platform-backend/platform_auth:/app/platform_auth:ro
+      - media_data:/app/media
+    secrets: [development_linked_permission, auth_introspection]
+    ports: ["127.0.0.1:8004:8000"]
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      database: {}
+      platform_services:
+        aliases: [prototype-management-dev-backend]
+volumes:
+  postgres_data:
+    name: mj-prototype-management-dev_postgres_data
+  media_data:
+    name: mj-prototype-management-dev_media_data
+networks:
+  database: {}
+  platform_services:
+    external: true
+    name: mj_program_services
+secrets:
+  development_linked_permission:
+    file: ${INTERNAL_DEV_PERMISSION_SECRET_PATH:?Set the development credential path}
+  auth_introspection:
+    file: ${INTERNAL_DEV_AUTH_SECRET_PATH:?Set the registered read-only Auth service credential path}

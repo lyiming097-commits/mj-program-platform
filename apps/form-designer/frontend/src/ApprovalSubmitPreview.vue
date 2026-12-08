@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, useId } from 'vue'
 import { previewWorkflowRun, startWorkflowRun } from './api'
+import { departmentDisplay } from './department-value'
 import FileUploadField from './FileUploadField.vue'
 import type { AuthUser, FormField, FormSchema, FormValues, WorkflowRunResult, WorkflowSchema } from './types'
 
@@ -36,6 +37,7 @@ function fieldValue(field: FormField) {
 
 function displayValue(field: FormField, directory: AuthUser[]) {
   const value = fieldValue(field)
+  if (field.type === 'department') return departmentDisplay(value) || '—'
   if (Array.isArray(value)) return value.filter(item => item !== '').join(field.type === 'dateRange' ? ' 至 ' : '、') || '—'
   if (value === undefined || value === '') return '—'
   if (field.type === 'member') return directory.find(person => person.username === value)?.displayName ?? value

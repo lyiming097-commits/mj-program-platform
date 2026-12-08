@@ -8,6 +8,8 @@ from .organization import routing_users
 from .category_supervisors import can_edit_category_form, category_key, effective_category, recycled_categories, workflow_categories, workflow_form_ids
 from .models import Form
 from .schemas import ApprovalCreatePayload, FormPayload, RecordPayload, TaskActionPayload, WorkflowPayload, WorkflowRunPayload
+from .titles import with_application_title
+from .departments import normalize_record_departments, preserve_department_references
 from .services import (
     list_all_workflow_runs as list_all_workflow_runs_service,
     list_my_workflow_runs as list_my_workflow_runs_service, list_task_history, list_task_inbox,
@@ -33,6 +35,7 @@ def list_form_records(form_id: str, current_user: dict, recycle: bool=False) -> 
 
 
 def create_form_record(form_id: str, payload: RecordPayload, current_user: dict) -> dict:
+    normalize_record_departments(form_id, payload.values)
     from .uploads import validate_record_files
     validate_record_files(form_id, payload.values)
     now = datetime.now(timezone.utc).isoformat()
@@ -42,6 +45,7 @@ def create_form_record(form_id: str, payload: RecordPayload, current_user: dict)
 
 
 def update_form_record(form_id: str, record_id: str, payload: RecordPayload, current_user: dict) -> dict:
+    normalize_record_departments(form_id, payload.values, record_id)
     from .uploads import validate_record_files
     validate_record_files(form_id, payload.values)
     now = datetime.now(timezone.utc).isoformat()
@@ -95,6 +99,9 @@ def put_form(form_id: str, payload: FormPayload, current_user: dict) -> dict:
     if form_id != payload.id:
         raise HTTPException(status_code=400, detail='表单 ID 不匹配')
     result = payload.model_dump()
+    previous = FormRepository.get_schema(form_id)
+    if previous:
+        result = preserve_department_references(json.loads(previous[0]), result)
     result['updatedAt'] = datetime.now(timezone.utc).isoformat()
     FormRepository.save_schema(form_id, result)
     return result
@@ -197,6 +204,7 @@ def put_workflow(workflow_id: str, payload: WorkflowPayload, current_user: dict)
     result['draftSavedAt'] = result['updatedAt']
     if previous:
         stored = json.loads(previous[0])
+        result = preserve_department_references(stored, result)
         if stored.get('deletedAt'):
             raise HTTPException(status_code=410, detail='流程已删除，不能编辑')
         for key in ('publishedAt', 'publishedVersion', 'publishedSnapshot', 'disabledAt', 'deletedAt'):
@@ -259,7 +267,7 @@ def start_workflow_run(workflow_id: str, payload: WorkflowRunPayload, current_us
 
 def list_workflow_runs(workflow_id: str, current_user: dict) -> list[dict]:
     rows = WorkflowRunRepository.list_for_workflow(workflow_id)
-    return [json.loads(row[0]) for row in rows]
+    return [with_application_title(json.loads(row[0])) for row in rows]
 
 
 def list_my_workflow_runs(current_user: dict) -> list[dict]:

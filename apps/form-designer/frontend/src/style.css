@@ -19,6 +19,33 @@
   .form-design-mode>.inspector-panel{order:3}
 }
 
+/* Desktop form canvas uses the available workspace; narrow layouts stay unchanged. */
+@media (min-width: 961px) {
+  .form-design-mode {
+    --form-editor-gap: 12px;
+    --form-editor-page-padding: 20px;
+  }
+  .form-design-mode .editor-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: var(--form-editor-gap);
+  }
+  .form-design-mode .toolbar-right { grid-column: 2; }
+  .form-design-mode .canvas-viewport { padding: var(--form-editor-gap); }
+  .form-design-mode .canvas-page:not(.mobile) {
+    width: 100%;
+    min-height: 0;
+    padding: var(--form-editor-page-padding);
+  }
+  .form-design-mode .form-heading { margin-top: var(--form-editor-gap); }
+  .form-design-mode .canvas-bottom-note { margin-top: var(--form-editor-gap); }
+  .form-design-mode .form-grid:not(:has(.form-field)) .canvas-drop-end {
+    min-height: 96px;
+    border: 1px dashed var(--line);
+    border-radius: 5px;
+  }
+  .form-design-mode .form-grid:not(:has(.form-field)) .canvas-drop-end span { opacity: 1; }
+}
+
 .canvas-header-actions{display:flex;align-items:center;gap:8px}
 .form-header-edit-button{display:inline-flex;align-items:center;gap:5px;border:1px solid #dbe7f5;border-radius:5px;background:#f5f9ff;color:#2675cf;padding:4px 7px;white-space:nowrap;font-size:11px}
 .form-title-input,.form-description{cursor:text;border-radius:3px}

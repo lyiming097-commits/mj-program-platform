@@ -4,6 +4,37 @@ import { ChevronRight, LoaderCircle, MapPinned, RefreshCw, Search, X } from "@lu
 
 import { apiGet } from "@/api";
 const currentUrl = new URL(window.location.href);
+const addressScope = ref(currentUrl.searchParams.get("scope") === "overseas" ? "overseas" : "domestic");
+const countries = ref([]);
+const countriesLoading = ref(false);
+const countriesError = ref("");
+const countriesPreview = ref(false);
+let countriesRequestSequence = 0;
+const filteredCountries = computed(() => {
+  const query = keyword.value.trim().toLowerCase();
+  const compact = query.replace(/[\s\-']/g, "");
+  return countries.value.filter(row => !query || [row.name, row.englishName, row.code, row.alpha3].some(value => String(value || "").toLowerCase().includes(query))
+    || [row.pinyin, row.pinyinInitials].some(value => compact && String(value || "").includes(compact)));
+});
+async function loadCountries() {
+  const sequence = ++countriesRequestSequence;
+  countriesLoading.value = true;
+  countriesError.value = "";
+  countriesPreview.value = false;
+  try {
+    const data = await apiGet("/api/directory/countries");
+    if (sequence !== countriesRequestSequence) return;
+    if (!data.revision || !Array.isArray(data.items) || !data.items.length) throw new Error("国家目录尚未就绪");
+    countries.value = data.items;
+  } catch (error) {
+    if (import.meta.env.DEV && error?.status === 404) {
+      const { default: items } = await import('@platform-ui/country-directory-preview.json');
+      if (sequence === countriesRequestSequence) { countries.value = items; countriesPreview.value = true; }
+    } else if (sequence === countriesRequestSequence) countriesError.value = error?.message || "国家目录加载失败";
+  } finally {
+    if (sequence === countriesRequestSequence) countriesLoading.value = false;
+  }
+}
 const administrativeRegions = ref([]);
 const administrativeRegionStats = ref({ provinces: 0, cities: 0, districts: 0 });
 const directoryLoading = ref(true);
@@ -48,6 +79,8 @@ async function loadDirectory() {
 }
 function syncUrlState() {
   const url = new URL(window.location.href);
+  if (addressScope.value === "overseas") url.searchParams.set("scope", "overseas");
+  else url.searchParams.delete("scope");
   if (selectedProvinceCode.value) url.searchParams.set("province", selectedProvinceCode.value);
   else url.searchParams.delete("province");
   if (selectedCityCode.value) url.searchParams.set("city", selectedCityCode.value);
@@ -84,7 +117,7 @@ function scheduleSearch() {
   searchRequestSequence = requestSequence;
   searchResults.value = [];
   searchError.value = "";
-  if (!normalizedKeyword) {
+  if (!normalizedKeyword || addressScope.value === "overseas") {
     searchLoading.value = false;
     return;
   }
@@ -122,13 +155,16 @@ function openSearchResult(result) {
   keyword.value = "";
 }
 
-watch([selectedProvinceCode, selectedCityCode, keyword], syncUrlState);
+watch([selectedProvinceCode, selectedCityCode, keyword, addressScope], syncUrlState);
+watch(addressScope, () => { keyword.value = ""; scheduleSearch(); if (addressScope.value === "overseas") loadCountries(); });
 watch(keyword, scheduleSearch, { immediate: true });
 onMounted(loadDirectory);
+onMounted(() => { if (addressScope.value === "overseas") loadCountries(); });
 onBeforeUnmount(() => {
   window.clearTimeout(searchTimer);
   searchRequestSequence += 1;
   directoryRequestSequence += 1;
+  countriesRequestSequence += 1;
 });
 </script>
 
@@ -146,14 +182,15 @@ onBeforeUnmount(() => {
         </div>
         <div class="min-w-0">
           <h1 class="text-base font-semibold text-slate-900">省市区域</h1>
-          <p v-if="!directoryLoading && !directoryError" class="mt-0.5 text-xs tabular-nums text-slate-500">
+          <p v-if="addressScope === 'overseas'" class="mt-0.5 text-xs tabular-nums text-slate-500">{{ countries.length }} 个国家及地区</p>
+          <p v-else-if="!directoryLoading && !directoryError" class="mt-0.5 text-xs tabular-nums text-slate-500">
             {{ administrativeRegionStats.provinces }} 个省级 · {{ administrativeRegionStats.cities }} 个市级 · {{ administrativeRegionStats.districts }} 个区县
           </p>
         </div>
       </div>
 
       <div class="relative w-full max-w-[360px] shrink-0" role="search">
-        <label for="administrative-region-search" class="sr-only">搜索省市区名称、行政区代码或拼音</label>
+        <label for="administrative-region-search" class="sr-only">{{ addressScope === 'overseas' ? '搜索国家名称、代码或拼音' : '搜索省市区名称、行政区代码或拼音' }}</label>
         <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         <input
           id="administrative-region-search"
@@ -175,8 +212,41 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
+    <div class="flex min-h-0 flex-1">
+      <nav aria-label="国内国外区域" class="w-28 shrink-0 border-r border-slate-200 bg-slate-50/50 p-2">
+        <button v-for="option in [{ value: 'domestic', label: '国内' }, { value: 'overseas', label: '国外' }]" :key="option.value"
+          type="button" class="mb-1 flex h-10 w-full items-center justify-between rounded-md px-3 text-sm"
+          :class="addressScope === option.value ? 'bg-blue-50 font-semibold text-blue-700' : 'text-slate-700 hover:bg-slate-100'"
+          :aria-current="addressScope === option.value ? 'true' : undefined" @click="addressScope = option.value">
+          {{ option.label }} <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </nav>
+      <div v-if="addressScope === 'overseas'" class="flex min-w-0 flex-1 flex-col" aria-label="国外国家目录">
+        <div v-if="countriesLoading" role="status" class="p-6 text-sm text-slate-500">正在加载国家…</div>
+        <div v-else-if="countriesError" role="alert" class="p-6 text-sm text-red-600">{{ countriesError }}
+          <button type="button" class="ml-2 text-blue-600 underline" @click="loadCountries">重试</button>
+        </div>
+        <template v-else>
+          <p v-if="countriesPreview" role="status" class="border-b border-amber-100 bg-amber-50 px-4 py-2 text-xs text-amber-800">国家目录效果预览，统一接口将在正式发布后启用。</p>
+          <header class="flex h-11 shrink-0 items-center justify-between border-b border-slate-200 bg-slate-50 px-4">
+            <h2 class="text-sm font-semibold text-slate-800">国家名称</h2><span class="text-xs text-slate-500">{{ filteredCountries.length }}</span>
+          </header>
+          <div class="min-h-0 flex-1 overflow-y-auto">
+            <table class="w-full table-fixed text-sm">
+              <caption class="sr-only">国外国家目录</caption>
+              <thead class="sticky top-0 bg-white text-slate-500"><tr><th class="px-4 py-2 text-left">国家名称</th><th class="px-4 py-2 text-left">英文名称</th><th class="w-24 px-4 py-2 text-center">代码</th></tr></thead>
+              <tbody><tr v-for="country in filteredCountries" :key="country.code" class="border-t border-slate-100 hover:bg-blue-50/60">
+                <td class="px-4 py-2.5 font-medium text-slate-800">{{ country.name }}</td>
+                <td class="truncate px-4 py-2.5 text-slate-500" :title="country.englishName">{{ country.englishName }}</td>
+                <td class="px-4 py-2.5 text-center font-mono text-slate-500">{{ country.code }}</td>
+              </tr></tbody>
+            </table>
+            <p v-if="!filteredCountries.length" role="status" class="p-6 text-center text-sm text-slate-400">没有匹配的国家</p>
+          </div>
+        </template>
+      </div>
     <div
-      v-if="keyword.trim()"
+      v-else-if="keyword.trim()"
       class="min-h-0 flex-1 overflow-auto"
       role="region"
       aria-label="行政区域搜索结果"
@@ -302,6 +372,7 @@ onBeforeUnmount(() => {
           该市级行政区暂无区县数据
         </div>
       </section>
+    </div>
     </div>
   </section>
 </template>

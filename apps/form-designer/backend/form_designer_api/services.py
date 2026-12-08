@@ -12,6 +12,8 @@ from .errors import HTTPException
 from .schemas import default_page_permissions, default_page_settings
 from .repositories import FormRepository, UserRepository, WorkflowRepository, WorkflowRunRepository, utc_now
 from .schemas import TaskActionPayload, WorkflowRecallPayload, WorkflowRunPayload
+from .titles import application_title, with_application_title
+from .departments import normalize_department_value
 
 
 def normalize_form_schema(schema: dict) -> dict:
@@ -158,11 +160,9 @@ def validate_workflow_for_publish(schema: dict, form: dict, users: list[dict]) -
                         if str(assignee) not in by_name and str(assignee) not in by_username:
                             errors.append(f"“{node_name}”的处理人“{assignee}”不存在或已停用")
                 elif mode == "direct_manager" and node.get('type') == 'approval':
-                    from .category_supervisors import resolve_category_supervisors
-                    try:
-                        resolve_category_supervisors(schema.get('category'), users)
-                    except HTTPException as error:
-                        errors.append(str(error.detail))
+                    # The applicant is only known at submission. Resolve against
+                    # that request's Auth department snapshot, not a category.
+                    pass
                 elif mode == "direct_manager":
                     for user in users:
                         if user["role"] in {"admin", "general_manager"}:
@@ -206,6 +206,14 @@ def condition_matches(branch: dict, values: dict[str, Any], fields: dict[str, di
     actual = values.get(field_id)
     operator = branch.get("operator") or "eq"
     expected = branch.get("value") or ""
+    # New comparisons bind to IDs. Existing name-based conditions keep their
+    # original semantics, including when the answer was selected from Auth.
+    if fields.get(field_id or "", {}).get('type') == 'department':
+        if isinstance(expected, dict):
+            actual = actual.get('deptId') if isinstance(actual, dict) else None
+            expected = expected.get('deptId', '')
+        elif isinstance(actual, dict):
+            actual = actual.get('name', '')
     if operator == "empty":
         return actual is None or actual == "" or actual == []
     if operator == "not_empty":
@@ -248,6 +256,14 @@ def resolve_node_assignees(node: dict, applicant: dict, values: dict[str, Any], 
     if mode == "initiator":
         return [applicant["username"]]
     if mode == "direct_manager":
+        if node.get('type') == 'approval':
+            # Routing users contain the nearest valid managers on each Auth
+            # department chain. Other node types retain their existing rules.
+            # Never use client-supplied managers, display names or role fallbacks.
+            current = by_username.get(applicant.get('username')) or {}
+            managers = current.get('approvalManagerUserIds', current.get('managerUserIds', []))
+            return list(dict.fromkeys(value for value in managers
+                                      if value in by_username and value != applicant.get('username')))
         if applicant.get("managerUserIds"):
             return [value for value in applicant["managerUserIds"] if value in by_username]
         manager = resolve_direct_manager_user(applicant, users)
@@ -293,13 +309,11 @@ def evaluate_workflow_route(schema: dict, values: dict[str, Any], fields: dict[s
 
     visit(schema.get("nodes") or [], [])
     tasks: list[dict] = []
-    category_assignees = []
-    if any(node.get('type') == 'approval' and node.get('assigneeMode') == 'direct_manager' for node, _path in routed_nodes):
-        from .category_supervisors import resolve_category_supervisors
-        category_assignees = resolve_category_supervisors(schema.get('category'), users)
     for node, branch_path in routed_nodes:
-        assignees = list(category_assignees) if node.get('type') == 'approval' and node.get('assigneeMode') == 'direct_manager' else resolve_node_assignees(node, applicant, values, users)
+        assignees = resolve_node_assignees(node, applicant, values, users)
         if not assignees:
+            if node.get('type') == 'approval' and node.get('assigneeMode') == 'direct_manager':
+                raise HTTPException(status_code=422, detail=f"“{node.get('name') or '直属主管审批'}”未找到发起人所属部门的有效主管，逐级检查上级部门后仍无有效主管，请联系管理员在组织架构中配置部门主管")
             raise HTTPException(status_code=422, detail=f"“{node.get('name') or '审批/执行节点'}”没有解析到有效处理人")
         user_by_username = {user["username"]: user for user in users}
         permissions = node.get("fieldPermissions") or []
@@ -463,9 +477,15 @@ def perform_task_action(run_id: str, task_id: str, payload: TaskActionPayload, c
             if not field:
                 raise HTTPException(status_code=422, detail="提交中包含无效字段")
             current_value = values.get(field_id)
+            if field.get('type') == 'department' and isinstance(current_value, dict) and value == current_value.get('name'):
+                value = current_value
             if permissions.get(field_id, "editable") != "editable" and value != current_value:
                 raise HTTPException(status_code=403, detail=f"字段“{field.get('label', '')}”仅可查看")
             if permissions.get(field_id, "editable") == "editable":
+                if field.get('type') == 'department':
+                    value = normalize_department_value(value, previous=current_value)
+                    if field.get('required') and application_value_empty(value) and action != 'save':
+                        raise HTTPException(422, detail=f"请填写“{field.get('label') or '部门'}”")
                 if field.get('type') in {'image', 'attachment'}:
                     from .uploads import validate_upload_value, file_ids
                     validate_upload_value(field, value, current_user, run['workflowId'], file_ids(current_value))
@@ -613,7 +633,7 @@ def publish_workflow(workflow_id: str, current_user: dict) -> dict:
         raise HTTPException(status_code=422, detail="请先选择流程发起表单")
     form = load_form(form_id, current_user)
     users = [
-        {"username": row[0], "displayName": row[1], "role": row[2], "department": row[3], "managerUsername": row[4], "departmentIds": row[5] if len(row) > 5 else [], "managerUserIds": row[6] if len(row) > 6 else []}
+        {"username": row[0], "displayName": row[1], "role": row[2], "department": row[3], "managerUsername": row[4], "departmentIds": row[5] if len(row) > 5 else [], "managerUserIds": row[6] if len(row) > 6 else [], "approvalManagerUserIds": row[7] if len(row) > 7 else row[6] if len(row) > 6 else []}
         for row in UserRepository.list_active_for_routing()
     ]
     errors = validate_workflow_for_publish(schema, form, users)
@@ -677,7 +697,7 @@ def prepare_workflow_application(workflow_id: str, payload: WorkflowRunPayload, 
     if access.get("canSubmit") is False or (access.get("accessMode") == "members" and current_user["username"] not in access.get("members", [])):
         raise HTTPException(status_code=403, detail="当前表单不允许你发起申请")
     users = [
-        {"username": row[0], "displayName": row[1], "role": row[2], "department": row[3], "managerUsername": row[4], "departmentIds": row[5] if len(row) > 5 else [], "managerUserIds": row[6] if len(row) > 6 else []}
+        {"username": row[0], "displayName": row[1], "role": row[2], "department": row[3], "managerUsername": row[4], "departmentIds": row[5] if len(row) > 5 else [], "managerUserIds": row[6] if len(row) > 6 else [], "approvalManagerUserIds": row[7] if len(row) > 7 else row[6] if len(row) > 6 else []}
         for row in UserRepository.list_active_for_routing()
     ]
     fields = {field.get("id"): field for field in form.get("fields") or []}
@@ -702,6 +722,8 @@ def prepare_workflow_application(workflow_id: str, payload: WorkflowRunPayload, 
         elif default_value not in (None, ""):
             values[field_id] = default_value
         value = values.get(field_id)
+        if field.get('type') == 'department' and value is not None:
+            value = values[field_id] = normalize_department_value(value)
         if field.get('type') in {'image', 'attachment'}:
             from .uploads import validate_upload_value
             validate_upload_value(field, value, current_user, workflow_id)
@@ -767,11 +789,7 @@ def start_workflow_run(workflow_id: str, payload: WorkflowRunPayload, current_us
     run_id = uuid.uuid4().hex
     submission_id = uuid.uuid4().hex
     now = utc_now()
-    first_value = next((values.get(field.get("id")) for field in form.get("fields") or []
-                        if field.get('type') not in {'image', 'attachment'} and values.get(field.get("id")) not in (None, "", [])), None)
-    if isinstance(first_value, list):
-        first_value = ", ".join(str(item) for item in first_value)
-    title = str(first_value or form.get("name") or "流程申请")[:200]
+    title = application_title(form, current_user["displayName"], snapshot.get("name") or workflow.get("name"))
     if not any(task["status"] in {"pending", "unassigned"} for task in tasks):
         status = "completed"
     elif any(task["status"] == "unassigned" for task in tasks):
@@ -791,6 +809,7 @@ def start_workflow_run(workflow_id: str, payload: WorkflowRunPayload, current_us
         "formSchema": form,
         "submissionId": submission_id,
         "title": title,
+        "titleVersion": 1,
         "applicant": current_user["displayName"],
         "applicantUsername": current_user["username"],
         "status": status,
@@ -807,11 +826,11 @@ def start_workflow_run(workflow_id: str, payload: WorkflowRunPayload, current_us
     return {**redact_run_for_applicant(result), "canRecall": can_recall_workflow(result, current_user)}
 
 
-def list_all_workflow_runs() -> list[dict]:
+def list_all_workflow_runs(rows=None) -> list[dict]:
     runs = []
     forms_by_id = {}
-    for row in WorkflowRunRepository.list_all():
-        run = json.loads(row[0])
+    for row in WorkflowRunRepository.list_all() if rows is None else rows:
+        run = with_application_title(json.loads(row[0]))
         form_id = run.get("formId")
         if not run.get("formSchema") and form_id:
             if form_id not in forms_by_id:
@@ -825,7 +844,7 @@ def list_all_workflow_runs() -> list[dict]:
 def list_my_workflow_runs(current_user: dict) -> list[dict]:
     runs = []
     for applicant, result_json in WorkflowRunRepository.list_for_applicant(current_user["username"]):
-        run = json.loads(result_json)
+        run = with_application_title(json.loads(result_json))
         applicant_username = run.get("applicantUsername")
         if applicant_username and applicant_username != current_user["username"]:
             continue
@@ -842,11 +861,11 @@ def list_my_workflow_runs(current_user: dict) -> list[dict]:
 
 
 def list_task_inbox(current_user: dict) -> list[dict]:
-    rows = WorkflowRunRepository.list_pending()
+    rows = WorkflowRunRepository.list_candidates(current_user['username'], 'pending')
     forms_by_id: dict[str, dict] = {}
     inbox: list[dict] = []
     for row in rows:
-        run = json.loads(row[0])
+        run = with_application_title(json.loads(row[0]))
         for task in run.get("tasks") or []:
             if not task_is_actionable_by_user(task, current_user["username"]):
                 continue
@@ -881,8 +900,8 @@ def list_task_inbox(current_user: dict) -> list[dict]:
 
 def list_task_history(current_user: dict) -> list[dict]:
     history: list[dict] = []
-    for row in WorkflowRunRepository.list_all():
-        run = json.loads(row[0])
+    for row in WorkflowRunRepository.list_candidates(current_user['username'], 'history'):
+        run = with_application_title(json.loads(row[0]))
         for task in run.get("tasks") or []:
             for decision in task.get("decisions") or []:
                 if decision.get("username") != current_user["username"]:
@@ -917,16 +936,32 @@ def approval_record_access(run: dict, current_user: dict) -> tuple[bool, bool, l
     return current_user.get("canManagePermissions") is True, own_allowed, participated
 
 
-def approval_record_schemas() -> list[dict]:
+def approval_record_schemas(current_user=None, scope='applications', *, personal_candidates=False) -> list[dict]:
     # Historical instances keep their own form and category snapshots.
-    runs = list_all_workflow_runs()
+    rows = (WorkflowRunRepository.list_candidates(current_user['username'], scope)
+            if current_user is not None and (personal_candidates or current_user.get('canManagePermissions') is not True) else None)
+    runs = list_all_workflow_runs(rows)
     categories = {}
-    for row in WorkflowRepository.list_schemas():
+    missing = {run.get('workflowId') for run in runs if 'workflowCategory' not in run}
+    for row in WorkflowRepository.list_schemas_for_ids(missing):
         workflow = json.loads(row[0])
-        categories[workflow["id"]] = (workflow.get("publishedSnapshot") or {}).get("category") or workflow.get("category") or "常用流程"
+        categories[workflow['id']] = (workflow.get('publishedSnapshot') or {}).get('category') or workflow.get('category') or '常用流程'
     for run in runs:
-        run.setdefault("workflowCategory", categories.get(run.get("workflowId"), "常用流程"))
+        if 'workflowCategory' not in run:
+            run['workflowCategory'] = categories.get(run.get('workflowId'), '常用流程')
     return runs
+
+
+def approval_record_schema(run_id: str) -> dict | None:
+    row = WorkflowRunRepository.get_run(run_id)
+    if row is None:
+        return None
+    run = list_all_workflow_runs([row])[0]
+    if 'workflowCategory' not in run:
+        workflow_row = WorkflowRepository.get_schema(run.get('workflowId'))
+        workflow = json.loads(workflow_row[0]) if workflow_row else {}
+        run['workflowCategory'] = (workflow.get('publishedSnapshot') or {}).get('category') or workflow.get('category') or '常用流程'
+    return run
 
 
 def is_delegated_submitter(run: dict, user_id: str) -> bool:
@@ -974,11 +1009,11 @@ def approval_record_summary(run: dict, current_user: dict) -> dict:
     }
 
 
-def list_approval_records(current_user: dict, scope: str = "applications") -> list[dict]:
+def list_approval_records(current_user: dict, scope: str = "applications", *, personal_candidates=False) -> list[dict]:
     if scope not in {"applications", "personal"}:
         raise HTTPException(status_code=422, detail="不支持的审批记录范围")
     records = []
-    for run in approval_record_schemas():
+    for run in approval_record_schemas(current_user, scope, personal_candidates=personal_candidates):
         admin, own, related = approval_record_access(run, current_user)
         # The application catalog is owner-only for employees. Task-related
         # records are requested explicitly by the personal task/status page.
@@ -988,7 +1023,7 @@ def list_approval_records(current_user: dict, scope: str = "applications") -> li
 
 
 def get_approval_record(run_id: str, current_user: dict) -> dict:
-    run = next((item for item in approval_record_schemas() if item["id"] == run_id), None)
+    run = approval_record_schema(run_id)
     if run is None:
         raise HTTPException(status_code=404, detail="审批记录不存在")
     admin, own, related = approval_record_access(run, current_user)

@@ -1,0 +1,36 @@
+/* Shared only by the desktop presales task workspace and its teleported detail. */
+.as-task-badge { display:inline-flex; align-items:center; min-height:24px; border-radius:5px; background:var(--as-soft); color:var(--as-muted); padding:2px 7px; white-space:nowrap; font-size:12px; font-weight:600; }
+.as-task-badge[data-state="completed"] { color:var(--as-success); background:#eaf8f1; }
+.as-task-badge:is([data-state="pending_review"],[data-state="urgent"]) { color:#a15c00; background:#fff5e6; }
+.as-task-badge[data-state="in_progress"] { --as-task-progress-text:#155e75; --as-task-progress-background:#e1f5f9; color:var(--as-task-progress-text); background:var(--as-task-progress-background); }
+.as-task-badge[data-state="critical"] { color:var(--as-danger); background:#fff0f1; }
+.as-task-badge[data-state="paused"] { color:#475569; background:#e8edf3; }
+.as-task-badge[data-state="cancelled"] { color:var(--as-danger); background:#fff0f1; }
+.as-task-card-tag { display:inline-flex; align-items:center; min-height:23px; border:0; border-radius:5px; padding:3px 8px; background:var(--as-soft); color:var(--as-muted); font-size:11px; line-height:1.35; }
+.as-task-card-tag--attachment { color:var(--as-primary); background:#eff6ff; }
+.as-task-card-tag--priority[data-priority="critical"] { color:var(--as-danger); background:#fff0f1; }
+.as-task-card-tag--priority[data-priority="urgent"] { color:#a15c00; background:#fff5e6; }
+.as-task-card-tag--overdue { color:var(--as-danger); background:#fff0f1; }
+
+/* Shared card shell for the legacy cards and desktop task board. */
+.as-task-workspace .as-task-card { display:flex; min-width:0; flex-direction:column; gap:9px; padding:12px 14px; border:1px solid var(--as-border); border-left:3px solid var(--as-primary); border-radius:8px; background:var(--as-panel); box-shadow:0 1px 2px rgb(16 24 40 / 4%); }
+.as-task-workspace .as-task-card[data-status="completed"] { border-left-color:var(--as-success); }
+.as-task-workspace .as-task-card[data-status="pending_review"] { border-left-color:#d97706; }
+.as-task-workspace .as-task-card[data-status="paused"] { border-left-color:#64748b; }
+.as-task-workspace .as-task-card[data-status="cancelled"] { border-left-color:var(--as-danger); }
+.as-task-workspace .as-task-card-head { display:flex; min-width:0; align-items:flex-start; justify-content:space-between; gap:10px; }
+.as-task-workspace .as-task-card-title-wrap { display:grid; min-width:0; gap:3px; }
+.as-task-workspace .as-task-card-title { width:fit-content; max-width:100%; border:0; padding:0; background:transparent; color:var(--as-primary); font-size:14px; font-weight:650; line-height:1.45; text-align:left; overflow-wrap:anywhere; }
+.as-task-workspace .as-task-card-title:hover { text-decoration:underline; }
+.as-task-workspace .as-task-card-title-wrap small { color:var(--as-muted); font-size:11px; overflow-wrap:anywhere; }
+.as-task-workspace .as-task-card-description { display:-webkit-box; margin:0; overflow:hidden; color:var(--as-muted); font-size:12px; line-height:1.5; overflow-wrap:anywhere; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+.as-task-workspace .as-task-card-tags { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.as-task-workspace .as-task-card-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:7px 16px; margin:0; color:var(--as-muted); font-size:11px; line-height:1.5; }
+.as-task-workspace .as-task-card-meta > div { display:flex; min-width:0; gap:5px; }
+.as-task-workspace .as-task-card-meta dt { flex:none; }
+.as-task-workspace .as-task-card-meta dt::after { content:"："; }
+.as-task-workspace .as-task-card-meta dd { min-width:0; margin:0; color:var(--as-text); overflow-wrap:anywhere; }
+.as-task-workspace .as-task-card-meta > div:first-child dd { max-width:260px; }
+.as-task-workspace .as-task-card-hours dd { font-variant-numeric:tabular-nums; }
+.as-task-workspace .as-task-card-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:8px; border-top:1px dashed var(--as-border); }
+.as-task-workspace .as-task-card-actions .as-button { min-height:32px; padding:5px 10px; font-size:12px; }

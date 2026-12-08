@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "form-designer",
-  "name": "表单设计",
-  "description": "统一身份与权限下的表单、流程设计及审批运行",
-  "icon": "PanelsTopLeft",
+  "name": "审批中心",
+  "description": "表单设计、条件流程与审批执行",
+  "icon": "ClipboardCheck",
   "status": "active",
   "order": 140,
   "portal": {
@@ -23,7 +23,8 @@
     {
       "path": "/api/form-designer/",
       "target": "form-designer-backend",
-      "port": 8000
+      "port": 8000,
+      "clientMaxBodySize": "25m"
     },
     {
       "path": "/form-designer",
@@ -72,6 +73,9 @@
         "depends_on": {
           "form-designer-postgres": {
             "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
           }
         },
         "networks": [
@@ -96,11 +100,7 @@
           "DJANGO_CSRF_TRUSTED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
           "RUN_MIGRATIONS": "1",
           "RUN_SYNCDB": "0",
-          "COLLECT_STATIC": "0",
-          "DB_ENGINE": "postgresql",
-          "SERVICE_NAME": "form-designer-backend",
-          "AUTH_INTROSPECTION_URL": "http://auth-backend:8000/api/internal/auth/introspect",
-          "AUTH_ORG_INTERNAL_URL": "http://auth-backend:8000/api/internal/org"
+          "COLLECT_STATIC": "0"
         },
         "healthcheck": {
           "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
@@ -144,10 +144,28 @@
     },
     "networks": {
       "form_designer_edge_net": {
-        "name": "mj_program_form_designer_edge"
+        "name": "mj_program_form_designer_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.40.0/24",
+              "gateway": "198.19.40.1"
+            }
+          ]
+        }
       },
       "form_designer_db_net": {
         "name": "mj_program_form_designer_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.41.0/24",
+              "gateway": "198.19.41.1"
+            }
+          ]
+        },
         "internal": true
       }
     },

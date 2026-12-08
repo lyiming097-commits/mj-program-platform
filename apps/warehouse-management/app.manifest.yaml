@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "warehouse-management",
+  "name": "仓储管理",
+  "description": "仓库、库位与库存作业管理",
+  "icon": "Warehouse",
+  "status": "active",
+  "order": 80,
+  "portal": {
+    "visible": true,
+    "path": "/warehouse-management/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "warehouse-management-backend",
+      "service": "warehouse-management-backend",
+      "additionalServices": [
+        "warehouse-management-procurement-worker",
+        "warehouse-management-material-worker"
+      ]
+    }
+  },
+  "gatewayNetworks": [
+    "warehouse_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/warehouse-management/",
+      "target": "warehouse-management-backend",
+      "port": 8000
+    },
+    {
+      "path": "/warehouse-management",
+      "exact": true,
+      "target": "warehouse-management-frontend"
+    },
+    {
+      "path": "/warehouse-management/",
+      "target": "warehouse-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "warehouse-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "warehouse-management-procurement-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "warehouse-management-material-worker",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "warehouse-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "warehouse-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        },
+        {
+          "service": "warehouse-management-procurement-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "warehouse-management-material-worker",
+          "env": "DB_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "warehouse-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/warehouse-management-backend:all-pending-20261126-070929",
+        "container_name": "mj_warehouse_management_backend",
+        "depends_on": {
+          "warehouse-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "warehouse_management_edge_net",
+          "mj_services",
+          "warehouse_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/warehouse-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DJANGO_ALLOWED_HOSTS": "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1},warehouse-management-backend",
+          "DB_HOST": "warehouse-management-postgres",
+          "DB_NAME": "warehouse_management_db",
+          "DB_USER": "warehouse_management_user",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "WAREHOUSE_MANAGER_AUTH_REQUIRED": "1",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "http://product-archive-backend:8000/api/internal/product-catalog"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "warehouse-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/warehouse-management-frontend:all-pending-20261126-070929",
+        "container_name": "mj_warehouse_management_frontend",
+        "networks": [
+          "warehouse_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/warehouse-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "warehouse-management-frontend"
+        }
+      },
+      "warehouse-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_warehouse_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "warehouse_management_user",
+          "POSTGRES_DB": "warehouse_management_db"
+        },
+        "volumes": [
+          "warehouse_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "warehouse_management_db_net"
+        ]
+      },
+      "warehouse-management-procurement-worker": {
+        "image": "mj_program/warehouse-management-backend:all-pending-20261126-070929",
+        "container_name": "mj_warehouse_management_procurement_worker",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_procurement",
+          "--watch"
+        ],
+        "depends_on": {
+          "warehouse-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "warehouse_management_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "warehouse-management-postgres",
+          "DB_NAME": "warehouse_management_db",
+          "DB_USER": "warehouse_management_user",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "DJANGO_DEBUG": "0",
+          "WAREHOUSE_MANAGER_AUTH_REQUIRED": "1"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/warehouse-procurement.heartbeat').st_mtime < 180"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        }
+      },
+      "warehouse-management-material-worker": {
+        "image": "mj_program/warehouse-management-backend:all-pending-20261126-070929",
+        "container_name": "mj_warehouse_management_material_worker",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_product_archive_catalog",
+          "--watch"
+        ],
+        "depends_on": {
+          "warehouse-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "warehouse_management_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "warehouse-management-postgres",
+          "DB_NAME": "warehouse_management_db",
+          "DB_USER": "warehouse_management_user",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "DJANGO_DEBUG": "0",
+          "WAREHOUSE_MANAGER_AUTH_REQUIRED": "1",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "http://product-archive-backend:8000/api/internal/product-catalog"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/warehouse-material-sync.heartbeat').st_mtime < 180"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        }
+      }
+    },
+    "networks": {
+      "warehouse_management_edge_net": {
+        "name": "mj_program_warehouse_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.42.0/24",
+              "gateway": "198.19.42.1"
+            }
+          ]
+        }
+      },
+      "warehouse_management_db_net": {
+        "name": "mj_program_warehouse_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.43.0/24",
+              "gateway": "198.19.43.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "warehouse_management_postgres_data": {}
+    }
+  }
+}

@@ -439,6 +439,7 @@ svg { stroke-width: 1.8; }
 .as-project-layout { display: grid; grid-template-columns: minmax(280px, 0.62fr) minmax(0, 1.38fr); gap: 14px; align-items: start; }
 .as-project-layout--list-only { display: block; }
 .as-project-layout--list-only .as-project-list-panel { width: 100%; }
+
 .as-project-list-panel, .as-project-detail-panel { min-height: calc(100vh - 164px); min-width: 0; }
 .as-project-list-panel { display: flex; flex-direction: column; }
 .as-project-pagination { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--as-border); padding: 10px 14px; color: var(--as-muted); font-size: 12px; }
@@ -508,6 +509,12 @@ svg { stroke-width: 1.8; }
 .as-table-select-popper .el-select-dropdown__item { min-height: 30px; height: 30px; padding: 0 12px; color: #334155; font-size: 11px; line-height: 30px; }
 .as-table-select-popper .el-select-dropdown__item.is-selected { color: #1d4ed8; background: #eff6ff; font-weight: 700; }
 .as-table-select-popper .el-select-dropdown__item.hover, .as-table-select-popper .el-select-dropdown__item:hover { background: #f1f6fb; }
+.as-crm-stage-summary { overflow: hidden; color: #475569; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.as-crm-stage-popper .el-select-dropdown__item { display: flex; align-items: center; gap: 8px; }
+.as-crm-stage-popper .el-select-dropdown__item.is-selected::after { display: none; }
+.as-crm-stage-checkbox { display: inline-flex; width: 14px; height: 14px; flex: 0 0 14px; align-items: center; justify-content: center; border: 1px solid #94a3b8; border-radius: 3px; }
+.as-crm-stage-checkbox.is-checked { border-color: #2563eb; background: #2563eb; color: #fff; }
+.as-crm-stage-checkbox svg { width: 12px; height: 12px; }
 .as-project-table.is-midsales { min-width: 1180px; }
 .as-project-table.is-presales { min-width: 1360px; }
 .as-project-table.is-presales col.as-project-col-name { width: 24%; }

@@ -1,0 +1,69 @@
+/* Assembly compilation follows intake approval; mobile retains its existing form. */
+@media (min-width: 768px) {
+  .pm-dialog.pm-dialog-wide.ws-assembly-dialog { width: 980px; border-radius: var(--mj-dialog-radius); }
+  .ws-assembly-dialog .pm-dialog-header { flex-shrink: 0; padding: 12px 16px; }
+  .ws-assembly-dialog .pm-dialog-header > div { min-width: 0; }
+  .ws-assembly-dialog .pm-dialog-header p { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .ws-assembly-dialog .pm-dialog-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .ws-assembly-status { padding: 3px 8px; border-radius: 6px; background: var(--mj-primary-soft); color: var(--mj-primary); font-size: 12px; line-height: 18px; }
+  .ws-assembly-dialog .ws-command-form { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+  .ws-assembly-dialog .ws-command-form > .pm-disabled-region { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
+  .ws-assembly-dialog .ws-form-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; margin: 0; padding: 12px; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--mj-workspace); }
+  .ws-assembly-dialog .ws-assembly-section { flex: 0 0 auto; min-width: 0; padding: 10px; border: 1px solid color-mix(in srgb, var(--mj-border) 78%, var(--mj-body)); border-radius: var(--mj-control-radius); background: var(--mj-surface); }
+  .ws-assembly-dialog .ws-assembly-section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+  .ws-assembly-dialog .ws-assembly-section-heading h3 { margin: 0; padding-left: 8px; border-left: 3px solid var(--mj-primary); color: var(--mj-text); font-size: 14px; line-height: 20px; }
+  .ws-assembly-dialog .ws-assembly-section-heading > span { color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-dialog .pm-form-grid.ws-assembly-information { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 16px; }
+  .ws-assembly-dialog .ws-assembly-information .ws-assembly-source { grid-column: span 4; }
+  .ws-assembly-dialog .ws-assembly-information :is(.ws-assembly-date, .ws-assembly-type) { grid-column: span 2; }
+  .ws-assembly-dialog .ws-assembly-information :is(.ws-assembly-contract, .ws-assembly-number) { grid-column: span 3; }
+  .ws-assembly-dialog .ws-assembly-information .ws-assembly-purpose { grid-column: span 4; }
+  .ws-assembly-dialog .pm-form-grid.ws-assembly-assignment { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+  .ws-assembly-dialog .ws-assembly-section .pm-field { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 4px 8px; min-width: 0; margin: 0; color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-dialog .pm-field > span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .ws-assembly-dialog .pm-field svg { flex-shrink: 0; }
+  .ws-assembly-dialog .ws-assembly-section :is(input:not([type='checkbox']):not([type='radio']), select, textarea) { width: 100%; min-width: 0; max-width: 100%; min-height: var(--mj-control-height); padding: 6px 8px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface); color: var(--mj-text); font: inherit; font-size: 13px; }
+  .ws-assembly-dialog .platform-search-select { min-width: 0; --platform-search-select-height: var(--mj-control-height); }
+  .ws-assembly-dialog .ws-assembly-section .platform-search-select-input { min-height: 0; height: 100%; padding: 0 9px; border: 0; border-radius: 0; background: transparent; }
+  .ws-assembly-dialog .ws-assembly-section textarea { resize: vertical; }
+  .ws-assembly-dialog .ws-assembly-choices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 16px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--mj-border); }
+  .ws-assembly-dialog .ws-choice-set { display: flex; align-items: start; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .ws-assembly-dialog .ws-choice-set legend { float: left; flex-shrink: 0; width: 78px; margin: 0 8px 0 0; padding: 3px 0; color: var(--mj-muted); font-size: 12px; line-height: 20px; }
+  .ws-assembly-dialog .ws-choice-set > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+  .ws-assembly-dialog .ws-choice { min-height: var(--mj-choice-height); gap: 5px; margin: 0; color: var(--mj-body); font-size: 13px; white-space: nowrap; }
+  .ws-assembly-dialog .ws-assembly-section :is(input[type='checkbox'], input[type='radio']) { flex: 0 0 auto; width: 16px; min-height: 0; height: 16px; margin: 0; padding: 0; accent-color: var(--mj-primary); }
+  .ws-assembly-dialog .ws-assembly-table-scroll { min-width: 0; max-width: 100%; overflow: auto; overscroll-behavior-x: contain; border: 1px solid var(--mj-table-border); border-radius: var(--mj-control-radius); scrollbar-width: none; }
+  .ws-assembly-dialog .ws-assembly-table-scroll::-webkit-scrollbar { display: none; }
+  .ws-assembly-dialog .ws-assembly-table { width: 100%; min-width: 820px; table-layout: fixed; border-collapse: collapse; text-align: left; }
+  .ws-assembly-dialog .ws-assembly-table.is-extended { min-width: 1370px; }
+  .ws-assembly-dialog .ws-assembly-table :is(th, td) { padding: 8px; border-bottom: 1px solid var(--mj-table-border); color: var(--mj-body); font-size: 13px; line-height: 20px; vertical-align: middle; overflow-wrap: anywhere; }
+  .ws-assembly-dialog .ws-assembly-table th { background: var(--mj-surface-soft); font-weight: 600; }
+  .ws-assembly-dialog .ws-assembly-table :is(th, td):first-child { text-align: center; }
+  .ws-assembly-dialog .ws-assembly-table th:nth-child(3), .ws-assembly-dialog .ws-assembly-table th:nth-child(4), .ws-assembly-dialog .ws-assembly-quantity { text-align: right; font-variant-numeric: tabular-nums; }
+  .ws-assembly-dialog .ws-assembly-table tbody tr:nth-child(even) { background: var(--mj-surface-soft); }
+  .ws-assembly-dialog .ws-assembly-table tbody tr:hover { background: var(--mj-primary-soft); }
+  .ws-assembly-dialog .ws-assembly-table tbody tr:last-child td { border-bottom: 0; }
+  .ws-assembly-dialog .ws-assembly-table td :is(strong, small) { display: block; min-width: 0; margin: 0; }
+  .ws-assembly-dialog .ws-assembly-table strong { color: var(--mj-text); font-weight: 600; }
+  .ws-assembly-dialog .ws-assembly-table small { color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-dialog .ws-assembly-kit-state { display: block; color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-dialog .ws-assembly-select-column { width: 46px; }
+  .ws-assembly-dialog .ws-assembly-quantity-column { width: 88px; }
+  .ws-assembly-dialog .ws-assembly-input-column { width: 120px; }
+  .ws-assembly-dialog .ws-assembly-level-column { width: 90px; }
+  .ws-assembly-dialog .ws-assembly-date-column { width: 152px; }
+  .ws-assembly-dialog :is(.ws-assembly-reference-column, .ws-assembly-remark-column) { width: 176px; }
+  .ws-assembly-dialog .ws-assembly-table input[type='number'] { font-variant-numeric: tabular-nums; }
+  .ws-assembly-dialog .ws-assembly-unselected { color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-dialog .ws-assembly-help { margin: 8px 0 0; color: var(--mj-muted); font-size: 12px; line-height: 20px; }
+  .ws-assembly-dialog .ws-form-error { flex: 0 0 auto; max-height: 96px; margin: 0; padding: 8px 16px; overflow: auto; border-top: 1px solid var(--mj-border); color: var(--mj-danger); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+  .ws-assembly-dialog .ws-command-form .pm-dialog-footer { flex-shrink: 0; justify-content: center; gap: 8px; padding: 10px 16px; background: var(--mj-surface); }
+  .ws-assembly-dialog .pm-button { min-height: var(--mj-control-height); border-radius: var(--mj-control-radius); }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .ws-assembly-dialog .pm-form-grid.ws-assembly-information { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-assembly-dialog .ws-assembly-information :is(.ws-assembly-source, .ws-assembly-date, .ws-assembly-contract, .ws-assembly-number, .ws-assembly-type, .ws-assembly-purpose) { grid-column: auto; }
+  .ws-assembly-dialog .ws-assembly-information :is(.ws-assembly-source, .ws-assembly-purpose) { grid-column: 1 / -1; }
+  .ws-assembly-dialog .pm-form-grid.ws-assembly-assignment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-assembly-dialog .ws-assembly-choices { grid-template-columns: 1fr; }
+}

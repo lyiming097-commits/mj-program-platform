@@ -1,0 +1,8 @@
+/* Desktop project cards reuse the platform surface, controls and content scroll area. */
+.project-view-switch{display:inline-flex;flex-shrink:0;border:1px solid var(--mj-border,#e2e8f0);border-radius:8px;overflow:hidden;background:var(--mj-surface,#fff)}
+.project-view-switch button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:0 10px;border:0;background:transparent;color:var(--mj-muted,#64748b);font:inherit;font-size:13px;cursor:pointer}
+.project-view-switch button[aria-pressed=true]{background:var(--mj-selected,#eff6ff);color:var(--mj-primary,#2563eb)}
+.project-view-switch button:focus-visible{outline:2px solid var(--mj-primary,#2563eb);outline-offset:-3px}
+.project-cards-scroll{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;background:var(--mj-surface-weak,#f8fafc)}
+.project-cards-state{min-height:180px;padding:32px;text-align:center;color:var(--mj-muted,#64748b)}
+.project-cards-state>svg{margin:auto}.project-cards-state h2{font-size:16px}

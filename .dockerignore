@@ -1,7 +1,11 @@
 .git
 .gitignore
 .codex
+.codex-artifacts
 .agents
+**/.codegraph
+**/.codegraph/**
+program_resource
 .vscode
 
 # Private configuration and generated platform state. Docker builds use the
@@ -37,6 +41,7 @@ test-results
 **/test-results
 playwright-report
 **/playwright-report
+**/frontend/tests/artifacts
 blob-report
 **/blob-report
 coverage

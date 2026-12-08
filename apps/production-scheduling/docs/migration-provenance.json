@@ -1,0 +1,980 @@
+[
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/serializers.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/serializers.py",
+    "sha256": "fb4d0093edc2e58387fbc3fef3f130f8ddc69bca499f56d185aa1e0b7a3b0294",
+    "targetSha256": "d58812654b6cc8da5f8a9a85eaab2fed2dea85faec7a7ddadb8bbbab0536d341"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/process_objects.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/process_objects.py",
+    "sha256": "4c29e54471a15b2f442015291a8473bcdb70328c8761843e2dafa8a157ab0291",
+    "targetSha256": "898903eeaedf1a6ed0b93418714c82e90ac81263a8abc3b824b5d8f71a8deb91"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/feeding_inputs.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/feeding_inputs.py",
+    "sha256": "de054e0cfc4f96fa45d4eebdb90e1a321ca165045f8ab7c149a1d48f788a4140",
+    "targetSha256": "de054e0cfc4f96fa45d4eebdb90e1a321ca165045f8ab7c149a1d48f788a4140"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/material_refresh.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/material_refresh.py",
+    "sha256": "1b039d29eaae5307a4fdcf8e4341b5c591339ac2074d4429c0c25698cd81f0af",
+    "targetSha256": "8895c715cba039f3563f7ead63015e6f4f2ac2800a01a22654e219d95f18c4d2"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/feeding_services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/feeding_services.py",
+    "sha256": "ddd3c9532b8669587c34670290034a4bad1d1f4ded0141cfb8b937ff03305101",
+    "targetSha256": "ddd3c9532b8669587c34670290034a4bad1d1f4ded0141cfb8b937ff03305101"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/urls.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/urls.py",
+    "sha256": "941f7300bf1787b72eb8adf062e3247f4d75f16235dddb16d826db8c07e89543",
+    "targetSha256": "55f8f0569d26e58f5f05eb300c417eddb66ff9a6042600263a65b94766d25877"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/task_services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/task_services.py",
+    "sha256": "467d7f77e9b76083b86db698b8c8ca4a87426223515af8d340448ef59529a448",
+    "targetSha256": "52eb5bcc3c98a70def45cbcbae7f53c0bbed410726e5737f97327161b357dc22"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/execution.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/execution.py",
+    "sha256": "740c85667f12453e76c5827d25eeb0328a8dc1bdfbf75c2bf7a4677eae38d738",
+    "targetSha256": "740c85667f12453e76c5827d25eeb0328a8dc1bdfbf75c2bf7a4677eae38d738"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/__init__.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "targetSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/receipt_progress.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/receipt_progress.py",
+    "sha256": "a6d750047f9102a809da56f534ee117257603fb056687f3a3944c678ce353232",
+    "targetSha256": "a6d750047f9102a809da56f534ee117257603fb056687f3a3944c678ce353232"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/assembly_orders.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/assembly_orders.py",
+    "sha256": "9cb45e90538702c9a2eff308446fcb7806657ceb5f895d795f50586df9b47350",
+    "targetSha256": "9cb45e90538702c9a2eff308446fcb7806657ceb5f895d795f50586df9b47350"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/issue_materials.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/issue_materials.py",
+    "sha256": "659f291428c50e744893b398fce0492392ac45314288098b6530560b0e9e8bf0",
+    "targetSha256": "659f291428c50e744893b398fce0492392ac45314288098b6530560b0e9e8bf0"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/board_views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/board_views.py",
+    "sha256": "133ec301e46189ba7c36b39742d6bcbbeb325d740d3e0e133c0d67e0fcf5736b",
+    "targetSha256": "133ec301e46189ba7c36b39742d6bcbbeb325d740d3e0e133c0d67e0fcf5736b"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/process_catalog.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/process_catalog.py",
+    "sha256": "f75d811fee9892cc1127c90ce508e0bc97bb44676931157befa1ff09043110a6",
+    "targetSha256": "f75d811fee9892cc1127c90ce508e0bc97bb44676931157befa1ff09043110a6"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/models.py",
+    "sha256": "f9c72a0d665da937c6cec48261f58c61e98585a8b01003e5f4160dd020c9ffb0",
+    "targetSha256": "70e12b43b9bb57769e67463f67057bf2e8b1eb548e8f71da042db5667b0f272b"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/order_board.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/order_board.py",
+    "sha256": "ab8ad31a1f34b07cd7a7b43d328cff8afec1d3407abf7afec8e7b0c69955c48b",
+    "targetSha256": "d31436caecb3d92232707e61ecfe506140b2daea000871f56d24b1452ef1c42d"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/commands.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/commands.py",
+    "sha256": "80c5400b9ea0fd57601cea566a46de19324f410259a6ef368a9b193587d81029",
+    "targetSha256": "80c5400b9ea0fd57601cea566a46de19324f410259a6ef368a9b193587d81029"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/process_models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/process_models.py",
+    "sha256": "22a8a1dbfe89e6bd3e2c2f0a8b5a77702ebab5d8b097f5bf44c4852d45549706",
+    "targetSha256": "91e9b256942bb5868eb2ce56d6be918bc5ac47b969f9b9702ed0674367298bdd"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/process_views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/process_views.py",
+    "sha256": "ec3e3b0f9e8a398e0076a89a3668ff4a62b3430a851f64d0af6f7fe6ca90b584",
+    "targetSha256": "3f004d3de1913ec41c80e08a576199e65d4ed198684db4a17b471974186f2506"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/planning.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/planning.py",
+    "sha256": "e01dbba19c2941b48f76bf4eac8e71d859bd4fe6f25fc3001c97b8a86f10e1ae",
+    "targetSha256": "2822e94c5eb8f50f37e0ec6030f561545e5c9fc3af13ca455198e84c95890ee3"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/views.py",
+    "sha256": "a5b93343ef2b24cbc82edc1ff5183a47646e3029855243370ec9c893f19a9fe2",
+    "targetSha256": "0b269cdf8047df0820325b6983075186fd3560acb395c32f953facd41761be50"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/warehouse.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/warehouse.py",
+    "sha256": "e91984b2dc21f2eb66dc992e0f8d685b196ec27a8fcec5cc1329ac987a377626",
+    "targetSha256": "a2276d4b8796cdc6c64f29bd35372ee2ba83fc02b5ae3744bea85485cb9e1fff"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/queries.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/queries.py",
+    "sha256": "99b0219632c8d7455839a1244108bea8902a0b79dba1b26e6b26663f25ba1c5b",
+    "targetSha256": "3df0704af1622b921b3489b0c4142b608eceb713c75d7e798c52431866b800ea"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/material_readiness.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/material_readiness.py",
+    "sha256": "b9466491276c15232cb7e923ba28a5777e56649fc7a0dcd9b8a56a73425861d9",
+    "targetSha256": "b9466491276c15232cb7e923ba28a5777e56649fc7a0dcd9b8a56a73425861d9"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/process_routes.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/process_routes.py",
+    "sha256": "1a045c60d1147df066d8f0f5b32c718ea73585874cea3b49ab15822cdddc6bad",
+    "targetSha256": "618c602b73868f6ffe089e27693e7c7a2bff445a95e90c8e658ee6661c0df294"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/feeding_models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/feeding_models.py",
+    "sha256": "a788ac736c86afa92c5bf1d9c0164e5fc0764c57b0bc7a72545a959ebe964e54",
+    "targetSha256": "a788ac736c86afa92c5bf1d9c0164e5fc0764c57b0bc7a72545a959ebe964e54"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/configuration.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/configuration.py",
+    "sha256": "28cf9d8df7ff7ddefd14d698e550bbd5926a4b04406d2a4a99558e8d8878636b",
+    "targetSha256": "368adcc42db35cee77d35d57f9e4e53e50903d5fc48b3d2e63f0f2a118588df9"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/schedule_projection.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/schedule_projection.py",
+    "sha256": "33fce31228802e8372bff6ac5cfb75381712801856efbd2c259e70abdf5a14de",
+    "targetSha256": "33fce31228802e8372bff6ac5cfb75381712801856efbd2c259e70abdf5a14de"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/route_execution.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/route_execution.py",
+    "sha256": "18c4cb99e3fd2e0f2d18c176cd50bddbb34d5917e927deb53ab10bec12ec3ffc",
+    "targetSha256": "18c4cb99e3fd2e0f2d18c176cd50bddbb34d5917e927deb53ab10bec12ec3ffc"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/inputs.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/inputs.py",
+    "sha256": "4cc576bcded9f336a7447f2e01fdb0b3a49164d90764715621e29ad7f905c198",
+    "targetSha256": "4cc576bcded9f336a7447f2e01fdb0b3a49164d90764715621e29ad7f905c198"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/urls.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/urls.py",
+    "sha256": "fb7ce5b100f90f98ca7fb6290dc6f3058080f0eb5487ed1e96befe4a1cb7821d",
+    "targetSha256": "fb7ce5b100f90f98ca7fb6290dc6f3058080f0eb5487ed1e96befe4a1cb7821d"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/__init__.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "targetSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/models.py",
+    "sha256": "0435714c3fc9ba3cd379ef6d3d1ebbea2c87f95fe0b8d829f92c469106cd9c60",
+    "targetSha256": "5deb2b915fa20f42555437d391a452f6094ccf268a21755b00bf5f982aae5403"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/services.py",
+    "sha256": "f8abdfd7df256d5bd789cac7ec2f10873b52aecc6738704f0ff67ec44f010690",
+    "targetSha256": "06a6894acd7227ab92c56080430a17210189341818dcf88ef51d3084fe16deb2"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/views.py",
+    "sha256": "f33e6b4f61f5903459a9d1f23d271f5a71104abbd57c26b09ae3cff2f2eaf349",
+    "targetSha256": "f33e6b4f61f5903459a9d1f23d271f5a71104abbd57c26b09ae3cff2f2eaf349"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/aps/queries.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/aps/queries.py",
+    "sha256": "93879ae40c0e1dbc4f1276e65fae05696348925afeec5e2e18ffa77b0124eac3",
+    "targetSha256": "93879ae40c0e1dbc4f1276e65fae05696348925afeec5e2e18ffa77b0124eac3"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/group_issue/serializers.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/group_issue/serializers.py",
+    "sha256": "13b66ac6d3b751f03123125c509828a924d5cd6af3b778bff509b7969159a8fe",
+    "targetSha256": "13b66ac6d3b751f03123125c509828a924d5cd6af3b778bff509b7969159a8fe"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/group_issue/__init__.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/group_issue/__init__.py",
+    "sha256": "6bbffd5a28940a88b9643831bc83afcfcc5a97211a9937082370b279ca9c4f3d",
+    "targetSha256": "6bbffd5a28940a88b9643831bc83afcfcc5a97211a9937082370b279ca9c4f3d"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/group_issue/services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/group_issue/services.py",
+    "sha256": "44db918dfe1194df0ddca566340ac5fb789d9bcc75d27e2fb1ed2cc46d6d1886",
+    "targetSha256": "80f5d4b972044ecd06448d1bb49314ab0a2903fc701133ea2833726a2f6caa31"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/group_issue/views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/group_issue/views.py",
+    "sha256": "0aad5b214667ec121e3ff7c7a7c0f52553cc4f61088a0b6c77fb82dc71a32f48",
+    "targetSha256": "0aad5b214667ec121e3ff7c7a7c0f52553cc4f61088a0b6c77fb82dc71a32f48"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/serializers.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/serializers.py",
+    "sha256": "68bbe887e6ac6d160de8f4fd0d48e726497ed9fae82b79f6ffb9ba330bb1be02",
+    "targetSha256": "68bbe887e6ac6d160de8f4fd0d48e726497ed9fae82b79f6ffb9ba330bb1be02"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/source_context.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/source_context.py",
+    "sha256": "b90de8a79db75abb57d5e049af4f51d9297c2ee88186e2189e44635386d0bc56",
+    "targetSha256": "b90de8a79db75abb57d5e049af4f51d9297c2ee88186e2189e44635386d0bc56"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/__init__.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "targetSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/models.py",
+    "sha256": "c4c609375bbc55ffe0a6f7977843637a4e68a6dbbfb9125d866515022d7ec963",
+    "targetSha256": "619f56d12474b0ffe373c5965d0c36d08414243959233ceef7f06ef5a2e54ef4"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/services.py",
+    "sha256": "e6cfc8e4ea3e5a72bafbe94751b059d5766cd357859a7c78627fbe46e1387fb3",
+    "targetSha256": "e3002654d8533f92814db4983d50e85488cceb9a9c43ed1649f993d8dd641749"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/views.py",
+    "sha256": "972e9fad7c281807624637cd9a6d92605c53c3843e265dc7d31fbca7d48f65fe",
+    "targetSha256": "972e9fad7c281807624637cd9a6d92605c53c3843e265dc7d31fbca7d48f65fe"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/workshops/production_sheets/queries.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/workshops/production_sheets/queries.py",
+    "sha256": "b8e9b21029e38e82b12ba3c52acbc618f941864eee72735957225eb6db6843d9",
+    "targetSha256": "b8e9b21029e38e82b12ba3c52acbc618f941864eee72735957225eb6db6843d9"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/documents/production_excel.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/documents/production_excel.py",
+    "sha256": "684a9d2e141fa0ab846c22a5e3992b7021eb692aa8d1034c91cd31ac4efc3f43",
+    "targetSha256": "684a9d2e141fa0ab846c22a5e3992b7021eb692aa8d1034c91cd31ac4efc3f43"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/documents/templates/wood.xlsx",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/documents/templates/wood.xlsx",
+    "sha256": "e5011d874c30dec99f65b3ac823659c6822f558f21ca682fc798843551e0e1d0",
+    "targetSha256": "e5011d874c30dec99f65b3ac823659c6822f558f21ca682fc798843551e0e1d0"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/documents/templates/assembly.xlsx",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/documents/templates/assembly.xlsx",
+    "sha256": "bcee5a72d7f98ee528870fbc7ab2663ac1a458b2dbc5a91d77b4617027af7eb1",
+    "targetSha256": "bcee5a72d7f98ee528870fbc7ab2663ac1a458b2dbc5a91d77b4617027af7eb1"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/documents/templates/sheet.xlsx",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/documents/templates/sheet.xlsx",
+    "sha256": "e646129babe249a4add352601f0b152bf729f3986bdf897ddc92b52291346c41",
+    "targetSha256": "e646129babe249a4add352601f0b152bf729f3986bdf897ddc92b52291346c41"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/models.py",
+    "sha256": "102082458ca042681a6a81d3ba3d60ebd29b2d49e68943e4db053faf263c816d",
+    "targetSha256": "04a7ef9df3852d3aad8d1e46e9de5d26928df0acb73eb31dcf53794ea9b98cbf"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/errors.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/errors.py",
+    "sha256": "bd2351d1cee8ba4de79b11d5c2619d8b6f7b8ab2514094329f84357d1e7e68a5",
+    "targetSha256": "bd2351d1cee8ba4de79b11d5c2619d8b6f7b8ab2514094329f84357d1e7e68a5"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/serializers.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/serializers.py",
+    "sha256": "5c2af130b769ceb719d1a4f1c5c324b628f4aea8e0c7a6a004a450b0e54756c1",
+    "targetSha256": "5c2af130b769ceb719d1a4f1c5c324b628f4aea8e0c7a6a004a450b0e54756c1"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/services.py",
+    "sha256": "4f9faa5fd43d9dccbb9a6bce643f287f41716c70aac1835d317f9ca89bead60d",
+    "targetSha256": "4f9faa5fd43d9dccbb9a6bce643f287f41716c70aac1835d317f9ca89bead60d"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/views.py",
+    "sha256": "48f5d3dc00d90dc5bce9f997014d824c560b12c64d4573ee172daea0e3defe3e",
+    "targetSha256": "b059e3371a81d547a0085751783f6ce27f1183b9e47c212de8fb3b68c1f45488"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/authentication.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/authentication.py",
+    "sha256": "7352c87a78794d9e187ceeaa8d83583c3cacb6500cef3878aa86ac534066616d",
+    "targetSha256": "7352c87a78794d9e187ceeaa8d83583c3cacb6500cef3878aa86ac534066616d"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/shared/reading.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/shared/reading.py",
+    "sha256": "1ec57db3446c07b02a1319f913b3208875cee1923e806bc2fc775e9a1b8f8ea5",
+    "targetSha256": "1ec57db3446c07b02a1319f913b3208875cee1923e806bc2fc775e9a1b8f8ea5"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/audit/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/audit/models.py",
+    "sha256": "27477a2ceeb38bb86c928676e31827f8fb5f412b8b7f4a00f2c93bc8dade4a90",
+    "targetSha256": "27477a2ceeb38bb86c928676e31827f8fb5f412b8b7f4a00f2c93bc8dade4a90"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/audit/services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/audit/services.py",
+    "sha256": "f5ce1546f9515dbee18d0301da1f8eb8304d8d7f255022563d4a83fe8cb0945c",
+    "targetSha256": "a1c678a56d7ac8bc4d0478aa0978d7ba06bddb2f1e20a114ad537db3487aa8b4"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/production/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/production/models.py",
+    "sha256": "3aeb20d91ecee14d616b8404afdcfd34c19a1da34e3fb004783abda5a5649269",
+    "targetSha256": "939f54b3c30c70b96406e20a13dc62496b1df37c0d7ba852c94e988d4af364c9"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/production/progress.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/production/progress.py",
+    "sha256": "d01d9100453ffc05abe6acd0b0acbc3ca620043e5f797cc47469c9507297a853",
+    "targetSha256": "d01d9100453ffc05abe6acd0b0acbc3ca620043e5f797cc47469c9507297a853"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/models.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/models.py",
+    "sha256": "edb01138f040648fc03fb3786dbe2a14f9f2961057f9de1f1af1f0f6777db89a",
+    "targetSha256": "a8d21204f2ea61283e3f5a864e5781f0389c3146989ea7a8741ef0f3f4551bb0"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/services.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/services.py",
+    "sha256": "2a763e34084dda46a7526308e2ed67cc48352d4319125a7f2df1c65cc0bee2f7",
+    "targetSha256": "3429803754efe545d2664d060251d065f72f341f8f50bd041e72137870cec198"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/queries.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/queries.py",
+    "sha256": "1e5b36ad96e67d7df0da4bc03b5777bd1bf02f5cb5a189802c2b3c7e7cbad4c4",
+    "targetSha256": "48399ce27663fb6fe16f6bf057a52f31de926107a9b1fc27556b0d60deeb326b"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/serializers.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/serializers.py",
+    "sha256": "e9bff3764b0c50539443ac67a58e9c85582f0da9f56dcbdd3885974f0ebe59f7",
+    "targetSha256": "e9bff3764b0c50539443ac67a58e9c85582f0da9f56dcbdd3885974f0ebe59f7"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/views.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/views.py",
+    "sha256": "cefc2adfb624e6781bdfb8e09a4dbc71fe42f4e05732412244dc8edecd224f26",
+    "targetSha256": "cefc2adfb624e6781bdfb8e09a4dbc71fe42f4e05732412244dc8edecd224f26"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/materials.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/materials.py",
+    "sha256": "7e7f7248f0c4bb0b1c5f8cae72cca138de27b59b901252a692fedb31f5009706",
+    "targetSha256": "7e7f7248f0c4bb0b1c5f8cae72cca138de27b59b901252a692fedb31f5009706"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/assembly/urls.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/assembly/urls.py",
+    "sha256": "0034699e23127bec8050f36769de0ca56522251b1befa8915e3e8333b8cbdb00",
+    "targetSha256": "0034699e23127bec8050f36769de0ca56522251b1befa8915e3e8333b8cbdb00"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/bom/reservation_basis.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/bom/reservation_basis.py",
+    "sha256": "41c9fb8e361386b1136186843f21408095357c2253533a73d7babe5142ed9bd4",
+    "targetSha256": "41c9fb8e361386b1136186843f21408095357c2253533a73d7babe5142ed9bd4"
+  },
+  {
+    "source": "apps/procurement-management/backend/procurement_management_api/bom/material_metadata.py",
+    "target": "apps/production-scheduling/backend/production_scheduling_api/bom/material_metadata.py",
+    "sha256": "0794291b1b8121e543e894173d2837c5377c55b9160c1036e57faba438452c50",
+    "targetSha256": "0794291b1b8121e543e894173d2837c5377c55b9160c1036e57faba438452c50"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/workspaces/WorkshopSchedulingWorkspace.vue",
+    "target": "apps/production-scheduling/frontend/src/workspaces/WorkshopSchedulingWorkspace.vue",
+    "sha256": "e09a7e29360fdd75b2e9e3448fb7adb39580675404a03eb660c8d3d6f4c2fd15",
+    "targetSha256": "a6ab6d82d90128861ff75ddf85ecca49a3d1b4837b06e03a01a3e5eb46c69f9a"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSWorkspace.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSWorkspace.vue",
+    "sha256": "3e2b2acfbc3b7423f102b720231d92535b4a5df03e4480843ea3f0d1c681a253",
+    "targetSha256": "dacbae8a077b0f9e442e594df73a5106d8400b9415368d9309676fcb59a05b33"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/aps.css",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/aps.css",
+    "sha256": "56589a9b16ab366a678218d55afe6355119e90a457231a85e45952a421418985",
+    "targetSha256": "56589a9b16ab366a678218d55afe6355119e90a457231a85e45952a421418985"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/aps-domain.js",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/aps-domain.js",
+    "sha256": "5938787d38e4ccee4fd8f92fba2b8fbea74515faf6792e3b630d209a90fa098e",
+    "targetSha256": "5938787d38e4ccee4fd8f92fba2b8fbea74515faf6792e3b630d209a90fa098e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSExceptions.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSExceptions.vue",
+    "sha256": "4112a731a4e7560738c5cbf76618d055eb620d5ca2403aacdc06b8aa4ed73f88",
+    "targetSha256": "4112a731a4e7560738c5cbf76618d055eb620d5ca2403aacdc06b8aa4ed73f88"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSMetricStrip.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSMetricStrip.vue",
+    "sha256": "44364c1240e4587e899a23883c0ea1a9b7af93a38d5bd515444616963583843e",
+    "targetSha256": "44364c1240e4587e899a23883c0ea1a9b7af93a38d5bd515444616963583843e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/procurement/WorkbenchPagination.vue",
+    "target": "apps/production-scheduling/frontend/src/components/procurement/WorkbenchPagination.vue",
+    "sha256": "57b0a0ee57ba656bfc7550516385045be54dadccdeb07dcf366ef46a2c21ff62",
+    "targetSha256": "57b0a0ee57ba656bfc7550516385045be54dadccdeb07dcf366ef46a2c21ff62"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/procurement/ProcurementDisabledHint.vue",
+    "target": "apps/production-scheduling/frontend/src/components/procurement/ProcurementDisabledHint.vue",
+    "sha256": "66870f7e0ff46cbbfd466df1a61a04069c9cc5f0b6d100b1dc885ebd6b2b029e",
+    "targetSha256": "66870f7e0ff46cbbfd466df1a61a04069c9cc5f0b6d100b1dc885ebd6b2b029e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useProcurementToast.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useProcurementToast.js",
+    "sha256": "9150ed74a08de0f49f310f68521ca2b060ec63d075611066461b15c82ad7adb8",
+    "targetSha256": "9150ed74a08de0f49f310f68521ca2b060ec63d075611066461b15c82ad7adb8"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/procurement/ProcurementFilterControl.vue",
+    "target": "apps/production-scheduling/frontend/src/components/procurement/ProcurementFilterControl.vue",
+    "sha256": "e7b29214735ec4efa5a3e90d4308e5f244554c16c3541e84815d7507d5a8943a",
+    "targetSha256": "fb46e641214615d2aa194994022b2b556d311e08b0ae179ca6f1a95e2886113a"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSPlans.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSPlans.vue",
+    "sha256": "23a8228e49436b75a89a7aedffab047f9860593f30b6965da4679d5ca902190e",
+    "targetSha256": "23a8228e49436b75a89a7aedffab047f9860593f30b6965da4679d5ca902190e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSCapacity.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSCapacity.vue",
+    "sha256": "9094ccc46119da3a228858b5f795879856776b90c37275c48a145a82b9a83a14",
+    "targetSha256": "9094ccc46119da3a228858b5f795879856776b90c37275c48a145a82b9a83a14"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSAllocation.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSAllocation.vue",
+    "sha256": "ed0a9ee0642d8dbe7466faef5ada3c5f399fb7b7c76801e0452c991e96e06f61",
+    "targetSha256": "ed0a9ee0642d8dbe7466faef5ada3c5f399fb7b7c76801e0452c991e96e06f61"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSResources.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSResources.vue",
+    "sha256": "d51caaf7c578794b5f2a76b569b4960ab0b311a72f2aedd2801a24516423eeb6",
+    "targetSha256": "d51caaf7c578794b5f2a76b569b4960ab0b311a72f2aedd2801a24516423eeb6"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSGantt.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSGantt.vue",
+    "sha256": "985954f25dcde0a1f1aacfc64e7331b21ee26582d7b812f3305b05f141a7e7f8",
+    "targetSha256": "985954f25dcde0a1f1aacfc64e7331b21ee26582d7b812f3305b05f141a7e7f8"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/aps/APSTaskList.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/aps/APSTaskList.vue",
+    "sha256": "e2cd213e37308a3202feeacb8a4e475f9426e8e6e4bf272d9e2c76ca16dc7247",
+    "targetSha256": "e2cd213e37308a3202feeacb8a4e475f9426e8e6e4bf272d9e2c76ca16dc7247"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopTaskDrawer.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopTaskDrawer.vue",
+    "sha256": "0995bffae216fede4329af1e449aa8f1f8807fe816d495bfa7975ca5bc3d1f74",
+    "targetSha256": "948ec5a24e50700a448d4b42a1e52af083f212a33c7cbbcc086263f7e640dee7"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/workshop-gateway.js",
+    "target": "apps/production-scheduling/frontend/src/data/workshop-gateway.js",
+    "sha256": "62f5d2c88fe2be7e7a657fee59c99e6c0cb649c64d41aa31ca99cc773497e3bd",
+    "targetSha256": "62f5d2c88fe2be7e7a657fee59c99e6c0cb649c64d41aa31ca99cc773497e3bd"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/server/common.js",
+    "target": "apps/production-scheduling/frontend/src/data/server/common.js",
+    "sha256": "b8fe7fa915618886f00c3b1d2849e490ba7639ff31cd8f4ed054b4a4b358f045",
+    "targetSha256": "17517a9aecdd9bf5faff13e9d0cf0ce3ca06ee144722989922ff7ca3540f5a09"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useTableFilterDefinitions.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useTableFilterDefinitions.js",
+    "sha256": "51b262135509614255ff519e6efa4245bc3617fda3008a07b2a4f3e42ed9a5b8",
+    "targetSha256": "51b262135509614255ff519e6efa4245bc3617fda3008a07b2a4f3e42ed9a5b8"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/table-filter-definitions.js",
+    "target": "apps/production-scheduling/frontend/src/domain/table-filter-definitions.js",
+    "sha256": "ab16d1abfbc1cb0414ef4c707bfa1bca4a404f2001b5328ad97c04696b22e3b5",
+    "targetSha256": "ab16d1abfbc1cb0414ef4c707bfa1bca4a404f2001b5328ad97c04696b22e3b5"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/table-filters.js",
+    "target": "apps/production-scheduling/frontend/src/domain/table-filters.js",
+    "sha256": "bf9f0839721d0e5d90025f7bd72ff434a1e5f01196b501cf9e2c57a7c834fc4a",
+    "targetSha256": "bf9f0839721d0e5d90025f7bd72ff434a1e5f01196b501cf9e2c57a7c834fc4a"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/filter-ranges.js",
+    "target": "apps/production-scheduling/frontend/src/domain/filter-ranges.js",
+    "sha256": "64bca77880df7bd42e6e1f040fe734f5c9754a8ac409c7e7d7ec2618dbd0072a",
+    "targetSha256": "64bca77880df7bd42e6e1f040fe734f5c9754a8ac409c7e7d7ec2618dbd0072a"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/workshop-presentation.js",
+    "target": "apps/production-scheduling/frontend/src/data/workshop-presentation.js",
+    "sha256": "1e159300ed4321e7baa4637eaca52cbbf6a97d7399b98eec02d81c5d56bdae7b",
+    "targetSha256": "1e159300ed4321e7baa4637eaca52cbbf6a97d7399b98eec02d81c5d56bdae7b"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/common/ValidatedDetailDrawer.vue",
+    "target": "apps/production-scheduling/frontend/src/components/common/ValidatedDetailDrawer.vue",
+    "sha256": "1f6740fcdcbad2c483f8edfccd9c3cdcdd4d0f83510f7f1dcae10ce2d2b98102",
+    "targetSha256": "1f6740fcdcbad2c483f8edfccd9c3cdcdd4d0f83510f7f1dcae10ce2d2b98102"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/common/ProcurementLoadingState.vue",
+    "target": "apps/production-scheduling/frontend/src/components/common/ProcurementLoadingState.vue",
+    "sha256": "6abc91452309532360fa2363e84e1a9814fd839cfc2d6fac09c038c6308565ce",
+    "targetSha256": "6abc91452309532360fa2363e84e1a9814fd839cfc2d6fac09c038c6308565ce"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useProcurementLoadingFeedback.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useProcurementLoadingFeedback.js",
+    "sha256": "1251016288fb565103d9e5d71e1f739f03b5c30c3316331fa1ceec806e98b6dd",
+    "targetSha256": "1251016288fb565103d9e5d71e1f739f03b5c30c3316331fa1ceec806e98b6dd"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/workspaces/LegacyWorkshopSchedulingWorkspace.vue",
+    "target": "apps/production-scheduling/frontend/src/workspaces/LegacyWorkshopSchedulingWorkspace.vue",
+    "sha256": "1c2f69ec8204a166ecd05d00bac00be630a009680a815bd6e45716ec2635789f",
+    "targetSha256": "60cf83b293cadfcfea6067a3982f307c56c95d954bda1823767268a5a7772658"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/production-task-sheets.css",
+    "target": "apps/production-scheduling/frontend/src/styles/production-task-sheets.css",
+    "sha256": "b0fbec88bb52e3cd1d81905e217c756398f831093e178d87809bdf0d145bbcca",
+    "targetSha256": "b0fbec88bb52e3cd1d81905e217c756398f831093e178d87809bdf0d145bbcca"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/workshop-board.css",
+    "target": "apps/production-scheduling/frontend/src/styles/workshop-board.css",
+    "sha256": "59525ca5041d441a537850d2ced0d76343f7fd6d15356e3d623e92c30d0aec59",
+    "targetSha256": "59525ca5041d441a537850d2ced0d76343f7fd6d15356e3d623e92c30d0aec59"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/workshops.css",
+    "target": "apps/production-scheduling/frontend/src/styles/workshops.css",
+    "sha256": "8abb6c31e8481c466c6c730ae97aef35ed09d7e5b70be38cd3a073b4037f2661",
+    "targetSha256": "8abb6c31e8481c466c6c730ae97aef35ed09d7e5b70be38cd3a073b4037f2661"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionTaskSheets.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionTaskSheets.vue",
+    "sha256": "6f43908351b0565dd2f59b9200e1a0143c85bd9422c03ee84fa6ed029e7e32dd",
+    "targetSha256": "6f43908351b0565dd2f59b9200e1a0143c85bd9422c03ee84fa6ed029e7e32dd"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/production-sheet-issue.js",
+    "target": "apps/production-scheduling/frontend/src/domain/production-sheet-issue.js",
+    "sha256": "f07ed9f2e75671c7a7b7f8e41fee117a5742424d4f1ef829f4ec498e782d0483",
+    "targetSha256": "f07ed9f2e75671c7a7b7f8e41fee117a5742424d4f1ef829f4ec498e782d0483"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionTaskSheetIssueDialog.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionTaskSheetIssueDialog.vue",
+    "sha256": "8f06ccb41c2e230494ba73fe3747a97e05caa2d7aeef8aa77798b1380d233102",
+    "targetSha256": "8f06ccb41c2e230494ba73fe3747a97e05caa2d7aeef8aa77798b1380d233102"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/production-sheet-issue.css",
+    "target": "apps/production-scheduling/frontend/src/styles/production-sheet-issue.css",
+    "sha256": "8ca29e990d4d6c6152975f884617ea5ef1e2539780875e347619c434fe81f43d",
+    "targetSha256": "8ca29e990d4d6c6152975f884617ea5ef1e2539780875e347619c434fe81f43d"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/workshop-issue-dialog.css",
+    "target": "apps/production-scheduling/frontend/src/styles/workshop-issue-dialog.css",
+    "sha256": "3d16a01966f7c9a7d627c90522b49d2cbb3d83bcc243cf78d53793314f313cdb",
+    "targetSha256": "3d16a01966f7c9a7d627c90522b49d2cbb3d83bcc243cf78d53793314f313cdb"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/validation/workshop-rules.js",
+    "target": "apps/production-scheduling/frontend/src/validation/workshop-rules.js",
+    "sha256": "7be0df649510faceee909884c535adbcf31a6b9133883a0e6f55c9f12acac7c2",
+    "targetSha256": "7be0df649510faceee909884c535adbcf31a6b9133883a0e6f55c9f12acac7c2"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/validation/validation-gate.js",
+    "target": "apps/production-scheduling/frontend/src/validation/validation-gate.js",
+    "sha256": "4b1ab1dc465beefe7630b65b5ff83e9d9e932b5476a72fd7aba89003432dd0fb",
+    "targetSha256": "4b1ab1dc465beefe7630b65b5ff83e9d9e932b5476a72fd7aba89003432dd0fb"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/form-validation.js",
+    "target": "apps/production-scheduling/frontend/src/domain/form-validation.js",
+    "sha256": "49b951f31cc8c8b85e946f5ba66c0b47c1ef34a50c410e1c027e8924ddb8028a",
+    "targetSha256": "49b951f31cc8c8b85e946f5ba66c0b47c1ef34a50c410e1c027e8924ddb8028a"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/workshop-forms.js",
+    "target": "apps/production-scheduling/frontend/src/data/workshop-forms.js",
+    "sha256": "d6eca1c0d98ab3afd646fe6137bf72ffcebd74f8dab149a296068b21fbf5cd6c",
+    "targetSha256": "d6eca1c0d98ab3afd646fe6137bf72ffcebd74f8dab149a296068b21fbf5cd6c"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopFeedingFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopFeedingFields.vue",
+    "sha256": "2a56310a8f0cf8aaad4cb324b34aee84130aea37df0984a9d503aa0c88116c9c",
+    "targetSha256": "2a56310a8f0cf8aaad4cb324b34aee84130aea37df0984a9d503aa0c88116c9c"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useHorizontalTablePan.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useHorizontalTablePan.js",
+    "sha256": "43c4d347813d9f15757f1883f5a151c293b20c34f97bae70c2630965a5ab42fe",
+    "targetSha256": "43c4d347813d9f15757f1883f5a151c293b20c34f97bae70c2630965a5ab42fe"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopIssueRoutes.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopIssueRoutes.vue",
+    "sha256": "f54cfae6935192e71caa9def81c72e82b8e5450fdcd412593631a19e0205c42c",
+    "targetSha256": "ff01c073c7708ac5d1cc9d973b82efe06da94ec5ae3d43d147781dc8730e9868"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/workshop-processes.js",
+    "target": "apps/production-scheduling/frontend/src/data/workshop-processes.js",
+    "sha256": "7f604ba6f291d8f0148941268ad90b2e53e60a25e0274d41f6d36265e5a1f257",
+    "targetSha256": "7f604ba6f291d8f0148941268ad90b2e53e60a25e0274d41f6d36265e5a1f257"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/procurement/BusinessDialog.vue",
+    "target": "apps/production-scheduling/frontend/src/components/procurement/BusinessDialog.vue",
+    "sha256": "4a66290f8e03cd37bc5432c15676784c183b4b8544620311368af4a8ee574471",
+    "targetSha256": "4a66290f8e03cd37bc5432c15676784c183b4b8544620311368af4a8ee574471"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/procurement-presentation.js",
+    "target": "apps/production-scheduling/frontend/src/composables/procurement-presentation.js",
+    "sha256": "4d5a0ee3f26a64e7b91c3fab1d561180220e341167df713a03ff3862e23c5f1f",
+    "targetSha256": "4d5a0ee3f26a64e7b91c3fab1d561180220e341167df713a03ff3862e23c5f1f"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useModalFocus.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useModalFocus.js",
+    "sha256": "416f091799a5e23fb416ec5e2439a0d5988f738dcf4218b337933508c4bf6616",
+    "targetSha256": "416f091799a5e23fb416ec5e2439a0d5988f738dcf4218b337933508c4bf6616"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/production-sheet-groups.css",
+    "target": "apps/production-scheduling/frontend/src/styles/production-sheet-groups.css",
+    "sha256": "526eaeb7f6cc057554dba08b011d8c47198f9a9651de487825e3a444daca88b1",
+    "targetSha256": "526eaeb7f6cc057554dba08b011d8c47198f9a9651de487825e3a444daca88b1"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/production-sheet-groups.js",
+    "target": "apps/production-scheduling/frontend/src/domain/production-sheet-groups.js",
+    "sha256": "0c03b2d849ad2d016948ec0115490b1e89142ee58a9bc8104a974c1103a4bf05",
+    "targetSha256": "0c03b2d849ad2d016948ec0115490b1e89142ee58a9bc8104a974c1103a4bf05"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/server/decimals.js",
+    "target": "apps/production-scheduling/frontend/src/data/server/decimals.js",
+    "sha256": "7485266c231830830f470bcd3f4914f7ca4762f8a7a76a68964b19341102d08e",
+    "targetSha256": "7485266c231830830f470bcd3f4914f7ca4762f8a7a76a68964b19341102d08e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionTaskSheetPreview.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionTaskSheetPreview.vue",
+    "sha256": "31e6869db24c5109afe100179d3cd20107f649530e70373b300d90b64aa862d5",
+    "targetSha256": "31e6869db24c5109afe100179d3cd20107f649530e70373b300d90b64aa862d5"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionTaskSheetTotals.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionTaskSheetTotals.vue",
+    "sha256": "33bc58b4b954a358dd9b955019b58280d07aaa21aafda0df8d8008b124969df4",
+    "targetSha256": "33bc58b4b954a358dd9b955019b58280d07aaa21aafda0df8d8008b124969df4"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionSheetGroupHeading.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionSheetGroupHeading.vue",
+    "sha256": "ce4afc3b8dc82a905c80643ceb2200592d07341539f0d6c942f6496cee18d63c",
+    "targetSha256": "ce4afc3b8dc82a905c80643ceb2200592d07341539f0d6c942f6496cee18d63c"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionTaskSheetFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionTaskSheetFields.vue",
+    "sha256": "ee6334d90eaab3be8ff0d0e66fb8b6882eb15c29cc744b672ab6d1212bb8cc04",
+    "targetSha256": "ee6334d90eaab3be8ff0d0e66fb8b6882eb15c29cc744b672ab6d1212bb8cc04"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/ProductionTaskSheetLines.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/ProductionTaskSheetLines.vue",
+    "sha256": "44a964858f56dc7145820ca616987634eb166e4b7537d2d52f0b453faadd5b91",
+    "targetSha256": "44a964858f56dc7145820ca616987634eb166e4b7537d2d52f0b453faadd5b91"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/production-task-sheet.js",
+    "target": "apps/production-scheduling/frontend/src/domain/production-task-sheet.js",
+    "sha256": "053af2e87e52258bac75c4f0dcc5f1cdb5853c6ebc8982e28fefa92e77c5bf64",
+    "targetSha256": "053af2e87e52258bac75c4f0dcc5f1cdb5853c6ebc8982e28fefa92e77c5bf64"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/task-production-workshop-groups.js",
+    "target": "apps/production-scheduling/frontend/src/domain/task-production-workshop-groups.js",
+    "sha256": "8fa30896b5e1c54165c99aa541c74bbd3a11ff0832ce95f93c7e4331677bd060",
+    "targetSha256": "8fa30896b5e1c54165c99aa541c74bbd3a11ff0832ce95f93c7e4331677bd060"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/production-preparation.js",
+    "target": "apps/production-scheduling/frontend/src/domain/production-preparation.js",
+    "sha256": "51f610ab40835562a8d78ccf288b9ac8da8ee7666f0025aa5663924391333daf",
+    "targetSha256": "51f610ab40835562a8d78ccf288b9ac8da8ee7666f0025aa5663924391333daf"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/outsourcing-stock.js",
+    "target": "apps/production-scheduling/frontend/src/domain/outsourcing-stock.js",
+    "sha256": "590d6ede8f02b1c05b96f913cd124b184e609ec1eadc74a26e38aa4f58b91962",
+    "targetSha256": "590d6ede8f02b1c05b96f913cd124b184e609ec1eadc74a26e38aa4f58b91962"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/parts-stock.js",
+    "target": "apps/production-scheduling/frontend/src/domain/parts-stock.js",
+    "sha256": "cbc45df5886ccec69097062b1044cac71aa88ae2e43f87547bce0e6e3d407df8",
+    "targetSha256": "cbc45df5886ccec69097062b1044cac71aa88ae2e43f87547bce0e6e3d407df8"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/production-task-sheet-output.js",
+    "target": "apps/production-scheduling/frontend/src/data/production-task-sheet-output.js",
+    "sha256": "c05213416a85cd95ad693715244f42301292536d9cbd1246eb150e97e73d81b5",
+    "targetSha256": "b49c26c46230e2dfbbd280df3c62e05559663793965145fc61d2f0b5ae58566e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblySheets.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblySheets.vue",
+    "sha256": "5dec2ffe1838f5a767ab5d9e3570982c33987b5d1e9bf9f36ab66993ab654524",
+    "targetSha256": "5dec2ffe1838f5a767ab5d9e3570982c33987b5d1e9bf9f36ab66993ab654524"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblyTaskSheetPreview.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblyTaskSheetPreview.vue",
+    "sha256": "5235f2fcb7c7e6bca52112ae2337d0750350c707cb2ba9858e71259f765e9dea",
+    "targetSha256": "5235f2fcb7c7e6bca52112ae2337d0750350c707cb2ba9858e71259f765e9dea"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/assembly-task-sheet-document.js",
+    "target": "apps/production-scheduling/frontend/src/domain/assembly-task-sheet-document.js",
+    "sha256": "9e3297781fa820d7f894e302ada739bc2720b8d1d0423695c612af04e82adfb4",
+    "targetSha256": "9e3297781fa820d7f894e302ada739bc2720b8d1d0423695c612af04e82adfb4"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblyOrderSheetList.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblyOrderSheetList.vue",
+    "sha256": "0641204da13509db9686e06f39c943c07152bc2b5892dda748e5c6e4c58c8819",
+    "targetSha256": "0641204da13509db9686e06f39c943c07152bc2b5892dda748e5c6e4c58c8819"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopCommandDialog.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopCommandDialog.vue",
+    "sha256": "cb91f6424a2e603380d8885bb0a76f185194aec7a48aa7103d36814d346aa431",
+    "targetSha256": "9602f5592fce311430836db7b11534935b37756aa050e7327d90c73500b130cc"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopExecutionFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopExecutionFields.vue",
+    "sha256": "c2a9c89aea5cc80def79a565cba3c1d2d4f0c226e90d07f4b968b866903f3fd4",
+    "targetSha256": "c2a9c89aea5cc80def79a565cba3c1d2d4f0c226e90d07f4b968b866903f3fd4"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblyDispatchFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblyDispatchFields.vue",
+    "sha256": "9778b0481a674c336dcc2cc89173895e5a135e7bcf41173297ac02c742a243d5",
+    "targetSha256": "fe817916bbf44967feda08aacb125f5b488db71adb1e800644c7a05d90023746"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblySheetSummary.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblySheetSummary.vue",
+    "sha256": "f5ad862b0154acd37c2e64303b588df8fa35e71d10daff4b523a5c2f73ee4b55",
+    "targetSha256": "f5ad862b0154acd37c2e64303b588df8fa35e71d10daff4b523a5c2f73ee4b55"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblyTaskSheetFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblyTaskSheetFields.vue",
+    "sha256": "20e98e6f728ad49ca54a4b158175f40c29e248d06c4bf269a7574e9655d2938f",
+    "targetSha256": "20e98e6f728ad49ca54a4b158175f40c29e248d06c4bf269a7574e9655d2938f"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblyTaskSheetLines.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblyTaskSheetLines.vue",
+    "sha256": "b1d376eb4ae2a0dd238a00e54e47edacfb847ec26319c789935ec306e90a5bba",
+    "targetSha256": "b1d376eb4ae2a0dd238a00e54e47edacfb847ec26319c789935ec306e90a5bba"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useAssemblySheetFields.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useAssemblySheetFields.js",
+    "sha256": "c63a89529a52385aaf5852c79ecc1ef119d7045c9422d12c766b7ecc301875ce",
+    "targetSha256": "c63a89529a52385aaf5852c79ecc1ef119d7045c9422d12c766b7ecc301875ce"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblyPrototypeFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblyPrototypeFields.vue",
+    "sha256": "89492fe6d925b9326cfca03b9d25dcf4fc2f609e4455343c9fe2ea23f973a624",
+    "targetSha256": "89492fe6d925b9326cfca03b9d25dcf4fc2f609e4455343c9fe2ea23f973a624"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/AssemblySheetFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/AssemblySheetFields.vue",
+    "sha256": "163762709379cb913e700c050ec16c8d401b7fc6148c7232e86b920cd30ff5fb",
+    "targetSha256": "163762709379cb913e700c050ec16c8d401b7fc6148c7232e86b920cd30ff5fb"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopConfigurationFields.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopConfigurationFields.vue",
+    "sha256": "c66adf29ad994bebb307ce31bb9db2695ba62a9be2ac6d903cd25c4ca2159fe3",
+    "targetSha256": "c66adf29ad994bebb307ce31bb9db2695ba62a9be2ac6d903cd25c4ca2159fe3"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopPlanDialog.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopPlanDialog.vue",
+    "sha256": "aacb166acbe8898508f28c48ae62d0760088715e8afd2f9d0b90e1cdd3e6004c",
+    "targetSha256": "6a1525c742d4edf396203823a96d04b5bf9347de99e14c40e3cf1ab6ecbc9159"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/workshop-plan.css",
+    "target": "apps/production-scheduling/frontend/src/styles/workshop-plan.css",
+    "sha256": "ae86219b607a38e3d09e8393938a1195750b29be22b22dd987825f6f70a1c00f",
+    "targetSha256": "ae86219b607a38e3d09e8393938a1195750b29be22b22dd987825f6f70a1c00f"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopTimeStatistics.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopTimeStatistics.vue",
+    "sha256": "6e663eb479f4202c1c6f3bdee9521476227104b7291c4cc8c880f6dcbb73ed77",
+    "targetSha256": "6e663eb479f4202c1c6f3bdee9521476227104b7291c4cc8c880f6dcbb73ed77"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopRoutingConversion.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopRoutingConversion.vue",
+    "sha256": "388945216cc3ce0d669c906e160f56257287dd7e8bdac490addd187ada16f0e0",
+    "targetSha256": "86d64d1a64a331d50d04409441e3e8fc4573913eb39493b01f4a91c853e74a7f"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/UnsavedChangesDialog.vue",
+    "target": "apps/production-scheduling/frontend/src/components/UnsavedChangesDialog.vue",
+    "sha256": "8acd160d125cc69d8a13682c77816238b6ec2f86464cee3b0b22e1af59b5219e",
+    "targetSha256": "8acd160d125cc69d8a13682c77816238b6ec2f86464cee3b0b22e1af59b5219e"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/procurement/FormField.vue",
+    "target": "apps/production-scheduling/frontend/src/components/procurement/FormField.vue",
+    "sha256": "a6b58f1cd5fe3e06f9bcaaddeceb3ed0ec77a5ccffabe860505d50cf0753f2ed",
+    "targetSha256": "a6b58f1cd5fe3e06f9bcaaddeceb3ed0ec77a5ccffabe860505d50cf0753f2ed"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopOrderTree.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopOrderTree.vue",
+    "sha256": "4c03f418af2c2a95d149ab6cb328851ef5f3bb03a490a36dff078ceeb44d6fad",
+    "targetSha256": "4c03f418af2c2a95d149ab6cb328851ef5f3bb03a490a36dff078ceeb44d6fad"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopAssemblyCandidates.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopAssemblyCandidates.vue",
+    "sha256": "f981a9b2229f345973fa398d5039e20c5acffae10566028f953f65e306ba0df7",
+    "targetSha256": "f981a9b2229f345973fa398d5039e20c5acffae10566028f953f65e306ba0df7"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopTaskTable.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopTaskTable.vue",
+    "sha256": "8a5229a18a5458d5ec7c3f92d90d5b5048d180569b423e0c24716588e589fec7",
+    "targetSha256": "8a5229a18a5458d5ec7c3f92d90d5b5048d180569b423e0c24716588e589fec7"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/workshops/WorkshopProcessAxis.vue",
+    "target": "apps/production-scheduling/frontend/src/components/workshops/WorkshopProcessAxis.vue",
+    "sha256": "0c5af5a6379a3be7e3eee34261d1381c3465ce84d6b108ff99b66224818811b8",
+    "targetSha256": "0c5af5a6379a3be7e3eee34261d1381c3465ce84d6b108ff99b66224818811b8"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/styles/workshop-process-axis.css",
+    "target": "apps/production-scheduling/frontend/src/styles/workshop-process-axis.css",
+    "sha256": "77290b975bde257861b173f6d8e24a8d7bea153da0cc2acf172b9f832701bf91",
+    "targetSha256": "77290b975bde257861b173f6d8e24a8d7bea153da0cc2acf172b9f832701bf91"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/validation/form-controller.js",
+    "target": "apps/production-scheduling/frontend/src/validation/form-controller.js",
+    "sha256": "993e071c141c98fec0241979a4566e97f6dc180fcc95c88beb76f022888053e8",
+    "targetSha256": "993e071c141c98fec0241979a4566e97f6dc180fcc95c88beb76f022888053e8"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/validation/field-adapter.js",
+    "target": "apps/production-scheduling/frontend/src/validation/field-adapter.js",
+    "sha256": "a823f2f8d55ddb23037ab431eaaa6a9815f0fa92d7778b768b6f0fe641a4277a",
+    "targetSha256": "a823f2f8d55ddb23037ab431eaaa6a9815f0fa92d7778b768b6f0fe641a4277a"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/data/assembly-task-sheet-output.js",
+    "target": "apps/production-scheduling/frontend/src/data/assembly-task-sheet-output.js",
+    "sha256": "c9b8cb1db437d3e9da2ee047ca2197154283a94e084b062147c6631de84f124e",
+    "targetSha256": "227b545a97a0d4f13b36825763930b37f2bb745d71cfab744bbb085013e956af"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/composables/useWorkshopBoard.js",
+    "target": "apps/production-scheduling/frontend/src/composables/useWorkshopBoard.js",
+    "sha256": "01600e91761da901cf16f3a6ad157522e704a825bfb156dfd5796b2c9e3af3bb",
+    "targetSha256": "01600e91761da901cf16f3a6ad157522e704a825bfb156dfd5796b2c9e3af3bb"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/domain/operation-ledger.js",
+    "target": "apps/production-scheduling/frontend/src/domain/operation-ledger.js",
+    "sha256": "bb9e070153b87ac69c200538c631e5d51c73eb9b384e4a665c7786810d25c796",
+    "targetSha256": "bb9e070153b87ac69c200538c631e5d51c73eb9b384e4a665c7786810d25c796"
+  },
+  {
+    "source": "/usr/local/mj_program_platform/apps/procurement-management/frontend/src/components/procurement/OperationLedgerField.vue",
+    "target": "apps/production-scheduling/frontend/src/components/procurement/OperationLedgerField.vue",
+    "sha256": "ea29402bfbfe26d6760fd1b9307b0921b11826255d87602bf4f23f95d1ebf3d7",
+    "targetSha256": "ea29402bfbfe26d6760fd1b9307b0921b11826255d87602bf4f23f95d1ebf3d7"
+  }
+]

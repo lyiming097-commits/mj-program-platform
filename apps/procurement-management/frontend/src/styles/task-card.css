@@ -1,0 +1,70 @@
+/* Layout wrappers stay transparent until the desktop card is enabled. */
+.pm-task-workspace .pm-task-card, .pm-task-workspace .pm-task-card-body {
+  display: contents;
+}
+
+.pm-task-workspace .pm-task-card > :is(.pm-page-header, .pm-inline-warning) {
+  flex-shrink: 0;
+}
+
+.pm-task-workspace .pm-task-card-body > .pm-pane {
+  flex: 1 1 auto;
+}
+
+.pm-task-workspace .pm-task-card {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+  }
+
+.pm-task-workspace .pm-task-card > .pm-page-header {
+    min-width: 0;
+    border: 0;
+    border-bottom: 1px solid var(--mj-border);
+    border-radius: 7px 7px 0 0;
+  }
+
+.pm-task-workspace .pm-task-card > .pm-inline-warning {
+    margin: 7px 10px 0;
+  }
+
+.pm-task-workspace .pm-task-card > .pm-task-card-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    padding: 7px 10px 10px;
+    overflow: auto;
+  }
+
+.pm-task-workspace .pm-task-card-body > .pm-pane {
+    height: 100%;
+  }
+
+.pm-task-workspace .pm-task-card .pm-home-tabs {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+.pm-task-workspace .pm-task-card .pm-header-actions {
+    flex-wrap: wrap;
+  }
+
+/* Anchor the menu to the table panel so its height fits the scroll viewport. */
+
+.pm-task-workspace .pm-task-card .pm-view-picker {
+    position: static;
+  }
+
+.pm-task-workspace .pm-task-card .pm-view-menu-panel {
+    top: 40px;
+    left: 9px;
+    max-height: min(560px, calc(100% - 50px));
+  }
+

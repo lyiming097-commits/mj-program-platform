@@ -1,0 +1,22 @@
+.crm-business-settings { min-width: 0; color: var(--mj-text, #334155); font-size: 13px; }
+.crm-business-settings .settings-panel { margin-bottom: 10px; padding: 11px 14px; border: 1px solid var(--mj-border, #e2e8f0); border-radius: 8px; background: #fff; }
+.crm-business-settings .settings-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+.crm-business-settings .settings-heading { font-size: 15px; font-weight: 700; color: #0f172a; }
+.crm-business-settings .settings-subheading { font-size: 13px; font-weight: 700; color: #0f172a; }
+.crm-business-settings .settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.crm-business-settings .settings-field { display: flex; align-items: center; gap: 6px; }
+.crm-business-settings .settings-field.is-stacked { flex-direction: column; align-items: stretch; }
+.crm-business-settings .settings-muted { color: #64748b; }
+.crm-business-settings .settings-error { margin-block: 7px; color: #be123c; }
+.crm-business-settings .settings-button, .crm-business-settings .settings-input { min-height: 30px; border: 1px solid #cbd5e1; border-radius: 5px; background: white; padding: 3px 8px; }
+.crm-business-settings .settings-button:hover { border-color: #94a3b8; background: #f8fafc; }
+.crm-business-settings .settings-button.is-primary { color: white; background: #2563eb; border-color: #2563eb; }
+.crm-business-settings .settings-button.is-active { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.crm-business-settings .settings-button:disabled, .crm-business-settings .settings-input:disabled { opacity: .55; cursor: default; }
+.crm-business-settings .settings-table-frame { overflow: auto; max-height: 65vh; border: 1px solid #e2e8f0; border-radius: 6px; }
+.crm-business-settings .settings-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+.crm-business-settings .settings-table th, .crm-business-settings .settings-table td { padding: 6px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.crm-business-settings .settings-table th { position: sticky; top: 0; z-index: 1; white-space: nowrap; background: #f8fafc; font-weight: 600; }
+.crm-business-settings .settings-table td:last-child { min-width: max-content; }
+.crm-business-settings .settings-table tr:last-child td { border-bottom: 0; }
+.crm-business-settings .settings-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 9px; }

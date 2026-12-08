@@ -1,0 +1,141 @@
+
+  .pm-task-drawer-body .pm-task-node-chat > .pm-section-heading {
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 4px 0 8px;
+  }
+.pm-task-node-chat .pm-section-heading h3 { flex: 0 0 auto; }
+.pm-task-drawer-body .pm-task-node-chat .pm-node-reminder-actions, .pm-task-drawer-body .pm-task-node-chat .pm-node-reminder-actions .pm-toolbar {
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+.pm-task-node-chat .pm-node-reminder-actions { margin-left: auto; }
+.pm-task-node-chat .pm-node-reminder-label { display: none; }
+.pm-task-drawer-body .pm-task-node-chat .pm-node-reminder-actions .pm-button {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    gap: 5px;
+    border-color: transparent;
+    background: transparent;
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+.pm-task-drawer-body .pm-task-node-chat .pm-node-reminder-actions .pm-button:hover:not(:disabled) {
+    background: var(--mj-surface-soft);
+    color: var(--mj-primary);
+  }
+.pm-task-node-chat .pm-reminder-count, .pm-task-node-chat .pm-chat-file-count {
+    display: inline-flex;
+    min-width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--mj-workspace);
+    padding: 0 5px;
+    color: var(--mj-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+  }
+.pm-task-drawer-body .pm-task-node-chat .pm-chat-empty {
+    margin: 0;
+    padding: 0 0 8px;
+    font-size: 12px;
+  }
+.pm-task-drawer-body .pm-task-node-chat .pm-chat-records {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    list-style: none;
+  }
+.pm-task-node-chat .pm-chat-records > li {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--mj-border);
+    overflow-wrap: anywhere;
+  }
+.pm-task-node-chat .pm-chat-records > li:last-child { padding-bottom: 0; border-bottom: 0; }
+.pm-task-node-chat .pm-chat-records > li::before { display: none; }
+.pm-task-node-chat .pm-chat-records strong { font-size: 13px; font-weight: 400; white-space: pre-wrap; }
+.pm-task-node-chat .pm-chat-records small { order: -1; margin: 0; color: var(--mj-muted); font-size: 12px; }
+.pm-task-drawer-body .pm-task-node-chat .pm-chat-records .pm-toolbar {
+    gap: 4px 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+.pm-task-node-chat .pm-chat-records .pm-toolbar:empty { display: none; }
+.pm-task-node-chat .pm-chat-records .pm-link { max-width: 100%; overflow-wrap: anywhere; white-space: normal; text-align: left; }
+.pm-task-drawer-body .pm-task-node-chat > .pm-chat-composer {
+    min-width: 0;
+    margin: 0;
+    padding: 8px 0 0;
+    border: 0;
+    border-top: 1px solid var(--mj-border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+.pm-task-node-chat .pm-chat-composer .pm-field { gap: 0; }
+.pm-task-node-chat .pm-chat-composer textarea { min-height: 64px; font-size: 13px; line-height: 20px; }
+.pm-task-node-chat .pm-chat-composer-toolbar {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+  }
+.pm-task-node-chat .pm-chat-composer-toolbar .pm-button {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+.pm-task-node-chat .pm-chat-composer-toolbar .pm-chat-attach {
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0;
+    color: var(--mj-muted);
+  }
+.pm-task-node-chat .pm-chat-composer-toolbar .pm-chat-attach:hover:not(:disabled) { color: var(--mj-primary); }
+.pm-task-node-chat .pm-chat-pending-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+.pm-task-node-chat .pm-chat-pending-files > li {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    gap: 5px;
+    border-radius: 6px;
+    background: var(--mj-surface-soft);
+    padding: 4px 6px;
+    color: var(--mj-body);
+    font-size: 12px;
+  }
+.pm-task-node-chat .pm-chat-pending-files svg { flex-shrink: 0; }
+.pm-task-node-chat .pm-chat-pending-files span { min-width: 0; overflow-wrap: anywhere; }

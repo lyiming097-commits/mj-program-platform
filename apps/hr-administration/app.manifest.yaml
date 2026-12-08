@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "hr-administration",
+  "name": "人事行政系统",
+  "description": "组织架构与人员目录",
+  "icon": "Network",
+  "status": "active",
+  "order": 100,
+  "portal": {
+    "visible": true,
+    "path": "/hr-administration/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "hr-administration-backend",
+      "service": "hr-administration-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "hr_administration_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/hr-administration/",
+      "target": "hr-administration-backend",
+      "port": 8000
+    },
+    {
+      "path": "/hr-administration",
+      "exact": true,
+      "target": "hr-administration-frontend"
+    },
+    {
+      "path": "/hr-administration/",
+      "target": "hr-administration-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "hr-administration-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "hr-administration-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "hr-administration-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "hr-administration-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/hr-administration-backend:${APP_VERSION:-local}",
+        "container_name": "mj_hr_administration_backend",
+        "depends_on": {
+          "hr-administration-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "hr_administration_edge_net",
+          "mj_services",
+          "hr_administration_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/hr-administration/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "hr-administration-postgres",
+          "DB_NAME": "hr_administration_db",
+          "DB_USER": "hr_administration_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "hr-administration-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/hr-administration-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_hr_administration_frontend",
+        "networks": [
+          "hr_administration_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/hr-administration/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "hr-administration-frontend"
+        }
+      },
+      "hr-administration-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_hr_administration_postgres",
+        "environment": {
+          "POSTGRES_USER": "hr_administration_user",
+          "POSTGRES_DB": "hr_administration_db"
+        },
+        "volumes": [
+          "hr_administration_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "hr_administration_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "hr_administration_edge_net": {
+        "name": "mj_program_hr_administration_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.50.0/24",
+              "gateway": "198.19.50.1"
+            }
+          ]
+        }
+      },
+      "hr_administration_db_net": {
+        "name": "mj_program_hr_administration_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.51.0/24",
+              "gateway": "198.19.51.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "hr_administration_postgres_data": {}
+    }
+  }
+}

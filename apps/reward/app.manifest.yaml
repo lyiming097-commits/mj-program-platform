@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "reward",
+  "name": "我要奖励",
+  "description": "内部奖励审批与执行",
+  "icon": "Award",
+  "status": "active",
+  "order": 118,
+  "portal": {
+    "visible": true,
+    "path": "/reward/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "reward-backend",
+      "service": "reward-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "reward_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/reward/",
+      "target": "reward-backend",
+      "port": 8000,
+      "clientMaxBodySize": "501m",
+      "proxyRequestBuffering": false
+    },
+    {
+      "path": "/reward",
+      "exact": true,
+      "target": "reward-frontend"
+    },
+    {
+      "path": "/reward/",
+      "target": "reward-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "reward-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "reward-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "reward-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "reward-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/reward-backend:${APP_VERSION:-local}",
+        "container_name": "mj_reward_backend",
+        "depends_on": {
+          "reward-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "reward_edge_net",
+          "mj_services",
+          "reward_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/reward/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "reward-postgres",
+          "DB_NAME": "reward_db",
+          "DB_USER": "reward_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,reward-backend,localhost,127.0.0.1",
+          "CORS_ALLOWED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "DJANGO_CSRF_TRUSTED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "MEDIA_ROOT": "/app/uploads",
+          "DATA_UPLOAD_MAX_MEMORY_SIZE": "50331648",
+          "FILE_UPLOAD_MAX_MEMORY_SIZE": "2097152",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "volumes": [
+          "reward_uploads:/app/uploads"
+        ],
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "reward-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/reward-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_reward_frontend",
+        "networks": [
+          "reward_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/reward/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "reward-frontend"
+        }
+      },
+      "reward-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_reward_postgres",
+        "environment": {
+          "POSTGRES_USER": "reward_user",
+          "POSTGRES_DB": "reward_db"
+        },
+        "volumes": [
+          "reward_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "reward_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "reward_edge_net": {
+        "name": "mj_program_reward_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.22.0/24",
+              "gateway": "198.19.22.1"
+            }
+          ]
+        }
+      },
+      "reward_db_net": {
+        "name": "mj_program_reward_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.23.0/24",
+              "gateway": "198.19.23.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "reward_postgres_data": {},
+      "reward_uploads": {}
+    }
+  }
+}

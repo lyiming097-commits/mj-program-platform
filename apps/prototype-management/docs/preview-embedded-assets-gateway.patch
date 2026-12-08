@@ -1,0 +1,11 @@
+--- a/docker/gateway/nginx.conf
++++ b/docker/gateway/nginx.conf
+@@ -39,7 +39,7 @@
+     }
+ 
+     map $uri $platform_content_security_policy {
+-        /prototype-management/preview.html "sandbox allow-scripts allow-modals allow-downloads allow-forms; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' data: blob: https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src data: blob: https:; font-src data: https:; media-src data: blob: https:; worker-src data: blob:; connect-src data: blob:; frame-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
++        /prototype-management/preview.html "sandbox allow-scripts allow-modals allow-downloads allow-forms; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' data: blob: https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' data: blob: https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src data: blob: https:; font-src data: blob: https:; media-src data: blob: https:; worker-src data: blob:; connect-src data: blob:; frame-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+         default "default-src 'self'; script-src 'self' https://g.alicdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://login.dingtalk.com https://*.dingtalk.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://*.dingtalk.com";
+         ~^/competitive(?:/|$) "default-src 'self'; script-src 'self' 'unsafe-eval' https://g.alicdn.com https://*.amap.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.amap.com; frame-src 'self' https://login.dingtalk.com https://*.dingtalk.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://*.dingtalk.com";
+     }

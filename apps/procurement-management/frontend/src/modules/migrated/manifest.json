@@ -1,0 +1,3652 @@
+{
+  "source": "迈杰采购订单管理系统-V2.3.html",
+  "modules": [
+    {
+      "name": "renderPaymentView",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 13989,
+      "kind": "view"
+    },
+    {
+      "name": "renderPurchaseInvoiceView",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15385,
+      "kind": "view"
+    },
+    {
+      "name": "renderPurchaseExpenseView",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15575,
+      "kind": "view"
+    },
+    {
+      "name": "renderSupplierRelationsBoard",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13847,
+      "kind": "domain"
+    },
+    {
+      "name": "bindSupplierRelationsBoard",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13896,
+      "kind": "view"
+    },
+    {
+      "name": "exportSupplierRelations",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13975,
+      "kind": "domain"
+    },
+    {
+      "name": "renderTaskSystemView",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8941,
+      "kind": "domain"
+    },
+    {
+      "name": "exportTaskSystem",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9015,
+      "kind": "view"
+    },
+    {
+      "name": "renderSettingsView",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4719,
+      "kind": "view"
+    },
+    {
+      "name": "saveProcurementSettings",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4516,
+      "kind": "domain"
+    },
+    {
+      "name": "exportProcurementSettings",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4529,
+      "kind": "view"
+    },
+    {
+      "name": "restoreProcurementPayments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15228,
+      "kind": "domain"
+    },
+    {
+      "name": "restoreCloseoutFinance",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 46,
+      "kind": "domain"
+    },
+    {
+      "name": "closeProcurementTaskModal",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9151,
+      "kind": "domain"
+    },
+    {
+      "name": "submitProcurementTask",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9156,
+      "kind": "domain"
+    },
+    {
+      "name": "closeSupplierOrderDetailModal",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13842,
+      "kind": "view"
+    },
+    {
+      "name": "settingsActiveMatches",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4077,
+      "kind": "domain"
+    },
+    {
+      "name": "markSettingsDirty",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4512,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceSettings",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 5,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceContext",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinancePersist",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 22,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceMutate",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 33,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 58,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceDate",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 64,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceAttachments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 69,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceNextId",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 75,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceExpense",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 81,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceInvoice",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 104,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceReview",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 135,
+      "kind": "domain"
+    },
+    {
+      "name": "closeoutFinanceVoid",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 158,
+      "kind": "domain"
+    },
+    {
+      "name": "scStore",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7,
+      "kind": "domain"
+    },
+    {
+      "name": "scFinance",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 8,
+      "kind": "domain"
+    },
+    {
+      "name": "scActive",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9,
+      "kind": "domain"
+    },
+    {
+      "name": "scTransactions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10,
+      "kind": "domain"
+    },
+    {
+      "name": "scPaid",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11,
+      "kind": "domain"
+    },
+    {
+      "name": "scRemaining",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 12,
+      "kind": "domain"
+    },
+    {
+      "name": "scReservation",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 13,
+      "kind": "domain"
+    },
+    {
+      "name": "scLog",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14,
+      "kind": "domain"
+    },
+    {
+      "name": "scOwn",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15,
+      "kind": "domain"
+    },
+    {
+      "name": "scEffectivePayments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 16,
+      "kind": "domain"
+    },
+    {
+      "name": "scScale",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 24,
+      "kind": "domain"
+    },
+    {
+      "name": "scAllocateActual",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 31,
+      "kind": "domain"
+    },
+    {
+      "name": "scPolicy",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 35,
+      "kind": "domain"
+    },
+    {
+      "name": "scAdjustments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 39,
+      "kind": "domain"
+    },
+    {
+      "name": "scQualified",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 40,
+      "kind": "domain"
+    },
+    {
+      "name": "scSummary",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 45,
+      "kind": "domain"
+    },
+    {
+      "name": "scAssertWrite",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 76,
+      "kind": "domain"
+    },
+    {
+      "name": "scSave",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 77,
+      "kind": "domain"
+    },
+    {
+      "name": "scTransition",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 78,
+      "kind": "domain"
+    },
+    {
+      "name": "scRequestRow",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 92,
+      "kind": "domain"
+    },
+    {
+      "name": "scCheckPayable",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 93,
+      "kind": "domain"
+    },
+    {
+      "name": "scRegisterPayment",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 109,
+      "kind": "domain"
+    },
+    {
+      "name": "scCorrection",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 122,
+      "kind": "domain"
+    },
+    {
+      "name": "scReturnCandidates",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 134,
+      "kind": "domain"
+    },
+    {
+      "name": "scAddAdjustment",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 135,
+      "kind": "domain"
+    },
+    {
+      "name": "scReceiveRefund",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 149,
+      "kind": "domain"
+    },
+    {
+      "name": "scShell",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 160,
+      "kind": "view"
+    },
+    {
+      "name": "scWrap",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 164,
+      "kind": "view"
+    },
+    {
+      "name": "scQueueMatches",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 169,
+      "kind": "domain"
+    },
+    {
+      "name": "scRequestActions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 177,
+      "kind": "domain"
+    },
+    {
+      "name": "scBind",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 193,
+      "kind": "view"
+    },
+    {
+      "name": "scReason",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 201,
+      "kind": "view"
+    },
+    {
+      "name": "scOpenRequest",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 202,
+      "kind": "view"
+    },
+    {
+      "name": "scOpenInvoiceAudit",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 218,
+      "kind": "view"
+    },
+    {
+      "name": "scPaymentDialog",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 223,
+      "kind": "view"
+    },
+    {
+      "name": "scResubmit",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 230,
+      "kind": "domain"
+    },
+    {
+      "name": "scFinalizeBatch",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 254,
+      "kind": "domain"
+    },
+    {
+      "name": "scOpenPolicy",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 259,
+      "kind": "view"
+    },
+    {
+      "name": "scOpenRow",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 264,
+      "kind": "view"
+    },
+    {
+      "name": "scAdjustmentDialog",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 270,
+      "kind": "view"
+    },
+    {
+      "name": "scRefundDialog",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 274,
+      "kind": "view"
+    },
+    {
+      "name": "renderProcurementPaymentTable",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14874,
+      "kind": "view"
+    },
+    {
+      "name": "renderPaymentPoolCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9524,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentNewCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9574,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentSelectionCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9656,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentTasksCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9767,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentDoneCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9803,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentStatsCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9856,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPaymentBoard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10270,
+      "kind": "view"
+    },
+    {
+      "name": "renderPurchaseInvoiceInputCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11559,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseInvoiceOrderCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11635,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseInvoiceSelectionCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11685,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseInvoiceRecordsCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11761,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseInvoiceStatsCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11803,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPurchaseInvoiceBoard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 12165,
+      "kind": "view"
+    },
+    {
+      "name": "fmVisibleInvoices",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15378,
+      "kind": "domain"
+    },
+    {
+      "name": "escapeHtml",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1453,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceLinksHtml",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15303,
+      "kind": "domain"
+    },
+    {
+      "name": "ppBadge",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14856,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceStatus",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15363,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceReady",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15362,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceAudit",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15369,
+      "kind": "domain"
+    },
+    {
+      "name": "fmBindSearch",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15408,
+      "kind": "view"
+    },
+    {
+      "name": "fmOpenInvoiceEditor",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15428,
+      "kind": "view"
+    },
+    {
+      "name": "fmBindPreview",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15548,
+      "kind": "view"
+    },
+    {
+      "name": "fmBindInvoiceOrders",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15335,
+      "kind": "view"
+    },
+    {
+      "name": "renderPurchaseExpensePoolCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10631,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseExpenseAllocationCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10667,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseExpenseDoneCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10755,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseExpenseStatsCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10794,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPurchaseExpenseBoard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11005,
+      "kind": "view"
+    },
+    {
+      "name": "fmVisibleExpenses",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15574,
+      "kind": "domain"
+    },
+    {
+      "name": "fmExpenseSummary",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15566,
+      "kind": "domain"
+    },
+    {
+      "name": "fmExpenseStatus",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15573,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoicesFor",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15356,
+      "kind": "domain"
+    },
+    {
+      "name": "fmLinkLabel",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15291,
+      "kind": "domain"
+    },
+    {
+      "name": "fmOpenExpenseEditor",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15590,
+      "kind": "view"
+    },
+    {
+      "name": "fmOpenExpenseInvoice",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15616,
+      "kind": "view"
+    },
+    {
+      "name": "openProcurementPaymentApplication",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14992,
+      "kind": "view"
+    },
+    {
+      "name": "ppRenderApplication",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15012,
+      "kind": "view"
+    },
+    {
+      "name": "supplierRelationCandidates",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13137,
+      "kind": "domain"
+    },
+    {
+      "name": "selectedSupplierRelationSupplier",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13202,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationOrders",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13218,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationCustomerOrders",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13224,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationSettlementProfile",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12688,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierProductRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13622,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationRecords",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12713,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementsInAccount",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12823,
+      "kind": "domain"
+    },
+    {
+      "name": "openSupplierImport",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12593,
+      "kind": "view"
+    },
+    {
+      "name": "supplierAgreementCanManage",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12813,
+      "kind": "domain"
+    },
+    {
+      "name": "formatPaymentAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9327,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationDateControls",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13566,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationRangeText",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13194,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierAgreements",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12899,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationProducts",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12735,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationRecords",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12744,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationMetrics",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12725,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationOrdersSection",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13724,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierImportSummary",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12584,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierProfileSection",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13644,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationSummarySection",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13660,
+      "kind": "domain"
+    },
+    {
+      "name": "scheduleSupplierRelationRender",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13883,
+      "kind": "view"
+    },
+    {
+      "name": "renderSupplierRelationView",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13969,
+      "kind": "view"
+    },
+    {
+      "name": "currentDateISO",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8735,
+      "kind": "domain"
+    },
+    {
+      "name": "openSupplierOrderDetailModal",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13831,
+      "kind": "view"
+    },
+    {
+      "name": "supplierRelationAllOrders",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12671,
+      "kind": "domain"
+    },
+    {
+      "name": "currentProcurementNodeIndex",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5065,
+      "kind": "domain"
+    },
+    {
+      "name": "openNodeOperationView",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8030,
+      "kind": "view"
+    },
+    {
+      "name": "bindCollapsiblePanels",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6297,
+      "kind": "view"
+    },
+    {
+      "name": "bindSupplierAgreements",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13110,
+      "kind": "view"
+    },
+    {
+      "name": "bindSupplierImport",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12662,
+      "kind": "view"
+    },
+    {
+      "name": "srImportProfile",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12358,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationOrderDate",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13214,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrderTotal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9347,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationDateText",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13128,
+      "kind": "domain"
+    },
+    {
+      "name": "exportCsvRows",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8409,
+      "kind": "view"
+    },
+    {
+      "name": "renderTaskSystemBoard",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8807,
+      "kind": "view"
+    },
+    {
+      "name": "taskSystemVisibleTickets",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8777,
+      "kind": "domain"
+    },
+    {
+      "name": "procurementTaskOrder",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8762,
+      "kind": "domain"
+    },
+    {
+      "name": "procurementTaskStep",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8766,
+      "kind": "domain"
+    },
+    {
+      "name": "roundMaterialQty",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2182,
+      "kind": "domain"
+    },
+    {
+      "name": "bomMaterialCategory",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 3026,
+      "kind": "domain"
+    },
+    {
+      "name": "renderProcurementSettingsBoard",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4453,
+      "kind": "domain"
+    },
+    {
+      "name": "bindProcurementSettingsBoard",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4581,
+      "kind": "view"
+    },
+    {
+      "name": "saveAppSettings",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 251,
+      "kind": "domain"
+    },
+    {
+      "name": "renderFilters",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 3694,
+      "kind": "domain"
+    },
+    {
+      "name": "currentTimeText",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8739,
+      "kind": "domain"
+    },
+    {
+      "name": "restoreProcurementPaymentSnapshot",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15213,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInstallExampleOrders",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15173,
+      "kind": "domain"
+    },
+    {
+      "name": "fmNormalize",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15192,
+      "kind": "domain"
+    },
+    {
+      "name": "fmMigrateEvidence",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15250,
+      "kind": "domain"
+    },
+    {
+      "name": "fmSyncOrderEntries",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15266,
+      "kind": "domain"
+    },
+    {
+      "name": "fmSnapshot",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15209,
+      "kind": "domain"
+    },
+    {
+      "name": "fmAddInvoiceExamples",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15179,
+      "kind": "domain"
+    },
+    {
+      "name": "persistProcurementPayments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15239,
+      "kind": "domain"
+    },
+    {
+      "name": "ensureTaskTicketWritable",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 1551,
+      "kind": "domain"
+    },
+    {
+      "name": "completeProcurementTask",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9211,
+      "kind": "domain"
+    },
+    {
+      "name": "getComboboxValue",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 1940,
+      "kind": "domain"
+    },
+    {
+      "name": "taskFileNames",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8758,
+      "kind": "domain"
+    },
+    {
+      "name": "ensureOrderWritable",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1532,
+      "kind": "domain"
+    },
+    {
+      "name": "ensureSpecificAccountForWrite",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1526,
+      "kind": "domain"
+    },
+    {
+      "name": "localDateCompact",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8754,
+      "kind": "domain"
+    },
+    {
+      "name": "currentActorName",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8744,
+      "kind": "domain"
+    },
+    {
+      "name": "loadAppSettings",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 189,
+      "kind": "domain"
+    },
+    {
+      "name": "accountLabelById",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1495,
+      "kind": "domain"
+    },
+    {
+      "name": "isConsolidatedAccountView",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1477,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseRecordInCurrentAccount",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1562,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceRecordInCurrentAccount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 1580,
+      "kind": "domain"
+    },
+    {
+      "name": "ppValidateFields",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15063,
+      "kind": "domain"
+    },
+    {
+      "name": "fmSubmitBatch",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15698,
+      "kind": "domain"
+    },
+    {
+      "name": "fmValidateInvoice",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15528,
+      "kind": "domain"
+    },
+    {
+      "name": "ppOpenHistory",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15109,
+      "kind": "view"
+    },
+    {
+      "name": "ppRequests",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14745,
+      "kind": "domain"
+    },
+    {
+      "name": "ppRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14751,
+      "kind": "domain"
+    },
+    {
+      "name": "ppAllocatedAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14757,
+      "kind": "domain"
+    },
+    {
+      "name": "fmPaymentInvoiceStatus",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15653,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentStatusLabel",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9432,
+      "kind": "domain"
+    },
+    {
+      "name": "ppAllRows",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14778,
+      "kind": "domain"
+    },
+    {
+      "name": "ppSummary",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14768,
+      "kind": "domain"
+    },
+    {
+      "name": "fmId",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15276,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementStore",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12793,
+      "kind": "domain"
+    },
+    {
+      "name": "openPaymentTaskModal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10159,
+      "kind": "view"
+    },
+    {
+      "name": "fmDialog",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15282,
+      "kind": "view"
+    },
+    {
+      "name": "ppOpenInvoice",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15713,
+      "kind": "view"
+    },
+    {
+      "name": "fmRenderInvoiceSource",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15558,
+      "kind": "view"
+    },
+    {
+      "name": "fmInvalidateInvoiceReview",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15549,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationPaymentRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13419,
+      "kind": "domain"
+    },
+    {
+      "name": "ppVisibleRows",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14840,
+      "kind": "domain"
+    },
+    {
+      "name": "ppGroupRows",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14823,
+      "kind": "domain"
+    },
+    {
+      "name": "ppPaymentRowHtml",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14858,
+      "kind": "domain"
+    },
+    {
+      "name": "fmRenderInvoiceReviews",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15747,
+      "kind": "domain"
+    },
+    {
+      "name": "ppBindBuyerPicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14922,
+      "kind": "view"
+    },
+    {
+      "name": "fmBindPaymentExtras",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15752,
+      "kind": "view"
+    },
+    {
+      "name": "paymentSearchMatches",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9401,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9495,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentTask",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9740,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentPoolOrders",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9406,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrderBalance",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9373,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentSupplierOptions",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 9385,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentSupplierOrders",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 9416,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPaymentPicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9472,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentCurrentSelectedOrders",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9423,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentDoneRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9795,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentRangeOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9458,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentQueryRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9843,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentBuyerOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9393,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPaymentSupplierPicker",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 9992,
+      "kind": "view"
+    },
+    {
+      "name": "applyPaymentSupplier",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 9974,
+      "kind": "domain"
+    },
+    {
+      "name": "submitPaymentRequest",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10029,
+      "kind": "view"
+    },
+    {
+      "name": "startPaymentTasks",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10136,
+      "kind": "view"
+    },
+    {
+      "name": "updatePaymentGridResize",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9942,
+      "kind": "domain"
+    },
+    {
+      "name": "applyPaymentGridLayout",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9925,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceCurrentRecord",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11450,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoicePoolRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11475,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentFuzzyMatches",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9332,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceCurrentTotal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11454,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceCurrentMatched",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11459,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceCurrentRemaining",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11467,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseInvoiceCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11530,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceStatusLabel",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11318,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceStatus",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11310,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceRecordMatchedAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11302,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceRecordRemainingAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11306,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseInvoicePicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11506,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceSupplierOptions",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 11419,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceOrdersForSupplier",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 11430,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceOrderMatchedAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11409,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceOrderRemainingAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11415,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceDraftAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11463,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceOrderLines",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11357,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceLineMatchedAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11391,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceLineRemainingAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11397,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceQuantityLabel",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11401,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceFilteredRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11481,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceStatsRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11496,
+      "kind": "domain"
+    },
+    {
+      "name": "startNewPurchaseInvoice",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15409,
+      "kind": "domain"
+    },
+    {
+      "name": "selectPurchaseInvoiceRecord",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11943,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPurchaseInvoicePicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11993,
+      "kind": "view"
+    },
+    {
+      "name": "schedulePurchaseInvoiceRender",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11979,
+      "kind": "view"
+    },
+    {
+      "name": "purchaseInvoiceDraftRemaining",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11471,
+      "kind": "domain"
+    },
+    {
+      "name": "savePurchaseInvoiceMatch",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 12038,
+      "kind": "domain"
+    },
+    {
+      "name": "updatePurchaseInvoiceGridResize",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11906,
+      "kind": "domain"
+    },
+    {
+      "name": "applyPurchaseInvoiceGridLayout",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11897,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceMatches",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15324,
+      "kind": "domain"
+    },
+    {
+      "name": "fmOrderLinkHtml",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15297,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceFaceHtml",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15330,
+      "kind": "domain"
+    },
+    {
+      "name": "fmOrderOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15411,
+      "kind": "domain"
+    },
+    {
+      "name": "fmLinkCapacity",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15423,
+      "kind": "domain"
+    },
+    {
+      "name": "normalizeSearchText",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1779,
+      "kind": "domain"
+    },
+    {
+      "name": "fmOpenLinkedOrder",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15339,
+      "kind": "view"
+    },
+    {
+      "name": "ppReadAttachments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15057,
+      "kind": "domain"
+    },
+    {
+      "name": "fmPreviewInvoice",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15552,
+      "kind": "view"
+    },
+    {
+      "name": "purchaseExpensePoolTasks",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10426,
+      "kind": "domain"
+    },
+    {
+      "name": "selectedPurchaseExpenseTask",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10454,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseExpenseCard",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10602,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseAllocatedAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10413,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseRemainingAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10417,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseTaskSummary",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10499,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseEligibleOrders",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10485,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseExpensePicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10579,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseBuyerOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10469,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseSupplierOptions",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 10477,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseEntriesOf",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10459,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseOrderTotal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10465,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseFilteredDoneTasks",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10519,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseAllocationText",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10503,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseFilteredStatEntries",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10560,
+      "kind": "domain"
+    },
+    {
+      "name": "openPurchaseExpenseModal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15588,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPurchaseExpensePicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10962,
+      "kind": "view"
+    },
+    {
+      "name": "schedulePurchaseExpenseRender",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10924,
+      "kind": "view"
+    },
+    {
+      "name": "savePurchaseExpenseAllocations",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11179,
+      "kind": "domain"
+    },
+    {
+      "name": "updatePurchaseExpenseGridResize",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10905,
+      "kind": "domain"
+    },
+    {
+      "name": "applyPurchaseExpenseGridLayout",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10888,
+      "kind": "domain"
+    },
+    {
+      "name": "fmExpenseCoverage",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15572,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceAllocated",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15357,
+      "kind": "domain"
+    },
+    {
+      "name": "ppDialog",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14970,
+      "kind": "view"
+    },
+    {
+      "name": "ppSettlement",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14852,
+      "kind": "domain"
+    },
+    {
+      "name": "ppApplicationBlockedReason",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14981,
+      "kind": "domain"
+    },
+    {
+      "name": "fmPaymentEvidenceHtml",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15657,
+      "kind": "domain"
+    },
+    {
+      "name": "fmBindApplication",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15666,
+      "kind": "view"
+    },
+    {
+      "name": "ppSubmitApplication",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15092,
+      "kind": "view"
+    },
+    {
+      "name": "supplierRelationOrderFinancials",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13270,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseTaskInCurrentAccount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 1571,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierSettlementCustom",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12830,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportVisible",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12348,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementProgress",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12842,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationDateInRange",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13185,
+      "kind": "domain"
+    },
+    {
+      "name": "normalizePurchaseOrderLine",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6566,
+      "kind": "domain"
+    },
+    {
+      "name": "quantityUnitFromText",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6445,
+      "kind": "domain"
+    },
+    {
+      "name": "parsePaymentAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9322,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationPurchaseContractRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13448,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationInboundRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13432,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationScopedInvoiceRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12759,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationExpenseRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13454,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationFollowUpRows",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13487,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportRecords",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12363,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportGuard",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12540,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportStore",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12340,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementDialog",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12929,
+      "kind": "view"
+    },
+    {
+      "name": "currentAccountSet",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1473,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportFields",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12376,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportXlsx",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12404,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportCsv",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12384,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportValidate",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12489,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportCommit",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12545,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationDateRange",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13178,
+      "kind": "domain"
+    },
+    {
+      "name": "initializeSupplierAgreements",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13117,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementConditionText",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12894,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationFinancialSummary",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13285,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierRelationOrderNodePanel",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13673,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierFinanceDashboard",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13317,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSupplierOrderDetailModalBody",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13818,
+      "kind": "domain"
+    },
+    {
+      "name": "accountScopedOrders",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1957,
+      "kind": "domain"
+    },
+    {
+      "name": "roleCanSee",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2050,
+      "kind": "domain"
+    },
+    {
+      "name": "orderInCurrentAccount",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1521,
+      "kind": "domain"
+    },
+    {
+      "name": "canViewNodeOperation",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5608,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeOperationModalBody",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8008,
+      "kind": "view"
+    },
+    {
+      "name": "openSupplierAgreementEditor",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12937,
+      "kind": "view"
+    },
+    {
+      "name": "openSupplierAgreementDetail",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13001,
+      "kind": "view"
+    },
+    {
+      "name": "openSupplierSettlementEditor",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13083,
+      "kind": "view"
+    },
+    {
+      "name": "openSupplierImportHistory",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12645,
+      "kind": "view"
+    },
+    {
+      "name": "procurementTaskPeople",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8770,
+      "kind": "domain"
+    },
+    {
+      "name": "bindTaskSystemBoard",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8956,
+      "kind": "view"
+    },
+    {
+      "name": "fuzzyMatches",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1786,
+      "kind": "domain"
+    },
+    {
+      "name": "bomForProductCode",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2170,
+      "kind": "domain"
+    },
+    {
+      "name": "settingsSectionDefinitions",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4058,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSettingsOptionSection",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4238,
+      "kind": "domain"
+    },
+    {
+      "name": "renderProcurementSettingsFlowSection",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4261,
+      "kind": "domain"
+    },
+    {
+      "name": "renderProcurementSettingsOrderSection",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4388,
+      "kind": "domain"
+    },
+    {
+      "name": "renderProcurementSettingsRuleSection",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4354,
+      "kind": "domain"
+    },
+    {
+      "name": "settingsManagedSummary",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4443,
+      "kind": "domain"
+    },
+    {
+      "name": "settingsOptionDefinition",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4208,
+      "kind": "domain"
+    },
+    {
+      "name": "settingsSortedUnique",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4081,
+      "kind": "domain"
+    },
+    {
+      "name": "selectedSettingsPageTemplate",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4382,
+      "kind": "domain"
+    },
+    {
+      "name": "normalizeTemplateColumns",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 260,
+      "kind": "domain"
+    },
+    {
+      "name": "makeTemplateId",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 3919,
+      "kind": "domain"
+    },
+    {
+      "name": "handleProcurementSettingsTemplateUpload",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4545,
+      "kind": "domain"
+    },
+    {
+      "name": "buyerOptionList",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1944,
+      "kind": "domain"
+    },
+    {
+      "name": "requestDepartmentOptionList",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 3689,
+      "kind": "domain"
+    },
+    {
+      "name": "setComboboxOptions",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 1933,
+      "kind": "domain"
+    },
+    {
+      "name": "renderRequestLineEditor",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 3758,
+      "kind": "view"
+    },
+    {
+      "name": "renderSettingsDemandTypes",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 3852,
+      "kind": "view"
+    },
+    {
+      "name": "renderSettingsPurchaseExpenseCategories",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 3876,
+      "kind": "view"
+    },
+    {
+      "name": "renderSettingsTemplateEditor",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 3907,
+      "kind": "view"
+    },
+    {
+      "name": "accountSetFromOrderIds",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1481,
+      "kind": "domain"
+    },
+    {
+      "name": "cloneSettings",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 185,
+      "kind": "domain"
+    },
+    {
+      "name": "prepareProcurementPayment",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9275,
+      "kind": "domain"
+    },
+    {
+      "name": "fmEvidenceFields",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15652,
+      "kind": "domain"
+    },
+    {
+      "name": "ppNextId",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15086,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierPaymentRuleProfile",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13578,
+      "kind": "domain"
+    },
+    {
+      "name": "ppLegacyOrigin",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14810,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoicePickerHtml",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15633,
+      "kind": "domain"
+    },
+    {
+      "name": "fmBindPicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15637,
+      "kind": "view"
+    },
+    {
+      "name": "fmBuildUsages",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15642,
+      "kind": "domain"
+    },
+    {
+      "name": "ppRowMatchesQuery",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14834,
+      "kind": "domain"
+    },
+    {
+      "name": "ppSourceGroupKey",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14819,
+      "kind": "domain"
+    },
+    {
+      "name": "accountShortLabelById",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1500,
+      "kind": "domain"
+    },
+    {
+      "name": "fmPaymentMetadata",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15654,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentStatusClass",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9440,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentRequestKindLabel",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9428,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrdersEligible",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9377,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrderPaidAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9365,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrderReservedAmount",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9369,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentMatchedOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9467,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentDateInRange",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9444,
+      "kind": "domain"
+    },
+    {
+      "name": "ensureRecordWritable",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1541,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentGridWidths",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9934,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceMatchedOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11426,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseInvoiceLineSource",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 11326,
+      "kind": "domain"
+    },
+    {
+      "name": "setPurchaseInvoiceStatsSupplier",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 11973,
+      "kind": "domain"
+    },
+    {
+      "name": "setPurchaseInvoiceSupplier",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 11962,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceSearchValues",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15315,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceBelongsToOrder",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15311,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseGlobalSearchMatches",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10421,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseMatchedOptions",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10573,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseDoneTasks",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10440,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseDateInRange",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10515,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseStatEntries",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10538,
+      "kind": "domain"
+    },
+    {
+      "name": "setPurchaseExpensePicker",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10941,
+      "kind": "domain"
+    },
+    {
+      "name": "fmRefreshBatchTotal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15662,
+      "kind": "view"
+    },
+    {
+      "name": "fmValidateBatch",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15678,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationReturnAmount",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13260,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationInboundAmount",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13237,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementProductKey",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12838,
+      "kind": "domain"
+    },
+    {
+      "name": "orderLineField",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6404,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationPushUnique",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13228,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportType",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12368,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportKey",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12469,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportNativeKeys",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12473,
+      "kind": "domain"
+    },
+    {
+      "name": "srImportDate",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12456,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementReadStore",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12797,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeState",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5075,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeStatusLabel",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5081,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeContent",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6253,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierFinanceChip",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13307,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationSubjectRowsForOrder",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13803,
+      "kind": "domain"
+    },
+    {
+      "name": "renderOrderLineTable",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6319,
+      "kind": "domain"
+    },
+    {
+      "name": "closeNodeOperationModal",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8049,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeOperationRenderContext",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7998,
+      "kind": "domain"
+    },
+    {
+      "name": "canEditNodeOperation",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5612,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeOperationView",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6187,
+      "kind": "domain"
+    },
+    {
+      "name": "bindPurchaseOrderOperationControls",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7282,
+      "kind": "view"
+    },
+    {
+      "name": "bindNodeLinkedModuleControls",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7584,
+      "kind": "view"
+    },
+    {
+      "name": "supplierAgreementGuard",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12817,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierAgreementSave",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12805,
+      "kind": "domain"
+    },
+    {
+      "name": "openSupplierAgreementReceipt",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13038,
+      "kind": "view"
+    },
+    {
+      "name": "openSupplierAgreementClose",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13067,
+      "kind": "view"
+    },
+    {
+      "name": "srImportUndo",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 12565,
+      "kind": "domain"
+    },
+    {
+      "name": "rerenderTaskBoardInput",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8945,
+      "kind": "view"
+    },
+    {
+      "name": "openTaskOrderFromSystem",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9003,
+      "kind": "domain"
+    },
+    {
+      "name": "openProcurementTaskModal",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9135,
+      "kind": "domain"
+    },
+    {
+      "name": "settingsOptionDefinitions",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4093,
+      "kind": "domain"
+    },
+    {
+      "name": "renderSettingsOptionCard",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4212,
+      "kind": "domain"
+    },
+    {
+      "name": "settingsSearchMatches",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4071,
+      "kind": "domain"
+    },
+    {
+      "name": "currentRequestTemplate",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 3737,
+      "kind": "domain"
+    },
+    {
+      "name": "emptyLineRow",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 3743,
+      "kind": "domain"
+    },
+    {
+      "name": "calculateLineAmount",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 3747,
+      "kind": "domain"
+    },
+    {
+      "name": "selectedSettingsTemplate",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 3902,
+      "kind": "domain"
+    },
+    {
+      "name": "procurementPaymentSummary",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9265,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseTargetDateInfo",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5309,
+      "kind": "domain"
+    },
+    {
+      "name": "fmInvoiceAvailable",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15358,
+      "kind": "domain"
+    },
+    {
+      "name": "ppRowSearchValues",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 14829,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrderRecords",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9351,
+      "kind": "domain"
+    },
+    {
+      "name": "paymentOrderPendingRequests",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 9357,
+      "kind": "domain"
+    },
+    {
+      "name": "recordOrderIds",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1488,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeContentData",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5379,
+      "kind": "domain"
+    },
+    {
+      "name": "collapsePanelKey",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5576,
+      "kind": "domain"
+    },
+    {
+      "name": "supplierRelationRowMatchesOrder",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 13797,
+      "kind": "domain"
+    },
+    {
+      "name": "dateInputValue",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6550,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeLinkedModuleView",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6179,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeOperationRows",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5638,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeOperationOwner",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5622,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseOrderOperationPanel",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6648,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeOperationExtra",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5720,
+      "kind": "domain"
+    },
+    {
+      "name": "updatePurchaseOrderLinePreview",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7556,
+      "kind": "view"
+    },
+    {
+      "name": "updatePurchaseOrderSupplierPreview",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 7520,
+      "kind": "view"
+    },
+    {
+      "name": "applyPurchaseOrderSupplierSuggestion",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 7541,
+      "kind": "domain"
+    },
+    {
+      "name": "savePurchaseOrderDraft",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7449,
+      "kind": "domain"
+    },
+    {
+      "name": "addPurchaseOrderLine",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7458,
+      "kind": "domain"
+    },
+    {
+      "name": "removePurchaseOrderLine",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7486,
+      "kind": "domain"
+    },
+    {
+      "name": "handlePurchaseOrderLineAction",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7507,
+      "kind": "domain"
+    },
+    {
+      "name": "updatePurchaseOrderAction",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8126,
+      "kind": "domain"
+    },
+    {
+      "name": "savePurchaseOrderRecord",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8168,
+      "kind": "view"
+    },
+    {
+      "name": "completePurchaseOrderOperation",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8192,
+      "kind": "domain"
+    },
+    {
+      "name": "openPurchaseOrderTaskScope",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 8230,
+      "kind": "domain"
+    },
+    {
+      "name": "saveNodeWarehouseOperation",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7619,
+      "kind": "domain"
+    },
+    {
+      "name": "saveNodeInvoiceMatch",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7662,
+      "kind": "view"
+    },
+    {
+      "name": "submitNodePaymentRequest",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7747,
+      "kind": "domain"
+    },
+    {
+      "name": "saveNodeExpenseAllocation",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7792,
+      "kind": "domain"
+    },
+    {
+      "name": "currentProcurementNode",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5071,
+      "kind": "domain"
+    },
+    {
+      "name": "selectOrder",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7988,
+      "kind": "domain"
+    },
+    {
+      "name": "renderProcurementTaskModal",
+      "family": "procurement",
+      "group": "tasks",
+      "sourceLine": 9049,
+      "kind": "view"
+    },
+    {
+      "name": "settingsFilteredItems",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 4086,
+      "kind": "domain"
+    },
+    {
+      "name": "demandSourceTypeFor",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5102,
+      "kind": "domain"
+    },
+    {
+      "name": "demandSourcePrefix",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5117,
+      "kind": "domain"
+    },
+    {
+      "name": "shiftDateISO",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5089,
+      "kind": "domain"
+    },
+    {
+      "name": "orderFulfillmentSummary",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2313,
+      "kind": "domain"
+    },
+    {
+      "name": "formatAmount",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 1775,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderNo",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6524,
+      "kind": "domain"
+    },
+    {
+      "name": "orderMaterialPlan",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2221,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeWarehouseModule",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5847,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeInvoiceModule",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 5930,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodePaymentModule",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 6037,
+      "kind": "domain"
+    },
+    {
+      "name": "renderNodeExpenseModule",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 6121,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseExpenseOrderExpenseTotal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10511,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeOperationStatusForRow",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5632,
+      "kind": "domain"
+    },
+    {
+      "name": "ensurePurchaseOrderOperation",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6608,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderLineObject",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6457,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderOperationTotal",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6546,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseOrderDataLists",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6494,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderOperationStatus",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6634,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderLineAmount",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6450,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderPriceValue",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6528,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderQuantityValue",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6533,
+      "kind": "domain"
+    },
+    {
+      "name": "renderPurchaseOrderSupplierHint",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 6515,
+      "kind": "domain"
+    },
+    {
+      "name": "renderArrivalCountdown",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6554,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderArrivalSummary",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6538,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderStateLabel",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8109,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderItemCountSummary",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6487,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderLineFieldValue",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7332,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderSupplierHistory",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 6426,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderLineField",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7326,
+      "kind": "view"
+    },
+    {
+      "name": "commitPurchaseOrderDraft",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7406,
+      "kind": "domain"
+    },
+    {
+      "name": "refreshAfterOperationChange",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8118,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderItemsSummary",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6483,
+      "kind": "domain"
+    },
+    {
+      "name": "setOrderLineStatus",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8100,
+      "kind": "domain"
+    },
+    {
+      "name": "applyOrderStageAdvance",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8287,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeWarehouseValue",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7615,
+      "kind": "view"
+    },
+    {
+      "name": "nodeInvoiceValue",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7658,
+      "kind": "view"
+    },
+    {
+      "name": "nodePaymentValue",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7743,
+      "kind": "view"
+    },
+    {
+      "name": "nodeExpenseValue",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 7788,
+      "kind": "view"
+    },
+    {
+      "name": "renderBreadcrumbTrail",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 14076,
+      "kind": "domain"
+    },
+    {
+      "name": "createCombobox",
+      "family": "procurement",
+      "group": "settings",
+      "sourceLine": 1791,
+      "kind": "view"
+    },
+    {
+      "name": "normalizedMaterialAttribute",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2174,
+      "kind": "domain"
+    },
+    {
+      "name": "inventoryProfileFor",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2198,
+      "kind": "domain"
+    },
+    {
+      "name": "materialAttributeFor",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2188,
+      "kind": "domain"
+    },
+    {
+      "name": "materialCodeFrom",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 2157,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeModulePermission",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5841,
+      "kind": "domain"
+    },
+    {
+      "name": "nodeModuleCard",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5795,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderProductNames",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 6419,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderSupplierNames",
+      "family": "procurement",
+      "group": "supplier",
+      "sourceLine": 6411,
+      "kind": "domain"
+    },
+    {
+      "name": "collectPurchaseOrderLineDrafts",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7350,
+      "kind": "view"
+    },
+    {
+      "name": "purchaseOrderHeaderFields",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7336,
+      "kind": "view"
+    },
+    {
+      "name": "nextProcessStep",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8275,
+      "kind": "domain"
+    },
+    {
+      "name": "orderProgressForStage",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8258,
+      "kind": "domain"
+    },
+    {
+      "name": "orderActionLabel",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 8242,
+      "kind": "domain"
+    },
+    {
+      "name": "purchaseOrderRowsForRoot",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 7345,
+      "kind": "view"
+    },
+    {
+      "name": "processStepIndexForStage",
+      "family": "procurement",
+      "group": "common",
+      "sourceLine": 5052,
+      "kind": "domain"
+    },
+    {
+      "name": "savePaymentTask",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10213,
+      "kind": "domain"
+    },
+    {
+      "name": "fmEvidenceAttachments",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 15655,
+      "kind": "domain"
+    },
+    {
+      "name": "closePaymentTaskModal",
+      "family": "procurement",
+      "group": "settlement",
+      "sourceLine": 10208,
+      "kind": "domain"
+    }
+  ]
+}

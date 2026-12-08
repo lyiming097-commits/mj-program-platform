@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "rows": 20000,
+    "seconds": 2.7224854002706707,
+    "bytes": 1510136,
+    "sha256": "458958337b4d6390e4d2926ad604998d54063a7c21948e39863ade0d399922b0",
+    "transactionReleased": true
+  },
+  "requests": {
+    "rows": 10000,
+    "seconds": 18.646913544740528,
+    "bytes": 38500243,
+    "sha256": "70e31ba233bfd7511a254d651f205c89a59c4cb4a6825c42c0bb96f9e130fe51",
+    "transactionReleased": true
+  },
+  "expenses": {
+    "rows": 10000,
+    "seconds": 43.10742097487673,
+    "bytes": 1420223,
+    "sha256": "d7f88ea4fc8fb2954b612f062f7ec7a11896bf57ec7df54e69e68f18971affd2",
+    "transactionReleased": true
+  },
+  "invoices": {
+    "rows": 10000,
+    "seconds": 16.132032331079245,
+    "bytes": 30380229,
+    "sha256": "aa1ac89419885d466af3dffb82ed73a32a9b88ff49817d8a361d61e8ca9c0f78",
+    "transactionReleased": true
+  }
+}

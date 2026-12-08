@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>原型预览</title></head>
+<body>
+<script>
+(() => {
+  // Public bootstrap only; attachment content is fetched by the authenticated
+  // parent and delivered solely to this sandboxed frame after it is ready.
+  const origin = new URL(location.href).origin;
+  const channel = new URL(location.href).searchParams.get('__prototype_channel') || location.hash.slice(1);
+  if (parent === window || !/^[a-f0-9-]{36}$/.test(channel)) return;
+  const bootId = [...crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  function materializeFolderAssets(entries, mapping = new Map()) {
+  for (const item of entries || []) {
+    if (mapping.has(item.key)) continue;
+    let content = item.bytes;
+    if (item.mime === 'text/css') { let text = new TextDecoder().decode(content); for (const [key,url] of mapping) text = text.replaceAll(key,url); content = text; }
+    mapping.set(item.key, URL.createObjectURL(new Blob([content],{type:item.mime})));
+  }
+  return mapping;
+}
+  function receive(event) {
+    if (event.source !== parent || event.origin !== origin
+      || event.data?.type !== "prototype-preview-init" || event.data.channel !== channel
+      || event.data.bootId !== bootId
+      || typeof event.data.html !== "string") return;
+    window.removeEventListener("message", receive);
+    clearInterval(readyTimer);
+    const currentUrl = location.href;
+    const currentState = history.state;
+    const assets=materializeFolderAssets(event.data.folderAssets);
+    let html=event.data.html;for(const [key,url]of assets)html=html.replaceAll(key,url);
+    Object.defineProperty(window, '__mjPrototypePreviewBootstrap', {
+      value: { channel, bootId, installed: false, folderAssetUrls:[...assets] }, configurable: true,
+    });
+    document.open();
+    // document.open can reset the fragment; restore it before prototype boot.
+    if (location.href !== currentUrl) history.replaceState(currentState, '', currentUrl);
+    document.write(html);
+    document.close();
+  }
+  window.addEventListener("message", receive);
+  const notifyReady = () => parent.postMessage({ type: "prototype-preview", channel, bootId, action: "ready" }, origin);
+  const readyTimer = setInterval(notifyReady, 250);
+  notifyReady();
+})();
+</script>
+</body>
+</html>

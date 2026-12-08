@@ -111,6 +111,7 @@ from .presales_task_schedule import annotate_presales_task_deadline, pending_pre
 APP_CONFIGURATION_PERMISSIONS = "permissions"
 MAX_PAGE_SIZE = 100
 PRESALES_TASK_REMINDER_DAYS = 3
+CRM_PRESALES_LIST_STAGES = ("方案渗透", "标前准备", "挂网投标", "中标待签")
 CREATABLE_REWARD_TYPES = [choice for choice in Reward.TYPE_CHOICES if choice[0] != Reward.TYPE_POINTS]
 SETTLEMENT_TRANSITIONS = {
     # The settlement form is already complete when the user confirms it.
@@ -1216,22 +1217,31 @@ def projects_collection(request):
     projects = projects.filter(deleted_at__isnull=not deleted)
     projects = _order_projects_by_creation(projects)
     if service_type == ServiceProject.TYPE_PRESALES:
-        # Collect distinct stage labels across the authorized list, before any
-        # filters or pagination. Do not load full projects or fetch CRM again.
-        available_crm_stages = {
-            value for value in projects.exclude(source_crm_id="").order_by()
-            .values_list("crm_snapshot__stage", flat=True).distinct()
-            if isinstance(value, str) and value
-        }
-        sync_status["crmStageOptions"] = [stage for stage in CRM_PRESALES_STAGES if stage in available_crm_stages]
-        crm_stage = text(request.GET.get("crmStage"))
-        if crm_stage == "__empty__":
-            projects = projects.filter(
-                Q(source_crm_id="") | Q(crm_snapshot__stage__isnull=True)
-                | Q(crm_snapshot__stage=None) | Q(crm_snapshot__stage="")
-            )
-        elif crm_stage:
-            projects = projects.exclude(source_crm_id="").filter(crm_snapshot__stage=crm_stage)
+        # The project list shows four CRM stages. Keep sync and other presales
+        # views on the broader CRM_PRESALES_STAGES admission rule.
+        local_source = Q(source_crm_id="") | Q(source_crm_id__isnull=True)
+        projects = projects.filter(
+            local_source
+            | (Q(source_crm_id__gt="") & Q(crm_snapshot__stage__in=CRM_PRESALES_LIST_STAGES))
+        )
+        sync_status["crmStageOptions"] = list(CRM_PRESALES_LIST_STAGES)
+        sync_status["provinceOptions"] = sorted({value for value in projects.order_by()
+            .values_list("province", flat=True).distinct() if value})
+        province = text(request.GET.get("province"))
+        if province == "__empty__":
+            projects = projects.filter(province="")
+        elif province:
+            projects = projects.filter(province=province)
+        crm_stages = set(request.GET.getlist("crmStage")) - {""}
+        if crm_stages:
+            stage_filter = Q()
+            selected_stages = crm_stages.intersection(CRM_PRESALES_LIST_STAGES)
+            if selected_stages:
+                stage_filter |= Q(source_crm_id__gt="", crm_snapshot__stage__in=selected_stages)
+            if "__empty__" in crm_stages:
+                stage_filter |= Q(source_crm_id="") | Q(crm_snapshot__stage__isnull=True)
+                stage_filter |= Q(crm_snapshot__stage=None) | Q(crm_snapshot__stage="")
+            projects = projects.filter(stage_filter) if stage_filter else projects.none()
         projects = projects.annotate(presales_project_leads=Subquery(
             ProjectNode.objects.filter(project_id=OuterRef("pk"), node_key="early-approval")
             .values("business_data__projectLeads")[:1], output_field=JSONField(),

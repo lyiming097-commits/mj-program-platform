@@ -1,0 +1,35 @@
+
+  .pm-dialog.pm-supply-editor-dialog {
+    --pm-supply-dialog-padding:var(--mj-space-3,12px);
+    width:min(980px,calc(100vw - 48px));
+    border-radius:var(--mj-dialog-radius);
+  }
+.pm-supply-editor-dialog > .pm-dialog-header { flex-shrink:0; }
+.pm-supply-editor-dialog .pm-dialog-header > div { min-width:0; }
+.pm-supply-editor-dialog .pm-dialog-header p { overflow-wrap:anywhere; }
+.pm-supply-editor-dialog .pm-supply-editor-body {
+    display:flex; flex-direction:column; gap:var(--pm-supply-dialog-padding);
+    padding:var(--pm-supply-dialog-padding); background:var(--mj-workspace);
+    overscroll-behavior:contain;
+  }
+.pm-supply-editor-dialog .pm-supply-editor-body > .pm-disabled-hint { flex-shrink:0; }
+.pm-supply-editor-dialog .pm-supply-editor-body > .pm-disabled-hint > .pm-disabled-hint-content > .pm-supply-fieldset {
+    display:flex; flex-direction:column; gap:var(--pm-supply-dialog-padding);
+  }
+.pm-supply-editor-dialog .pm-info-section {
+    flex-shrink:0; min-width:0; margin:0; padding:var(--mj-space-3,12px);
+    border-radius:var(--mj-control-radius); box-shadow:none;
+  }
+.pm-supply-editor-dialog .pm-info-section h3 { margin:0 0 var(--mj-space-2,8px); font-size:14px; }
+.pm-supply-editor-dialog .pm-info-section p { overflow-wrap:anywhere; }
+.pm-supply-editor-dialog .pm-field { margin:0; min-width:0; }
+.pm-supply-editor-dialog .pm-form-grid { gap:var(--mj-space-3,12px) var(--mj-space-4,16px); }
+.pm-supply-editor-dialog .pm-form-error { flex-shrink:0; }
+.pm-supply-editor-dialog .pm-dialog-footer {
+    justify-content:center; background:var(--mj-surface);
+    padding:var(--mj-space-3,12px) var(--mj-space-4,16px);
+  }
+.pm-supply-editor-body .pm-supply-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pm-supply-editor-body .pm-checkbox-label { flex-direction: row; }
+.pm-supply-editor-body input:is([type="checkbox"], [type="radio"]) { width: auto; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 0; accent-color: var(--mj-primary); }
+.pm-supply-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 8px 0; font-size: 12px; }

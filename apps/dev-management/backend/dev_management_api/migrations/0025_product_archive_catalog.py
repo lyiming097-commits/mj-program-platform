@@ -1,0 +1,46 @@
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+    dependencies = [("dev_management_api", "0024_product_directory_soft_delete")]
+
+    operations = [
+        migrations.RemoveIndex(model_name="developmentrequirement", name="idx_dev_req_product"),
+        migrations.RemoveIndex(model_name="developmentproject", name="idx_dev_project_product"),
+        migrations.RemoveIndex(model_name="versionlog", name="idx_dev_version_catalog"),
+        migrations.RemoveField(model_name="developmentrequirement", name="company_name"),
+        migrations.RemoveField(model_name="developmentrequirement", name="product_camp_name"),
+        migrations.RemoveField(model_name="developmentrequirement", name="product_name"),
+        migrations.RemoveField(model_name="developmentrequirement", name="product_external_id"),
+        migrations.AddField(model_name="developmentrequirement", name="product_archive_id", field=models.PositiveBigIntegerField(blank=True, null=True)),
+        migrations.AddField(model_name="developmentrequirement", name="product_domain_name", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddField(model_name="developmentrequirement", name="product_category_a_name", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddField(model_name="developmentrequirement", name="product_category_b_name", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddField(model_name="developmentrequirement", name="product_name_snapshot", field=models.CharField(blank=True, default="", max_length=255)),
+        migrations.AddField(model_name="developmentrequirement", name="product_kingdee_code_snapshot", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddIndex(model_name="developmentrequirement", index=models.Index(fields=["product_archive_id"], name="idx_dev_req_archive_prod")),
+        migrations.AddIndex(model_name="developmentrequirement", index=models.Index(fields=["product_domain_name", "product_category_a_name", "product_category_b_name"], name="idx_dev_req_product_path")),
+        migrations.RemoveField(model_name="developmentproject", name="company_name"),
+        migrations.RemoveField(model_name="developmentproject", name="product_camp_name"),
+        migrations.RemoveField(model_name="developmentproject", name="product_name"),
+        migrations.RemoveField(model_name="developmentproject", name="product_external_id"),
+        migrations.AddField(model_name="developmentproject", name="product_archive_id", field=models.PositiveBigIntegerField(blank=True, null=True)),
+        migrations.AddField(model_name="developmentproject", name="product_domain_name", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddField(model_name="developmentproject", name="product_category_a_name", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddField(model_name="developmentproject", name="product_category_b_name", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddField(model_name="developmentproject", name="product_name_snapshot", field=models.CharField(blank=True, default="", max_length=255)),
+        migrations.AddField(model_name="developmentproject", name="product_kingdee_code_snapshot", field=models.CharField(blank=True, default="", max_length=128)),
+        migrations.AddIndex(model_name="developmentproject", index=models.Index(fields=["product_archive_id"], name="idx_dev_proj_archive_prod")),
+        migrations.AddIndex(model_name="developmentproject", index=models.Index(fields=["product_domain_name", "product_category_a_name", "product_category_b_name"], name="idx_dev_proj_product_path")),
+        migrations.RemoveField(model_name="versionlog", name="catalog_mode"),
+        migrations.RemoveField(model_name="versionlog", name="catalog_company_name"),
+        migrations.RemoveField(model_name="versionlog", name="catalog_camp_name"),
+        migrations.RemoveField(model_name="versionlog", name="catalog_series_name"),
+        migrations.RemoveField(model_name="versionlog", name="product_external_id"),
+        migrations.RemoveField(model_name="versionlog", name="product_name_snapshot"),
+        migrations.DeleteModel(name="CustomProductCatalogProject"),
+        migrations.DeleteModel(name="CustomProductCatalog"),
+        migrations.DeleteModel(name="ProductSeries"),
+        migrations.DeleteModel(name="ProductCamp"),
+        migrations.DeleteModel(name="ProductCompany"),
+    ]

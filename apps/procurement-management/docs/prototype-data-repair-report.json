@@ -1,0 +1,585 @@
+{
+  "dataset": "procurement-development-v1",
+  "applied": true,
+  "taskCount": 62,
+  "pendingLinks": 196,
+  "repairedRecords": 240,
+  "materialSync": {
+    "created": 62,
+    "updated": 0,
+    "unchanged": 1,
+    "disabled": 0,
+    "blocked": 0
+  },
+  "intakeTasks": 62,
+  "intakeIssues": [],
+  "linkedProducts": 142,
+  "realBomProducts": 2,
+  "realBomRows": 101,
+  "unmatchedProducts": [
+    {
+      "code": "9.1.10.0081",
+      "name": "智慧助教无尘白板（含多媒体系统管理软件V1.0）",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0601-01",
+      "name": "科学实验套装",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0601-02",
+      "name": "教师演示包",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-P001-01",
+      "name": "小学科学实验箱",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-P001-02",
+      "name": "教师演示台附件包",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-P002-01",
+      "name": "创客课程材料包",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-P003-01",
+      "name": "实验室安全防护套装",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-P003-02",
+      "name": "化学实验耗材补充包",
+      "unit": "箱",
+      "supply": "make"
+    },
+    {
+      "code": "P-P004-01",
+      "name": "探究实验室综合套装",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0612-01",
+      "name": "创客教室工具包",
+      "unit": "间",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0612-02",
+      "name": "教师培训资料包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0612-03",
+      "name": "学生创客基础耗材包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0612-04",
+      "name": "传感器实验模块",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0612-05",
+      "name": "桌面工具收纳架",
+      "unit": "组",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0612-06",
+      "name": "教学演示电子屏支架",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0612-07",
+      "name": "校区安装辅材包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0612-08",
+      "name": "创客课程操作手册",
+      "unit": "本",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0612-09",
+      "name": "首批安装样板包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0612-10",
+      "name": "项目验收资料包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0618-01",
+      "name": "AI 课程教具箱",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0618-02",
+      "name": "教师端课程授权卡",
+      "unit": "张",
+      "supply": "make"
+    },
+    {
+      "code": "P-0620-01",
+      "name": "劳动教育材料包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0620-02",
+      "name": "劳动成果展示柜",
+      "unit": "组",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0608-01",
+      "name": "物理实验器材柜",
+      "unit": "组",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0608-02",
+      "name": "器材柜安装辅材",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0526-01",
+      "name": "综合实践活动套装",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0526-02",
+      "name": "售后资料包",
+      "unit": "份",
+      "supply": "make"
+    },
+    {
+      "code": "P-0623-01",
+      "name": "劳动工具柜",
+      "unit": "组",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0623-02",
+      "name": "劳动课程耗材包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0624-01",
+      "name": "STEM 课程耗材包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0624-02",
+      "name": "STEM 设备包",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0625-01",
+      "name": "科学社团实验箱",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0625-02",
+      "name": "教师指导手册",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-0627-01",
+      "name": "美术材料展示架",
+      "unit": "组",
+      "supply": "buy"
+    },
+    {
+      "code": "P-0627-02",
+      "name": "美术材料包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-D100-01",
+      "name": "生物观察套装",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "DEV-P-0601-01-ZU",
+      "name": "科学实验套装",
+      "unit": "组",
+      "supply": "make"
+    },
+    {
+      "code": "DEV-P-D101-02-ZU",
+      "name": "劳动课程材料包",
+      "unit": "组",
+      "supply": "make"
+    },
+    {
+      "code": "P-D101-02",
+      "name": "劳动课程材料包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "DEV-P-0624-02-ZU",
+      "name": "STEM 设备包",
+      "unit": "组",
+      "supply": "make"
+    },
+    {
+      "code": "DEV-P-D103-02-ZU",
+      "name": "创客工具包",
+      "unit": "组",
+      "supply": "make"
+    },
+    {
+      "code": "P-D103-02",
+      "name": "创客工具包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "DEV-P-D104-02-ZU",
+      "name": "美术展示材料包",
+      "unit": "组",
+      "supply": "make"
+    },
+    {
+      "code": "P-D104-02",
+      "name": "美术展示材料包",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "DEV-P-D100-01-ZU",
+      "name": "生物观察套装",
+      "unit": "组",
+      "supply": "make"
+    },
+    {
+      "code": "P-PAY-001-01",
+      "name": "智慧教室传感器包",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-PAY-001-02",
+      "name": "教师端控制面板",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "P-PAY-002-01",
+      "name": "创客空间工具套装",
+      "unit": "套",
+      "supply": "make"
+    },
+    {
+      "code": "P-PAY-002-02",
+      "name": "课程材料补充包",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "YL-6001-001",
+      "name": "桦木多层板 18mm",
+      "unit": "张",
+      "supply": "buy"
+    },
+    {
+      "code": "YL-6001-002",
+      "name": "ABS 封边条",
+      "unit": "米",
+      "supply": "buy"
+    },
+    {
+      "code": "YL-6001-003",
+      "name": "木作连接件",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6002-001",
+      "name": "24V 电源模块",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6002-002",
+      "name": "实验台控制面板",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6002-003",
+      "name": "定制线束",
+      "unit": "套",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6010-001",
+      "name": "温湿度传感器模块",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6010-002",
+      "name": "超声波距离传感器",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6010-003",
+      "name": "课程控制小板",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WX-6011-001",
+      "name": "铝型材开孔加工",
+      "unit": "件",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6011-002",
+      "name": "铝板折弯件",
+      "unit": "件",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6011-003",
+      "name": "阳极氧化处理",
+      "unit": "批",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6011-004",
+      "name": "首件检测报告",
+      "unit": "份",
+      "supply": "outsource"
+    },
+    {
+      "code": "YL-6003-001",
+      "name": "白色生态板 18mm",
+      "unit": "张",
+      "supply": "buy"
+    },
+    {
+      "code": "YL-6003-002",
+      "name": "浅灰烤漆板",
+      "unit": "张",
+      "supply": "buy"
+    },
+    {
+      "code": "YL-6003-003",
+      "name": "背板 9mm",
+      "unit": "张",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6004-001",
+      "name": "缓冲合页",
+      "unit": "个",
+      "supply": "make"
+    },
+    {
+      "code": "WL-6004-002",
+      "name": "三节滑轨 450mm",
+      "unit": "副",
+      "supply": "make"
+    },
+    {
+      "code": "WL-6004-003",
+      "name": "M6 标准螺丝",
+      "unit": "个",
+      "supply": "make"
+    },
+    {
+      "code": "WX-6005-001",
+      "name": "实心理化板台面",
+      "unit": "件",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6005-002",
+      "name": "实心理化板台面",
+      "unit": "件",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6005-003",
+      "name": "挡水条",
+      "unit": "套",
+      "supply": "outsource"
+    },
+    {
+      "code": "WL-6006-001",
+      "name": "ABS 外壳",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6006-002",
+      "name": "调节旋钮",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-6006-003",
+      "name": "透明防护罩",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "HC-6007-001",
+      "name": "五层瓦楞纸箱",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "HC-6007-002",
+      "name": "产品标签",
+      "unit": "张",
+      "supply": "buy"
+    },
+    {
+      "code": "HC-6007-003",
+      "name": "防尘清洁布",
+      "unit": "包",
+      "supply": "buy"
+    },
+    {
+      "code": "WX-6008-001",
+      "name": "铝板折弯件",
+      "unit": "件",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6008-002",
+      "name": "焊接支架",
+      "unit": "件",
+      "supply": "outsource"
+    },
+    {
+      "code": "WX-6008-003",
+      "name": "表面处理",
+      "unit": "批",
+      "supply": "outsource"
+    },
+    {
+      "code": "HC-6009-001",
+      "name": "A4 打印纸",
+      "unit": "箱",
+      "supply": "buy"
+    },
+    {
+      "code": "HC-6009-002",
+      "name": "文件夹",
+      "unit": "个",
+      "supply": "buy"
+    },
+    {
+      "code": "HC-6009-003",
+      "name": "标签耗材",
+      "unit": "卷",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0001-001",
+      "name": "折叠架 1000×1200×1170",
+      "unit": "件",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0001-002",
+      "name": "堆垛架 1200×1200×1200",
+      "unit": "件",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0002-001",
+      "name": "折叠周转架 1200×1000×1200",
+      "unit": "件",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0003-001",
+      "name": "折叠架 1000×1200×1170",
+      "unit": "件",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0003-002",
+      "name": "堆垛架 1200×1200×1200",
+      "unit": "件",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0004-001",
+      "name": "折叠架 1000×1200×1170",
+      "unit": "件",
+      "supply": "buy"
+    },
+    {
+      "code": "WL-0004-002",
+      "name": "堆垛架 1200×1200×1200",
+      "unit": "件",
+      "supply": "buy"
+    }
+  ],
+  "productsWithoutBom": [],
+  "unitDifferences": [
+    {
+      "code": "9.1.12.0202",
+      "name": "多功能电子讲台",
+      "unit": "套",
+      "supply": "make",
+      "archiveUnit": "台",
+      "resolution": "保留销售明细单位；未自动换算"
+    }
+  ],
+  "verifiedDate": "2026-11-04",
+  "backendTests": 22,
+  "browser": {
+    "order": "MJ-2026-09-017",
+    "validSeries": 3,
+    "approvalEnabled": true,
+    "approvalSubmitted": false,
+    "widths": [
+      1440,
+      1024
+    ],
+    "reload": "passed"
+  }
+}

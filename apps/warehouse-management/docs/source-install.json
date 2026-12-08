@@ -1,0 +1,224 @@
+{
+  "archive": "program_resource/warehouse-management-source-20261113.zip",
+  "sha256": "deee498f66a9bde01bff458324436238c9935818d155dbcc076fb449340b2dd5",
+  "installedAt": "2026-11-13T07:27:26.227405+00:00",
+  "type": "source-archive",
+  "fileCount": 1265,
+  "preservedLocalFiles": [
+    "backend/warehouse_management_api/management/commands/import_warehouse_materials.py",
+    "backend/warehouse_management_api/master_data/material_import.py",
+    "backend/warehouse_management_api/tests/test_material_import.py",
+    "docs/material-catalog-import.md",
+    "docs/platform-installation-2026-11-03.md",
+    "docs/source-install.json",
+    "frontend/tests/platform-preview.browser.test.mjs",
+    "scripts/import_material_catalog.py"
+  ],
+  "productionFrontendPublished": true,
+  "backendImage": "mj_program/warehouse-management-backend:all-pending-20261114-081434",
+  "currentProductionFrontendImage": "mj_program/warehouse-management-frontend:all-pending-20261114-081434",
+  "previousInstallation": {
+    "archive": "warehouse-management-source-20261103-151026.zip",
+    "sha256": "3078bf70e2938e7283d3f05d3259f1c36ab8046318af7872f5eb15b88ad8b146",
+    "fileCount": 1150,
+    "installedAt": "2026-11-03T07:39:33.675133+00:00",
+    "type": "source-archive",
+    "productionFrontendPublished": false
+  },
+  "backendDeployedAt": "2026-11-14T08:47:32.615539+00:00",
+  "backendImageId": "sha256:1f07997fa9077f37169da5190f53e7a329e487ddcc5267f871ae7ae50b385692",
+  "workerImageId": "sha256:1f07997fa9077f37169da5190f53e7a329e487ddcc5267f871ae7ae50b385692",
+  "frontendCandidateImage": "mj_program/warehouse-management-frontend:binding-save-enable-20261114T063507Z",
+  "frontendCandidateImageId": "sha256:15d1d2a9dc5e9f2aa7d2dde141b0afe415f6d68aec74872b5d68027e2f6dacf6",
+  "stage": "production-published",
+  "verification": {
+    "backendTests": 586,
+    "backendPassed": 584,
+    "backendSkipped": 2,
+    "frontendUnitTests": 356,
+    "originalBusinessTablesUnchanged": 63,
+    "materialCount": 32284,
+    "categoryCount": 152,
+    "browserViewports": [
+      "1440x960",
+      "1024x768"
+    ],
+    "browserIdentity": "isolated identity, restored production backup, DB read only"
+  },
+  "upgradeRecord": "docs/source-upgrade-2026-11-13.md",
+  "backupDirectory": "backups/apps/warehouse-management/upgrade-20261113T072530Z",
+  "productionHttpChecks": [
+    {
+      "path": "/warehouse-management/",
+      "status": 200,
+      "sha256": "f9f2774170c0fb9483b80b187e2ac5a4131fa47d30fa85d8d2b58fd01dc79eb3"
+    },
+    {
+      "path": "/warehouse-management/inbound/",
+      "status": 200,
+      "sha256": "f9f2774170c0fb9483b80b187e2ac5a4131fa47d30fa85d8d2b58fd01dc79eb3"
+    },
+    {
+      "path": "/warehouse-management/outbound/",
+      "status": 200,
+      "sha256": "f9f2774170c0fb9483b80b187e2ac5a4131fa47d30fa85d8d2b58fd01dc79eb3"
+    },
+    {
+      "path": "/warehouse-management/inventory/",
+      "status": 200,
+      "sha256": "f9f2774170c0fb9483b80b187e2ac5a4131fa47d30fa85d8d2b58fd01dc79eb3"
+    },
+    {
+      "path": "/warehouse-management/operations/",
+      "status": 200,
+      "sha256": "f9f2774170c0fb9483b80b187e2ac5a4131fa47d30fa85d8d2b58fd01dc79eb3"
+    },
+    {
+      "path": "/warehouse-management/settings/",
+      "status": 200,
+      "sha256": "f9f2774170c0fb9483b80b187e2ac5a4131fa47d30fa85d8d2b58fd01dc79eb3"
+    },
+    {
+      "path": "/warehouse-management/assets/index-qKJSfcTr.js",
+      "status": 200,
+      "sha256": "c7f5f630d06b2565530ca08d1fdd46b500f72cbcd9de503a18ff147df9df96fd"
+    },
+    {
+      "path": "/warehouse-management/assets/index-CEshKX65.css",
+      "status": 200,
+      "sha256": "3b3876156f9dfc582caebdef5624cf61a574718e100d5d8326a1877caa0ad55b"
+    },
+    {
+      "path": "/api/warehouse-management/health/live",
+      "status": 200
+    },
+    {
+      "path": "/api/warehouse-management/health/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/warehouse-management/master-data/materials",
+      "status": 401
+    },
+    {
+      "path": "/api/auth/session/validate",
+      "status": 401
+    },
+    {
+      "path": "/api/internal/warehouse-management/v1/procurement/inventory-summary",
+      "status": 404
+    },
+    {
+      "path": "/api/internal/warehouse-management/v1/procurement/inventory-summary",
+      "via": "backend loopback",
+      "status": 403
+    }
+  ],
+  "frontendCandidateVerificationDirectory": ".runtime/warehouse-feedback-20261113T080240Z",
+  "frontendFeedbackFix": {
+    "record": "docs/picker-loading-fix-2026-11-13.md",
+    "verificationDirectory": ".runtime/warehouse-feedback-20261113T080240Z",
+    "productionFrontendPublished": true,
+    "publishedAt": "2026-11-13T08:23:44.769126+00:00"
+  },
+  "frontendFocusFix": {
+    "record": "docs/sidebar-focus-2026-11-13.md",
+    "verificationDirectory": ".runtime/warehouse-sidebar-focus-20261113",
+    "backupDirectory": "backups/apps/warehouse-management/sidebar-focus-20261113",
+    "unitTestsPassed": 356,
+    "browserTestsPassed": 2,
+    "browserIdentity": "isolated mock identity and APIs; no business writes",
+    "sourceInputs": ".runtime/warehouse-sidebar-focus-20261113/candidate-inputs-final.json",
+    "productionFrontendPublished": true,
+    "publishedAt": "2026-11-13T08:23:44.769126+00:00"
+  },
+  "previousProductionFrontendImage": "mj_program/warehouse-management-frontend:manager-auth-20261113T085745Z",
+  "currentProductionFrontendImageId": "sha256:3f265b09f78e74e11644057def77ed2e5a9a2d84ac5d35ce16f6087e6d96f3c2",
+  "frontendPublishedAt": "2026-11-14T08:47:32.615539+00:00",
+  "frontendPublicationBackupDirectory": "backups/apps/warehouse-management/binding-publish-20261114T063507Z",
+  "frontendPublicationVerificationDirectory": ".runtime/warehouse-binding-publish-20261114T063507Z",
+  "frontendPublicationBrowserChecks": {
+    "ok": true,
+    "passed": 3,
+    "viewports": [
+      "1440x960",
+      "1024x768"
+    ],
+    "identity": "published production static assets, isolated mock identity and APIs",
+    "realAnonymousAuthRedirect": true,
+    "productionBusinessWrites": 0,
+    "authenticatedProductionBusinessSessionTested": false
+  },
+  "previousBackendImage": "mj_program/warehouse-management-backend:manager-auth-20261113T085745Z",
+  "managerAuth": {
+    "record": "docs/warehouse-manager-auth-2026-11-13.md",
+    "verificationDirectory": ".runtime/warehouse-manager-auth-publish-20261113T092415Z",
+    "backupDirectory": "backups/apps/warehouse-management/manager-auth-20261113T085745Z",
+    "backendDeployedAt": "2026-11-13T09:17:29.632424+00:00",
+    "frontendStatus": "production-published",
+    "productionFrontendPublished": true,
+    "managerAuthRequired": true,
+    "explicitManagerIdsAlwaysValidated": true,
+    "frontendUnitTestsPassed": 359,
+    "backendTestsPassed": 596,
+    "backendTestsSkipped": 2,
+    "browserTestsPassed": 4,
+    "databaseTablesUnchanged": 72,
+    "previewUrl": "https://oa.hzmaijie.com:4433/__preview/start?app=warehouse-management",
+    "previewVerificationDirectory": ".runtime/warehouse-manager-auth-20261113T085745Z",
+    "publicationBackupDirectory": "backups/apps/warehouse-management/manager-auth-publish-20261113T092415Z",
+    "publishedAt": "2026-11-13T09:28:03.759112+00:00",
+    "publicationBrowserTestsPassed": 3
+  },
+  "bindingSaveEnable": {
+    "record": "docs/procurement-binding-save-enable-2026-11-14.md",
+    "publishedAt": "2026-11-14T06:40:07.666434+00:00",
+    "stage": "production-published",
+    "backendImage": "mj_program/warehouse-management-backend:binding-save-enable-20261114T063507Z",
+    "frontendImage": "mj_program/warehouse-management-frontend:binding-save-enable-20261114T063507Z",
+    "backupDirectory": "backups/apps/warehouse-management/binding-publish-20261114T063507Z",
+    "verificationDirectory": ".runtime/warehouse-binding-publish-20261114T063507Z",
+    "previewVerificationDirectory": ".runtime/warehouse-binding-auto-enable-20261114",
+    "tests": {
+      "frontendUnitPassed": 360,
+      "backendPassed": 25,
+      "previewBrowserPassed": 1,
+      "djangoCheck": true,
+      "migrationConsistency": true,
+      "productionMigrationCheck": true
+    },
+    "productionBrowserChecks": {
+      "ok": true,
+      "passed": 3,
+      "viewports": [
+        "1440x960",
+        "1024x768"
+      ],
+      "identity": "published production static assets, isolated mock identity and APIs",
+      "realAnonymousAuthRedirect": true,
+      "productionBusinessWrites": 0,
+      "authenticatedProductionBusinessSessionTested": false
+    },
+    "schemaChanged": false,
+    "existingProcurementBindingsUnchanged": 1,
+    "unchangedBusinessTablesBeforeWorkerRestart": 72,
+    "changedReadCacheTablesBeforeWorkerRestart": []
+  },
+  "settingsCleanupPublication": {
+    "stage": "production-published",
+    "verifiedAt": "2026-11-14T08:49:03.907201+00:00",
+    "record": "docs/settings-publication-20261114.md",
+    "releaseDirectory": "backups/apps/warehouse-management/pagination-release-20261114-081434",
+    "verificationDirectory": ".runtime/warehouse-settings-publish-20261114T081333Z",
+    "backendImage": "mj_program/warehouse-management-backend:all-pending-20261114-081434",
+    "frontendImage": "mj_program/warehouse-management-frontend:all-pending-20261114-081434",
+    "materialsAndCategoriesContentUnchanged": true,
+    "browserTestsPassed": 5,
+    "authenticatedProductionBusinessSessionTested": false,
+    "newTechnicalDebt": false,
+    "existingTechnicalDebt": [
+      "WM-CFG-001 / P2",
+      "WM-READ-001 / P2"
+    ]
+  }
+}

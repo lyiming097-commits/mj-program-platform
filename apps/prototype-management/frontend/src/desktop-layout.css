@@ -1,0 +1,66 @@
+/* App-owned desktop policy. Narrow windows scroll without changing components. */
+:root {
+  --prototype-desktop-min-width: 1024px;
+  --prototype-desktop-width: max(var(--prototype-desktop-min-width), 100vw);
+  --platform-layout-min-width: var(--prototype-desktop-min-width);
+  --platform-layout-width: var(--prototype-desktop-width);
+  --prototype-dialog-inset: 24px;
+  --prototype-dialog-compact-width: 560px;
+  --prototype-dialog-wide-width: 760px;
+  min-width: var(--prototype-desktop-min-width);
+}
+html { overflow-x: auto; }
+body, #app { min-width: var(--prototype-desktop-min-width); }
+body { margin: 0; }
+.app-shell, .prototype-app-canvas { position: relative; min-width: var(--prototype-desktop-min-width); }
+.prototype-app-canvas > .platform-sidebar.is-fixed { position: absolute; }
+html[data-platform-layout="desktop"] .prototype-app-canvas > .platform-sidebar { display: flex; }
+/* Teleports have their own scrollable surface, even while body scroll is locked. */
+.platform-detail-drawer-root,
+.prototype-preview-backdrop,
+.proposal-detail-backdrop,
+.preview-capture-backdrop,
+.preview-annotation-backdrop { overflow: auto; }
+.platform-detail-drawer-panel { flex-shrink: 0; }
+.prototype-preview-backdrop { align-items: safe center; justify-content: safe center; }
+#prototype-preview-page-host:not(:empty) { overflow: auto; }
+#prototype-preview-page-host > .prototype-preview-backdrop.prototype-preview-page {
+  position: absolute;
+  width: var(--prototype-desktop-width);
+  min-width: var(--prototype-desktop-min-width);
+  min-height: 100%;
+}
+.prototype-preview-page > .prototype-preview-dialog { flex-shrink: 0; width: 100%; max-width: none; }
+
+/* Shared drawers stay on the right. Dialog headers explicitly opt into centering. */
+html[data-platform-layout="desktop"] .platform-detail-drawer-root { overflow: auto; justify-content: normal; }
+html[data-platform-layout="desktop"] .platform-detail-drawer-panel { flex-shrink: 0; margin-left: auto; }
+/* Match only the panel's own header; a nested dialog must not reposition its host. */
+html[data-platform-layout="desktop"] .platform-detail-drawer-root:has(> .platform-detail-drawer-panel > [data-prototype-dialog]) {
+  align-items: safe center;
+  justify-content: safe center;
+  padding: var(--prototype-dialog-inset);
+}
+html[data-platform-layout="desktop"] .platform-detail-drawer-panel:has(> [data-prototype-dialog]) {
+  width: min(var(--prototype-dialog-width, var(--prototype-dialog-compact-width)), 100%);
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--prototype-dialog-inset));
+  margin-inline: auto;
+  border-radius: var(--mj-dialog-radius, 10px);
+  overflow: hidden;
+  animation: none;
+}
+html[data-platform-layout="desktop"] .platform-detail-drawer-panel:has(> [data-prototype-dialog="wide"]) {
+  --prototype-dialog-width: var(--prototype-dialog-wide-width);
+}
+html[data-platform-layout="desktop"] .proposal-detail-backdrop { align-items: safe center; justify-content: safe center; overflow: auto; }
+html[data-platform-layout="desktop"] .proposal-detail-dialog {
+  flex-shrink: 0;
+  width: min(var(--proposal-dialog-width), calc(var(--prototype-desktop-width) - 2 * var(--proposal-dialog-inset)));
+}
+html[data-platform-layout="desktop"] .prototype-preview-backdrop:not(.prototype-preview-page) > .prototype-preview-dialog {
+  flex-shrink: 0;
+  width: min(1320px, calc(var(--prototype-desktop-width) - 32px));
+  max-width: none;
+}

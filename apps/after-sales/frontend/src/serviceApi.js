@@ -173,6 +173,7 @@ function projectPayload(payload = {}) {
     province: payload.province,
     summary: payload.summary ?? payload.description,
     plannedStartDate: payload.plannedStartDate ?? payload.planned_start_date,
+    actualStartDate: payload.actualStartDate ?? payload.actual_start_date,
     plannedEndDate: payload.plannedEndDate ?? payload.planned_end_date,
     businessData: payload.businessData ?? payload.business_data,
     expectedUpdatedAt: payload.expectedUpdatedAt,
@@ -245,6 +246,7 @@ export const serviceApi = {
   dashboard: (params = {}) => apiGet(withQuery("dashboard", params)),
 
   listProjects: (params = {}) => list("projects", params),
+  presalesOverview: (params = {}) => list("presales/overview", params),
   presalesStatistics: (params = {}) => list("presales/statistics", params),
   getProject: (id) => detail("projects", id),
   getPresalesMaterials: (id) => apiGet(endpoint(`projects/${encodeURIComponent(id)}/presales-materials`)),

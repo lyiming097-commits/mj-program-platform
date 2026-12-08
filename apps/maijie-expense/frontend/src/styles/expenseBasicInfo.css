@@ -1,0 +1,74 @@
+/* Desktop application and submitted/approval views use the same form layout. */
+.expense-editable-value { display: block; width: 100%; min-width: 0; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; border-radius: 4px; }
+.expense-editable-value:hover:enabled { background: var(--color-blue-50); color: var(--color-blue-700); }
+.expense-editable-value:focus-visible { outline: 2px solid var(--color-blue-500); outline-offset: 2px; }
+.expense-editable-value:disabled { cursor: default; }
+@media (min-width: 768px) {
+  .expense-basic-layout {
+    --expense-form-gap: 12px;
+    --expense-base-control-height: 40px;
+    --expense-base-text-max-height: 120px;
+    --expense-department-width: 120px;
+    --expense-person-width: 100px;
+    --expense-recipient-width: 180px;
+    --expense-cash-subject-width: 180px;
+    --expense-days-width: 100px;
+    --expense-range-date-width: 165px;
+    --expense-note-min-width: 240px;
+    --expense-basic-padding: 12px 16px;
+    --expense-basic-label-gap: 7px;
+    --expense-basic-value-inset: 11px;
+    --expense-basic-value-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--expense-form-gap);
+  }
+  .expense-basic-layout > * { margin-block: 0; }
+  .expense-basic-layout :is(.expense-base-pair, .expense-basic-field-group) { display: contents; }
+  .expense-basic-layout :is(.expense-field, .expense-basic-value) { min-width: 0; max-width: 100%; flex: 0 1 auto; align-self: start; }
+  .expense-basic-layout :is(.expense-field-reason, .expense-field-company) {
+    flex: 1 1 calc((100% - var(--expense-cash-subject-width) - 2 * var(--expense-form-gap)) / 2);
+  }
+  .expense-basic-layout .expense-field-cash-subject { width: var(--expense-cash-subject-width); }
+  .expense-basic-layout .expense-field-department { width: var(--expense-department-width); }
+  .expense-basic-layout .expense-field-applicant { width: var(--expense-person-width); }
+  .expense-basic-layout .expense-field-recipient { width: var(--expense-recipient-width); }
+  .expense-basic-layout .expense-field-days { width: var(--expense-days-width); }
+  .expense-basic-layout .expense-date-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    width: calc(2 * var(--expense-range-date-width) + var(--expense-days-width) + 2 * var(--expense-form-gap));
+    max-width: 100%;
+    gap: 6px var(--expense-form-gap);
+  }
+  .expense-basic-layout .expense-field-range-date { width: var(--expense-range-date-width); }
+  .expense-basic-layout .expense-date-hint { margin: 0; }
+  .expense-basic-layout .expense-field-note { flex: 1 1 var(--expense-note-min-width); }
+
+  .expense-basic-readonly { padding: var(--expense-basic-padding); }
+  .expense-basic-value { display: grid; gap: var(--expense-basic-label-gap); }
+  .expense-basic-value dt { color: var(--color-slate-600); font-size: 13px; line-height: 1.5; font-weight: 600; }
+  .expense-basic-value dd {
+    margin: 0;
+    border: 1px solid var(--color-slate-300);
+    border-radius: var(--expense-basic-value-radius);
+    color: var(--color-slate-700);
+    background: var(--color-white);
+    font-size: 13px;
+    line-height: 1.65;
+    font-weight: 600;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+  }
+  .expense-basic-value :is(.expense-editable-value, .expense-basic-value-text) {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--expense-base-control-height) - 2px);
+    padding: 8px var(--expense-basic-value-inset);
+  }
+  .expense-basic-value:is(.expense-field-department, .expense-field-applicant, .expense-field-days) dd { background: var(--color-slate-50); }
+  .expense-basic-value dd:focus-within { outline: 2px solid var(--color-blue-500); outline-offset: 2px; }
+}

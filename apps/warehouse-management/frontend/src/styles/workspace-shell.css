@@ -1,0 +1,7 @@
+@import "./workspace-base.css";
+
+.app-workspace-shell > .app-workspace-content,
+.app-settings-shell > .app-workspace-content {
+  align-items: stretch;
+  justify-content: flex-start;
+}

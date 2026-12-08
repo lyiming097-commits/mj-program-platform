@@ -1,21 +1,38 @@
-# 迈杰平台项目
+# 迈杰开发平台
 
-当前工作目录的源码快照，包含 `apps/` 下的平台应用、开发规范及表单审批管理交互原型。
+企业业务平台源码，采用 Vue 3、Django、PostgreSQL、Redis、Celery 和 Docker。仓库包含 26 个应用的源码，以及共享前后端组件、平台运行框架和部署脚本。
 
-## 表单设计与审批
+应用涵盖统一身份中心、门户、CRM、财务报销、表单审批、售前售后服务、商城、产品档案、采购、生产排程、仓储、任务管理等。各应用的功能及环境要求见对应目录中的 README 和 `app.manifest.yaml`。
 
-- 应用代码及功能说明：[apps/form-designer](apps/form-designer/README.md)。
-- 交互原型：[审批管理原型](apps/form-designer/prototypes/approval-management.html)。
-- 已实现的提交结果窗口位于表单设计前端源码；原型中的流程分级授权、人员排查与批量替换为设计演示，尚未接入真实业务。
+## 目录
 
-原型沿用统一流程树：箭头展开审批，点击审批进入申请填写页；管理员点击流程名称进入管理页，“全部流程”支持查看权限范围内的全部审批。
+| 目录 | 内容 |
+| --- | --- |
+| `apps/` | 平台应用的前后端源码、数据库迁移和应用清单 |
+| `packages/platform-ui/` | 共享 Vue 界面组件、会话和请求工具 |
+| `packages/platform-backend/` | 共享后端鉴权和服务调用代码 |
+| `platform_runtime/` | 应用注册、脚手架、打包、导入和发布工具 |
+| `scripts/` | 平台启停、部署、备份和验证脚本 |
+| `docker/`、`compose.yaml` | 公共镜像入口、网关和基础服务配置 |
+| `docs/`、`skills/` | 开发规范、接口说明和运维文档 |
 
-## 运行边界
+## 本地启动
 
-本目录是平台应用源码，并非完整平台发行包。正式运行需要公司的共享 `platform-ui`、`platform_auth`、部署脚本和各应用所需服务，具体见应用 README。原有本机的独立验证启动工具位于此仓库之外，未包含在本次源码快照中。
+先安装 Git、Python 3 和 Docker Desktop，并确认 `docker compose version` 可用。
 
-原完整平台 CI 配置保存在 [.github/workflow-reference/auth-portal-checks.yml](.github/workflow-reference/auth-portal-checks.yml)，供参考，不作为本仓库的自动运行工作流。本机原 `.github/workflows/auth-portal-checks.yml` 保留；当前 GitHub 登录权限不包含上传工作流所需的 `workflow` scope，且此配置依赖本快照缺失的平台目录。
+```powershell
+git clone https://github.com/lyiming097-commits/mj-program-platform.git
+cd mj-program-platform
+Copy-Item local.env.docker.example local.env.docker
+powershell -ExecutionPolicy Bypass -File .\scripts\docker-up.ps1 local.env.docker
+```
 
-原型是用于 Codex 会话预览的 HTML 片段；图标、状态持久化和设计选项依赖会话环境，不能作为已接入后端的产品页面使用。
+默认入口为 `http://localhost:8080`。首次启动会生成本机独立 Secret，并构建镜像、初始化数据库。具体配置、登录方式和故障排查见[本地 Docker 启动指南](docs/LOCAL_DOCKER_START.md)。
 
-不包含本地依赖目录、虚拟环境、数据库、上传附件、日志或运行时密钥；环境变量示例见 `.env.docker.example`。请勿将生产密钥或业务数据库提交到仓库。
+## 源码与运行数据
+
+本次从 `mj_program_platform.zip` 导入源码。密钥文件、本地环境配置、数据库、导出包、构建产物和验证截图已排除。环境模板保留在 `*.env.docker.example` 和 `.env.docker.example` 中，实际业务配置由运行环境提供。
+
+平台清单静态检查命令为 `python scripts/appctl.py check --skip-secrets`。该命令检查应用配置，不检查运行环境中的 Secret。
+
+CI 配置保存在 `.github/workflow-reference/auth-portal-checks.yml`。当前上传凭据缺少 GitHub `workflow` 权限，配置暂以参考文件保存。

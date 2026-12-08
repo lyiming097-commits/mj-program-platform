@@ -1,0 +1,651 @@
+[
+  {
+    "id": "all",
+    "label": "2025销售订单汇总表",
+    "columns": [
+      "orderDate",
+      "customer",
+      "business",
+      "sales",
+      "docNo",
+      "code",
+      "product",
+      "model",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "drawing",
+      "forecast",
+      "custom",
+      "category",
+      "communication",
+      "shipping"
+    ],
+    "freeze": 2,
+    "groups": [],
+    "rules": [],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "drawing-wait",
+    "label": "待出图",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "model",
+      "quantity",
+      "due",
+      "drawing",
+      "drawingExpected",
+      "bomExpected",
+      "designRequired",
+      "drawingPriority",
+      "technical",
+      "communication"
+    ],
+    "freeze": 2,
+    "groups": [
+      "drawingPriority"
+    ],
+    "rules": [
+      {
+        "field": "drawing",
+        "op": "neq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "drawing-done",
+    "label": "已出图",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "model",
+      "quantity",
+      "due",
+      "drawing",
+      "buyer",
+      "production",
+      "category"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "drawing",
+        "op": "eq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "self-made",
+    "label": "按产品类别-自制",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "code",
+      "product",
+      "model",
+      "quantity",
+      "due",
+      "buyer",
+      "category",
+      "production",
+      "sheetProgress",
+      "woodProgress",
+      "assemblyProgress"
+    ],
+    "freeze": 2,
+    "groups": [
+      "product"
+    ],
+    "rules": [
+      {
+        "field": "category",
+        "op": "eq",
+        "value": "自制"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "ready-ship",
+    "label": "已完成待发货",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "unit",
+      "due",
+      "production",
+      "shipping",
+      "communication",
+      "orderNote"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "production",
+        "op": "eq",
+        "value": "已完成"
+      },
+      {
+        "field": "shipping",
+        "op": "in",
+        "value": [
+          "未发货",
+          "部分发货"
+        ]
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "delivery",
+    "label": "生产排序-按客户交期",
+    "columns": [
+      "orderDate",
+      "customer",
+      "business",
+      "sales",
+      "due",
+      "buyer",
+      "production",
+      "expectedDelivery",
+      "warning",
+      "drawing",
+      "technical",
+      "custom",
+      "category",
+      "communication",
+      "docNo",
+      "product",
+      "quantity"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [],
+    "match": "all",
+    "sorts": [
+      {
+        "field": "due",
+        "direction": "asc"
+      }
+    ],
+    "widths": {}
+  },
+  {
+    "id": "person-0",
+    "label": "朱慧敏",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "朱慧敏"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "person-1",
+    "label": "龙茹茹",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "龙茹茹"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "person-2",
+    "label": "陆万述",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "陆万述"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "person-3",
+    "label": "郑海燕",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "郑海燕"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "person-4",
+    "label": "谢凯波",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "谢凯波"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "person-5",
+    "label": "李丽",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "李丽"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "person-6",
+    "label": "傅文文-售后",
+    "columns": [
+      "orderDate",
+      "customer",
+      "docNo",
+      "product",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "warning",
+      "drawing",
+      "expectedDelivery",
+      "situation"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [
+      {
+        "field": "buyer",
+        "op": "eq",
+        "value": "傅文文"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "schedule",
+    "label": "车间排期总",
+    "columns": [
+      "docNo",
+      "customer",
+      "product",
+      "quantity",
+      "due",
+      "sheetRequired",
+      "sheetProgress",
+      "sheetExpected",
+      "woodRequired",
+      "woodProgress",
+      "woodExpected",
+      "electronicRequired",
+      "electronicProgress",
+      "electronicExpected",
+      "assemblyRequired",
+      "assemblyProgress",
+      "assemblyExpected"
+    ],
+    "freeze": 2,
+    "groups": [
+      "due"
+    ],
+    "rules": [],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "sheet",
+    "label": "钣金视图",
+    "columns": [
+      "docNo",
+      "customer",
+      "product",
+      "quantity",
+      "due",
+      "sheetTask",
+      "sheetRequired",
+      "steelArrival",
+      "sheetProgress",
+      "sheetExpected",
+      "sprayComplete",
+      "sheetPurchaseNote",
+      "sheetNote",
+      "sheetNote1"
+    ],
+    "freeze": 2,
+    "groups": [
+      "sheetProgress"
+    ],
+    "rules": [
+      {
+        "field": "production",
+        "op": "neq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "wood",
+    "label": "木工视图",
+    "columns": [
+      "docNo",
+      "customer",
+      "product",
+      "quantity",
+      "due",
+      "woodTask",
+      "woodRequired",
+      "woodArrival",
+      "woodProgress",
+      "woodExpected",
+      "woodProcess",
+      "woodPurchaseNote",
+      "woodNote"
+    ],
+    "freeze": 2,
+    "groups": [
+      "woodProgress"
+    ],
+    "rules": [
+      {
+        "field": "production",
+        "op": "neq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "electronic",
+    "label": "电子视图",
+    "columns": [
+      "docNo",
+      "customer",
+      "product",
+      "quantity",
+      "due",
+      "electronicTask",
+      "electronicRequired",
+      "electronicArrival",
+      "electronicProgress",
+      "electronicExpected",
+      "electronicPurchaseNote"
+    ],
+    "freeze": 2,
+    "groups": [
+      "electronicProgress"
+    ],
+    "rules": [
+      {
+        "field": "production",
+        "op": "neq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "assembly",
+    "label": "装配视图",
+    "columns": [
+      "docNo",
+      "customer",
+      "product",
+      "quantity",
+      "due",
+      "assemblyTask",
+      "assemblyRequired",
+      "assemblyArrival",
+      "assemblyProgress",
+      "assemblyExpected",
+      "assemblyPurchaseNote",
+      "assemblyNote"
+    ],
+    "freeze": 2,
+    "groups": [
+      "assemblyProgress"
+    ],
+    "rules": [
+      {
+        "field": "production",
+        "op": "neq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "feeding",
+    "label": "投料视图",
+    "columns": [
+      "docNo",
+      "customer",
+      "product",
+      "quantity",
+      "due",
+      "feedingNo",
+      "feedingRequired",
+      "feedingProgress",
+      "buyer",
+      "orderNote"
+    ],
+    "freeze": 2,
+    "groups": [
+      "feedingProgress"
+    ],
+    "rules": [
+      {
+        "field": "production",
+        "op": "neq",
+        "value": "已完成"
+      }
+    ],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  },
+  {
+    "id": "plain",
+    "label": "表格",
+    "columns": [
+      "orderDate",
+      "customer",
+      "business",
+      "sales",
+      "docNo",
+      "code",
+      "product",
+      "model",
+      "quantity",
+      "due",
+      "buyer",
+      "production",
+      "drawing",
+      "forecast",
+      "custom",
+      "category",
+      "communication",
+      "shipping"
+    ],
+    "freeze": 2,
+    "groups": [],
+    "rules": [],
+    "match": "all",
+    "sorts": [],
+    "widths": {}
+  }
+]

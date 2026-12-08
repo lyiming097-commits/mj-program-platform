@@ -1,0 +1,8 @@
+{
+  "dev-management": {
+    "enabled": true,
+    "name": "开发管理",
+    "baseUrl": "http://dev-management-backend:8000/api/dev-management/task-provider",
+    "allowHttp": true
+  }
+}

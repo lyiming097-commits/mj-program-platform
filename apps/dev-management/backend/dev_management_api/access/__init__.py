@@ -1,0 +1,1 @@
+"""Application permission management module."""

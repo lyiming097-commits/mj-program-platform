@@ -1,0 +1,105 @@
+/* Shared desktop layout for intake approval and personal receipt. */
+.pm-intake-overview { display: contents; }
+
+.pm-intake-compact-dialog { --pm-intake-body-padding: 12px; }
+
+.pm-intake-compact-dialog .pm-dialog-header { flex-shrink: 0; }
+
+.pm-intake-compact-dialog .pm-dialog-header > div { min-width: 0; }
+
+.pm-intake-compact-dialog .pm-dialog-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+.pm-intake-compact-dialog .pm-intake-status-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--mj-primary-soft);
+    color: var(--mj-primary);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+.pm-intake-compact-dialog .pm-intake-header-help {
+    color: var(--mj-muted);
+    font-size: 12px;
+  }
+
+.pm-intake-compact-dialog .pm-intake-body {
+    gap: 12px;
+    padding: var(--pm-intake-body-padding);
+    overscroll-behavior: contain;
+  }
+
+.pm-intake-compact-dialog .pm-intake-card {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--mj-border) 78%, var(--mj-body));
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+
+.pm-intake-compact-dialog .pm-intake-card-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    margin: 0 0 6px;
+  }
+
+.pm-intake-compact-dialog .pm-intake-card-heading h3 {
+    min-width: 0;
+    margin: 0;
+    color: var(--mj-text);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+.pm-intake-compact-dialog .pm-intake-card-heading span {
+    flex: 0 1 auto;
+    min-width: 0;
+    color: var(--mj-muted);
+    font-size: 12px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+.pm-intake-compact-dialog .pm-intake-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+.pm-intake-compact-dialog .pm-intake-meta { gap: 6px 12px; }
+
+.pm-intake-compact-dialog .pm-intake-meta dt { margin-bottom: 3px; }
+
+.pm-intake-compact-dialog .pm-intake-meta dd { line-height: 20px; }
+
+.pm-intake-compact-dialog .pm-intake-source { align-self: center; }
+
+.pm-intake-compact-dialog .pm-intake-help { margin-bottom: 8px; }
+
+.pm-intake-compact-dialog .pm-intake-note-card .pm-field {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 12px;
+  }
+
+.pm-intake-compact-dialog .pm-intake-summary p { margin-bottom: 0; }
+
+.pm-intake-compact-dialog .pm-intake-history { padding: 0 12px; }
+
+.pm-intake-compact-dialog .pm-intake-history summary { padding: 10px 0; }
+
+.pm-intake-compact-dialog .pm-intake-history[open] { padding-bottom: 12px; }
+
+.pm-intake-compact-dialog .pm-intake-note-card .pm-field-error { grid-column: 2; }

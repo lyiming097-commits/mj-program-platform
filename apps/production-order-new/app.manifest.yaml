@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "production-order-new",
+  "name": "商务管理系统",
+  "description": "商机、订单、合同与履约协同管理",
+  "icon": "ClipboardList",
+  "status": "active",
+  "order": 81,
+  "portal": {
+    "visible": true,
+    "path": "/production-order-new/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "production-order-new-backend",
+      "service": "production-order-new-backend",
+      "additionalServices": [
+        "production-order-new-commerce-worker"
+      ]
+    }
+  },
+  "gatewayNetworks": [
+    "production_order_new_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/production-order-new/",
+      "target": "production-order-new-backend",
+      "port": 8000
+    },
+    {
+      "path": "/production-order-new",
+      "exact": true,
+      "target": "production-order-new-frontend"
+    },
+    {
+      "path": "/production-order-new/",
+      "target": "production-order-new-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "production-order-new-backend",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "production-order-new-maintenance",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "production-order-new-commerce-worker",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "production-order-new-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "production-order-new-maintenance",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "production-order-new-postgres",
+          "env": "POSTGRES_PASSWORD"
+        },
+        {
+          "service": "production-order-new-commerce-worker",
+          "env": "DB_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "production-order-new-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/production-order-new-backend:all-pending-20261202-063141",
+        "container_name": "mj_production_order_new_backend",
+        "depends_on": {
+          "production-order-new-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "production_order_new_edge_net",
+          "mj_services",
+          "production_order_new_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/production-order-new/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "production-order-new-postgres",
+          "DB_NAME": "production_order_new_db",
+          "DB_USER": "production_order_new_user",
+          "DJANGO_DEBUG": "0",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,production-order-new-backend,localhost,127.0.0.1",
+          "SERVICE_NAME": "production-order-new-backend",
+          "CRM_INTERNAL_URL": "http://crm-backend:8000/api/crm",
+          "CRM_INTERNAL_SERVICE_NAME": "production-order-new-backend",
+          "PRODUCT_ARCHIVE_CATALOG_URL": "http://product-archive-backend:8000/api/internal/product-catalog/products/",
+          "PRODUCT_ARCHIVE_INTERNAL_SERVICE_NAME": "production-order-new-backend",
+          "AUTH_ORG_INTERNAL_URL": "http://auth-backend:8000/api/internal/org",
+          "AUTH_INTROSPECTION_URL": "http://auth-backend:8000/api/internal/auth/introspect",
+          "FINANCE_ATTACHMENT_ROOT": "/var/lib/production-order-new/finance-attachments",
+          "LOCAL_SALES_RECORDS_ENABLED": "1",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "COMMERCE_PROCUREMENT_PEER_URL": "http://procurement-management-backend:8000/api/internal/procurement-management/commerce"
+        },
+        "volumes": [
+          "production_order_new_finance_attachments:/var/lib/production-order-new/finance-attachments"
+        ],
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "production-order-new-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/production-order-new-frontend:all-pending-20261202-063141",
+        "container_name": "mj_production_order_new_frontend",
+        "networks": [
+          "production_order_new_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/production-order-new/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "production-order-new-frontend"
+        }
+      },
+      "production-order-new-maintenance": {
+        "image": "mj_program/production-order-new-backend:all-pending-20261202-063141",
+        "container_name": "mj_production_order_new_maintenance",
+        "restart": "unless-stopped",
+        "depends_on": {
+          "production-order-new-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "command": [
+          "python",
+          "manage.py",
+          "run_production_order_new_maintenance",
+          "--interval",
+          "300"
+        ],
+        "networks": [
+          "production_order_new_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/production-order-new/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "production-order-new-postgres",
+          "DB_NAME": "production_order_new_db",
+          "DB_USER": "production_order_new_user",
+          "DJANGO_DEBUG": "0",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,production-order-new-backend,localhost,127.0.0.1",
+          "SERVICE_NAME": "production-order-new-backend",
+          "CRM_INTERNAL_URL": "http://crm-backend:8000/api/crm",
+          "CRM_INTERNAL_SERVICE_NAME": "production-order-new-backend",
+          "PRODUCT_ARCHIVE_CATALOG_URL": "http://product-archive-backend:8000/api/internal/product-catalog/products/",
+          "PRODUCT_ARCHIVE_INTERNAL_SERVICE_NAME": "production-order-new-backend",
+          "AUTH_ORG_INTERNAL_URL": "http://auth-backend:8000/api/internal/org",
+          "AUTH_INTROSPECTION_URL": "http://auth-backend:8000/api/internal/auth/introspect",
+          "LOCAL_SALES_RECORDS_ENABLED": "1",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        }
+      },
+      "production-order-new-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_production_order_new_postgres",
+        "environment": {
+          "POSTGRES_USER": "production_order_new_user",
+          "POSTGRES_DB": "production_order_new_db"
+        },
+        "volumes": [
+          "production_order_new_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "production_order_new_db_net"
+        ]
+      },
+      "production-order-new-commerce-worker": {
+        "image": "mj_program/production-order-new-backend:all-pending-20261202-063141",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "run_commerce_procurement"
+        ],
+        "depends_on": {
+          "production-order-new-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "mj_services",
+          "production_order_new_db_net"
+        ],
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "production-order-new-postgres",
+          "DB_NAME": "production_order_new_db",
+          "DB_USER": "production_order_new_user",
+          "DJANGO_DEBUG": "0",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,production-order-new-backend,localhost,127.0.0.1",
+          "SERVICE_NAME": "production-order-new-backend",
+          "CRM_INTERNAL_URL": "http://crm-backend:8000/api/crm",
+          "CRM_INTERNAL_SERVICE_NAME": "production-order-new-backend",
+          "PRODUCT_ARCHIVE_CATALOG_URL": "http://product-archive-backend:8000/api/internal/product-catalog/products/",
+          "PRODUCT_ARCHIVE_INTERNAL_SERVICE_NAME": "production-order-new-backend",
+          "AUTH_ORG_INTERNAL_URL": "http://auth-backend:8000/api/internal/org",
+          "AUTH_INTROSPECTION_URL": "http://auth-backend:8000/api/internal/auth/introspect",
+          "FINANCE_ATTACHMENT_ROOT": "/var/lib/production-order-new/finance-attachments",
+          "LOCAL_SALES_RECORDS_ENABLED": "1",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "COMMERCE_PROCUREMENT_PEER_URL": "http://procurement-management-backend:8000/api/internal/procurement-management/commerce"
+        },
+        "volumes": [
+          "production_order_new_finance_attachments:/var/lib/production-order-new/finance-attachments"
+        ],
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/commerce-procurement.heartbeat').st_mtime < 1200"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        }
+      }
+    },
+    "networks": {
+      "production_order_new_edge_net": {
+        "name": "mj_program_production_order_new_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.26.0/24",
+              "gateway": "198.19.26.1"
+            }
+          ]
+        }
+      },
+      "production_order_new_db_net": {
+        "name": "mj_program_production_order_new_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.27.0/24",
+              "gateway": "198.19.27.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "production_order_new_postgres_data": {},
+      "production_order_new_finance_attachments": {}
+    }
+  }
+}

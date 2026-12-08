@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迈杰售前服务管理端 · 项目管理平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a6ee4'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E8%BF%88%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a6ee4;--blue-d:#1554b0;--blue-l:#e8f1fd;--blue-l2:#d6e6fc;
+  --purple:#7c3aed;--purple-l:#f1eafe;
+  --green:#16a34a;--green-l:#e4f7ea;
+  --amber:#c2740a;--amber-l:#fdf1dc;
+  --red:#dc2626;--red-l:#fdeaea;
+  --cyan:#0891b2;--cyan-l:#e2f6f9;
+  --bg:#f4f6fb;--card:#fff;--line:#e6eaf2;--line2:#eff2f7;
+  --txt:#1e2430;--txt2:#5c6579;--txt3:#939cad;
+  --r:12px;--r-s:8px;
+  --sh:0 1px 2px rgba(23,43,77,.04);
+}
+body{background:var(--bg);color:var(--txt);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer;border:none;background:none}
+table{border-collapse:collapse;width:100%}
+a{text-decoration:none}
+
+/* ===== 顶栏 ===== */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.topbar-in{max-width:1440px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.brand-t{font-size:16px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+.brand-s{font-size:11px;color:var(--txt3);white-space:nowrap}
+.topnav{display:flex;gap:4px;margin-left:auto;order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.nav-item{padding:7px 12px;border-radius:8px;color:var(--txt2);font-size:13.5px;white-space:nowrap;cursor:pointer;transition:background .16s,color .16s}
+.nav-item:hover{background:var(--line2);color:var(--txt)}
+.nav-item.on{background:var(--blue-l2);color:var(--blue-d);font-weight:600}
+.topright{display:flex;align-items:center;gap:10px;margin-left:auto;order:2;font-size:12px;color:var(--txt3)}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--blue-l2);color:var(--blue-d);display:grid;place-items:center;font-size:12px;font-weight:600}
+
+.main{max-width:1440px;margin:0 auto;padding:18px 16px 48px}
+.pg-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.pg-title{font-size:24px;font-weight:700;letter-spacing:.3px}
+.pg-sub{font-size:13px;color:var(--txt2);margin-top:4px}
+.pg-tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== 按钮 ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--txt2);font-size:13.5px;transition:.16s}
+.btn:hover{border-color:#cfd8e6;color:var(--txt)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.btn.pri:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.sm{padding:5px 10px;font-size:12.5px;min-height:32px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;color:var(--txt2)}
+.icon-btn:hover{background:var(--line2)}
+
+/* ===== 卡片 ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.card-t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-t::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--blue)}
+.card-hint{margin-left:auto;font-size:12px;color:var(--txt3);font-weight:400}
+
+/* ===== KPI ===== */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.kpi.soft{background:#f1f3f7;border-color:#e5e9f0}
+.stgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:520px){.stgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:980px){.stgrid{grid-template-columns:repeat(5,1fr)}}
+.stcell .sk{font-size:12px;color:var(--txt3);display:flex;align-items:center;gap:5px}
+.stcell .sk i{width:6px;height:6px;border-radius:2px;flex:none}
+.stcell .sv{font-size:20px;font-weight:700;margin-top:2px}
+.stcell .sv small{font-size:11px;color:var(--txt3);font-weight:400;margin-left:6px}
+.stcell .sbar{height:3px;border-radius:2px;background:#eef1f6;margin-top:6px;overflow:hidden}
+.stcell .sbar i{display:block;height:100%;border-radius:2px}
+.kpi.soft .kpi-ring{display:none}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.kpi-l{font-size:12.5px;color:var(--txt3);margin-bottom:6px;white-space:nowrap}
+.kpi-v{font-size:26px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi-v small{font-size:13px;font-weight:500;color:var(--txt2);margin-left:2px;letter-spacing:0}
+.kpi-ring{position:absolute;right:-14px;bottom:-16px;width:64px;height:64px;border-radius:50%;background:var(--blue-l);opacity:.5}
+
+/* ===== 筛选条 ===== */
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
+.fgrp{display:grid;grid-template-columns:1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld>label{font-size:12px;color:var(--txt3)}
+.inp,select.inp,textarea.inp{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;color:var(--txt);min-height:38px}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,110,228,.1)}
+textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
+.fbtns{display:flex;gap:8px;margin-top:12px}
+
+/* ===== 图表 ===== */
+.charts{display:grid;grid-template-columns:1fr;gap:14px}
+.chart{height:270px;width:100%;min-width:0}
+.chart.tall{height:330px}
+
+/* ===== 表格 ===== */
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.tw table{table-layout:fixed;min-width:100%}
+thead th{background:#f8fafc;color:var(--txt3);font-weight:500;font-size:12.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+tbody td{padding:11px 10px;border-bottom:1px solid var(--line2);font-size:13.5px;vertical-align:middle}
+tbody tr:hover{background:#fbfcfe}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.lnk{color:var(--blue);font-weight:500;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.muted{color:var(--txt3)}
+.empty{padding:34px 0;text-align:center;color:var(--txt3);font-size:13px}
+
+/* ===== 标签 ===== */
+.tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;line-height:1.7;white-space:nowrap;background:var(--blue-l);color:#2059b0}
+.tag.purple{background:var(--purple-l);color:#5b21b6}
+.tag.green{background:var(--green-l);color:#126e33}
+.tag.amber{background:var(--amber-l);color:#8f5306}
+.tag.red{background:var(--red-l);color:#a91d1d}
+.tag.gray{background:#f0f2f7;color:#5c6579}
+.tag.cyan{background:var(--cyan-l);color:#08647a}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* ===== 分页 ===== */
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:14px;font-size:13px;color:var(--txt2);flex-wrap:wrap}
+.pager .btn{min-height:32px}
+
+/* ===== 分组/标签页 ===== */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:7px 14px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:var(--txt2);cursor:pointer}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.seg{display:inline-flex;background:#f2f5fa;border-radius:8px;padding:3px;gap:2px}
+.seg button{padding:5px 12px;border-radius:6px;font-size:13px;color:var(--txt2);min-height:30px}
+.seg button.on{background:var(--blue);color:#fff;font-weight:500}
+
+/* ===== 任务卡 ===== */
+.tcards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:1080px){.tcards{grid-template-columns:1fr 1fr}}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px 11px;position:relative;box-shadow:var(--sh)}
+.tcard::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--blue)}
+.tcard.c-concept::before{background:var(--blue)}
+.tcard.c-fx::before{background:var(--purple)}
+.tcard.c-visual::before{background:#db2777}
+.tcard.c-dwg::before{background:var(--cyan)}
+.tcard.c-elec::before{background:var(--amber)}
+.tcard.c-bid::before{background:#0f766e}
+.tcard.c-impl::before{background:#4b5563}
+.tcard.c-accept::before{background:var(--green)}
+.tc-top{display:flex;align-items:flex-start;gap:10px}
+.tc-name{font-size:15px;font-weight:600;line-height:1.4;word-break:break-word}
+.tc-name.lnk{cursor:pointer}
+.tc-desc{color:var(--txt3);font-size:12.5px;margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc-status{margin-left:auto;flex:none}
+.tc-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--txt2)}
+.tc-meta b{color:var(--txt3);font-weight:400;margin-right:3px}
+.tc-acts{display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);flex-wrap:wrap}
+
+/* ===== 看板 ===== */
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.kcol{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:150px}
+.kcol-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:10px}
+.kcol-h span{font-size:12px;color:var(--txt3);font-weight:400}
+.klist{display:flex;flex-direction:column;gap:8px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px}
+.kcard .kn{font-weight:600;font-size:13.5px;margin-bottom:2px;word-break:break-word}
+.kcard .kd{color:var(--txt3);font-size:12px;margin-bottom:6px}
+.kcard .km{color:var(--txt2);font-size:12px;line-height:1.8}
+.kcard .ka{display:flex;gap:6px;margin-top:8px}
+.kmem{color:var(--txt3)}
+
+/* ===== 项目详情头 ===== */
+.crumb{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;color:var(--txt3)}
+.crumb .back{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--txt2);cursor:pointer}
+.crumb .back:hover{color:var(--txt)}
+.phero{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.phero-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:20px;font-weight:700}
+.phero-m{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:13px;color:var(--txt2)}
+.phero-m b{color:var(--txt);font-weight:500}
+.pbar{margin-top:14px;height:8px;border-radius:99px;background:#edf0f6;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .3s}
+
+.purgent{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--txt3)}
+.fbar{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--txt2);margin-bottom:12px;flex-wrap:wrap}
+.fbar .pbar{margin-top:0;flex:1;min-width:120px}
+.flowgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.flowgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.flowgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fnode{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;min-width:0}
+.fnode:hover{border-color:#c3d5f2;background:#fbfdff}
+.fnode.done{background:#f5fbf7;border-color:#d3ead9}
+.fnode.cur{border-color:var(--blue)}
+.fnode.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,110,228,.16)}
+.fnode .fn-top{display:flex;align-items:center;gap:6px}
+.fnode .fn-no{width:20px;height:20px;border-radius:50%;background:#f1f3f7;color:var(--txt3);font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
+.fnode.done .fn-no{background:#e4f6ea;color:#12833c}
+.fnode.cur .fn-no,.fnode.sel .fn-no{background:var(--blue-l);color:var(--blue-d)}
+.fnode .fn-n{font-size:12.8px;font-weight:600;margin:7px 0 5px;line-height:1.35;word-break:break-word}
+.fnode .fn-s{font-size:11.5px;color:var(--txt3)}
+.fnode .fn-d{font-size:11px;color:#a4adbd;margin-top:2px}
+.rolebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:620px){.rolebox{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.rolebox{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rolecell{border:1px solid var(--line);border-radius:9px;padding:8px;display:flex;align-items:center;gap:7px;min-width:0}
+.roleav{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.feedoc{font-size:12px;color:var(--txt3);margin-top:4px}
+.infoform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:760px){.infoform{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1080px){.infoform{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* ===== 详情两栏 ===== */
+.cols{display:grid;grid-template-columns:1fr;gap:14px}
+.subcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stagegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.nodekv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:900px){.stagegrid{grid-template-columns:repeat(5,1fr)}.nodekv{grid-template-columns:repeat(4,1fr)}}
+.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+.kv{min-width:0}
+.kv .k{font-size:12px;color:var(--txt3);margin-bottom:3px}
+.kv .v{font-size:14px;font-weight:500;word-break:break-word}
+.kv .v.blank{color:#b6bdcb;font-weight:400}
+.dashkv{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fcfdff}
+.k4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media (min-width:768px){.k4{grid-template-columns:repeat(4,1fr)}}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:768px){.statgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1200px){.statgrid{grid-template-columns:repeat(6,1fr)}}
+
+/* ===== 流程节点 ===== */
+/* ===== 任务详情页（查看 / 回复 / 审核） ===== */
+.tdetail{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media (min-width:1080px){.tdetail{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.tdcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--sh);min-width:0}
+.tdhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:#f3f5fa;color:#6b7280}
+.pill i{width:7px;height:7px;border-radius:2px;background:currentColor;display:block}
+.pill.red{background:#fef2f2;color:#dc2626}
+.pill.gray{background:#f3f5fa;color:#6b7280}
+.pill.amber{background:#fffbeb;color:#b45309}
+.pill.green{background:#f0fdf4;color:#15803d}
+.pill.cyan{background:#ecfeff;color:#0e7490}
+.ttitle{font-size:25px;line-height:1.35;font-weight:700;margin:16px 0 8px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.tsub{font-size:13px;color:var(--txt3);margin-bottom:4px}
+.tsec{font-size:13px;font-weight:600;margin:18px 0 7px}
+.tdesc{font-size:13.5px;color:var(--txt2);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.tmeta{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px;margin-top:20px}
+.tmeta .k{font-size:12.5px;color:var(--txt3)}
+.tmeta .v{font-size:14px;font-weight:600;margin-top:4px}
+.tmeta .v.blank{color:var(--txt3);font-weight:400}
+.treplywrap{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:22px}
+.treplywrap .rt{font-size:13.5px;font-weight:600;margin-bottom:10px}
+.treplywrap textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit;resize:vertical;background:#fff;color:var(--txt);box-sizing:border-box}
+.tfilebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--txt3)}
+.tfilebar input[type=file]{font-size:12.5px;color:var(--txt2);max-width:210px}
+.tacts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.tdynhint{background:var(--blue-l);color:var(--blue-d);border-radius:8px;padding:10px 13px;font-size:12.5px;line-height:1.6;margin-bottom:16px}
+.tdyn{position:relative}
+.titem{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding-bottom:14px;align-items:start}
+.titem:not(:last-child)::before{content:"";position:absolute;left:15px;top:35px;bottom:-1px;width:1px;background:#e6ebf3}
+.tav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#9aa5b5;position:relative;z-index:1;margin-top:5px}
+.tav.sys{background:#c9ced8;color:#5b6373}
+.tav.me{background:var(--blue)}
+.tav.boss{background:#ef4444}
+.tmsg{background:#fff;border:1px solid #eef1f6;border-radius:10px;padding:11px 13px;min-width:0;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.tmsg .top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.tmsg .nm{font-size:13px;font-weight:600}
+.tmsg .tm{font-size:11.5px;color:var(--txt3);margin-left:auto}
+.tmsg .tx{font-size:13px;color:var(--txt2);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.tmsg .rejtag{font-size:11.5px;font-weight:700;color:#dc2626;background:#fef2f2;border-radius:5px;padding:2px 7px}
+.tfile{display:inline-flex;align-items:center;gap:5px;background:var(--blue-l);color:var(--blue-d);border-radius:6px;padding:5px 9px;font-size:12px;margin-top:8px}
+.treason{background:#fff1f2;border-left:3px solid #ef4444;border-radius:0 6px 6px 0;padding:9px 11px;margin-top:9px;font-size:12.5px;color:#9f1239;line-height:1.6}
+.tempty{font-size:13px;color:var(--txt3)}
+.nodes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.node{border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;cursor:pointer;transition:.14s;min-height:58px}
+.node:hover{border-color:#c4d6f2;background:#fbfdff}
+.node.cur{border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 2px rgba(26,110,228,.12)}
+.node.done{border-color:#cfe9d8;background:#fbfefc}
+.node-idx{font-size:11px;color:var(--txt3);margin-bottom:2px}
+.node-n{font-size:13px;font-weight:600;line-height:1.35;word-break:break-word}
+.node-s{margin-top:6px;font-size:11.5px;color:var(--txt3)}
+.node.done .node-s{color:var(--green)}
+.node.cur .node-s{color:var(--blue)}
+
+/* ===== 弹窗 ===== */
+.mask{position:fixed;inset:0;background:rgba(20,26,38,.42);display:none;z-index:200;padding:20px;overflow:auto}
+.mask.on{display:block}
+.modal{background:#fff;border-radius:14px;max-width:640px;margin:28px auto;box-shadow:0 20px 50px rgba(16,24,40,.2)}
+.m-h{display:flex;align-items:center;padding:18px 20px 14px;border-bottom:1px solid var(--line2)}
+.m-t{font-size:17px;font-weight:600}
+.m-x{margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--txt3)}
+.m-x:hover{background:var(--line2);color:var(--txt)}
+.m-b{padding:18px 20px;max-height:64vh;overflow:auto}
+.m-f{padding:14px 20px 18px;border-top:1px solid var(--line2);display:flex;justify-content:flex-end;gap:8px}
+.mfld{margin-bottom:14px}
+.mfld>label{display:block;font-size:12.5px;color:var(--txt2);margin-bottom:6px}
+.mfld .req{color:var(--red);margin-left:2px}
+.mrow{display:grid;grid-template-columns:1fr;gap:12px}
+.radios{display:flex;gap:16px;align-items:center;min-height:38px}
+.radios label{display:flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer}
+.drop{border:1.5px dashed #cfd8e6;border-radius:10px;padding:18px;text-align:center;color:var(--txt3);font-size:13px;background:#fbfcfe;cursor:pointer}
+.drop:hover{border-color:#a8c4ea;background:#f7fbff}
+
+/* ===== toast ===== */
+#toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);background:rgba(24,32,46,.92);color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:300;max-width:86vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 响应式 ===== */
+@media(min-width:600px){
+  .fgrp{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .nodes{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:768px){
+  .topbar-in{flex-wrap:nowrap;padding:12px 24px}
+  .topnav{width:auto;overflow:visible;order:2;margin-left:8px}
+  .topright{order:3}
+  .main{padding:22px 24px 56px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .fgrp{grid-template-columns:repeat(4,1fr)}
+  .charts{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:repeat(2,1fr)}
+  .mrow{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1200px){
+  .kpis{grid-template-columns:repeat(8,1fr)}
+  .fgrp{grid-template-columns:repeat(6,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:start}
+}
+@media(max-width:767px){
+  .pg-title{font-size:21px}
+  td,th{font-size:13px}
+  .tw table{min-width:1180px}
+  .kanban{grid-template-columns:repeat(5,240px)}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">迈</div>
+      <div>
+        <div class="brand-t">迈杰售前服务管理端</div>
+        <div class="brand-s">迈杰教育 · 售前项目管理平台</div>
+      </div>
+    </div>
+    <nav class="topnav" id="topnav"></nav>
+    <div class="topright">
+      <span id="todayLabel">2026.11.05</span>
+      <div class="avatar">管</div>
+      <span>管理员</span>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main"></main>
+<div id="toast"></div>
+
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script>window.echarts||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"><\/script>')</script>
+<script>
+/* ============================================================
+   迈杰售前项目管理平台 · 单文件原型
+   口径：售前配合按毛利计提 2%/2%/6%；设计交付按设计费 30/30/30/10
+   ============================================================ */
+const YEAR=2026;
+const NOW=new Date('2026-11-05T10:00:00');
+const LS_KEY='mjPresalePMP_v1';
+
+/* 19 个售前流程节点 */
+const NODE19=[
+  {no:1,name:'前期立项'},{no:2,name:'前期方案'},{no:3,name:'预算匹配'},{no:4,name:'项目申报'},
+  {no:5,name:'技术交流'},{no:6,name:'后期立项'},{no:7,name:'后期方案'},{no:8,name:'设备方案'},
+  {no:9,name:'工程预算'},{no:10,name:'成本分析'},{no:11,name:'成本管控'},{no:12,name:'成本管控'},
+  {no:13,name:'效果图'},{no:14,name:'招标方案'},{no:15,name:'标书编制'},{no:16,name:'投标准备'},
+  {no:17,name:'投标结果'},{no:18,name:'施工图'},{no:19,name:'售前项目结束'}
+];
+const CRM_STAGES=['方案渗透','标前准备','挂网投标','待开标评审','中标公示','项目采购'];
+const NATURES=['设备类项目','家具','装修','图文','集成'];
+const FUNCS=['概念方案','效果图方案','视觉方案','施工图','强弱电','投标配合','实施过程配合','验收竣工'];
+const TASK_STATUS=['未开始','进行中','待审核','已完成','已打回'];
+const LEVELS=['常规·金额小','常规·金额大','特殊·金额小','特殊·金额大','重要·金额小','重要·金额大'];
+const URGENTS=['一般','紧急','非常紧急'];
+const STAGES10=['方案渗透','方案深化','投标报价','中标合同','深化设计','生产备货','进场施工','验收交付','质保运维','项目结项'];
+/* 设计费确认节点 30/30/30/10 */
+const DZ_NODES=[
+  {key:'d1',name:'空间规划与方案确认',pct:30},
+  {key:'d2',name:'效果图与设计方案交付',pct:30},
+  {key:'d3',name:'施工图（含智能化）交付',pct:30},
+  {key:'d4',name:'中标回款或施工配合完成',pct:10}
+];
+/* 售前配合计提 2/2/6（基于项目毛利） */
+const PQ_ITEMS=[
+  {key:'q1',name:'需求调研',pct:2},
+  {key:'q2',name:'方案制作',pct:2},
+  {key:'q3',name:'招投标配合',pct:6}
+];
+
+const PEOPLE=[
+  ['方森','设计部','设计总监'],
+  ['盛剑','设计部','空间方案设计师'],
+  ['龙婧','设计部','空间方案设计师'],
+  ['葛伟程','设计部','效果图设计师'],
+  ['吴志来','设计部','施工图设计师'],
+  ['卢张栋','设计部','智能化施工图设计师'],
+  ['郭燚航','设计部','强弱电工程师'],
+  ['杨惠涵','设计部','视觉设计师'],
+  ['王强','设计部','平面视觉设计师'],
+  ['胡文涛','售前部','投标配合专员'],
+  ['谢巧玲','售前部','投标助理'],
+  ['李玉堂','售前部','销售总监'],
+  ['刘亚博','售前部','客户经理'],
+  ['张庆华','售前部','客户经理'],
+  ['丁高锋','售前部','客户经理'],
+  ['解雨舟','售前部','客户经理'],
+  ['黄曦园','售前部','客户经理'],
+  ['陈定辉','售前部','客户经理'],
+  ['肖春蕾','售前部','客户经理'],
+  ['王坚','项目部','项目经理'],
+  ['李娜','项目部','实施配合专员'],
+  ['张伟','项目部','项目助理'],
+  ['刘总监','管理层','审核总监']
+].map(p=>({name:p[0],dept:p[1],role:p[2]}));
+
+/* 项目：amount 金额(万) gross 毛利(万) designFee 设计费(万)
+   nodeDone=已完成节点数 node=当前节点号 crm=CRM阶段 nature=项目性质
+   d1..d4 设计费确认日期 q1..q3 售前计提完成日期（null=未确认） */
+const PROJECTS=[
+  {id:'p1',name:'智慧教学生态建设与创新能力提升',customer:'延边大学',nature:'集成',crm:'挂网投标',node:16,nodeDone:15,serviceType:'售前服务',building:'智慧教育中心',classrooms:24,area:1600,amount:210,gross:74,designFee:15,start:'2026-10-30',
+   d1:'2026-11-03',d2:null,d3:null,d4:null,q1:'2026-11-02',q2:null,q3:null,
+   sales:'张庆华',design:'方森',plan:'方森',bid:'胡文涛',biz:'李娜',space:'方森',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-10-30','方案深化':'2026-11-03','投标报价':'2026-11-08'},
+   overview:'智慧教学生态建设，含平台与硬件集成，投标阶段。'},
+  {id:'p2',name:'北京林业大学雄安校区智慧教室',customer:'北京林业大学',nature:'设备类项目',crm:'方案渗透',node:2,nodeDone:4,serviceType:'售前服务',building:'雄安校区教学楼',classrooms:18,area:1200,amount:320,gross:112,designFee:22,start:'2026-10-15',
+   d1:'2026-10-26',d2:null,d3:null,d4:null,q1:'2026-10-20',q2:'2026-10-28',q3:null,
+   sales:'李玉堂',design:'盛剑',plan:'盛剑',bid:'胡文涛',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-15','方案深化':'2026-10-28'},
+   overview:'雄安校区智慧教室，含讲台、录播、中控与空间方案设计。'},
+  {id:'p3',name:'中国海洋大学海德学院智慧教室',customer:'中国海洋大学',nature:'集成',crm:'方案渗透',node:1,nodeDone:1,serviceType:'售前服务',building:'海德学院楼',classrooms:10,area:860,amount:260,gross:91,designFee:18,start:'2026-10-18',
+   d1:null,d2:null,d3:null,d4:null,q1:'2026-10-24',q2:null,q3:null,
+   sales:'刘亚博',design:'盛剑',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-10-18'},
+   overview:'海德学院智慧教室与研讨型空间，含分组互动与录播系统。'},
+  {id:'p4',name:'肇庆市工业贸易学校40间改造',customer:'深圳中京教育科技有限公司',nature:'装修',crm:'标前准备',node:4,nodeDone:4,serviceType:'售前服务',building:'实训楼',classrooms:40,area:2400,amount:280,gross:98,designFee:20,start:'2026-10-20',
+   d1:'2026-11-02',d2:null,d3:null,d4:null,q1:'2026-10-26',q2:'2026-11-01',q3:null,
+   sales:'丁高锋',design:'盛剑',plan:'葛伟程',bid:'胡文涛',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-20','方案深化':'2026-11-01'},
+   overview:'40 间教室整体改造，装修 + 家具 + 强弱电 + 多媒体。'},
+  {id:'p5',name:'武汉理工10寸屏+中控',customer:'武汉理工大学',nature:'设备类项目',crm:'挂网投标',node:15,nodeDone:14,serviceType:'售前服务',building:'教学楼',classrooms:6,area:420,amount:38,gross:12,designFee:2.8,start:'2026-10-22',
+   d1:'2026-10-29',d2:null,d3:null,d4:null,q1:'2026-10-26',q2:null,q3:null,
+   sales:'解雨舟',design:'盛剑',plan:'葛伟程',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-10-22','方案深化':'2026-10-29','投标报价':'2026-11-05'},
+   overview:'教室 10 寸交互屏与中控系统采购，含点位与接线方案。'},
+  {id:'p6',name:'丽江师范学院改造',customer:'丽江师范高等专科学校',nature:'家具',crm:'方案渗透',node:1,nodeDone:1,serviceType:'售前服务',building:'教学楼',classrooms:8,area:520,amount:95,gross:33,designFee:6.5,start:'2026-10-25',
+   d1:'2026-11-02',d2:null,d3:null,d4:null,q1:'2026-10-29',q2:'2026-11-02',q3:null,
+   sales:'黄曦园',design:'盛剑',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-25'},
+   overview:'智慧教室改造概念方案与空间规划，方案已确认待出效果图。'},
+  {id:'p7',name:'双创智慧教室建设项目采购项目',customer:'哈尔滨金融学院',nature:'集成',crm:'挂网投标',node:16,nodeDone:16,serviceType:'售前服务',building:'双创楼',classrooms:12,area:780,amount:150,gross:52,designFee:10,start:'2026-10-26',
+   d1:'2026-11-01',d2:null,d3:null,d4:null,q1:'2026-10-29',q2:'2026-11-02',q3:null,
+   sales:'张庆华',design:'盛剑',plan:'葛伟程',bid:'胡文涛',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-10-26','方案深化':'2026-11-02','投标报价':'2026-11-06'},
+   overview:'创新创业智慧教室，含研讨工位、录播与双屏互动。'},
+  {id:'p8',name:'杭二中高新校区2027年多媒体采购（配大屏拼接板）',customer:'杭州第二中学高新学校',nature:'设备类项目',crm:'方案渗透',node:2,nodeDone:2,serviceType:'售前服务',building:'高新校区教学楼',classrooms:16,area:1100,amount:320,gross:110,designFee:24,start:'2026-10-28',
+   d1:'2026-11-04',d2:null,d3:null,d4:null,q1:'2026-11-02',q2:null,q3:null,
+   sales:'王坚',design:'盛剑',plan:'盛剑',bid:'胡文涛',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-28'},
+   overview:'高新校区 2027 年多媒体教室整体方案，含超大屏拼接墙与空间规划。'},
+  {id:'p9',name:'2026安徽医科大学临床医学院-家具',customer:'安徽医科大学临床医学院',nature:'家具',crm:'标前准备',node:2,nodeDone:2,serviceType:'售前服务',building:'临床医学院楼',classrooms:10,area:640,amount:86,gross:30,designFee:6,start:'2026-10-29',
+   d1:'2026-11-03',d2:null,d3:null,d4:null,q1:'2026-11-02',q2:null,q3:null,
+   sales:'陈定辉',design:'盛剑',plan:'吴志来',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-29','方案深化':'2026-11-04'},
+   overview:'临床医学院家具采购与实验室空间规划，效果图方案交付中。'},
+  {id:'p10',name:'27年-浙外一多媒体项目',customer:'浙江外国语学院',nature:'设备类项目',crm:'方案渗透',node:1,nodeDone:0,serviceType:'售前服务',building:'教学楼',classrooms:14,area:900,amount:68,gross:24,designFee:4.8,start:'2026-10-30',
+   d1:'2026-11-02',d2:'2026-11-03',d3:'2026-11-05',d4:null,q1:'2026-11-01',q2:'2026-11-03',q3:null,
+   sales:'肖春蕾',design:'龙婧',plan:'吴志来',bid:'胡文涛',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-30'},
+   overview:'2027 年多媒体设备采购项目，前期方案阶段。'},
+  {id:'p11',name:'27年浙音未来会客厅',customer:'浙江音乐学院',nature:'集成',crm:'方案渗透',node:7,nodeDone:6,serviceType:'售前服务',building:'未来会客厅',classrooms:4,area:620,amount:120,gross:42,designFee:8.5,start:'2026-10-05',
+   d1:'2026-10-22',d2:null,d3:null,d4:null,q1:'2026-10-10',q2:'2026-10-18',q3:null,
+   sales:'刘亚博',design:'盛剑',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-10-05','方案深化':'2026-10-20'},
+   overview:'音乐产教融合未来会客厅，含声学与舞台灯光深化设计。'},
+  {id:'p12',name:'上海大学智慧教室改造',customer:'上海大学',nature:'集成',crm:'项目采购',node:19,nodeDone:19,serviceType:'售前服务',building:'教学楼',classrooms:18,area:1150,amount:180,gross:63,designFee:12,start:'2026-03-20',
+   d1:'2026-03-25',d2:'2026-04-20',d3:'2026-06-08',d4:'2026-10-10',q1:'2026-03-24',q2:'2026-04-02',q3:'2026-06-01',
+   sales:'李玉堂',design:'方森',plan:'方森',bid:'胡文涛',biz:'李娜',space:'方森',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-03-25','方案深化':'2026-04-10','投标报价':'2026-05-05','中标合同':'2026-06-10','深化设计':'2026-06-25','生产备货':'2026-07-15','进场施工':'2026-08-01','验收交付':'2026-10-10'},
+   overview:'智慧教室批量改造，已验收竣工，回款完成。'},
+  {id:'p13',name:'辽宁理工华为数据中心实训室',customer:'辽宁理工职业大学',nature:'设备类项目',crm:'挂网投标',node:15,nodeDone:14,serviceType:'售前服务',building:'实训楼',classrooms:6,area:680,amount:180,gross:62,designFee:13,start:'2026-03-01',
+   d1:'2026-03-15',d2:'2026-04-25',d3:null,d4:null,q1:'2026-03-01',q2:'2026-03-10',q3:'2026-05-20',
+   sales:'李玉堂',design:'方森',plan:'卢张栋',bid:'胡文涛',biz:'李娜',space:'方森',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-03-01','方案深化':'2026-03-18','投标报价':'2026-04-28'},
+   overview:'华为数据中心实训室，含机柜、强弱电与实训工位设计。'},
+  {id:'p14',name:'浙江大学未来学习中心',customer:'浙江大学',nature:'集成',crm:'项目采购',node:17,nodeDone:17,serviceType:'售前服务',building:'未来学习中心',classrooms:12,area:1500,amount:260,gross:90,designFee:18,start:'2026-05-05',
+   d1:'2026-05-25',d2:'2026-06-30',d3:'2026-08-20',d4:'2026-10-25',q1:'2026-05-10',q2:'2026-05-20',q3:'2026-07-10',
+   sales:'王坚',design:'方森',plan:'方森',bid:'胡文涛',biz:'李娜',space:'方森',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-05-12','方案深化':'2026-05-28','投标报价':'2026-06-20','中标合同':'2026-07-05','深化设计':'2026-07-20','生产备货':'2026-08-10','进场施工':'2026-08-25'},
+   overview:'未来学习中心整体设计，实施过程配合中，尾款节点已确认。'},
+  {id:'p15',name:'浙江艺术职业学院实训楼',customer:'浙江艺术职业学院',nature:'设备类项目',crm:'方案渗透',node:4,nodeDone:4,serviceType:'售前服务',building:'实训楼',classrooms:8,area:720,amount:75,gross:26,designFee:5,start:'2026-10-08',
+   d1:'2026-10-20',d2:'2026-11-05',d3:null,d4:null,q1:'2026-10-12',q2:'2026-10-18',q3:null,
+   sales:'丁高锋',design:'盛剑',plan:'葛伟程',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-08'},
+   overview:'实训楼多媒体与舞台实训空间，深化设计中。'},
+  {id:'p16',name:'上外附属中学图书馆改造',customer:'上海外国语大学附属中学',nature:'图文',crm:'方案渗透',node:2,nodeDone:2,serviceType:'售前服务',building:'图书馆',classrooms:3,area:960,amount:88,gross:31,designFee:6,start:'2026-10-22',
+   d1:'2026-11-04',d2:null,d3:null,d4:null,q1:'2026-10-26',q2:null,q3:null,
+   sales:'刘亚博',design:'葛伟程',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-22'},
+   overview:'图书馆空间改造，阅读文化与智能化融合方案。'},
+  {id:'p17',name:'漯河小学智慧教室建设',customer:'漯河市实验小学',nature:'集成',crm:'方案渗透',node:1,nodeDone:1,serviceType:'售前服务',building:'教学楼',classrooms:8,area:560,amount:65,gross:23,designFee:4.5,start:'2026-10-28',
+   d1:'2026-11-05',d2:null,d3:null,d4:null,q1:'2026-11-02',q2:null,q3:null,
+   sales:'张庆华',design:'盛剑',plan:'葛伟程',bid:'胡文涛',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-10-28'},
+   overview:'小学智慧教室，荷文化主题空间设计。'},
+  {id:'p18',name:'良渚玉琮文化展厅',customer:'良渚博物院实验学校',nature:'图文',crm:'方案渗透',node:1,nodeDone:1,serviceType:'售前服务',building:'文化展厅',classrooms:2,area:420,amount:45,gross:16,designFee:3.2,start:'2026-11-03',
+   d1:'2026-11-05',d2:null,d3:null,d4:null,q1:'2026-11-04',q2:null,q3:null,
+   sales:'肖春蕾',design:'龙婧',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-11-03'},
+   overview:'良渚玉琮文化展厅，玉琮元素与清廉文化空间设计。'},
+  {id:'p19',name:'洞头海霞文化教室',customer:'洞头区实验小学',nature:'图文',crm:'方案渗透',node:2,nodeDone:2,serviceType:'售前服务',building:'海霞教室',classrooms:6,area:380,amount:32,gross:11,designFee:2.4,start:'2026-11-02',
+   d1:null,d2:null,d3:null,d4:null,q1:'2026-11-04',q2:null,q3:null,
+   sales:'王坚',design:'龙婧',plan:'杨惠涵',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-11-02'},
+   overview:'海霞文化主题教室，红色文化与海洋元素视觉设计。'},
+  {id:'p20',name:'北京林业大学雄安新区讲台采购',customer:'北京林业大学',nature:'设备类项目',crm:'方案渗透',node:2,nodeDone:2,serviceType:'售前服务',building:'雄安新区教学楼',classrooms:6,area:320,amount:45,gross:16,designFee:3.5,start:'2026-11-01',
+   d1:'2026-11-02',d2:null,d3:null,d4:null,q1:null,q2:null,q3:null,
+   sales:'李玉堂',design:'盛剑',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-11-01'},
+   overview:'雄安新区教学楼讲台与录播设备采购，含多媒体讲台点位与安装。'},
+  {id:'p21',name:'中国海洋大学智慧教室',customer:'中国海洋大学',nature:'集成',crm:'方案渗透',node:1,nodeDone:1,serviceType:'售前服务',building:'海德学院楼',classrooms:12,area:780,amount:120,gross:42,designFee:9,start:'2026-11-02',
+   d1:null,d2:null,d3:null,d4:null,q1:null,q2:null,q3:null,
+   sales:'刘亚博',design:'盛剑',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'卢张栋',pm:'方森',
+   stages:{'方案渗透':'2026-11-02'},
+   overview:'海德学院智慧教室整体集成，含交互大屏、录播与云平台。'},
+  {id:'p22',name:'浙江大学紫金港未来学习中心二期',customer:'浙江大学',nature:'集成',crm:'方案渗透',node:1,nodeDone:0,serviceType:'售前服务',building:'紫金港图书馆',classrooms:10,area:1200,amount:180,gross:63,designFee:14,start:'2026-11-04',
+   d1:null,d2:null,d3:null,d4:null,q1:null,q2:null,q3:null,
+   sales:'张庆华',design:'方森',plan:'盛剑',bid:'谢巧玲',biz:'李娜',space:'盛剑',fx:'葛伟程',sg:'吴志来',pm:'方森',
+   stages:{'方案渗透':'2026-11-04'},
+   overview:'未来学习中心二期扩容，含沉浸式学习区与创客空间。'}
+];;
+/* ===== 任务（35 条，覆盖 8 类职能）===== */
+const TASKS=[
+  {id:'t1',projectId:'p1',func:'概念方案',name:'智慧教室整体概念方案',desc:'含空间规划、动线、家具与设备布局，方案文本交付。',files:['概念方案_V2.pdf'],owner:'盛剑',auditor:'刘总监',priority:'高',planS:'2026-10-30',planE:'2026-11-08',actS:'2026-10-30',actE:'2026-11-06',hours:28,status:'已完成',comments:[]},
+  {id:'t2',projectId:'p1',func:'效果图方案',name:'智慧教室效果图渲染',desc:'3 间教室俯视 + 人视效果图，含家具与设备摆放。',files:['智慧教室_俯视.jpg','智慧教室_人视.jpg'],owner:'葛伟程',auditor:'刘总监',priority:'高',planS:'2026-11-06',planE:'2026-11-20',actS:'2026-11-07',actE:null,hours:12,status:'进行中',comments:[]},
+  {id:'t3',projectId:'p1',func:'施工图',name:'智能化施工图（含点位）',desc:'中控、录播、AP 点位图与桥架路由。',files:['智能化点位图.dwg'],owner:'卢张栋',auditor:'方森',priority:'高',planS:'2026-11-10',planE:'2026-12-05',actS:null,actE:null,hours:0,status:'未开始',comments:[]},
+  {id:'t4',projectId:'p1',func:'投标配合',name:'招标技术参数响应表',desc:'逐项核对参数响应与偏离表。',files:['参数响应表.xlsx'],owner:'胡文涛',auditor:'刘总监',priority:'高',planS:'2026-11-05',planE:'2026-11-12',actS:'2026-11-05',actE:null,hours:6,status:'进行中',comments:[]},
+  {id:'t5',projectId:'p2',func:'概念方案',name:'雄安校区空间动线规划',desc:'含讲台、录播、多媒体教学动线规划。',files:['动线规划_v1.pdf'],owner:'盛剑',auditor:'刘总监',priority:'高',planS:'2026-10-16',planE:'2026-10-28',actS:'2026-10-16',actE:'2026-10-27',hours:24,status:'已完成',comments:[]},
+  {id:'t6',projectId:'p2',func:'效果图方案',name:'讲台及录播效果图',desc:'三种讲台样式效果图，含材质。',files:[],owner:'葛伟程',auditor:'刘总监',priority:'中',planS:'2026-10-28',planE:'2026-11-06',actS:'2026-10-30',actE:null,hours:12,status:'进行中',comments:[]},
+  {id:'t7',projectId:'p3',func:'概念方案',name:'海德学院分组互动方案',desc:'研讨型空间分组布局与录播方案。',files:['分组互动方案.pdf'],owner:'盛剑',auditor:'刘总监',priority:'中',planS:'2026-10-19',planE:'2026-10-30',actS:'2026-10-19',actE:'2026-10-29',hours:20,status:'已完成',comments:[]},
+  {id:'t8',projectId:'p3',func:'效果图方案',name:'研讨空间效果图',desc:'含灯光氛围与人视角度。',files:['研讨空间_v1.jpg'],owner:'葛伟程',auditor:'刘总监',priority:'中',planS:'2026-10-30',planE:'2026-11-08',actS:'2026-11-01',actE:null,hours:14,status:'待审核',comments:[{type:'create',who:'系统',when:'2026-11-05 08:00',text:'任务创建'},{type:'submit',who:'葛伟程',when:'2026-11-05 09:00',text:'效果图初稿已完成，请查看附件 V1。',file:'研讨空间_v1.jpg'},{type:'reject',who:'刘总监',when:'2026-11-05 09:30',text:'V1 版本缺少消防通道标识，且未标注承重墙。请修改后重新提交。',reason:'关键信息缺失'},{type:'submit',who:'葛伟程',when:'2026-11-05 09:50',text:'收到，已按规范补充消防标识并核对图纸。见附件 V2。',file:'研讨空间_v2.jpg'}]},
+  {id:'t9',projectId:'p4',func:'施工图',name:'40间教室施工图平面',desc:'平面布置、节点大样全套施工图。',files:['施工图_平面.dwg'],owner:'吴志来',auditor:'方森',priority:'高',planS:'2026-10-25',planE:'2026-11-25',actS:'2026-10-26',actE:null,hours:26,status:'进行中',comments:[]},
+  {id:'t10',projectId:'p4',func:'强弱电',name:'40间教室强弱电系统图',desc:'强电配电与弱电网络、广播系统图。',files:['强弱电系统图.dwg'],owner:'郭燚航',auditor:'方森',priority:'高',planS:'2026-10-28',planE:'2026-11-20',actS:'2026-10-29',actE:null,hours:14,status:'进行中',comments:[]},
+  {id:'t11',projectId:'p5',func:'施工图',name:'10寸屏点位图',desc:'教室屏体挂装与接线点位图。',files:['点位图.dwg'],owner:'卢张栋',auditor:'方森',priority:'中',planS:'2026-10-24',planE:'2026-11-02',actS:'2026-10-24',actE:'2026-11-01',hours:16,status:'已完成',comments:[]},
+  {id:'t12',projectId:'p5',func:'投标配合',name:'投标报价文件',desc:'含报价表与资质证明。',files:['报价文件.docx'],owner:'谢巧玲',auditor:'刘总监',priority:'高',planS:'2026-11-02',planE:'2026-11-10',actS:'2026-11-02',actE:null,hours:8,status:'进行中',comments:[]},
+  {id:'t13',projectId:'p6',func:'概念方案',name:'丽江师范概念方案文本',desc:'空间改造概念与预算匹配说明。',files:['概念方案.pdf'],owner:'盛剑',auditor:'刘总监',priority:'中',planS:'2026-10-26',planE:'2026-11-04',actS:'2026-10-26',actE:'2026-11-03',hours:18,status:'已完成',comments:[]},
+  {id:'t14',projectId:'p6',func:'视觉方案',name:'校园文化墙视觉设计',desc:'教学楼文化墙视觉与展陈。',files:[],owner:'杨惠涵',auditor:'方森',priority:'低',planS:'2026-11-10',planE:'2026-11-25',actS:null,actE:null,hours:0,status:'未开始',comments:[]},
+  {id:'t15',projectId:'p7',func:'效果图方案',name:'双创教室效果图',desc:'双屏互动与研讨工位效果图。',files:['双创教室.jpg'],owner:'葛伟程',auditor:'刘总监',priority:'高',planS:'2026-10-28',planE:'2026-11-06',actS:'2026-10-28',actE:'2026-11-05',hours:22,status:'已完成',comments:[]},
+  {id:'t16',projectId:'p7',func:'投标配合',name:'双创投标技术标',desc:'技术方案与实施计划编制。',files:['技术标_v1.docx'],owner:'胡文涛',auditor:'刘总监',priority:'高',planS:'2026-11-02',planE:'2026-11-09',actS:'2026-11-02',actE:null,hours:9,status:'待审核',comments:[{type:'create',who:'系统',when:'2026-11-02 09:00',text:'任务创建'},{type:'submit',who:'胡文涛',when:'2026-11-07 17:30',text:'技术标初稿完成，待审核。',file:'技术标_v1.docx'}]},
+  {id:'t17',projectId:'p8',func:'概念方案',name:'杭二中超大屏拼接方案',desc:'超大屏拼接墙方案与空间规划。',files:['拼接方案_v1.pdf'],owner:'盛剑',auditor:'刘总监',priority:'高',planS:'2026-10-29',planE:'2026-11-08',actS:'2026-10-29',actE:'2026-11-07',hours:26,status:'已完成',comments:[]},
+  {id:'t18',projectId:'p9',func:'概念方案',name:'临床医学院家具清单',desc:'按教室数量编制家具配置清单。',files:['家具清单.xlsx'],owner:'吴志来',auditor:'方森',priority:'中',planS:'2026-10-30',planE:'2026-11-08',actS:'2026-10-31',actE:null,hours:10,status:'进行中',comments:[]},
+  {id:'t19',projectId:'p9',func:'效果图方案',name:'家具效果图',desc:'实验室家具布置效果图。',files:['家具效果图.jpg'],owner:'葛伟程',auditor:'刘总监',priority:'中',planS:'2026-11-03',planE:'2026-11-18',actS:'2026-11-04',actE:null,hours:8,status:'进行中',comments:[]},
+  {id:'t20',projectId:'p10',func:'验收竣工',name:'浙外多媒体竣工验收图',desc:'竣工平面与点位核对。',files:['竣工图.dwg'],owner:'吴志来',auditor:'方森',priority:'中',planS:'2026-10-20',planE:'2026-11-05',actS:'2026-10-21',actE:'2026-11-04',hours:14,status:'已完成',comments:[]},
+  {id:'t21',projectId:'p10',func:'验收竣工',name:'验收资料汇编',desc:'验收资料与移交清单整理。',files:['验收资料.pdf'],owner:'张伟',auditor:'刘总监',priority:'中',planS:'2026-10-28',planE:'2026-11-08',actS:'2026-10-29',actE:'2026-11-07',hours:12,status:'已完成',comments:[]},
+  {id:'t22',projectId:'p11',func:'概念方案',name:'浙音会客厅声学方案',desc:'声学处理与舞台灯光布局方案。',files:['声学方案.pdf'],owner:'盛剑',auditor:'刘总监',priority:'高',planS:'2026-10-08',planE:'2026-10-20',actS:'2026-10-08',actE:'2026-10-19',hours:20,status:'已完成',comments:[]},
+  {id:'t23',projectId:'p11',func:'效果图方案',name:'会客厅舞台灯光效果图',desc:'舞台与灯光氛围效果图。',files:[],owner:'葛伟程',auditor:'刘总监',priority:'中',planS:'2026-10-22',planE:'2026-11-10',actS:'2026-10-24',actE:null,hours:8,status:'进行中',comments:[]},
+  {id:'t24',projectId:'p12',func:'施工图',name:'上大教室智能化点位图',desc:'批量教室中控与录播点位。',files:['上大点位图.dwg'],owner:'卢张栋',auditor:'方森',priority:'高',planS:'2026-05-18',planE:'2026-06-20',actS:'2026-05-20',actE:'2026-06-18',hours:30,status:'已完成',comments:[]},
+  {id:'t25',projectId:'p13',func:'强弱电',name:'数据中心机柜配电图',desc:'机柜 UPS 与强弱电配电设计。',files:['机柜配电图.dwg'],owner:'郭燚航',auditor:'方森',priority:'高',planS:'2026-03-16',planE:'2026-04-15',actS:'2026-03-18',actE:'2026-04-13',hours:26,status:'已完成',comments:[]},
+  {id:'t26',projectId:'p13',func:'投标配合',name:'辽工数据中心投标技术方案',desc:'技术参数响应与实施计划。',files:['辽工技术标.docx'],owner:'胡文涛',auditor:'刘总监',priority:'高',planS:'2026-10-28',planE:'2026-11-08',actS:'2026-10-29',actE:null,hours:15,status:'待审核',comments:[{type:'create',who:'系统',when:'2026-10-28 09:00',text:'任务创建'},{type:'submit',who:'胡文涛',when:'2026-11-06 16:10',text:'技术方案已提交，请审核。',file:'辽工技术标.docx'}]},
+  {id:'t27',projectId:'p14',func:'施工图',name:'未来学习中心施工图',desc:'学习中心全套施工图交付。',files:['学习中心施工图.dwg'],owner:'吴志来',auditor:'方森',priority:'高',planS:'2026-07-01',planE:'2026-08-18',actS:'2026-07-03',actE:'2026-08-16',hours:44,status:'已完成',comments:[]},
+  {id:'t28',projectId:'p14',func:'实施过程配合',name:'实施现场交底',desc:'施工方现场交底与答疑。',files:[],owner:'李娜',auditor:'方森',priority:'中',planS:'2026-10-20',planE:'2026-11-10',actS:'2026-10-22',actE:null,hours:9,status:'进行中',comments:[]},
+  {id:'t29',projectId:'p15',func:'效果图方案',name:'浙艺实训楼效果图',desc:'3 间实训室效果图。',files:[],owner:'葛伟程',auditor:'刘总监',priority:'中',planS:'2026-11-06',planE:'2026-11-25',actS:null,actE:null,hours:0,status:'未开始',comments:[]},
+  {id:'t30',projectId:'p16',func:'视觉方案',name:'上外图书馆视觉方案',desc:'阅读文化视觉与导视设计。',files:['图书馆视觉_v1.pdf'],owner:'王强',auditor:'方森',priority:'中',planS:'2026-11-04',planE:'2026-11-30',actS:'2026-11-05',actE:null,hours:7,status:'进行中',comments:[]},
+  {id:'t31',projectId:'p17',func:'概念方案',name:'漯河小学智慧教室概念方案',desc:'荷文化主题教室空间方案。',files:[],owner:'盛剑',auditor:'刘总监',priority:'中',planS:'2026-11-02',planE:'2026-11-18',actS:'2026-11-03',actE:null,hours:5,status:'进行中',comments:[]},
+  {id:'t32',projectId:'p18',func:'视觉方案',name:'良渚玉琮展厅视觉设计',desc:'玉琮元素视觉与展陈设计。',files:['玉琮视觉_v1.pdf'],owner:'杨惠涵',auditor:'方森',priority:'低',planS:'2026-11-04',planE:'2026-11-28',actS:'2026-11-04',actE:null,hours:4,status:'进行中',comments:[]},
+  {id:'t33',projectId:'p19',func:'视觉方案',name:'洞头海霞文化展板设计',desc:'海霞文化主题展板图文排版。',files:[],owner:'王强',auditor:'方森',priority:'低',planS:'2026-11-05',planE:'2026-11-30',actS:'2026-11-05',actE:null,hours:3,status:'进行中',comments:[]},
+  {id:'t34',projectId:'p8',func:'投标配合',name:'杭二中多媒体采购技术标',desc:'2027 年多媒体采购技术方案与参数响应。',files:['杭二中技术标_v1.docx'],owner:'胡文涛',auditor:'刘总监',priority:'高',planS:'2026-11-02',planE:'2026-11-12',actS:'2026-11-02',actE:null,hours:11,status:'待审核',comments:[{type:'create',who:'系统',when:'2026-11-02 09:00',text:'任务创建'},{type:'submit',who:'胡文涛',when:'2026-11-05 17:20',text:'技术标初稿完成，请审核。',file:'杭二中技术标_v1.docx'}]},
+  {id:'t35',projectId:'p20',func:'施工图',name:'讲台设备点位图',desc:'讲台内嵌设备与录播点位图。',files:[],owner:'卢张栋',auditor:'方森',priority:'中',planS:'2026-11-10',planE:'2026-11-25',actS:null,actE:null,hours:0,status:'未开始',comments:[]}
+];;
+
+/* ===== 通用工具 ===== */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function todayStr(d){const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function fmtDate(s){return s?String(s).replace(/-/g,'.'):'—'}
+function n1(n){return n==null||isNaN(n)?'0':(Math.round(n*100)/100).toLocaleString('zh-CN',{maximumFractionDigits:1})}
+function money(n){return '¥'+n1(n)+'万'}
+function pctv(n){return (Math.round(n*1000)/10)+'%'}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function projById(id){return db.projects.find(p=>p.id===id)}
+function taskById(id){return db.tasks.find(t=>t.id===id)}
+function personOf(n){return db.people.find(p=>p.name===n)}
+function opt(list,cur,allLabel){const head=(allLabel===null)?'':`<option value="">${allLabel||'全部'}</option>`;return head+list.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('')}
+
+/* ===== 周期工具（本月按 1-4 周拆分展示）===== */
+function periodRange(type){
+  const d=new Date(NOW),y=d.getFullYear(),m=d.getMonth()+1;
+  if(type==='week'){const day=d.getDay()||7;const mon=new Date(d);mon.setDate(d.getDate()-day+1);const sun=new Date(mon);sun.setDate(mon.getDate()+6);return[mon,sun]}
+  if(type==='month')return[new Date(y,m-1,1),new Date(y,m,0)];
+  if(type==='quarter'){const q=Math.floor((m-1)/3)*3;return[new Date(y,q,1),new Date(y,q+3,0)]}
+  if(type==='year')return[new Date(y,0,1),new Date(y,11,31)];
+  return[new Date(2020,0,1),new Date(2099,11,31)]
+}
+function periodLabel(type){const r=periodRange(type);return fmtDate(todayStr(r[0]))+' ~ '+fmtDate(todayStr(r[1]))+(type==='month'?'（月内按第1-4周拆分）':'')}
+function inPeriod(ds,type){if(!ds)return false;const t=new Date(String(ds).replace(/\./g,'-')).getTime(),r=periodRange(type);return t>=r[0].getTime()&&t<=r[1].getTime()}
+function taskInPeriod(t,type){return inPeriod(t.planS,type)||inPeriod(t.planE,type)||inPeriod(t.actS,type)||inPeriod(t.actE,type)}
+function projInPeriod(p,type){return inPeriod(p.start,type)}
+function monthIdx(ds){if(!ds)return-1;const d=new Date(ds);if(d.getFullYear()!==YEAR)return d.getFullYear()<YEAR?-1:12;return d.getMonth()}
+/* 本月 4 周 */
+function weekBuckets(month){const r=periodRange('month');const mon=new Date(r[0]);const out=[];for(let i=0;i<4;i++){const s=new Date(mon.getTime()+i*7*86400000);const e=new Date(Math.min(new Date(mon.getTime()+(i+1)*7*86400000-86400000).getTime(),r[1].getTime()));out.push([s,e])}return out}
+function weekIdx(ds){if(!ds)return-1;const r=periodRange('month');const t=new Date(ds).getTime();if(t<r[0].getTime()||t>r[1].getTime())return-1;return Math.min(3,Math.floor((new Date(ds)-r[0])/(7*86400000)))}
+
+/* ===== 产值口径 ===== */
+function nodeOwner(p,k){const m={d1:p.space,d2:p.fx,d3:p.sg,d4:p.pm};return m[k]||''}
+function pqOwner(p,k){const m={q1:p.sales,q2:p.plan,q3:p.bid};return m[k]||''}
+function projDesignValue(p){return DZ_NODES.reduce((a,n)=>a+(p[n.key]?p.designFee*n.pct/100:0),0)}
+function projPreValue(p){return PQ_ITEMS.reduce((a,n)=>a+(p[n.key]?p.gross*n.pct/100:0),0)}
+function projValue(p){return projDesignValue(p)+projPreValue(p)}
+function valueEvents(type){
+  const ev=[];
+  db.projects.forEach(p=>{
+    DZ_NODES.forEach(n=>{if(p[n.key]&&inPeriod(p[n.key],type)){const o=nodeOwner(p,n.key);if(o)ev.push({owner:o,type:'design',value:Math.round(p.designFee*n.pct)/100,pid:p.id,label:n.name,date:p[n.key]})}});
+    PQ_ITEMS.forEach(n=>{if(p[n.key]&&inPeriod(p[n.key],type)){const o=pqOwner(p,n.key);if(o)ev.push({owner:o,type:'pre',value:Math.round(p.gross*n.pct)/100,pid:p.id,label:n.name,date:p[n.key]})}});
+  });
+  return ev}
+function companyValue(type){const ev=valueEvents(type);return{d:ev.filter(e=>e.type==='design').reduce((a,e)=>a+e.value,0),p:ev.filter(e=>e.type==='pre').reduce((a,e)=>a+e.value,0),total:ev.reduce((a,e)=>a+e.value,0),count:ev.length}}
+function personValueMap(type){
+  const ev=valueEvents(type),map={};
+  ev.forEach(e=>{const o=map[e.owner]=map[e.owner]||{design:0,pre:0,items:[]};if(e.type==='design')o.design+=e.value;else o.pre+=e.value;o.items.push(e)});
+  db.people.forEach(p=>{
+    const mine=db.tasks.filter(x=>x.owner===p.name&&taskInPeriod(x,type));
+    const done=mine.filter(x=>x.status==='已完成').length;
+    const hours=mine.reduce((a,x)=>a+(x.hours||0),0);
+    const o=map[p.name]=map[p.name]||{design:0,pre:0,items:[]};
+    o.total=o.design+o.pre;o.dept=p.dept;o.role=p.role;o.taskN=mine.length;o.done=done;o.hours=hours;
+  });
+  return map}
+function isOnTime(t){if(t.status!=='已完成'||!t.actE)return true;return !(t.planE&&t.actE>t.planE)}
+
+/* ===== 状态与存储 ===== */
+const state={
+  view:'stats',
+  statsPeriod:'year',statsYear:YEAR,statsCaliber:'start',
+  projTab:'all',projPage:1,
+  pf:{name:'',person:'',nature:'',node:'',crm:'',start:'',level:'',urgent:''},
+  curProject:null,subtab:'process',curNode:null,curTask:null,tUpload:null,lastTaskId:null,
+  taskMode:'list',
+  tsPeriod:'week',tsDim:'owner',tf:{name:'',func:'',project:'',status:'',owner:'',priority:'',sort:'priority'},
+  outPeriod:'year',outYear:YEAR,outType:'month'
+};
+let db={projects:JSON.parse(JSON.stringify(PROJECTS)),tasks:JSON.parse(JSON.stringify(TASKS)),people:JSON.parse(JSON.stringify(PEOPLE))};
+function levelCls(l){return String(l||'').indexOf('重要')===0?'purple':String(l||'').indexOf('特殊')===0?'cyan':'gray'}
+function urgentCls(u){return u==='非常紧急'?'red':u==='紧急'?'amber':'gray'}
+function calcLevel(p){const big=(p.amount>=150)?'金额大':'金额小';const pre=(p.crm==='挂网投标'||p.crm==='待开标评审'||p.crm==='中标公示'||p.crm==='项目采购')?'重要':((p.nature==='家具'||p.nature==='装修')?'特殊':'常规');return pre+'·'+big}
+function calcUrgent(p){if(p.crm==='挂网投标'||p.crm==='待开标评审')return '非常紧急';if(p.crm==='标前准备'||p.crm==='中标公示')return '紧急';return '一般'}
+function addDays(ds,n){if(!ds)return null;const d=new Date(ds);d.setDate(d.getDate()+n);return todayStr(d)}
+function migrateDB(){
+  (db.projects||[]).forEach(p=>{
+    if(!p.level)p.level=calcLevel(p);
+    if(!p.urgent)p.urgent=calcUrgent(p);
+    if(p.designArea==null)p.designArea=Math.round((p.area||0)*0.3);
+    if(p.estFee==null)p.estFee=Math.round((p.amount||0)*10000);
+    if(p.quote===undefined)p.quote=(p.nodeDone>=15?Math.round((p.amount||0)*9200):null);
+    if(p.actualFee===undefined)p.actualFee=(p.nodeDone>=17?Math.round((p.amount||0)*9800):null);
+    if(!p.bidDate)p.bidDate=addDays(p.start,45);
+    if(!p.versions)p.versions=[
+      {when:p.start+' 09:00',who:'系统',text:'项目创建，同步 CRM 基础信息'},
+      {when:(p.start||'')+' 10:20',who:'管理员',text:'补充项目面积与设计面积'}
+    ];
+  });
+}
+function ensureBase(){
+  (PROJECTS||[]).forEach(bp=>{if(!db.projects.some(x=>x.id===bp.id))db.projects.push(JSON.parse(JSON.stringify(bp)))});
+  (TASKS||[]).forEach(bt=>{if(!db.tasks.some(x=>x.id===bt.id))db.tasks.push(JSON.parse(JSON.stringify(bt)))});
+  // 演示态升级：待审核样板任务补齐"提交-打回-整改"完整协作链路（仅一次）
+  if(db._ver!==6){
+    const t=db.tasks.find(x=>x.id==='t8');
+    const bt=(TASKS||[]).find(x=>x.id==='t8');
+    if(t&&bt){t.status='待审核';t.comments=JSON.parse(JSON.stringify(bt.comments||[]))}
+    (TASKS||[]).forEach(x=>{if(!x.comments||x.comments.length<2){}});
+    db._ver=6;saveDB();
+  }
+}
+function saveDB(){try{localStorage.setItem(LS_KEY,JSON.stringify(db))}catch(e){}}
+function loadDB(){try{const s=localStorage.getItem(LS_KEY);if(s){const d=JSON.parse(s);if(d&&d.projects&&d.tasks){db=d;return true}}}catch(e){}return false}
+function exportJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download='售前项目管理平台备份.json';a.click();toast('已导出数据备份 JSON')}
+function importJSON(file){const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);if(d&&d.projects&&d.tasks){db=d;saveDB();render();toast('数据导入成功')}else toast('文件格式不正确')}catch(err){toast('导入失败：文件无法解析')}};r.readAsText(file)}
+
+/* ===== 主题色 ===== */
+const C={blue:'#1a6ee4',purple:'#7c3aed',green:'#16a34a',amber:'#c2740a',cyan:'#0891b2',pink:'#db2777',gray:'#939cad'};
+const NATURE_COLOR={'设备类项目':C.blue,'家具':'#a78bfa','装修':C.cyan,'图文':'#34d399','集成':C.purple};
+const CRM_COLOR={'方案渗透':'purple','标前准备':'amber','挂网投标':'green','待开标评审':'cyan','中标公示':'red','项目采购':'gray'};
+const FUNC_CLASS={'概念方案':'c-concept','效果图方案':'c-fx','视觉方案':'c-visual','施工图':'c-dwg','强弱电':'c-elec','投标配合':'c-bid','实施过程配合':'c-impl','验收竣工':'c-accept'};
+const STATUS_TAG={'未开始':'gray','进行中':'cyan','待审核':'amber','已完成':'green','已打回':'red'};
+
+/* ===== 路由 ===== */
+const NAVS=[['stats','经营数据统计'],['projects','项目管理'],['tasks','任务中心'],['output','产值分析']];
+function renderNav(){
+  $('#topnav').innerHTML=NAVS.map(([k,n])=>`<div class="nav-item ${state.view===k||((state.view==='project'||state.view==='task')&&k==='projects')?'on':''}" data-nav="${k}">${n}</div>`).join('');
+  $('#todayLabel').textContent=fmtDate(todayStr(NOW));
+  $$('[data-nav]').forEach(el=>el.onclick=()=>go('#/'+el.dataset.nav));
+}
+function go(hash){location.hash=hash}
+function parseRoute(){
+  const h=(location.hash||'#/stats').replace(/^#/,'');
+  const seg=h.split('/').filter(Boolean);
+  if(seg[0]==='project'&&seg[1]){state.view='project';state.curProject=seg[1];return}
+  if(seg[0]==='projects'){state.view='projects';return}
+  if(seg[0]==='tasks'){state.view='tasks';return}
+  if(seg[0]==='task'&&seg[1]){state.view='task';state.curTask=seg[1];return}
+  if(seg[0]==='output'){state.view='output';return}
+  state.view='stats';
+}
+
+/* ===== 图表 ===== */
+let chartInsts=[];
+function disposeCharts(){chartInsts.forEach(c=>{try{c.dispose()}catch(e){}});chartInsts=[]}
+function ec(id,option){const el=document.getElementById(id);if(!el||!window.echarts)return;const c=echarts.init(el);c.setOption(Object.assign({animation:false},option));chartInsts.push(c)}
+function baseGrid(extra){return Object.assign({left:8,right:20,top:26,bottom:8,containLabel:true},extra||{})}
+const AXL={color:'#7b8496',fontSize:11};
+
+/* ============================================================
+   视图 1：数据统计
+   ============================================================ */
+function statsProjects(){
+  const pr=state.statsPeriod;
+  return db.projects.filter(p=>{
+    const ds=(state.statsCaliber==='penetration')?(p.stages&&p.stages['方案渗透']):p.start;
+    if(pr==='all')return true;
+    if(pr==='year')return new Date(ds).getFullYear()===+state.statsYear;
+    return inPeriod(ds,pr);
+  });
+}
+function renderStats(){
+  const list=statsProjects();
+  const amt=list.reduce((a,p)=>a+p.amount,0);
+  const fee=list.reduce((a,p)=>a+p.designFee,0);
+  const recv=list.reduce((a,p)=>a+projDesignValue(p),0);
+  const ongoing=list.filter(p=>p.nodeDone<19).length;
+  const tk=db.tasks.filter(t=>state.statsPeriod==='all'?true:taskInPeriod(t,state.statsPeriod));
+  const doneN=tk.filter(t=>t.status==='已完成').length;
+  const hours=tk.reduce((a,t)=>a+(t.hours||0),0);
+  const rate=tk.length?Math.round(doneN/tk.length*100):0;
+  const areaSum=list.reduce((a,p)=>a+(p.area||0),0);
+  const dAreaSum=list.reduce((a,p)=>a+(p.designArea||0),0);
+  const kpi=[['项目总数',list.length,'个',''],['项目总面积',n1(areaSum),'平方','soft'],['设计总面积',n1(dAreaSum),'平方','soft'],
+             ['任务总数',tk.length,'项',''],['任务完成率',rate,'%',''],['人员投入',n1(hours),'小时','']];
+  const y=+state.statsYear,mAmt=Array(12).fill(0),mCnt=Array(12).fill(0);
+  db.projects.forEach(p=>{const d=new Date(p.start);if(d.getFullYear()===y){mAmt[d.getMonth()]+=p.amount;mCnt[d.getMonth()]++}});
+  const natCnt={};NATURES.forEach(n=>natCnt[n]=0);db.projects.forEach(p=>{natCnt[p.nature]=(natCnt[p.nature]||0)+1});
+  const crmCnt={};CRM_STAGES.forEach(n=>crmCnt[n]=0);db.projects.forEach(p=>{crmCnt[p.crm]=(crmCnt[p.crm]||0)+1});
+  const nodeCnt=NODE19.map(n=>db.projects.filter(p=>p.nodeDone>=n.no).length);
+  const wk=state.statsPeriod==='month'?'month':'all';
+  const pMap=personValueMap(wk);
+  const rank=db.people.map(p=>({name:p.name,hours:(pMap[p.name]||{}).hours||0})).sort((a,b)=>b.hours-a.hours).slice(0,8);
+  const topHours=rank[0]&&rank[0].hours?Math.ceil(rank[0].hours/4)*4:10;
+  const stCnt={};TASK_STATUS.forEach(s=>stCnt[s]=db.tasks.filter(t=>(wk==='all'?true:taskInPeriod(t,wk))&&t.status===s).length);
+  const stAll=TASK_STATUS.reduce((a,s)=>a+stCnt[s],0);
+
+  $('#main').innerHTML=`
+  <div class="pg-head">
+    <div><div class="pg-title">数据统计</div><div class="pg-sub">经营数据总览 · 项目趋势 · 项目流程阶段统计</div></div>
+    <div class="pg-tools">
+      <button class="btn" id="btnImport">导入备份</button>
+      <button class="btn" id="btnExport">导出数据</button>
+      <button class="btn pri" id="btnNewProj">+ 新建项目</button>
+    </div>
+  </div>
+  <div class="filters">
+    <div class="fgrp">
+      <div class="fld"><label>统计周期</label><select class="inp" id="fPeriod">
+        <option value="week" ${state.statsPeriod==='week'?'selected':''}>本周</option>
+        <option value="month" ${state.statsPeriod==='month'?'selected':''}>本月</option>
+        <option value="quarter" ${state.statsPeriod==='quarter'?'selected':''}>本季度</option>
+        <option value="year" ${state.statsPeriod==='year'?'selected':''}>本年</option>
+        <option value="all" ${state.statsPeriod==='all'?'selected':''}>全部</option>
+      </select></div>
+      <div class="fld"><label>年份</label><select class="inp" id="fYear">
+        <option value="2026" ${+state.statsYear===2026?'selected':''}>2026</option>
+        <option value="2025" ${+state.statsYear===2025?'selected':''}>2025</option></select></div>
+      <div class="fld"><label>统计口径</label><select class="inp" id="fCaliber">
+        <option value="start" ${state.statsCaliber==='start'?'selected':''}>项目按启动时间</option>
+        <option value="penetration" ${state.statsCaliber==='penetration'?'selected':''}>项目按方案渗透节点</option>
+      </select></div>
+    </div>
+  </div>
+  <div class="kpis">
+    ${kpi.map(k=>`<div class="kpi ${k[3]||''}"><div class="kpi-ring"></div><div class="kpi-l">${k[0]}</div><div class="kpi-v">${k[1]}<small>${k[2]}</small></div></div>`).join('')}
+  </div>
+  <div class="charts">
+    <div class="card"><div class="card-h"><div class="card-t">项目数量趋势</div><div class="card-hint">月度新增项目数量 · 柱顶标注数量</div></div><div class="chart" id="chTrend"></div></div>
+    <div class="card"><div class="card-h"><div class="card-t">项目性质分布</div><div class="card-hint">全部项目 · 按数量</div></div><div class="chart" id="chNature"></div></div>
+    <div class="card"><div class="card-h"><div class="card-t">项目流程阶段统计</div><div class="card-hint">全部项目当前所处 CRM 阶段</div></div><div class="chart" id="chCrm"></div></div>
+    <div class="card"><div class="card-h"><div class="card-t">售前流程节点进度</div><div class="card-hint">全部项目在 19 个节点上的完成度</div></div><div class="chart tall" id="chNodes"></div></div>
+    <div class="card"><div class="card-h"><div class="card-t">人员工作量排行</div><div class="card-hint">按任务工时（h）· ${periodLabel(wk==='month'?'month':'year')}</div></div><div class="chart" id="chRank"></div></div>
+    <div class="card"><div class="card-h"><div class="card-t">任务执行情况</div><div class="card-hint">当前周期关联任务 ${stAll} 项</div></div>
+      <div class="stgrid">
+        ${['未开始','进行中','待审核','已完成','已打回'].map(s=>{const c=stCnt[s]||0,pc=stAll?Math.round(c/stAll*100):0;
+          const col={未开始:'#98a2b3',进行中:'#0e9aa7',待审核:'#c2740a',已完成:'#2f9e5f',已打回:'#d64545'}[s];
+          return `<div class="dashkv stcell"><div class="sk"><i style="background:${col}"></i>${s}</div>
+            <div class="sv">${c}<small>${pc}%</small></div>
+            <div class="sbar"><i style="width:${pc}%;background:${col}"></i></div></div>`}).join('')}
+      </div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-h"><div class="card-t">近期项目</div><div class="card-hint">按启动时间倒序</div><button class="btn sm" style="margin-left:auto" id="btnAllProj">查看全部项目</button></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:19%"><col style="width:12%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:8%"><col style="width:7%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:9%"></colgroup>
+      <thead><tr><th>项目名称</th><th>客户名称</th><th>项目性质</th><th>当前节点</th><th>CRM 阶段</th><th>启动时间</th><th class="num">金额（万元）</th><th>销售</th><th>设计</th><th>方案</th><th>操作</th></tr></thead>
+      <tbody>${db.projects.slice().sort((a,b)=>b.start.localeCompare(a.start)).slice(0,8).map(p=>`<tr>
+        <td><span class="lnk" data-proj="${p.id}">${esc(p.name)}</span></td>
+        <td>${esc(p.customer)}</td>
+        <td><span class="tag">${esc(p.nature)}</span></td>
+        <td>${NODE19[p.node-1].name}</td>
+        <td><span class="tag ${CRM_COLOR[p.crm]||'gray'}">${esc(p.crm)}</span></td>
+        <td>${fmtDate(p.start)}</td>
+        <td class="num">${n1(p.amount)}</td>
+        <td>${esc(p.sales)}</td>
+        <td>${esc(p.design||'—')}</td>
+        <td>${esc(p.plan||'—')}</td>
+        <td><span class="lnk" data-proj="${p.id}">查看</span></td></tr>`).join('')||`<tr><td colspan="11" class="empty">当前周期暂无项目</td></tr>`}</tbody>
+    </table></div>
+  </div>`;
+
+  ec('chTrend',{
+    grid:baseGrid({bottom:26}),tooltip:{trigger:'axis',formatter:p=>p[0].name+'：'+p[0].value+' 个'},
+    xAxis:{type:'category',data:Array.from({length:12},(_,i)=>(i+1)+'月'),axisLine:{lineStyle:{color:'#dfe5ef'}},axisTick:{show:false},axisLabel:AXL},
+    yAxis:{type:'value',name:'个数',nameTextStyle:{color:'#a4adbd',fontSize:11},minInterval:1,axisLine:{show:false},axisTick:{show:false},axisLabel:AXL,splitLine:{lineStyle:{color:'#f1f4fa'}}},
+    series:[{type:'bar',data:mCnt,barMaxWidth:22,itemStyle:{color:C.blue,borderRadius:[3,3,0,0]},
+      label:{show:true,position:'top',color:'#7b8496',fontSize:10,formatter:p=>p.value?p.value+'个':''}}]
+  });
+  const natData=NATURES.map(n=>({name:n,value:natCnt[n]||0})).filter(d=>d.value>0);
+  ec('chNature',{
+    tooltip:{trigger:'item',formatter:'{b}：{c} 个（{d}%）'},
+    legend:{bottom:0,itemWidth:9,itemHeight:9,textStyle:{color:'#7b8496',fontSize:11}},
+    color:NATURES.map(n=>NATURE_COLOR[n]),
+    series:[{type:'pie',radius:['42%','66%'],center:['50%','43%'],label:{show:false},itemStyle:{borderColor:'#fff',borderWidth:2},data:natData.length?natData:[{name:'暂无',value:1}]}]
+  });
+  ec('chCrm',{
+    grid:baseGrid({right:28}),tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    xAxis:{type:'value',axisLine:{show:false},axisTick:{show:false},axisLabel:AXL,splitLine:{lineStyle:{color:'#f1f4fa'}}},
+    yAxis:{type:'category',data:CRM_STAGES,inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#5c6579',fontSize:12}},
+    series:[{type:'bar',data:CRM_STAGES.map(s=>crmCnt[s]||0),barMaxWidth:14,itemStyle:{color:C.purple,borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',color:'#7b8496',fontSize:11}}]
+  });
+  ec('chNodes',{
+    grid:baseGrid({right:30,bottom:4}),tooltip:{trigger:'axis'},
+    xAxis:{type:'value',axisLine:{show:false},axisTick:{show:false},axisLabel:AXL,splitLine:{lineStyle:{color:'#f1f4fa'}}},
+    yAxis:{type:'category',data:NODE19.map(n=>n.no+'.'+n.name),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#5c6579',fontSize:10.5}},
+    series:[{type:'bar',data:nodeCnt,barMaxWidth:9,itemStyle:{color:C.cyan,borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',color:'#7b8496',fontSize:10}}]
+  });
+  ec('chRank',{
+    grid:baseGrid({right:30,bottom:4}),tooltip:{trigger:'axis'},
+    xAxis:{type:'value',max:topHours,axisLine:{show:false},axisTick:{show:false},axisLabel:AXL,splitLine:{lineStyle:{color:'#f1f4fa'}}},
+    yAxis:{type:'category',data:rank.map(r=>r.name),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#5c6579',fontSize:12}},
+    series:[{type:'bar',data:rank.map(r=>r.hours),barMaxWidth:12,itemStyle:{color:C.green,borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',color:'#7b8496',fontSize:11}}]
+  });
+
+  $('#fPeriod').onchange=e=>{state.statsPeriod=e.target.value;render()};
+  $('#fYear').onchange=e=>{state.statsYear=+e.target.value;render()};
+  $('#fCaliber').onchange=e=>{state.statsCaliber=e.target.value;render()};
+  $('#btnAllProj').onclick=()=>go('#/projects');
+  $('#btnNewProj').onclick=()=>openProjModal();
+  $('#btnExport').onclick=()=>exportCsv('项目统计',['项目名称','客户','性质','CRM阶段','启动','金额','设计费'],list.map(p=>[p.name,p.customer,p.nature,p.crm,p.start,p.amount,p.designFee]));
+  $('#btnImport').onclick=()=>openImport();
+  $$('[data-proj]').forEach(el=>el.onclick=()=>go('#/project/'+el.dataset.proj));
+}
+function exportCsv(name,head,rows){
+  const csv=[head.join(','),...rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();toast('已导出 '+name+'.csv')
+}
+function openImport(){const inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=()=>{if(inp.files[0])importJSON(inp.files[0])};inp.click()}
+
+/* ============================================================
+   视图 2：项目管理
+   ============================================================ */
+function projFiltered(){
+  const f=state.pf;
+  return db.projects.filter(p=>{
+    if(f.name&&!p.name.includes(f.name))return false;
+    if(f.person){const hay=[p.sales,p.design,p.plan,p.bid,p.biz].join('');if(!hay.includes(f.person))return false}
+    if(f.nature&&p.nature!==f.nature)return false;
+    if(f.node&&String(p.node)!==f.node)return false;
+    if(f.crm&&p.crm!==f.crm)return false;
+    if(f.start&&p.start<f.start)return false;
+    if(f.level&&p.level!==f.level)return false;
+    if(f.urgent&&p.urgent!==f.urgent)return false;
+    return true;
+  });
+}
+function taskCell(p){
+  const ts=db.tasks.filter(t=>t.projectId===p.id);
+  if(!ts.length)return '<span class="muted">—</span>';
+  const d=ts.filter(t=>t.status==='已完成').length;
+  return `<span class="${d===ts.length?'':''}">${d}/${ts.length}</span>`;
+}
+function projRow(p){
+  return `<tr>
+    <td><span class="lnk" data-proj="${p.id}">${esc(p.name)}</span></td>
+    <td>${esc(p.customer)}</td>
+    <td><span class="tag">${esc(p.nature)}</span></td>
+    <td>${NODE19[p.node-1].name}</td>
+    <td><span class="tag ${CRM_COLOR[p.crm]||'gray'}">${esc(p.crm)}</span></td>
+    <td><span class="tag ${levelCls(p.level)}">${esc(p.level)}</span></td>
+    <td><span class="tag ${urgentCls(p.urgent)}">${esc(p.urgent)}</span></td>
+    <td>${fmtDate(p.start)}</td>
+    <td>${esc(p.sales)}</td>
+    <td>${esc(p.design)}</td>
+    <td>${esc(p.plan)}</td>
+    <td class="num">${n1(p.amount)}</td>
+    <td>${taskCell(p)}</td>
+    <td><span class="lnk" data-proj="${p.id}">查看</span></td>
+  </tr>`;
+}
+function projTable(list){
+  return `<div class="tw"><table>
+    <colgroup><col style="width:18%"><col style="width:12%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:6%"><col style="width:5%"><col style="width:7%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:4%"><col style="width:5%"></colgroup>
+    <thead><tr><th>项目名称</th><th>客户名称</th><th>项目性质</th><th>当前节点</th><th>CRM 阶段</th><th>项目等级</th><th>紧急程度</th><th>启动时间</th><th>销售负责人</th><th>设计负责人</th><th>方案负责人</th><th class="num">金额（万元）</th><th>任务</th><th>操作</th></tr></thead>
+    <tbody>${list.length?list.map(projRow).join(''):`<tr><td colspan="14" class="empty">没有符合条件的项目</td></tr>`}</tbody></table></div>`;
+}
+function renderProjects(){
+  const all=projFiltered();
+  const tab=state.projTab;
+  const groups=(()=>{
+    if(tab==='all')return[{name:'',list:all}];
+    const keyF={nature:p=>p.nature,stage:p=>p.crm,sales:p=>p.sales,designer:p=>p.design}[tab];
+    const map={};all.forEach(p=>{const k=keyF(p)||'未指定';(map[k]=map[k]||[]).push(p)});
+    return Object.keys(map).map(k=>({name:k,list:map[k]}));
+  })();
+  const page=state.projPage;
+  const pageSize=10;
+  const total=all.length;
+  const totalPages=Math.max(1,Math.ceil(total/pageSize));
+  const paged=all.slice((page-1)*pageSize,page*pageSize);
+
+  const f=state.pf;
+  $('#main').innerHTML=`
+  <div class="pg-head">
+    <div><div class="pg-title">项目管理</div><div class="pg-sub">全部项目 · 按项目性质 / 阶段 / 销售 / 设计负责人筛选</div></div>
+    <div class="pg-tools"><button class="btn" id="btnProjExport">导出数据</button><button class="btn pri" id="btnNewProj2">+ 新建项目</button></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="tabs">
+      ${[['all','全部项目'],['nature','按项目性质'],['stage','按项目阶段分'],['sales','按销售分'],['designer','按设计负责人']].map(([k,n])=>
+        `<div class="tab ${tab===k?'on':''}" data-tab="${k}">${n}</div>`).join('')}
+    </div>
+    <div class="fgrp" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div class="fld"><label>搜索项目名称</label><input class="inp" id="pfName" placeholder="输入项目名称关键词" value="${esc(f.name)}"></div>
+      <div class="fld"><label>搜索人名</label><input class="inp" id="pfPerson" placeholder="输入人员姓名" value="${esc(f.person)}"></div>
+      <div class="fld"><label>项目性质</label><select class="inp" id="pfNature">${opt(NATURES,f.nature,'全部性质')}</select></div>
+      <div class="fld"><label>流程节点</label><select class="inp" id="pfNode">${opt(NODE19.map(n=>String(n.no)),f.node,'全部节点')}</select></div>
+      <div class="fld"><label>CRM 阶段</label><select class="inp" id="pfCrm">${opt(CRM_STAGES,f.crm,'全部阶段')}</select></div>
+      <div class="fld"><label>启动时间起</label><input class="inp" type="date" id="pfStart" value="${esc(f.start)}"></div>
+      <div class="fld"><label>项目等级</label><select class="inp" id="pfLevel">${opt(LEVELS,f.level,'请选择项目等级')}</select></div>
+      <div class="fld"><label>紧急程度</label><select class="inp" id="pfUrgent">${opt(URGENTS,f.urgent,'请选择紧急程度')}</select></div>
+    </div>
+    <div class="fbtns"><button class="btn pri" id="btnQuery">查询</button><button class="btn" id="btnReset">重置</button></div>
+  </div>
+  ${tab==='all'?`<div class="card"><div class="card-h"><div class="card-t">项目列表</div><div class="card-hint">共 ${total} 条</div></div>${projTable(paged)}
+     <div class="pager"><span>第 ${page}/${totalPages} 页</span><button class="btn sm" id="pgPrev" ${page<=1?'disabled':''}>上一页</button><button class="btn sm" id="pgNext" ${page>=totalPages?'disabled':''}>下一页</button></div></div>`
+   :groups.map(g=>`<div class="card" style="margin-bottom:14px"><div class="card-h"><div class="card-t">${esc(g.name)}</div><div class="card-hint">${g.list.length} 个项目 · 合计 ${n1(g.list.reduce((a,p)=>a+p.amount,0))} 万元</div></div>${projTable(g.list)}</div>`).join('')}`;
+
+  $$('[data-tab]').forEach(el=>el.onclick=()=>{state.projTab=el.dataset.tab;state.projPage=1;render()});
+  $$('[data-proj]').forEach(el=>el.onclick=()=>go('#/project/'+el.dataset.proj));
+  $('#btnQuery').onclick=()=>{
+    state.pf={name:$('#pfName').value.trim(),person:$('#pfPerson').value.trim(),nature:$('#pfNature').value,node:$('#pfNode').value,
+      crm:$('#pfCrm').value,start:$('#pfStart').value,level:$('#pfLevel').value,urgent:$('#pfUrgent').value};
+    state.projPage=1;render();toast('筛选完成')
+  };
+  $('#btnReset').onclick=()=>{state.pf={name:'',person:'',nature:'',node:'',crm:'',start:'',level:'',urgent:''};state.projPage=1;render()};
+  if($('#pgPrev'))$('#pgPrev').onclick=()=>{state.projPage=Math.max(1,state.projPage-1);render()};
+  if($('#pgNext'))$('#pgNext').onclick=()=>{state.projPage=Math.min(totalPages,state.projPage+1);render()};
+  $('#btnProjExport').onclick=()=>exportCsv('项目清单',['项目名称','客户','性质','当前节点','CRM阶段','项目等级','紧急程度','启动','销售','设计','方案','金额(万)'],all.map(p=>[p.name,p.customer,p.nature,NODE19[p.node-1].name,p.crm,p.level,p.urgent,p.start,p.sales,p.design,p.plan,p.amount]));
+  $('#btnNewProj2').onclick=()=>openProjModal();
+}
+
+/* ============================================================
+   视图 3：项目详情
+   ============================================================ */
+function nodeOwnerByNo(p,no){
+  if(no<=2)return p.sales;
+  if(no<=13)return p.plan;
+  if(no<=17)return p.bid;
+  if(no===18)return p.sg;
+  return p.pm;
+}
+function nodeState(p,no){if(no<=p.nodeDone)return'done';if(no===p.node)return'cur';return'none'}
+function nodePlanDate(p,no){
+  const st=new Date(p.start),now=new Date(todayStr(NOW));
+  if(no<=p.nodeDone){
+    const total=Math.max(0,(now-st)/86400000);
+    const step=total/Math.max(1,p.nodeDone);
+    const d=new Date(st);d.setDate(d.getDate()+Math.round((no-1)*step));return todayStr(d)
+  }
+  const d=new Date(now);d.setDate(d.getDate()+Math.max(0,no-p.nodeDone-1)*3);return todayStr(d)
+}
+function nodeActDate(p,no){
+  if(no<=p.nodeDone)return nodePlanDate(p,no);
+  if(no===p.node)return todayStr(NOW);
+  return null
+}
+function daysBetween(a,b){if(!a||!b)return null;return Math.round((new Date(b)-new Date(a))/86400000)}
+
+function renderProject(){
+  const p=projById(state.curProject);
+  if(!p){$('#main').innerHTML='<div class="empty">项目不存在，请返回项目管理</div>';return}
+  const ts=db.tasks.filter(t=>t.projectId===p.id);
+  const progress=Math.round(p.nodeDone/19*100);
+  const st=state.subtab;
+  const stLabel=p.nodeDone>=19?'已完成':'进行中';
+  let body='';
+  if(st==='info')body=projInfoHtml(p);
+  else if(st==='version')body=projVersionHtml(p);
+  else body=projDetailHtml(p,ts);
+  const urgent=p.urgent||'一般';
+  $('#main').innerHTML=`
+  <div class="crumb">
+    <span class="back" id="btnBack">← 返回项目管理</span>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn" id="btnEditProj">管理员编辑</button>
+      <button class="btn pri" id="btnPublishTask">+ 发布任务</button>
+    </div>
+  </div>
+  <div class="phero">
+    <div class="phero-t">${esc(p.name)}
+      <span class="tag ${CRM_COLOR[p.crm]||'gray'}">${esc(p.crm)}</span>
+      <span class="tag ${p.nodeDone>=19?'gray':'green'}">${stLabel}</span>
+      <span class="purgent">紧急程度 <b class="tag ${urgent==='非常紧急'?'red':urgent==='紧急'?'amber':'gray'}" style="${urgent==='非常紧急'?'background:#e5484d;color:#fff;border-color:#e5484d;font-weight:600':''}">${esc(urgent)}</b></span>
+    </div>
+    <div class="phero-m">
+      <span>客户：<b>${esc(p.customer)}</b></span>
+      <span>服务类型：<b>${esc(p.serviceType||'售前服务')}</b></span>
+      <span>当前节点：<b>${NODE19[p.node-1].name}</b></span>
+      <span>启动时间：<b>${fmtDate(p.start)}</b></span>
+      <span>流程进度：<b>${progress}%</b></span>
+    </div>
+    <div class="pbar"><i style="width:${progress}%"></i></div>
+  </div>
+  <div class="cols">
+    <div class="subcard" style="margin:0">
+      <div class="card-h"><div class="card-t">基本信息</div><button class="btn sm" style="margin-left:auto" id="btnEditBase">管理员编辑</button></div>
+      <div class="grid3">
+        <div class="kv"><div class="k">学校</div><div class="v">${esc(p.customer)}</div></div>
+        <div class="kv"><div class="k">教学楼</div><div class="v">${esc(p.building||'—')}</div></div>
+        <div class="kv"><div class="k">教室数量</div><div class="v">${p.classrooms?p.classrooms+' 间':'—'}</div></div>
+        <div class="kv"><div class="k">项目面积</div><div class="v">${p.area?p.area+' ㎡':'—'}</div></div>
+        <div class="kv"><div class="k">项目金额</div><div class="v">${money(p.amount)}</div></div>
+        <div class="kv"><div class="k">项目类型</div><div class="v">${esc(p.nature)}</div></div>
+      </div>
+    </div>
+    <div class="subcard" style="margin:0">
+      <div class="card-h"><div class="card-t">项目概况</div></div>
+      <div style="font-size:13.5px;color:var(--txt2);line-height:1.8">${esc(p.overview||'暂无概况')}</div>
+    </div>
+  </div>
+  <div class="tabs" style="margin:14px 0">
+    <div class="tab ${st==='process'?'on':''}" data-sub="process">项目流程详情</div>
+    <div class="tab ${st==='info'?'on':''}" data-sub="info">项目信息</div>
+    <div class="tab ${st==='version'?'on':''}" data-sub="version">版本与留痕</div>
+  </div>
+  ${body}`;
+
+  $('#btnBack').onclick=()=>go('#/projects');
+  $('#btnEditProj').onclick=()=>openProjModal(p.id);
+  $('#btnPublishTask').onclick=()=>openTaskModal(p.id);
+  $$('[data-sub]').forEach(el=>el.onclick=()=>{state.subtab=el.dataset.sub;if(state.subtab==='process')state.curNode=null;render()});
+  const eb=$('#btnEditBase');if(eb)eb.onclick=()=>openProjModal(p.id);
+  bindProjectBody(p);
+}
+
+function projDetailHtml(p,ts){
+  const curNo=state.curNode||p.node;
+  const curState=nodeState(p,curNo);
+  const owner=nodeOwnerByNo(p,curNo);
+  const planS=nodePlanDate(p,curNo),planE=nodePlanDate(p,curNo+1);
+  const actS=nodeActDate(p,curNo),actE=curState==='done'?nodeActDate(p,curNo+1):null;
+  const dur=actS?daysBetween(actS,actE||todayStr(NOW)):null;
+  const roles=[['销售负责人',p.sales],['设计负责人',p.design],['方案负责人',p.plan],['投标负责人',p.bid],['商务负责人',p.biz]];
+  const pct=Math.round(p.nodeDone/19*100);
+  return `
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-h"><div class="card-t">售前项目流程</div><div class="card-hint">共 19 个节点 · 点击节点查看详情</div></div>
+    <div class="fbar"><span>完成 ${pct}%</span><div class="pbar"><i style="width:${pct}%"></i></div>
+      <span>${NODE19[p.node-1].name}（节点 ${p.node}）</span></div>
+    <div class="flowgrid">
+      ${NODE19.map(n=>{const s=nodeState(p,n.no);const d=nodeActDate(p,n.no);
+        return `<div class="fnode ${s==='done'?'done':''} ${s==='cur'?'cur':''} ${state.curNode===n.no?'sel':''}" data-node="${n.no}">
+          <div class="fn-top"><div class="fn-no">${n.no}</div>
+            <span class="tag ${s==='done'?'green':s==='cur'?'cyan':'gray'}">${s==='done'?'已完成':s==='cur'?'进行中':'未开始'}</span></div>
+          <div class="fn-n">${n.name}</div>
+          <div class="fn-s">${s==='done'?'完成':'计划'} ${d?fmtDate(d):'—'}</div></div>`}).join('')}
+    </div>
+  </div>
+  <div class="cols">
+    <div>${projTasksHtml(p,ts)}</div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-h"><div class="card-t">${NODE19[curNo-1].name} - 节点详情</div>
+          <div class="card-hint">${curState==='done'?'已完成':curState==='cur'?'进行中':'未开始'}</div></div>
+        <div class="nodekv">
+          <div class="dashkv"><div class="k">节点状态</div><div class="v">${curState==='done'?'已完成':curState==='cur'?'进行中':'未开始'}</div></div>
+          <div class="dashkv"><div class="k">阶段负责人</div><div class="v">${esc(owner||'—')}</div></div>
+          <div class="dashkv"><div class="k">计划开始</div><div class="v ${planS?'':'blank'}">${planS?fmtDate(planS):'—'}</div></div>
+          <div class="dashkv"><div class="k">计划结束</div><div class="v ${planE?'':'blank'}">${planE?fmtDate(planE):'—'}</div></div>
+          <div class="dashkv"><div class="k">实际开始</div><div class="v ${actS?'':'blank'}">${actS?fmtDate(actS):'—'}</div></div>
+          <div class="dashkv"><div class="k">实际结束</div><div class="v ${actE?'':'blank'}">${actE?fmtDate(actE):'—'}</div></div>
+          <div class="dashkv"><div class="k">实际工期</div><div class="v ${dur!=null?'':'blank'}">${dur!=null?dur+' 天':'—'}</div></div>
+          <div class="dashkv"><div class="k">管理端状态</div><div class="v">正常</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div class="card-t">项目人员配置</div><div class="card-hint">5 个角色</div></div>
+        <div class="rolebox">
+          ${roles.map(([r,n])=>`<div class="rolecell"><div class="roleav">${esc(n?n.slice(0,1):'—')}</div>
+            <div style="min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n||'未指定')}</div>
+            <div style="font-size:11px;color:var(--txt3);white-space:nowrap">${r}</div></div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function fmtYuan(v){return v==null?'<span class="muted">暂无金额</span>':Number(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' 元'}
+function projInfoHtml(p){
+  const dz=projDesignValue(p),pre=projPreValue(p);
+  const feeRows=[['预计费用',p.estFee,'CRM · 预计金额'],['对外报价',p.quote,'商城 · 业务员报价总价'],['实际费用',p.actualFee,'商城 · A1 总价']];
+  return `
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-h"><div class="card-t">费用信息</div><div class="card-hint">金额来源自动同步，无需手工维护</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:24%"><col style="width:40%"><col style="width:36%"></colgroup>
+      <thead><tr><th>费用类型</th><th class="num">金额</th><th>来源</th></tr></thead>
+      <tbody>${feeRows.map(([n,v,s])=>`<tr><td>${n}</td><td class="num">${fmtYuan(v)}</td><td class="muted">${s}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-h"><div class="card-t">项目资料</div><div class="card-hint">项目等级 / 紧急程度用于列表排序与看板标红</div></div>
+    <div class="infoform">
+      <div class="fld"><label>项目总面积（m²）</label><input class="inp" id="pidArea" type="number" min="0" placeholder="未填写" value="${p.area||''}"></div>
+      <div class="fld"><label>设计面积（m²）</label><input class="inp" id="pidDesignArea" type="number" min="0" placeholder="未填写" value="${p.designArea||''}"></div>
+      <div class="fld"><label>项目等级</label><select class="inp" id="pidLevel">${opt(LEVELS,p.level,'请选择项目等级')}</select></div>
+      <div class="fld"><label>紧急程度</label><select class="inp" id="pidUrgent">${opt(URGENTS,p.urgent,'请选择紧急程度')}</select></div>
+      <div class="fld"><label>预计招标时间</label><input class="inp" id="pidBidDate" type="date" value="${p.bidDate||''}"></div>
+    </div>
+    <div class="fbtns"><button class="btn pri" id="btnSaveInfo">保存资料</button></div>
+    <div class="feedoc">面积口径：项目总面积 = 涉及空间总面积；设计面积 = 需出具设计成果的面积。KPI 与列表均按此口径汇总。</div>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-t">设计产值确认明细</div><div class="card-hint">设计费 ¥${n1(p.designFee)}万 · 已确认 ¥${n1(dz)}万 · 售前计提 ¥${n1(pre)}万</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:30%"><col style="width:10%"><col style="width:15%"><col style="width:20%"><col style="width:15%"></colgroup>
+      <thead><tr><th>确认节点</th><th>比例</th><th class="num">金额</th><th>确认时间</th><th>归属人</th></tr></thead>
+      <tbody>${DZ_NODES.map(n=>{const d=p[n.key],amt=p.designFee*n.pct/100;
+        return `<tr><td>${n.name}</td><td>${n.pct}%</td><td class="num">${d?'¥'+n1(amt)+'万':'<span class="muted">—</span>'}</td>
+          <td>${d?fmtDate(d):'<span class="muted">未确认</span>'}</td><td>${esc(nodeOwner(p,n.key))}</td></tr>`}).join('')}
+      </tbody></table></div>
+    <div class="tw" style="margin-top:12px"><table>
+      <colgroup><col style="width:30%"><col style="width:10%"><col style="width:15%"><col style="width:20%"><col style="width:15%"></colgroup>
+      <thead><tr><th>售前计提项</th><th>比例</th><th class="num">金额</th><th>完成时间</th><th>归属人</th></tr></thead>
+      <tbody>${PQ_ITEMS.map(n=>{const d=p[n.key],amt=p.gross*n.pct/100;
+        return `<tr><td>${n.name}</td><td>毛利 ${n.pct}%</td><td class="num">${d?'¥'+n1(amt)+'万':'<span class="muted">—</span>'}</td>
+          <td>${d?fmtDate(d):'<span class="muted">未完成</span>'}</td><td>${esc(pqOwner(p,n.key))}</td></tr>`}).join('')}
+      </tbody></table></div>
+  </div>`;
+}
+
+function projVersionHtml(p){
+  const vs=(p.versions||[]).slice().reverse();
+  return `
+  <div class="card">
+    <div class="card-h"><div class="card-t">版本与留痕</div><div class="card-hint">共 ${vs.length} 条记录</div>
+      <button class="btn sm" style="margin-left:auto" id="btnAddVersion">记录一次变更</button></div>
+    ${vs.length?`<div class="tw"><table>
+      <colgroup><col style="width:20%"><col style="width:14%"><col style="width:16%"><col style="width:50%"></colgroup>
+      <thead><tr><th>时间</th><th>操作人</th><th>类型</th><th>变更内容</th></tr></thead>
+      <tbody>${vs.map(v=>`<tr><td>${esc(v.when||'—')}</td><td>${esc(v.who||'—')}</td>
+        <td><span class="tag ${v.type==='资料'?'cyan':v.type==='费用'?'amber':'gray'}">${esc(v.type||'流程')}</span></td>
+        <td>${esc(v.text||'')}</td></tr>`).join('')}</tbody>
+    </table></div>`:`<div class="empty" style="padding:28px 0">暂无留痕记录</div>`}
+    <div class="feedoc">留痕口径：项目基本信息、项目资料、费用与阶段节点的每次变更均记录操作人与时间，可追溯历史版本。</div>
+  </div>`;
+}
+
+function bindProjectBody(p){
+  $$('[data-node]').forEach(el=>el.onclick=()=>{state.curNode=+el.dataset.node;render()});
+  const st=$('#tfStatus');if(st)st.onchange=e=>{state.tf.status=e.target.value;render()};
+  const pr=$('#tfPrio');if(pr)pr.onchange=e=>{state.tf.priority=e.target.value;render()};
+  const so=$('#tfSort');if(so)so.onchange=e=>{state.tf.sort=e.target.value;render()};
+  const rs=$('#tfReset');if(rs)rs.onclick=()=>{state.tf={name:'',func:'',project:'',status:'',owner:'',priority:'',sort:'priority'};render();toast('已重置任务筛选')};
+  $$('[data-mode]').forEach(el=>el.onclick=()=>{state.taskMode=el.dataset.mode;render()});
+  const si=$('#btnSaveInfo');
+  if(si)si.onclick=()=>{
+    p.area=Number($('#pidArea').value)||0;
+    p.designArea=Number($('#pidDesignArea').value)||0;
+    p.level=$('#pidLevel').value||p.level;
+    p.urgent=$('#pidUrgent').value||p.urgent;
+    p.bidDate=$('#pidBidDate').value||null;
+    p.versions=p.versions||[];
+    p.versions.push({when:todayStr(NOW)+' '+String(NOW.getHours()).padStart(2,'0')+':'+String(NOW.getMinutes()).padStart(2,'0'),who:'管理员',type:'资料',text:'更新项目资料：面积 '+p.area+' m² / 设计面积 '+p.designArea+' m² / 等级 '+p.level+' / 紧急程度 '+p.urgent});
+    saveDB();render();toast('项目资料已保存')
+  };
+  const av=$('#btnAddVersion');
+  if(av)av.onclick=()=>{
+    p.versions=p.versions||[];
+    p.versions.push({when:todayStr(NOW)+' '+String(NOW.getHours()).padStart(2,'0')+':'+String(NOW.getMinutes()).padStart(2,'0'),who:'管理员',type:'流程',text:'当前节点「'+NODE19[p.node-1].name+'」状态更新为'+(nodeState(p,p.node)==='done'?'已完成':'进行中')});
+    saveDB();render();toast('已记录留痕')
+  };
+  if(typeof bindTaskActions==='function')bindTaskActions();
+}
+
+/* ===== 项目内任务管理 ===== */
+function taskMetaHtml(t,compact){
+  const p=projById(t.projectId);
+  return `<div class="km" style="margin-top:6px;font-size:12px;color:var(--txt2);line-height:1.9">
+    <div>项目：${esc(p?p.name:'—')}　负责人：${esc(t.owner)}　审核人：${esc(t.auditor)}</div>
+    <div>优先级：${esc(t.priority)}　计划：${fmtDate(t.planS)}~${fmtDate(t.planE)}　工时：${t.hours||0}h${t.stage?'　阶段：'+esc(t.stage):''}</div>
+  </div>`
+}
+function kcard(t){
+  return `<div class="kcard">
+    <div class="kn">${esc(t.name)}</div>
+    <div class="kd">${esc(t.desc||'无描述')}</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px">
+      <span class="tag gray">${esc(t.func)}</span>
+      ${t.files&&t.files.length?`<span class="tag">${t.files.length} 个附件</span>`:''}
+      <span class="tag ${STATUS_TAG[t.status]}">${esc(t.status)}</span>
+    </div>
+    ${taskMetaHtml(t,true)}
+    <div class="ka"><button class="btn sm" data-view="${t.id}">查看</button><button class="btn sm" data-urge="${t.id}">催办</button></div>
+  </div>`
+}
+function shortRange(a,b,suffix){
+  const f=x=>x?fmtDate(x).slice(5):'?';
+  if(!a&&!b)return '—';
+  if(a&&!b)return f(a)+(suffix||' 起');
+  if(!a)return '~'+f(b);
+  return f(a)+'~'+f(b);
+}
+function taskRow(t){
+  return `<tr>
+    <td><span class="lnk" data-view="${t.id}">${esc(t.name)}</span></td>
+    <td>${esc(t.owner)}</td>
+    <td><span class="tag ${t.priority==='高'?'red':t.priority==='中'?'amber':'gray'}">${esc(t.priority)}</span></td>
+    <td><span class="tag ${STATUS_TAG[t.status]}">${esc(t.status)}</span></td>
+    <td style="white-space:nowrap">${shortRange(t.planS,t.planE)}</td>
+    <td style="white-space:nowrap">${t.actS?shortRange(t.actS,t.actE):'—'}</td>
+    <td class="num">${t.hours||0}h</td>
+    <td><span class="lnk" data-view="${t.id}">查看</span>　<span class="lnk" data-urge="${t.id}">催办</span></td>
+  </tr>`;
+}
+function projTasksHtml(p,ts){
+  const mode=state.taskMode;
+  const f=state.tf;
+  let list=ts.slice();
+  if(f.status)list=list.filter(t=>t.status===f.status);
+  if(f.priority)list=list.filter(t=>t.priority===f.priority);
+  const pw=t=>({高:3,中:2,低:1}[t.priority]||0);
+  if(f.sort==='plan')list.sort((a,b)=>(a.planS||'').localeCompare(b.planS||''));
+  else if(f.sort==='hours')list.sort((a,b)=>(b.hours||0)-(a.hours||0));
+  else list.sort((a,b)=>pw(b)-pw(a));
+  let body='';
+  if(mode==='kanban'){
+    body=`<div class="kanban">${TASK_STATUS.map(s=>{
+      const arr=list.filter(t=>t.status===s);
+      return `<div class="kcol"><div class="kcol-h">${s}<span>${arr.length}</span></div>
+        <div class="klist">${arr.length?arr.map(kcard).join(''):'<div class="kmem" style="font-size:12px;padding:6px">无</div>'}`+'</div></div>'}).join('')}</div>`;
+  }else{
+    body=`<div class="tw" style="margin-top:12px"><table>
+      <colgroup><col style="width:19%"><col style="width:9%"><col style="width:6%"><col style="width:7%"><col style="width:20%"><col style="width:20%"><col style="width:6%"><col style="width:13%"></colgroup>
+      <thead><tr><th>任务名称</th><th>负责人</th><th>优先级</th><th>状态</th><th>计划起止</th><th>实际起止</th><th class="num">工时</th><th>操作</th></tr></thead>
+      <tbody>${list.length?list.map(taskRow).join(''):`<tr><td colspan="8" class="empty">暂无任务</td></tr>`}</tbody></table></div>`;
+  }
+  const prRows=(list.filter(t=>t.status==='待审核').length?
+    `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${list.filter(t=>t.status==='待审核').map(t=>
+      `<button class="btn sm" style="border-color:var(--green);color:var(--green)" data-approve="${t.id}">通过：${esc(t.name)}</button>
+       <button class="btn sm" style="border-color:var(--red);color:var(--red)" data-reject="${t.id}">打回：${esc(t.name)}</button>`).join('')}</div>`:'');
+  return `<div class="card">
+    <div class="card-h"><div class="card-t">任务管理</div>
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select class="inp" id="tfSort" style="width:auto;min-height:34px">${[['priority','按优先级排序'],['plan','按计划时间'],['hours','按工时排序']].map(([k,n])=>`<option value="${k}" ${f.sort===k?'selected':''}>${n}</option>`).join('')}</select>
+        <select class="inp" id="tfStatus" style="width:auto;min-height:34px">${opt(TASK_STATUS,f.status,'全部状态')}</select>
+        <select class="inp" id="tfPrio" style="width:auto;min-height:34px">${opt(['高','中','低'],f.priority,'全部优先级')}</select>
+        <button class="btn sm" id="tfReset">重置</button>
+      </div>
+    </div>
+    <div class="seg" style="margin-bottom:4px">
+      <button class="${mode==='kanban'?'on':''}" data-mode="kanban">看板视图</button>
+      <button class="${mode==='list'?'on':''}" data-mode="list">列表视图</button>
+    </div>
+    ${body}${prRows}
+  </div>`;
+}
+
+/* ===== 工作量统计（产值确认） ===== */
+function projWorkHtml(p){
+  const dz=projDesignValue(p),pre=projPreValue(p);
+  return `
+  <div class="card">
+    <div class="card-h"><div class="card-t">设计费确认明细</div>
+      <div class="card-hint">设计费 ¥${n1(p.designFee)}万 · 已确认 ¥${n1(dz)}万</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:28%"><col style="width:12%"><col style="width:15%"><col style="width:25%"><col style="width:20%"></colgroup>
+      <thead><tr><th>确认节点</th><th>比例</th><th class="num">金额</th><th>确认时间</th><th>归属人</th></tr></thead>
+      <tbody>${DZ_NODES.map(n=>{const d=p[n.key],amt=p.designFee*n.pct/100;
+        return `<tr><td>${n.name}</td><td>${n.pct}%</td><td class="num">${d?'¥'+n1(amt)+'万':'<span class="muted">—</span>'}</td>
+          <td>${d?fmtDate(d):'<span class="muted">未确认</span>'}</td><td>${esc(nodeOwner(p,n.key))}</td></tr>`}).join('')}</tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-h"><div class="card-t">售前配合计提明细</div>
+      <div class="card-hint">毛利 ¥${n1(p.gross)}万 · 已计提 ¥${n1(pre)}万</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:28%"><col style="width:12%"><col style="width:15%"><col style="width:25%"><col style="width:20%"></colgroup>
+      <thead><tr><th>计提项</th><th>比例</th><th class="num">金额</th><th>完成时间</th><th>归属人</th></tr></thead>
+      <tbody>${PQ_ITEMS.map(n=>{const d=p[n.key],amt=p.gross*n.pct/100;
+        return `<tr><td>${n.name}</td><td>毛利 ${n.pct}%</td><td class="num">${d?'¥'+n1(amt)+'万':'<span class="muted">—</span>'}</td>
+          <td>${d?fmtDate(d):'<span class="muted">未完成</span>'}</td><td>${esc(pqOwner(p,n.key))}</td></tr>`}).join('')}</tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-h"><div class="card-t">产值口径说明</div></div>
+    <div style="font-size:13px;color:var(--txt2);line-height:1.9">
+      内部结算口径：售前配合按项目毛利分阶段计提 —— 需求调研 2%，方案制作 2%，招投标配合 6%；设计交付物按设计费分节点确认 ——
+      空间规划与方案确认 30%，效果图与设计方案交付 30%，施工图（含智能化）交付 30%，中标回款或施工配合完成尾款 10%。
+      以上计算结果计入个人绩效产值，按确认/完成日期归属周期与个人。
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   视图 4：任务中心
+   ============================================================ */
+function taskFiltered(){
+  const f=state.tf;
+  return db.tasks.filter(t=>{
+    if(state.tsPeriod!=='all'&&!taskInPeriod(t,state.tsPeriod))return false;
+    if(f.name&&!t.name.includes(f.name))return false;
+    if(f.func&&t.func!==f.func)return false;
+    if(f.project&&t.projectId!==f.project)return false;
+    if(f.status&&t.status!==f.status)return false;
+    if(f.owner&&t.owner!==f.owner)return false;
+    if(f.priority&&t.priority!==f.priority)return false;
+    return true;
+  });
+}
+function renderTasks(){
+  const list=taskFiltered();
+  const total=list.length;
+  const done=list.filter(t=>t.status==='已完成').length;
+  const doing=list.filter(t=>t.status==='进行中').length;
+  const review=list.filter(t=>t.status==='待审核').length;
+  const hours=list.reduce((a,t)=>a+(t.hours||0),0);
+  const rate=total?Math.round(done/total*100):0;
+  const dim=state.tsDim;
+  const keyF={func:t=>t.func,owner:t=>t.owner,project:t=>{const p=projById(t.projectId);return p?p.name:'未关联'},nature:t=>{const p=projById(t.projectId);return p?p.nature:'未关联'}}[dim];
+  const map={};list.forEach(t=>{const k=keyF(t)||'未指定';(map[k]=map[k]||[]).push(t)});
+  const keys=(dim==='func')?FUNCS.slice():Object.keys(map);
+  const grpRows=keys.map(k=>{
+    const a=map[k]||[];
+    const d=a.filter(t=>t.status==='已完成').length,h=a.reduce((x,t)=>x+(t.hours||0),0);
+    return `<tr><td>${esc(k)}</td><td class="num">${a.length}</td><td class="num">${a.filter(t=>t.status==='进行中').length}</td>
+      <td class="num">${d}</td><td class="num">${a.length?Math.round(d/a.length*100):0}%</td><td class="num">${n1(h)}</td></tr>`}).join('');
+
+  $('#main').innerHTML=`
+  <div class="pg-head">
+    <div><div class="pg-title">任务中心</div><div class="pg-sub">按负责人 / 项目 / 项目性质 / 职能（概念方案 · 效果图 · 视觉 · 施工图 · 强弱电 · 投标 · 实施 · 验收竣工）多维统计</div></div>
+    <div class="pg-tools"><button class="btn pri" id="btnPubTask">+ 发布任务</button></div>
+  </div>
+  <div class="filters">
+    <div class="fgrp" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <div class="fld"><label>统计周期</label><select class="inp" id="tsPeriod">
+        <option value="week" ${state.tsPeriod==='week'?'selected':''}>本周</option>
+        <option value="month" ${state.tsPeriod==='month'?'selected':''}>本月</option>
+        <option value="quarter" ${state.tsPeriod==='quarter'?'selected':''}>本季度</option>
+        <option value="year" ${state.tsPeriod==='year'?'selected':''}>本年</option>
+        <option value="all" ${state.tsPeriod==='all'?'selected':''}>全部</option></select></div>
+      <div class="fld"><label>分组维度</label><select class="inp" id="tsDim">
+        <option value="func" ${dim==='func'?'selected':''}>按职能</option>
+        <option value="owner" ${dim==='owner'?'selected':''}>按负责人</option>
+        <option value="project" ${dim==='project'?'selected':''}>按项目</option>
+        <option value="nature" ${dim==='nature'?'selected':''}>按项目性质</option></select></div>
+      <div class="fld"><label>任务名称</label><input class="inp" id="tfName" placeholder="关键词" value="${esc(state.tf.name)}"></div>
+      <div class="fld"><label>职能</label><select class="inp" id="tfFunc">${opt(FUNCS,state.tf.func,'全部职能')}</select></div>
+      <div class="fld"><label>项目</label><select class="inp" id="tfProj"><option value="">全部项目</option>${db.projects.map(p=>`<option value="${p.id}" ${state.tf.project===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+      <div class="fld"><label>状态</label><select class="inp" id="tfStatus2">${opt(TASK_STATUS,state.tf.status,'全部状态')}</select></div>
+      <div class="fld"><label>负责人</label><select class="inp" id="tfOwner">${opt(db.people.map(p=>p.name),state.tf.owner,'全部人员')}</select></div>
+    </div>
+    <div class="fbtns"><button class="btn pri" id="btnTsQuery">查询</button><button class="btn" id="btnTsReset">重置</button></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-h"><div class="card-t">任务统计</div><div class="card-hint">周期：${periodLabel(state.tsPeriod==='all'?'year':state.tsPeriod)} · 共 ${total} 项</div></div>
+    <div class="statgrid" style="margin-bottom:14px">
+      ${[['任务总数',total,'项'],['已完成',done,'项'],['进行中',doing,'项'],['待审核',review,'项'],['完成率',rate,'%'],['总工时',n1(hours),'h']].map(k=>
+        `<div class="dashkv"><div style="font-size:12px;color:var(--txt3)">${k[0]}</div><div style="font-size:20px;font-weight:700;margin-top:2px">${k[1]}<small style="font-size:11px;color:var(--txt3);font-weight:400;margin-left:4px">${k[2]}</small></div></div>`).join('')}
+    </div>
+    <div class="tw"><table>
+      <colgroup><col style="width:34%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:13%"><col style="width:20%"></colgroup>
+      <thead><tr><th>分组</th><th class="num">任务数</th><th class="num">进行中</th><th class="num">已完成</th><th class="num">完成率</th><th class="num">工时（小时）</th></tr></thead>
+      <tbody>${grpRows||`<tr><td colspan="6" class="empty">当前条件下暂无任务</td></tr>`}
+        <tr style="background:#f8fafc;font-weight:600"><td>合计</td><td class="num">${total}</td><td class="num">${doing}</td><td class="num">${done}</td><td class="num">${rate}%</td><td class="num">${n1(hours)}</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="tcards">
+    ${list.length?list.map(t=>`<div class="tcard ${FUNC_CLASS[t.func]||''}">
+      <div class="tc-top">
+        <div style="min-width:0">
+          <div class="tc-name lnk" data-view="${t.id}">${esc(t.name)}</div>
+          <div class="tc-desc">${esc(t.desc||'无描述')}</div>
+        </div>
+        <div class="tc-status"><span class="tag ${STATUS_TAG[t.status]}">${esc(t.status)}</span></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+        <span class="tag gray">${esc(t.func)}</span>
+        ${t.files&&t.files.length?`<span class="tag">${t.files.length} 个附件</span>`:''}
+        <span class="tag ${t.priority==='高'?'red':t.priority==='中'?'amber':'gray'}">优先级 ${esc(t.priority)}</span>
+      </div>
+      <div class="tc-meta">
+        <span><b>项目：</b>${esc((projById(t.projectId)||{}).name||'—')}</span>
+        <span><b>负责人：</b>${esc(t.owner)}</span>
+        <span><b>审核人：</b>${esc(t.auditor)}</span>
+        <span><b>计划：</b>${fmtDate(t.planS)}~${fmtDate(t.planE)}</span>
+        <span><b>工时：</b>${t.hours||0}h</span>
+      </div>
+      <div class="tc-acts">
+        <button class="btn sm" data-view="${t.id}">查看</button>
+        <button class="btn sm" data-urge="${t.id}">催办</button>
+        ${t.status==='待审核'?`<button class="btn sm" style="border-color:var(--green);color:var(--green)" data-approve="${t.id}">通过</button>
+        <button class="btn sm" style="border-color:var(--red);color:var(--red)" data-reject="${t.id}">打回</button>`:''}
+      </div>
+    </div>`).join(''):`<div class="card"><div class="empty">当前条件下暂无任务，试试调整周期或筛选</div></div>`}
+  </div>`;
+
+  $('#tsPeriod').onchange=e=>{state.tsPeriod=e.target.value;render()};
+  $('#tsDim').onchange=e=>{state.tsDim=e.target.value;render()};
+  $('#btnTsQuery').onclick=()=>{state.tf={name:$('#tfName').value.trim(),func:$('#tfFunc').value,project:$('#tfProj').value,status:$('#tfStatus2').value,owner:$('#tfOwner').value,priority:state.tf.priority||'',sort:state.tf.sort||'priority'};render();toast('筛选完成')};
+  $('#btnTsReset').onclick=()=>{state.tf={name:'',func:'',project:'',status:'',owner:'',priority:'',sort:'priority'};render()};
+  $('#btnPubTask').onclick=()=>openTaskModal(null);
+  bindTaskActions();
+}
+
+/* ============================================================
+   视图 5：产值分析
+   ============================================================ */
+function renderOutput(){
+  const type=state.outPeriod;
+  const cv=companyValue(type);
+  const pvMap=personValueMap(type);
+  const list=db.projects.slice().sort((a,b)=>projValue(b)-projValue(a));
+  const people=db.people.map(p=>({name:p.name,dept:p.dept,design:(pvMap[p.name]||{}).design||0,pre:(pvMap[p.name]||{}).pre||0,items:((pvMap[p.name]||{}).items||[])}))
+    .filter(x=>x.design||x.pre).sort((a,b)=>(b.design+b.pre)-(a.design+a.pre));
+  const totalVal=cv.total||1;
+  const oy=+state.outYear;
+  const mRowsArr=[];
+  for(let m=0;m<12;m++){
+    const ps=db.projects.filter(p=>{const d=new Date(p.start);return d.getFullYear()===oy&&d.getMonth()===m});
+    const ts2=db.tasks.filter(t=>{const ds=t.planS||t.actS;if(!ds)return false;const d=new Date(ds);return d.getFullYear()===oy&&d.getMonth()===m});
+    const dn=ts2.filter(t=>t.status==='已完成').length;
+    mRowsArr.push({m:m+1,cnt:ps.length,amt:ps.reduce((a,p)=>a+p.amount,0),tk:ts2.length,done:dn,
+      hours:ts2.reduce((a,t)=>a+(t.hours||0),0)});
+  }
+  const mTot={count:mRowsArr.reduce((a,r)=>a+r.cnt,0),amt:mRowsArr.reduce((a,r)=>a+r.amt,0),
+    tk:mRowsArr.reduce((a,r)=>a+r.tk,0),done:mRowsArr.reduce((a,r)=>a+r.done,0),
+    hours:mRowsArr.reduce((a,r)=>a+r.hours,0)};
+  mTot.rate=mTot.tk?Math.round(mTot.done/mTot.tk*100):0;
+  const mRows=mRowsArr.map(r=>`<tr><td>${oy} 年 ${r.m} 月</td><td class="num">${r.cnt}</td><td class="num">${n1(r.amt)}</td>
+    <td class="num">${r.tk}</td><td class="num">${r.done}</td><td class="num">${r.tk?Math.round(r.done/r.tk*100):0}%</td><td class="num">${n1(r.hours)}</td></tr>`).join('');
+
+  $('#main').innerHTML=`
+  <div class="pg-head">
+    <div><div class="pg-title">产值分析</div><div class="pg-sub">项目设计产值确认 · 售前配合计提 · 个人绩效产值分摊</div></div>
+    <div class="pg-tools">
+      <button class="btn" id="btnOutPrint">打印报表</button>
+      <button class="btn" id="btnOutExport">导出 CSV</button>
+    </div>
+  </div>
+  <div class="filters">
+    <div class="fgrp">
+      <div class="fld"><label>报表类型</label><select class="inp" id="outType">
+        <option value="month" ${state.outType==='month'?'selected':''}>月度报表</option>
+        <option value="person" ${state.outType==='person'?'selected':''}>个人产值报表</option></select></div>
+      <div class="fld"><label>年份</label><select class="inp" id="outYear">
+        <option value="2026" ${+state.outYear===2026?'selected':''}>2026</option>
+        <option value="2025" ${+state.outYear===2025?'selected':''}>2025</option></select></div>
+    </div>
+  </div>
+  <div class="k4">
+    <div class="kpi"><div class="kpi-ring"></div><div class="kpi-l">已确认设计产值</div><div class="kpi-v" style="color:var(--blue)">${n1(cv.d)}<small>万元</small></div>
+      <div style="font-size:11.5px;color:var(--txt3);margin-top:2px">设计费 30/30/30/10</div></div>
+    <div class="kpi"><div class="kpi-ring"></div><div class="kpi-l">已计提售前产值</div><div class="kpi-v" style="color:#15803d">${n1(cv.p)}<small>万元</small></div>
+      <div style="font-size:11.5px;color:var(--txt3);margin-top:2px">毛利 2%/2%/6%</div></div>
+    <div class="kpi"><div class="kpi-ring"></div><div class="kpi-l">公司确认产值</div><div class="kpi-v" style="color:var(--blue)">${n1(cv.total)}<small>万元</small></div>
+      <div style="font-size:11.5px;color:var(--txt3);margin-top:2px">${cv.count} 个产值事件</div></div>
+    <div class="kpi"><div class="kpi-ring"></div><div class="kpi-l">项目覆盖</div><div class="kpi-v">${db.projects.filter(x=>projValue(x)>0).length}<small>个</small></div>
+      <div style="font-size:11.5px;color:var(--txt3);margin-top:2px">周期：${periodLabel(type==='all'?'year':type)}</div></div>
+  </div>
+  ${state.outType==='month'?`<div class="card" style="margin-bottom:14px">
+    <div class="card-h"><div class="card-t">${+state.outYear} 年度月度项目报表</div><div class="card-hint">项目按启动月、任务按计划开始月归集</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:16%"><col style="width:11%"><col style="width:17%"><col style="width:11%"><col style="width:11%"><col style="width:14%"><col style="width:20%"></colgroup>
+      <thead><tr><th>月度</th><th class="num">项目数</th><th class="num">项目金额（万元）</th><th class="num">任务数</th><th class="num">已完成</th><th class="num">完成率</th><th class="num">工时（h）</th></tr></thead>
+      <tbody>${mRows}
+        <tr style="background:#f8fafc;font-weight:600"><td>合计</td><td class="num">${mTot.count}</td><td class="num">${n1(mTot.amt)}</td>
+        <td class="num">${mTot.tk}</td><td class="num">${mTot.done}</td><td class="num">${mTot.rate}%</td><td class="num">${n1(mTot.hours)}</td></tr></tbody>
+    </table></div>
+  </div>`:''}
+  <div class="card">
+    <div class="card-h"><div class="card-t">项目设计产值确认明细</div><div class="card-hint">设计费 × 已确认节点比例</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:18%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:9%"><col style="width:7%"><col style="width:16%"><col style="width:10%"></colgroup>
+      <thead><tr><th>项目</th><th class="num">设计费</th><th class="num">方案确认30%</th><th class="num">效果图交付30%</th><th class="num">施工图交付30%</th><th class="num">尾款10%</th><th class="num">已确认金额</th><th class="num">确认率</th><th>归属人</th><th>操作</th></tr></thead>
+      <tbody>${list.map(p=>{
+        const vals=DZ_NODES.map(n=>p[n.key]?p.designFee*n.pct/100:null);
+        const v=projDesignValue(p),r=p.designFee?v/p.designFee*100:0;
+        const owners=Array.from(new Set([p.space,p.fx,p.sg,p.pm].filter((x,i)=>p[DZ_NODES[i].key]&&x))).join('、');
+        return `<tr>
+          <td><span class="lnk" data-proj="${p.id}">${esc(p.name)}</span></td>
+          <td class="num">${n1(p.designFee)}</td>
+          ${vals.map(x=>`<td class="num">${x?n1(x):'<span class="muted">—</span>'}</td>`).join('')}
+          <td class="num" style="font-weight:600">${n1(v)}</td>
+          <td class="num">${Math.round(r)}%</td>
+          <td style="font-size:12.5px">${esc(owners||'—')}</td>
+          <td>${Math.round(r)>=100?`<button class="btn sm" disabled style="opacity:.55;cursor:default">已确认完毕</button>`:`<button class="btn sm" style="border-color:var(--blue);color:var(--blue-d)" data-confirm="${p.id}">确认节点</button>`}</td>
+        </tr>`}).join('')}</tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-h"><div class="card-t">个人产值分摊汇总</div><div class="card-hint">设计确认产值 + 售前计提产值 · 按周期归属</div></div>
+    <div class="tw"><table>
+      <colgroup><col style="width:10%"><col style="width:8%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:8%"><col style="width:38%"></colgroup>
+      <thead><tr><th>人员</th><th>部门</th><th class="num">设计确认产值</th><th class="num">售前计提产值</th><th class="num">绩效产值合计</th><th class="num">产值占比</th><th>主要贡献节点</th></tr></thead>
+      <tbody>${people.length?people.map(x=>`<tr>
+        <td style="font-weight:600">${esc(x.name)}</td><td>${esc(x.dept)}</td>
+        <td class="num">${n1(x.design)}</td><td class="num">${n1(x.pre)}</td>
+        <td class="num" style="font-weight:600;color:var(--blue)">${n1(x.design+x.pre)}</td>
+        <td class="num">${Math.round((x.design+x.pre)/totalVal*100)}%</td>
+        <td style="font-size:12px;color:var(--txt2)">${esc(x.items.slice(0,3).map(i=>((projById(i.pid)||{}).name||'')+'·'+i.label).join('；')||'—')}</td>
+      </tr>`).join(''):`<tr><td colspan="7" class="empty">当前周期暂无确认产值</td></tr>`}</tbody></table></div>
+  </div>`;
+
+  const ot=$('#outType');if(ot)ot.onchange=e=>{state.outType=e.target.value;render()};
+  const oyS=$('#outYear');if(oyS)oyS.onchange=e=>{state.outYear=e.target.value;render()};
+  $('#btnOutPrint').onclick=()=>{toast('正在调用浏览器打印（演示）');setTimeout(()=>window.print(),400)};
+  $('#btnOutExport').onclick=()=>exportCsv('个人绩效产值',['人员','部门','设计产值','售前计提','合计'],
+    people.map(x=>[x.name,x.dept,x.design,x.pre,x.design+x.pre]));
+  $$('[data-proj]').forEach(el=>el.onclick=()=>go('#/project/'+el.dataset.proj));
+  $$('[data-confirm]').forEach(el=>el.onclick=()=>openConfirmModal(el.dataset.confirm));
+}
+
+/* ===== 任务操作绑定 ===== */
+function bindTaskActions(){
+  $$('[data-view]').forEach(el=>el.onclick=()=>openTaskDetail(el.dataset.view));
+  $$('[data-urge]').forEach(el=>el.onclick=()=>toast('已向负责人发送催办提醒（演示）'));
+  $$('[data-approve]').forEach(el=>el.onclick=()=>{const t=taskById(el.dataset.approve);if(!t)return;t.status='已完成';t.actE=todayStr(NOW);saveDB();render();toast('任务已通过审核：'+t.name)});
+  $$('[data-reject]').forEach(el=>el.onclick=()=>{const t=taskById(el.dataset.reject);if(!t)return;t.status='已打回';saveDB();render();toast('任务已打回：'+t.name)});
+}
+
+/* ============================================================
+   弹窗
+   ============================================================ */
+function openModal(html){
+  const m=document.createElement('div');m.className='mask on';m.id='mask';
+  m.innerHTML=`<div class="modal" role="dialog">${html}</div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m)closeModal()});
+  return m;
+}
+function closeModal(){const m=$('#mask');if(m)m.remove()}
+
+function openProjModal(id){
+  const p=id?projById(id):null;
+  const m=openModal(`
+    <div class="m-h"><div class="m-t">${p?'编辑项目':'新建项目'}</div><button class="m-x" data-close>&#10005;</button></div>
+    <div class="m-b">
+      <div class="mfld"><label>项目名称<span class="req">*</span></label><input class="inp" id="mpName" value="${esc(p?p.name:'')}" placeholder="例如：XX 学校智慧教室建设项目"></div>
+      <div class="mrow">
+        <div class="mfld"><label>客户名称</label><input class="inp" id="mpCust" value="${esc(p?p.customer:'')}" placeholder="学校 / 学院名称"></div>
+        <div class="mfld"><label>项目性质</label><select class="inp" id="mpNature">${opt(NATURES,p?p.nature:'',null)}</select></div>
+      </div>
+      <div class="mrow">
+        <div class="mfld"><label>CRM 阶段</label><select class="inp" id="mpCrm">${opt(CRM_STAGES,p?p.crm:'',null)}</select></div>
+        <div class="mfld"><label>当前节点</label><select class="inp" id="mpNode">${NODE19.map(n=>`<option value="${n.no}" ${p&&p.node===n.no?'selected':''}>${n.no}. ${n.name}</option>`).join('')}</select></div>
+      </div>
+      <div class="mrow">
+        <div class="mfld"><label>项目金额（万元）</label><input class="inp" id="mpAmt" type="number" value="${p?p.amount:''}" placeholder="0"></div>
+        <div class="mfld"><label>设计费（万元）</label><input class="inp" id="mpFee" type="number" value="${p?p.designFee:''}" placeholder="0"></div>
+      </div>
+      <div class="mrow">
+        <div class="mfld"><label>项目毛利（万元）</label><input class="inp" id="mpGross" type="number" value="${p?p.gross:''}" placeholder="0"></div>
+        <div class="mfld"><label>启动时间</label><input class="inp" type="date" id="mpStart" value="${p?p.start:todayStr(NOW)}"></div>
+      </div>
+      <div class="mrow">
+        <div class="mfld"><label>销售负责人</label><select class="inp" id="mpSales">${opt(db.people.map(x=>x.name),p?p.sales:'',null)}</select></div>
+        <div class="mfld"><label>设计负责人</label><select class="inp" id="mpDesign">${opt(db.people.map(x=>x.name),p?p.design:'',null)}</select></div>
+      </div>
+      <div class="mrow">
+        <div class="mfld"><label>方案负责人</label><select class="inp" id="mpPlan">${opt(db.people.map(x=>x.name),p?p.plan:'',null)}</select></div>
+        <div class="mfld"><label>投标负责人</label><select class="inp" id="mpBid">${opt(db.people.map(x=>x.name),p?p.bid:'',null)}</select></div>
+      </div>
+      <div class="mfld"><label>项目概况</label><textarea class="inp" id="mpOverview" placeholder="项目背景、范围与设计要点">${esc(p?p.overview:'')}</textarea></div>
+    </div>
+    <div class="m-f"><button class="btn" data-close>取消</button><button class="btn pri" id="mpSave">保存项目</button></div>`);
+  m.querySelectorAll('[data-close]').forEach(el=>el.onclick=closeModal);
+  $('#mpSave').onclick=()=>{
+    const name=$('#mpName').value.trim();
+    if(!name){toast('请填写项目名称');return}
+    const obj={
+      id:p?p.id:'p'+(Date.now()%100000),name,customer:$('#mpCust').value.trim()||'待补充',
+      nature:$('#mpNature').value,crm:$('#mpCrm').value,node:+$('#mpNode').value,
+      nodeDone:p?p.nodeDone:0,serviceType:'售前服务',building:p?p.building:'教学楼',classrooms:p?p.classrooms:0,area:p?p.area:0,
+      amount:+$('#mpAmt').value||0,gross:+$('#mpGross').value||0,designFee:+$('#mpFee').value||0,
+      start:$('#mpStart').value||todayStr(NOW),
+      d1:p?p.d1:null,d2:p?p.d2:null,d3:p?p.d3:null,d4:p?p.d4:null,q1:p?p.q1:null,q2:p?p.q2:null,q3:p?p.q3:null,
+      sales:$('#mpSales').value,design:$('#mpDesign').value,plan:$('#mpPlan').value,bid:$('#mpBid').value,
+      biz:(p&&p.biz)||'李娜',space:$('#mpDesign').value,fx:(p&&p.fx)||'葛伟程',sg:(p&&p.sg)||'吴志来',pm:(p&&p.pm)||'方森',
+      stages:(p&&p.stages)?p.stages:{'方案渗透':$('#mpStart').value||todayStr(NOW)},
+      overview:$('#mpOverview').value.trim()||'待补充项目概况。'
+    };
+    if(p){db.projects[db.projects.findIndex(x=>x.id===p.id)]=obj}else{db.projects.push(obj)}
+    saveDB();closeModal();render();toast(p?'项目已更新':'项目已创建：'+name);
+    if(!p)go('#/project/'+obj.id);
+  };
+}
+
+function openTaskModal(projectId){
+  const m=openModal(`
+    <div class="m-h"><div class="m-t">创建新任务</div><button class="m-x" data-close>&#10005;</button></div>
+    <div class="m-b">
+      <div class="mfld"><label>任务标题<span class="req">*</span></label><input class="inp" id="mtName" placeholder="例如：输出最终版平面布局图"></div>
+      <div class="mfld"><label>需求描述 / 备注</label><textarea class="inp" id="mtDesc" placeholder="详细说明任务要求、参考标准等..."></textarea></div>
+      <div class="mrow">
+        <div class="mfld"><label>负责人<span class="req">*</span></label><select class="inp" id="mtOwner">${opt(db.people.map(x=>x.name),'',null)}</select></div>
+        <div class="mfld"><label>审核人</label><select class="inp" id="mtAuditor">${opt(db.people.map(x=>x.name),'刘总监','无需审核')}</select></div>
+      </div>
+      <div class="mfld"><label>职能分类</label><select class="inp" id="mtFunc">${FUNCS.map(f=>`<option value="${f}">${f}</option>`).join('')}</select></div>
+      <div class="mfld"><label>优先级</label>
+        <div class="radios">
+          <label><input type="radio" name="prio" value="高"> 高</label>
+          <label><input type="radio" name="prio" value="中" checked> 中</label>
+          <label><input type="radio" name="prio" value="低"> 低</label>
+        </div></div>
+      <div class="mfld"><label>关联阶段</label><select class="inp" id="mtStage">${NODE19.map(n=>`<option value="${n.name}" ${projectId&&projById(projectId)&&projById(projectId).node===n.no?'selected':''}>${n.name}</option>`).join('')}</select></div>
+      <div class="mrow">
+        <div class="mfld"><label>计划开始时间<span class="req">*</span></label><input class="inp" type="date" id="mtPlanS" value="${todayStr(NOW)}"></div>
+        <div class="mfld"><label>计划结束时间<span class="req">*</span></label><input class="inp" type="date" id="mtPlanE"></div>
+      </div>
+      <div class="mfld"><label>所属项目</label><select class="inp" id="mtProj">${db.projects.map(p=>`<option value="${p.id}" ${projectId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+      <div class="mfld"><label>附件上传</label><div class="drop" id="mtDrop">拖拽文件到此处或点击浏览<br><span style="font-size:12px">支持 PDF、DWG、JPG、PNG（最大 10MB）</span></div></div>
+    </div>
+    <div class="m-f"><button class="btn" data-close>取消</button><button class="btn pri" id="mtSave">保存任务</button></div>`);
+  m.querySelectorAll('[data-close]').forEach(el=>el.onclick=closeModal);
+  $('#mtDrop').onclick=()=>toast('原型演示：附件不做真实上传');
+  $('#mtSave').onclick=()=>{
+    const name=$('#mtName').value.trim();
+    if(!name){toast('请填写任务标题');return}
+    const pe=$('#mtPlanE').value;
+    if(!pe){toast('请选择计划结束时间');return}
+    const t={id:'t'+(Date.now()%100000),projectId:$('#mtProj').value,func:$('#mtFunc').value,name,
+      desc:$('#mtDesc').value.trim()||'无描述',files:[],owner:$('#mtOwner').value||db.people[0].name,
+      auditor:$('#mtAuditor').value,priority:document.querySelector('input[name=prio]:checked').value,
+      stage:$('#mtStage').value||'',planS:$('#mtPlanS').value,planE:pe,actS:null,actE:null,hours:0,status:'未开始',
+      comments:[{type:'create',who:'系统',when:todayStr(NOW)+' 09:00',text:'任务创建'}]};
+    db.tasks.push(t);saveDB();closeModal();render();toast('任务已创建：'+name);
+  };
+}
+
+/* ===== 视图：任务详情（查看 / 编辑回复 / 审核同意打回） ===== */
+function taskHint(t){
+  return {'未开始':'任务已创建，等待负责人开始执行。','进行中':'任务执行中。','待审核':'负责人已提交产出，等待审核人处理。','已完成':'任务已通过审核并完成。','已打回':'任务已被打回，请负责人修改后重新提交。'}[t.status]||'任务执行中。';
+}
+function relWhen(w){
+  if(!w)return '';
+  if(/前$/.test(w)||/刚刚/.test(w))return w;
+  const m=String(w).match(/(\d{4})[.\-](\d{2})[.\-](\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if(!m)return w;
+  const d=new Date(+m[1],+m[2]-1,+m[3],m[4]?+m[4]:9,m[5]?+m[5]:0);
+  const diff=Math.round((new Date(NOW)-d)/60000);
+  if(diff<1)return '刚刚';
+  if(diff<60)return diff+' 分钟前';
+  if(diff<1440)return Math.round(diff/60)+' 小时前';
+  if(diff<43200)return Math.round(diff/1440)+' 天前';
+  return String(w).slice(5);
+}
+function taskTimeline(t){
+  const list=(t.comments||[]).slice();
+  if(!list.some(c=>c.type==='create'))list.unshift({type:'create',who:'系统',when:fmtDate(t.planS)+' 09:00',text:'任务创建'});
+  return list;
+}
+const FILEICON='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+function renderTaskDetail(){
+  const t=taskById(state.curTask);
+  if(t&&state.lastTaskId!==t.id){state.tUpload=null;state.lastTaskId=t.id}
+  const main=$('#main');
+  if(!t){main.innerHTML='<div class="card"><div class="tempty">任务不存在或已被删除</div></div>';renderNav();return}
+  const p=projById(t.projectId)||{};
+  const stage=p.node?NODE19[p.node-1].name:'—';
+  const dur=t.actS?daysBetween(t.actS,t.actE||todayStr(NOW)):null;
+  const reviewing=t.status==='待审核';
+  const priCls=t.priority==='高'?'red':t.priority==='中'?'amber':'gray';
+  const stCls=(STATUS_TAG[t.status]||'gray');
+  const tls=taskTimeline(t);
+  const headBtn=reviewing
+    ? '<span class="btn sm" style="background:#eef2f8;border-color:#e3e8f0;color:#8b94a3;cursor:default">等待审核</span>'
+    : (t.status==='已完成'
+      ? '<span class="btn sm" style="background:#f0fdf4;border-color:#bbf7d0;color:#15803d;cursor:default">已完成</span>'
+      : '<button class="btn pri sm" id="tdSubmitTop">提交审核</button>');
+
+  const tlsHtml=tls.map(c=>{
+    const isRej=c.type==='reject', isSys=(c.type==='create'||c.who==='系统');
+    const cls=isSys?'sys':(c.who==='刘总监'?'boss':'me');
+    const ini=isSys?'系':(c.who||'?').slice(0,1);
+    return `<div class="titem"><div class="tav ${cls}">${esc(ini)}</div><div class="tmsg">
+      <div class="top"><span class="nm">${esc(c.who||'—')}</span>${isRej?'<span class="rejtag">打回</span>':''}<span class="tm">${esc(relWhen(c.when))}</span></div>
+      <div class="tx">${esc(c.text||'')}</div>
+      ${c.file?`<span class="tfile">${FILEICON}${esc(c.file)}</span>`:''}
+      ${isRej&&c.reason?`<div class="treason"><b>驳回理由：</b>${esc(c.reason)}</div>`:''}
+    </div></div>`;
+  }).join('');
+
+  const editor=reviewing
+    ? `<div class="treplywrap"><div class="rt">审核意见</div>
+        <div style="font-size:12.5px;color:var(--txt3);line-height:1.7;margin-bottom:10px">${esc(t.owner)} 已提交产出，同意即完成该任务；打回须填写理由并同步给负责人。</div>
+        <textarea id="trReason" placeholder="填写打回理由，例如：缺少消防通道标识、未标注承重墙"></textarea>
+        <div class="tacts"><button class="btn pri" id="tdApprove">同意通过</button>
+        <button class="btn" id="tdReject" style="border-color:#fecaca;color:#dc2626">打回修改</button></div>
+      </div>`
+    : `<div class="treplywrap"><div class="rt">负责人提交产出 &amp; 回复</div>
+        <textarea id="trText" placeholder="填写进展回复、成果说明">${esc(t.draft||'')}</textarea>
+        <div class="tfilebar"><span>上传产出资料：</span><input type="file" id="trFile"></div>
+        <div class="tacts"><button class="btn pri" id="tdSubmit">保存并提交审核</button><button class="btn" id="tdDraft">仅保存草稿</button></div>
+      </div>`;
+
+  main.innerHTML=`
+  <div style="margin-bottom:16px"><div class="btn sm" id="tdBack" style="display:inline-flex;gap:6px">&#8592; 返回项目</div></div>
+  <div class="tdetail">
+    <div class="tdcard">
+      <div class="tdhead">
+        <span class="pill ${priCls}"><i></i>${esc(t.priority)} 优先级</span>
+        <span class="pill ${stCls}"><i></i>${esc(t.status)}</span>
+        <span style="margin-left:auto">${headBtn}</span>
+      </div>
+      <div class="ttitle">${esc(t.name)}</div>
+      <div class="tsub">所属项目：<span class="lnk" data-goproj="${p.id||''}" style="font-weight:600">${esc(p.name||'—')}</span> · 关联阶段：${esc(stage)}</div>
+      <div class="tsec">需求描述</div>
+      <div class="tdesc">${esc(t.desc||'—')}</div>
+      <div class="tsec">附件</div>
+      ${t.files&&t.files.length?t.files.map(f=>`<span class="tfile">${FILEICON}${esc(f)}</span>`).join(' '):'<div class="tempty">无附件</div>'}
+      <div class="tmeta">
+        <div><div class="k">负责人</div><div class="v">${esc(t.owner)}</div></div>
+        <div><div class="k">审核人</div><div class="v">${esc(t.auditor)}</div></div>
+        <div><div class="k">计划开始</div><div class="v">${esc(fmtDate(t.planS))}</div></div>
+        <div><div class="k">计划结束</div><div class="v">${esc(fmtDate(t.planE))}</div></div>
+        <div><div class="k">实际开始</div><div class="v ${t.actS?'':'blank'}">${esc(t.actS?fmtDate(t.actS):'—')}</div></div>
+        <div><div class="k">实际结束</div><div class="v ${t.actE?'':'blank'}">${esc(t.actE?fmtDate(t.actE):'—')}</div></div>
+        <div><div class="k">实际工时</div><div class="v">${t.hours||0} 小时</div></div>
+        <div><div class="k">实际工期</div><div class="v ${dur?'':'blank'}">${dur?dur+' 天':'—'}</div></div>
+      </div>
+      ${editor}
+    </div>
+    <div class="tdcard">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <i style="width:3px;height:14px;background:var(--blue);border-radius:2px"></i>
+        <div style="font-size:15px;font-weight:700">任务协作动态</div>
+        <div style="margin-left:auto;font-size:12px;color:var(--txt3)">当前阶段：${esc(t.status)}</div>
+      </div>
+      <div class="tdynhint">${esc(taskHint(t))}</div>
+      <div class="tdyn">${tlsHtml}</div>
+    </div>
+  </div>`;
+
+  $('#tdBack').onclick=()=>go('#/project/'+(t.projectId||''));
+  $$('[data-goproj]').forEach(el=>el.onclick=()=>go('#/project/'+el.dataset.goproj));
+  const top=$('#tdSubmitTop');
+  if(top)top.onclick=()=>{const el=$('#trText');if(el){el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}else{toast('任务已提交，等待审核')}};
+  const f=$('#trFile');
+  if(f)f.onchange=e=>{const x=e.target.files&&e.target.files[0];state.tUpload=x?x.name:null;if(state.tUpload)toast('已选择附件：'+state.tUpload)};
+  const sb=$('#tdSubmit');
+  if(sb)sb.onclick=()=>{
+    const tx=($('#trText').value||'').trim();
+    if(!tx){toast('请先填写进展回复或成果说明');return}
+    t.comments=t.comments||[];
+    t.comments.push({type:'submit',who:t.owner,when:'刚刚',text:tx,file:state.tUpload||null});
+    if(t.status==='未开始'||!t.actS)t.actS=todayStr(NOW);
+    t.status='待审核';t.draft='';state.tUpload=null;saveDB();render();toast('已提交审核，等待'+t.auditor+'处理');
+  };
+  const df=$('#tdDraft');
+  if(df)df.onclick=()=>{t.draft=($('#trText').value||'').trim();saveDB();toast('草稿已保存（仅本人可见）')};
+  const ap=$('#tdApprove');
+  if(ap)ap.onclick=()=>{
+    t.status='已完成';t.actE=todayStr(NOW);
+    t.comments=t.comments||[];
+    t.comments.push({type:'approve',who:t.auditor,when:'刚刚',text:'已核对产出与整改内容，同意通过。'});
+    saveDB();render();toast('已同意通过，任务完成');
+  };
+  const rj=$('#tdReject');
+  if(rj)rj.onclick=()=>{
+    const r=($('#trReason').value||'').trim();
+    if(!r){toast('请填写打回理由');return}
+    t.status='已打回';
+    t.comments=t.comments||[];
+    t.comments.push({type:'reject',who:t.auditor,when:'刚刚',text:'请按驳回理由修改后重新提交。',reason:r});
+    saveDB();render();toast('已打回，理由已同步给'+t.owner);
+  };
+  renderNav();
+}
+function openTaskDetail(id){go('#/task/'+id)}
+
+function openConfirmModal(pid){
+  const p=projById(pid);if(!p)return;
+  const avail=DZ_NODES.filter(n=>!p[n.key]);
+  if(!avail.length){toast('该项目设计费节点已全部确认');return}
+  const m=openModal(`
+    <div class="m-h"><div class="m-t">确认设计产值节点</div><button class="m-x" data-close>&#10005;</button></div>
+    <div class="m-b">
+      <div style="font-size:13px;color:var(--txt2);margin-bottom:12px">${esc(p.name)} · 设计费 ¥${n1(p.designFee)}万</div>
+      <div class="mfld"><label>确认节点<span class="req">*</span></label>
+        <select class="inp" id="cfNode">${avail.map(n=>`<option value="${n.key}">${n.name}（${n.pct}% · ¥${n1(p.designFee*n.pct/100)}万）</option>`).join('')}</select></div>
+      <div class="mfld"><label>确认日期</label><input class="inp" type="date" id="cfDate" value="${todayStr(NOW)}"></div>
+    </div>
+    <div class="m-f"><button class="btn" data-close>取消</button><button class="btn pri" id="cfSave">确认</button></div>`);
+  m.querySelectorAll('[data-close]').forEach(el=>el.onclick=closeModal);
+  $('#cfSave').onclick=()=>{const k=$('#cfNode').value;p[k]=$('#cfDate').value||todayStr(NOW);saveDB();closeModal();render();toast('节点已确认，产值计入个人绩效')};
+}
+
+/* ===== 渲染入口 ===== */
+function render(){
+  disposeCharts();
+  parseRoute();
+  renderNav();
+  if(state.view==='stats')renderStats();
+  else if(state.view==='projects')renderProjects();
+  else if(state.view==='project')renderProject();
+  else if(state.view==='tasks')renderTasks();
+  else if(state.view==='task')renderTaskDetail();
+  else renderOutput();
+}
+function init(){
+  loadDB();
+  ensureBase();
+  migrateDB();
+  if(!location.hash)location.hash='#/stats';
+  render();
+  window.addEventListener('hashchange',()=>render());
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>chartInsts.forEach(c=>{try{c.resize()}catch(e){}}),180)});
+}
+init();
+</script>
+</body>
+</html>

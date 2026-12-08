@@ -1,0 +1,296 @@
+@import "tailwindcss";
+@import "./platform-tokens.css";
+@import "./styles/warehouse-company.css";
+
+:root {
+  min-width: 1024px;
+  color: var(--mj-text);
+  background: var(--mj-page);
+  font-family: var(--mj-font);
+  font-size: var(--mj-text-size);
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 1024px;
+  background: var(--mj-page);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.app-main {
+  height: 100dvh;
+  min-height: 0;
+  padding-top: var(--platform-shell-top-inset, 0px);
+  padding-left: var(--mj-sidebar-width);
+  overflow: hidden;
+}
+
+.app-workspace-shell,
+.app-settings-shell {
+  display: flex;
+  height: calc(100dvh - var(--platform-shell-top-inset, 0px));
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-workspace-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 7px;
+}
+
+.app-settings-subnav {
+  display: flex;
+  min-height: 48px;
+  flex: 0 0 48px;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--mj-border);
+  background: var(--mj-surface);
+  padding: 7px 12px;
+}
+
+.app-settings-subnav > div {
+  display: flex;
+  gap: 8px;
+}
+
+.app-settings-tab {
+  display: inline-flex;
+  height: 32px;
+  min-height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mj-text);
+  color: #ffffff;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.app-settings-workspace {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--mj-card-gap, 7px);
+  overflow: hidden;
+  padding: 7px;
+}
+
+.app-placeholder,
+.app-permission-denied {
+  display: flex;
+  width: min(680px, 100%);
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-panel-radius);
+  background: var(--mj-surface);
+  padding: 48px;
+  text-align: center;
+  box-shadow: var(--mj-panel-shadow);
+}
+
+.app-placeholder-icon,
+.app-denied-icon {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.app-placeholder-icon {
+  background: var(--mj-primary-soft);
+  color: var(--mj-primary);
+}
+
+.app-denied-icon {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.app-placeholder h1,
+.app-permission-denied h2 {
+  margin: 18px 0 0;
+  color: var(--mj-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.app-placeholder p,
+.app-permission-denied p {
+  max-width: 520px;
+  margin: 8px 0 0;
+  color: var(--mj-text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.app-permission-denied {
+  min-height: 0;
+  flex: 1;
+  align-self: center;
+}
+
+.app-action-error,
+.app-state-card {
+  display: flex;
+  min-height: 56px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-panel-radius);
+  background: var(--mj-surface);
+  padding: 12px 16px;
+  color: var(--mj-text-muted);
+  font-size: 14px;
+  box-shadow: var(--mj-panel-shadow);
+}
+
+.app-action-error,
+.app-state-card-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.app-state-card-error {
+  justify-content: space-between;
+}
+
+.app-loading-state {
+  width: 100%;
+  min-height: 180px;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 24px;
+  color: var(--mj-text-muted);
+  text-align: center;
+  box-shadow: none;
+}
+
+.app-loading-state-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  color: var(--mj-primary);
+  animation: warehouse-loading-spin 0.9s linear infinite;
+}
+
+@keyframes warehouse-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+.wm-loading-state { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--mj-text-muted); }
+.wm-loading-panel { min-height: 80px; padding: 7px; flex-direction: column; }
+.wm-loading-inline, .wm-loading-button { display: inline-flex; flex-wrap: wrap; min-height: 18px; font-size: inherit; }
+.wm-loading-inline .app-loading-state-icon, .wm-loading-button .app-loading-state-icon { width: 14px; height: 14px; }
+.wm-loading-button { color: inherit; }
+.wm-loading-button .app-loading-state-icon { color: inherit; }
+.wm-loading-explanation { font-size: 12px; color: var(--mj-text-muted); }
+.wm-loading-button-explanation { flex-basis: 100%; font-size: 11px; line-height: 1.2; white-space: normal; }
+.wm-operation-feedback { display: grid; gap: 7px; }
+.wm-dialog-body > .wm-operation-feedback,
+.wm-drawer-body > .wm-operation-feedback {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  margin: -16px -16px 12px;
+  border-bottom: 1px solid #dbe5ef;
+  background: rgb(244 247 250 / 96%);
+  padding: 7px 16px;
+  backdrop-filter: blur(6px);
+}
+.wm-dialog-body > .wm-operation-feedback .wm-loading-inline,
+.wm-drawer-body > .wm-operation-feedback .wm-loading-inline {
+  justify-content: flex-start;
+  min-height: 28px;
+  color: var(--mj-primary);
+}
+.wm-refresh-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 7px; background: #fffbeb; color: #92400e; font-size: 12px; }
+
+.app-retry-button {
+  display: inline-flex;
+  min-height: var(--mj-control-height);
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #fecaca;
+  border-radius: var(--mj-control-radius);
+  background: #ffffff;
+  color: #b91c1c;
+  padding: 0 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-retry-button:hover {
+  background: #fee2e2;
+}
+
+.app-main button,
+[role="dialog"] button,
+[role="alertdialog"] button {
+  min-height: var(--mj-control-height);
+}
+
+[role="alertdialog"] > div,
+.permission-picker {
+  border-radius: var(--mj-dialog-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .app-loading-state-icon {
+    animation: none;
+  }
+}

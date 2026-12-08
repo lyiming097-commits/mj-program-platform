@@ -1,0 +1,209 @@
+.pm-bom-overview {
+  display: contents;
+}
+
+.pm-dialog-backdrop .pm-task-dialog.pm-dialog-wide:has(.pm-bom-workspace) > .pm-bom-workspace {
+    padding: 4px;
+    gap: 4px;
+  }
+
+.pm-bom-workspace > * {
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+.pm-bom-workspace .pm-bom-overview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+.pm-bom-workspace .pm-bom-task-picker {
+    flex: 1 1 370px;
+    gap: 4px;
+  }
+
+.pm-bom-workspace .pm-bom-task-picker > .platform-search-select {
+    flex: 1 1 220px;
+    max-width: 360px;
+  }
+
+.pm-bom-workspace .pm-bom-metrics {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+  }
+
+.pm-bom-metrics > div {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 4px 8px;
+    border-left: 1px solid var(--mj-border);
+  }
+
+.pm-bom-metrics dt {
+    color: var(--mj-muted);
+    font-size: 12px;
+  }
+
+.pm-bom-metrics dd {
+    margin: 0;
+    color: var(--mj-text);
+    font-size: 16px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+.pm-bom-metrics dd.pm-text-danger {
+    color: var(--mj-danger, #dc2626);
+  }
+
+.pm-bom-workspace .pm-bom-source-info, .pm-bom-workspace .pm-bom-documents {
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--mj-border);
+    border-radius: 6px;
+    background: var(--mj-surface, #fff);
+    font-size: 12px;
+  }
+
+.pm-bom-workspace .pm-bom-disclosure {
+    display: flex;
+    width: 100%;
+    min-height: var(--mj-control-height, 36px);
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--mj-body);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+.pm-bom-disclosure > svg {
+    flex-shrink: 0;
+  }
+
+.pm-bom-disclosure[aria-expanded="true"] > svg {
+    transform: rotate(90deg);
+  }
+
+.pm-bom-disclosure:hover {
+    background: var(--mj-surface-soft);
+  }
+
+.pm-bom-disclosure:focus-visible {
+    outline: 2px solid var(--mj-primary);
+    outline-offset: -2px;
+  }
+
+.pm-bom-workspace .pm-bom-source-details, .pm-bom-workspace .pm-bom-source-warnings, .pm-bom-workspace .pm-bom-documents .pm-document-list {
+    max-height: min(120px, 16dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    overflow-wrap: anywhere;
+  }
+
+.pm-bom-source-details ul, .pm-bom-source-warnings {
+    margin: 4px 0;
+    padding-left: 22px;
+  }
+
+.pm-bom-source-details p {
+    margin: 4px;
+    color: var(--mj-muted);
+  }
+
+.pm-bom-source-warnings {
+    color: var(--mj-warning, #b45309);
+  }
+
+.pm-bom-workspace .pm-bom-source-error {
+    gap: 4px;
+  }
+
+.pm-bom-source-error p {
+    margin: 4px;
+    flex: 1 1 auto;
+  }
+
+.pm-bom-workspace .pm-bom-filters {
+    gap: 4px;
+  }
+
+.pm-bom-workspace .pm-bom-filters > .pm-filter-control {
+    display: inline-flex;
+    flex: 0 1 200px;
+    min-width: 0;
+  }
+
+.pm-bom-workspace .pm-bom-filters > .pm-filter-control:has(.pm-filter-checkbox) {
+    flex: 0 0 auto;
+  }
+
+.pm-bom-workspace > .pm-inline-warning {
+    margin: 0;
+    padding: 4px;
+  }
+
+.pm-dialog-backdrop .pm-task-dialog.pm-dialog-wide:has(.pm-bom-workspace) .pm-table-panel {
+    flex: 1 1 180px;
+    min-height: 120px;
+  }
+
+.pm-bom-workspace .pm-table-region {
+    min-height: 0;
+  }
+
+.pm-bom-workspace .pm-bom-documents .pm-document-list {
+    margin: 4px 0 0;
+  }
+
+.pm-bom-workspace .pm-bom-documents .pm-document-list li {
+    gap: 4px;
+    padding: 4px;
+  }
+
+.pm-bom-workspace .pm-bom-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-top: 1px solid var(--mj-border);
+    background: var(--mj-surface, #fff);
+    font-size: 12px;
+  }
+
+.pm-bom-footer-summary {
+    display: flex;
+    flex: 1 1 250px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+.pm-bom-workspace .pm-button, .pm-bom-workspace .pm-bom-task-picker input:not(.platform-picker-trigger), .pm-bom-workspace .pm-bom-filters .pm-filter-input, .pm-bom-workspace .pm-bom-filters .platform-search-select-trigger {
+    min-height: var(--mj-control-height, 36px);
+  }
+
+@media (max-height: 700px) {
+  .pm-dialog-backdrop .pm-task-dialog.pm-dialog-wide:has(.pm-bom-workspace) > .pm-bom-workspace {
+    overflow-y: auto;
+  }
+
+  .pm-bom-workspace .pm-bom-footer {
+    position: sticky;
+    bottom: -4px;
+    z-index: 10;
+  }
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "productArchiveId": 50,
+    "kingdeeCode": "9.1.12.0143",
+    "revision": "2026-08-20T12:00:52.752774+00:00",
+    "treeRows": [
+      {
+        "id": 7561,
+        "materialId": 1487,
+        "materialCode": "1.1.01.0021",
+        "materialName": "机攻螺丝M4×12十字圆头",
+        "materialSpec": "镀镍5.8级",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "32",
+        "extendedQuantity": "32",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7562,
+        "materialId": 1101,
+        "materialCode": "1.1.01.0059",
+        "materialName": "机攻螺丝M4×8十字沉头",
+        "materialSpec": "镀白锌5.8级",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "4",
+        "extendedQuantity": "4",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7563,
+        "materialId": 1102,
+        "materialCode": "1.1.01.0064",
+        "materialName": "机攻螺丝M6×12内六角圆柱头（柱头直径9mm)",
+        "materialSpec": "镀白锌5.8级",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "6",
+        "extendedQuantity": "6",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7564,
+        "materialId": 1458,
+        "materialCode": "1.1.01.0075",
+        "materialName": "机攻螺丝M6×40内六角斜平头",
+        "materialSpec": "不锈钢304",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "18",
+        "extendedQuantity": "18",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7909,
+        "materialId": 1579,
+        "materialCode": "4.2.05.3367",
+        "materialName": "5080自制升降杆组件",
+        "materialSpec": "50*80",
+        "unit": "套",
+        "supplyType": "自制",
+        "nodeType": "component",
+        "quantity": "1",
+        "extendedQuantity": "1",
+        "deleted": false,
+        "children": [
+          {
+            "id": 7915,
+            "materialId": 1558,
+            "materialCode": "3.1.03.0013",
+            "materialName": "5080塑料卡扣",
+            "materialSpec": "POM",
+            "unit": "个",
+            "supplyType": "自制",
+            "nodeType": "part",
+            "quantity": "2",
+            "extendedQuantity": "2",
+            "deleted": false,
+            "children": []
+          },
+          {
+            "id": 7916,
+            "materialId": 1559,
+            "materialCode": "3.1.03.0014",
+            "materialName": "5080卡扣1",
+            "materialSpec": "POM",
+            "unit": "个",
+            "supplyType": "自制",
+            "nodeType": "part",
+            "quantity": "4",
+            "extendedQuantity": "4",
+            "deleted": false,
+            "children": []
+          },
+          {
+            "id": 7917,
+            "materialId": 1560,
+            "materialCode": "3.1.03.0015",
+            "materialName": "5080卡扣2",
+            "materialSpec": "POM",
+            "unit": "个",
+            "supplyType": "自制",
+            "nodeType": "part",
+            "quantity": "4",
+            "extendedQuantity": "4",
+            "deleted": false,
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "productArchiveId": 50,
+    "kingdeeCode": "9.1.12.0143",
+    "revision": "2026-11-18T06:05:28.284976+00:00",
+    "treeRows": [
+      {
+        "id": 7561,
+        "materialId": 1487,
+        "materialCode": "1.1.01.0021",
+        "materialName": "机攻螺丝M4×12十字圆头",
+        "materialSpec": "镀镍5.8级",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "32",
+        "extendedQuantity": "32",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7562,
+        "materialId": 1101,
+        "materialCode": "1.1.01.0059",
+        "materialName": "机攻螺丝M4×8十字沉头",
+        "materialSpec": "镀白锌5.8级",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "4",
+        "extendedQuantity": "4",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7563,
+        "materialId": 1102,
+        "materialCode": "1.1.01.0064",
+        "materialName": "机攻螺丝M6×12内六角圆柱头（柱头直径9mm)",
+        "materialSpec": "镀白锌5.8级",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "6",
+        "extendedQuantity": "6",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7564,
+        "materialId": 1458,
+        "materialCode": "1.1.01.0075",
+        "materialName": "机攻螺丝M6×40内六角斜平头",
+        "materialSpec": "不锈钢304",
+        "unit": "个",
+        "supplyType": "外购",
+        "nodeType": "material",
+        "quantity": "18",
+        "extendedQuantity": "18",
+        "deleted": false,
+        "children": []
+      },
+      {
+        "id": 7909,
+        "materialId": 1579,
+        "materialCode": "4.2.05.3367",
+        "materialName": "5080自制升降杆组件",
+        "materialSpec": "50*80",
+        "unit": "套",
+        "supplyType": "自制",
+        "nodeType": "component",
+        "quantity": "1",
+        "extendedQuantity": "1",
+        "deleted": false,
+        "children": [
+          {
+            "id": 7915,
+            "materialId": 1558,
+            "materialCode": "3.1.03.0013",
+            "materialName": "5080塑料卡扣",
+            "materialSpec": "POM",
+            "unit": "个",
+            "supplyType": "外购",
+            "nodeType": "part",
+            "quantity": "2",
+            "extendedQuantity": "2",
+            "deleted": false,
+            "children": []
+          },
+          {
+            "id": 7916,
+            "materialId": 1559,
+            "materialCode": "3.1.03.0014",
+            "materialName": "5080卡扣1",
+            "materialSpec": "POM",
+            "unit": "个",
+            "supplyType": "外购",
+            "nodeType": "part",
+            "quantity": "4",
+            "extendedQuantity": "4",
+            "deleted": false,
+            "children": []
+          },
+          {
+            "id": 7917,
+            "materialId": 1560,
+            "materialCode": "3.1.03.0015",
+            "materialName": "5080卡扣2",
+            "materialSpec": "POM",
+            "unit": "个",
+            "supplyType": "外购",
+            "nodeType": "part",
+            "quantity": "4",
+            "extendedQuantity": "4",
+            "deleted": false,
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]

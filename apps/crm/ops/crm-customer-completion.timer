@@ -1,0 +1,10 @@
+[Unit]
+Description=Check CRM customer completion every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+Unit=crm-customer-completion.service
+
+[Install]
+WantedBy=timers.target

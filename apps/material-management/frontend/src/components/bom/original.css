@@ -1,0 +1,298 @@
+/* Original BOM workspace controls, scoped to the migrated module. */
+.bom-migrated .product-bom-discarded-row > * {
+  color: #94a3b8 !important;
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.bom-migrated .product-bom-discarded-row > *:last-child {
+  opacity: 0.72;
+}
+.bom-migrated .product-table-drag-scroll {
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  scrollbar-width: none !important;
+  touch-action: pan-y;
+}
+.bom-migrated .product-bom-combination-table-scroll {
+  overscroll-behavior: contain;
+  scrollbar-color: #94a3b8 #f1f5f9;
+  scrollbar-width: thin;
+}
+.bom-migrated .product-bom-combination-grid {
+  display: grid;
+  grid-template-columns: 56px 260px 180px 80px 110px 110px 140px 140px 140px 216px;
+}
+.bom-migrated .product-bom-combination-fixed-grid {
+  display: grid;
+  grid-template-columns: 64px 64px 88px;
+}
+.bom-migrated .product-bom-combination-fixed-block {
+  position: sticky;
+  right: 0;
+  z-index: 10;
+  border-left: 1px solid #cbd5e1;
+  box-shadow: -6px 0 12px -8px rgba(15, 23, 42, 0.32);
+}
+.bom-migrated .product-bom-combination-left-first,
+.bom-migrated .product-bom-combination-left-second {
+  position: sticky;
+  z-index: 10;
+}
+.bom-migrated .product-bom-combination-left-first {
+  left: 0;
+}
+.bom-migrated .product-bom-combination-left-second {
+  left: 56px;
+  box-shadow: 6px 0 12px -8px rgba(15, 23, 42, 0.32);
+}
+.bom-migrated .product-bom-combination-table-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.bom-migrated .product-bom-combination-table-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.bom-migrated .product-bom-combination-table-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid #f1f5f9;
+  border-radius: 999px;
+  background: #94a3b8;
+}
+.bom-migrated .product-bom-combination-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+.bom-migrated .product-table-drag-scroll::-webkit-scrollbar {
+  display: none;
+}
+.bom-migrated .product-table-drag-scroll.is-table-long-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.bom-migrated .product-table-drag-scroll.is-table-long-dragging * {
+  cursor: grabbing !important;
+}
+.bom-migrated .product-table-search-filter,
+.bom-migrated .product-table-filter {
+  min-width: 0;
+}
+.bom-migrated .product-table-search-filter {
+  position: relative;
+}
+.bom-migrated .crm-filter-trigger {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.bom-migrated .crm-filter-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bom-migrated .crm-filter-clear {
+  display: inline-flex;
+  height: 14px;
+  min-width: 14px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 3px;
+  border-radius: 4px;
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.bom-migrated .crm-filter-clear:hover {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+.bom-migrated .crm-filter-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 5px);
+  z-index: 120;
+  max-height: 252px;
+  overflow-y: auto;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 4px;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(8px);
+}
+.bom-migrated .crm-filter-search-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: -1px -1px 4px;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 1px 1px 4px;
+}
+.bom-migrated .crm-filter-search {
+  height: 26px;
+  width: 100%;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  padding: 0 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+.bom-migrated .crm-filter-search:focus {
+  border-color: #60a5fa;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.14);
+}
+.bom-migrated .crm-filter-search::placeholder {
+  color: #94a3b8;
+}
+.bom-migrated .crm-filter-option {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  padding: 6px 8px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.bom-migrated .crm-filter-option:hover {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+.bom-migrated .crm-filter-option.is-selected {
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+}
+.bom-migrated .crm-filter-empty {
+  padding: 10px 4px 8px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.bom-migrated .product-table-search-input,
+.bom-migrated .crm-filter-trigger.product-table-filter-trigger {
+  height: 28px;
+  width: 100%;
+  border-color: #d8e2ee;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.bom-migrated .product-table-search-input {
+  border: 1px solid #d8e2ee;
+  padding: 0 22px 0 8px;
+}
+.bom-migrated .product-table-search-input:hover,
+.bom-migrated .crm-filter-trigger.product-table-filter-trigger:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: #ffffff;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+.bom-migrated .product-table-search-input:focus,
+.bom-migrated .crm-filter-trigger.product-table-filter-trigger:focus,
+.bom-migrated .crm-filter-trigger.product-table-filter-trigger.is-open {
+  border-color: #60a5fa;
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.16);
+}
+.bom-migrated .product-table-search-filter.is-active .product-table-search-input,
+.bom-migrated .crm-filter-trigger.product-table-filter-trigger.is-active {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #2563eb;
+}
+.bom-migrated .product-table-search-input::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+.bom-migrated .crm-filter-trigger.product-table-filter-trigger:disabled {
+  cursor: not-allowed;
+  background: #f8fafc;
+  color: #cbd5e1;
+  opacity: 1;
+}
+.bom-migrated .product-table-filter-clear {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  z-index: 1;
+  margin-left: 0;
+  transform: translateY(-50%);
+}
+.bom-migrated .product-table-filter-menu {
+  width: max(100%, 176px) !important;
+  max-width: 248px;
+  border-color: rgba(226, 232, 240, 0.95);
+  border-radius: 8px;
+  padding: 5px;
+  text-align: left;
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.16),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.bom-migrated .product-table-filter-menu .crm-filter-search {
+  height: 28px;
+  border-color: #dbeafe;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  text-align: left;
+}
+.bom-migrated .product-table-filter-menu .crm-filter-option {
+  justify-content: flex-start;
+  border-radius: 6px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.bom-migrated .product-table-filter-menu .crm-filter-option span {
+  min-width: 0;
+}
+.bom-migrated .product-lifecycle-filter-option.crm-filter-option {
+  min-height: 28px;
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.bom-migrated .product-lifecycle-filter-option.crm-filter-option:hover {
+  background: #eef6ff;
+  color: #1d4ed8;
+}
+.bom-migrated .product-lifecycle-filter-option.crm-filter-option.is-selected {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+}
+.bom-migrated .product-lifecycle-filter-option.crm-filter-option svg {
+  flex: 0 0 auto;
+}

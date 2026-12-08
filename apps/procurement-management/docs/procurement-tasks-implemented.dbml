@@ -1,0 +1,3324 @@
+// 已实现物理模型；由 export_procurement_dbml 生成。Django 默认值由应用写入。
+// 主设计基线仍见 procurement-management.dbml；只读导出不连接其他 App 数据库。
+Project procurement_tasks_implemented {
+  database_type: 'PostgreSQL'
+}
+
+Table app_permission_rules {
+  id bigint [pk, not null, increment]
+  permission varchar(16) [not null]
+  scope_type varchar(16) [not null]
+  target_id varchar(64) [not null]
+  target_name varchar(255) [not null]
+  sort_order integer [not null]
+  created_by varchar(64) [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes {
+    (permission, scope_type, target_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table app_configuration_revisions {
+  id bigint [pk, not null, increment]
+  key varchar(64) [not null, unique]
+  revision bigint [not null]
+  updated_at timestamptz [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table ledgers {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  code varchar(64) [not null, unique]
+  name varchar(255) [not null]
+  subject_id varchar(128) [not null]
+  subject_snapshot jsonb [not null]
+  enabled boolean [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table suppliers {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  external_supplier_id varchar(128) [not null]
+  code varchar(64) [not null, unique]
+  name varchar(255) [not null]
+  contact_name varchar(100) [not null]
+  contact_phone varchar(100) [not null]
+  address text [not null]
+  tax_number varchar(80) [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table supplier_ledger_profiles {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid
+  supplier_id uuid [not null]
+  cooperation_status varchar(64) [not null]
+  cooperation_status_key varchar(100) [not null]
+  settlement_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (supplier_id) [unique]
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享'
+}
+
+Table product_series {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  code varchar(64) [not null, unique]
+  name varchar(255) [not null]
+  default_purchaser_user_id varchar(64) [not null]
+  enabled boolean [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table catalog_products {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  series_id uuid
+  name varchar(255) [not null]
+  enabled boolean [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table items {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  origin varchar(32) [not null]
+  catalog_product_id uuid
+  series_id uuid
+  external_item_id varchar(128) [not null]
+  code varchar(128) [not null]
+  name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  specification text [not null]
+  unit varchar(32) [not null]
+  kind varchar(32) [not null]
+  default_supply varchar(16) [not null]
+  enabled boolean [not null]
+  indexes {
+    (code, unit) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table business_role_rules {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  role varchar(16) [not null]
+  scope_type varchar(16) [not null]
+  target_id varchar(64) [not null]
+  target_name varchar(255) [not null]
+  sort_order integer [not null]
+  indexes {
+    (role, scope_type, target_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table demand_documents {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  execution_mode varchar(32) [not null]
+  number varchar(100) [not null]
+  kind varchar(16) [not null]
+  title varchar(255) [not null]
+  status varchar(16) [not null]
+  source_app varchar(100) [not null]
+  external_document_id varchar(160)
+  external_revision bigint
+  source_snapshot jsonb [not null]
+  document_date date [not null]
+  department_id varchar(64) [not null]
+  department_name varchar(100) [not null]
+  requester_user_id varchar(64) [not null]
+  requester_name varchar(100) [not null]
+  sales_user_id varchar(64) [not null]
+  business_user_id varchar(64) [not null]
+  handler_user_id varchar(64) [not null]
+  customer_name varchar(255) [not null]
+  contract_number varchar(100) [not null]
+  project_name varchar(255) [not null]
+  packaging_method varchar(255) [not null]
+  order_type varchar(100) [not null]
+  warranty_period varchar(100) [not null]
+  demand_type varchar(100) [not null]
+  material_type varchar(100) [not null]
+  intended_supplier varchar(255) [not null]
+  requested_buyer_user_id varchar(64) [not null]
+  detail_mode varchar(16) [not null]
+  detail_template_key varchar(64) [not null]
+  detail_remark text [not null]
+  detail_template_snapshot jsonb [not null]
+  requested_due_date date [not null]
+  note text [not null]
+  change_note text [not null]
+  stock_origin varchar(32) [not null]
+  duplicate_stock_confirmed boolean [not null]
+  related_task_id uuid
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, source_app, external_document_id) [unique]
+  }
+  checks {
+    `"detail_mode" IN ('table', 'remark')`
+    `"kind" IN ('sales', 'internal', 'stock', 'purchase')`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table demand_submissions {
+  id uuid [pk, not null]
+  signature varchar(64) [not null]
+  document_id uuid [not null, unique]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table demand_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  entry_source varchar(16) [not null]
+  execution_mode varchar(32) [not null]
+  is_custom boolean [not null]
+  custom_requirements jsonb [not null]
+  document_id uuid [not null]
+  line_no integer [not null]
+  unit_price numeric(20,4)
+  line_amount numeric(20,2)
+  requested_due_date date
+  preferred_supplier_id uuid
+  supply varchar(16) [not null]
+  item_category varchar(32) [not null]
+  material_attribute varchar(100) [not null]
+  sales_type varchar(100) [not null]
+  shipping_method varchar(100) [not null]
+  label_content text [not null]
+  customization_content text [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, document_id, line_no) [unique]
+    (ledger_id, document_id, id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+    `("unit_price" IS NULL OR "unit_price" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table procurement_tasks {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  execution_mode varchar(32) [not null]
+  number varchar(100) [not null]
+  title varchar(255) [not null]
+  status varchar(32) [not null]
+  owner_user_id varchar(64) [not null]
+  handler_user_id varchar(64) [not null]
+  required_delivery_date date
+  confirmed_delivery_date date
+  procurement_target_date date
+  target_date_snapshot jsonb [not null]
+  note text [not null]
+  received_note text [not null]
+  received_at timestamptz
+  received_by_user_id varchar(64) [not null]
+  delivered_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_sources {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  document_id uuid [not null]
+  source_signature varchar(128) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id, document_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_products {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  execution_mode varchar(32) [not null]
+  task_id uuid [not null]
+  line_no integer [not null]
+  series_id uuid
+  supply varchar(16) [not null]
+  is_custom boolean [not null]
+  custom_requirements jsonb [not null]
+  required_date date
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id, line_no) [unique]
+    (ledger_id, task_id, id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_product_sources {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  document_id uuid [not null]
+  demand_line_id uuid [not null]
+  quantity numeric(22,6) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id, demand_line_id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table intake_reviews {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  round_no integer [not null]
+  status varchar(16) [not null]
+  source_signature varchar(128) [not null]
+  source_versions jsonb [not null]
+  assignment_snapshot jsonb [not null]
+  submitted_by_user_id varchar(64) [not null]
+  reviewer_user_id varchar(64) [not null]
+  reviewed_at timestamptz
+  reason text [not null]
+  invalidation_reason text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, round_no) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_assignments {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  purchaser_user_id varchar(64) [not null]
+  purchaser_name varchar(100) [not null]
+  received_at timestamptz
+  received_by_user_id varchar(64) [not null]
+  confirmed_delivery_date date
+  received_note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table source_change_requests {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  source_signature varchar(128) [not null]
+  reason text [not null]
+  origin varchar(16) [not null]
+  status varchar(16) [not null]
+  response_note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_node_operations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  node_id varchar(32) [not null]
+  operation_key varchar(64) [not null]
+  operation_label varchar(255) [not null]
+  owner_user_id varchar(64) [not null]
+  owner_name varchar(255) [not null]
+  result_object jsonb
+  status varchar(24) [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id, node_id, operation_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_node_records {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  node_id varchar(32) [not null]
+  kind varchar(32) [not null]
+  note text [not null]
+  result_object jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_archives {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  checklist jsonb [not null]
+  conclusion text [not null]
+  archived_by_user_id varchar(64) [not null]
+  archived_at timestamptz
+  status varchar(24) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_flow_states {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  expense_confirmed_at timestamptz
+  expense_confirmed_by_user_id varchar(64) [not null]
+  no_external_purchase boolean [not null]
+  no_external_confirmed_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_technical_states {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  split_key varchar(128) [not null]
+  drawing boolean [not null]
+  bom boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id, split_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_preparation_registrations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  split_key varchar(128) [not null]
+  action varchar(24) [not null]
+  quantity numeric(22,6) [not null]
+  reserve_quantity numeric(22,6) [not null]
+  registered_date date [not null]
+  handler_user_id varchar(64) [not null]
+  note text [not null]
+  details jsonb [not null]
+  execution_refs jsonb [not null]
+  node_record_id uuid
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("quantity" > 0 AND "reserve_quantity" >= 0)`
+    `"action" IN ('stock', 'finished', 'parts', 'production')`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table task_flow_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(128) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, operation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table bom_runs {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  split_key varchar(128) [not null]
+  run_no integer [not null]
+  source_signature varchar(128) [not null]
+  product_quantity numeric(22,6) [not null]
+  missing_bom boolean [not null]
+  source_product_archive_id bigint
+  source_product_code varchar(128) [not null]
+  source_bom_revision varchar(128) [not null]
+  bom_source_snapshot jsonb [not null]
+  source_cache_status varchar(16) [not null]
+  confirmed_at timestamptz
+  confirmation_note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id, run_no) [unique]
+  }
+  checks {
+    `"product_quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table bom_run_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  run_id uuid [not null]
+  parent_line_id uuid
+  line_no integer [not null]
+  source_node_id varchar(128) [not null]
+  source_level_path varchar(255) [not null]
+  source_snapshot jsonb [not null]
+  source_type varchar(16) [not null]
+  available_own_quantity numeric(22,6) [not null]
+  available_other_quantity numeric(22,6) [not null]
+  pending_inspection_quantity numeric(22,6) [not null]
+  shortage_quantity numeric(22,6) [not null]
+  suggested_action varchar(16) [not null]
+  stock_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (run_id, line_no) [unique]
+    (ledger_id, run_id, id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+    `("available_other_quantity" >= 0 AND "available_own_quantity" >= 0 AND "pending_inspection_quantity" >= 0 AND "shortage_quantity" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table material_dispositions {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  source_key varchar(128) [not null]
+  bom_run_line_id uuid [not null]
+  action varchar(16) [not null]
+  quantity numeric(22,6) [not null]
+  extra_stock_quantity numeric(22,6) [not null]
+  target_ledger_id uuid
+  note text [not null]
+  confirmed_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (source_key, action) [unique]
+  }
+  checks {
+    `("extra_stock_quantity" >= 0 AND "quantity" >= 0)`
+    `"action" IN ('reserve', 'transfer', 'purchase', 'production', 'outsource', 'hold', 'exception')`
+    `(NOT ("action" = 'transfer') OR ("target_ledger_id" IS NOT NULL AND NOT ("target_ledger_id" = ("ledger_id") AND "target_ledger_id" IS NOT NULL)))`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_orders {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  kind varchar(16) [not null]
+  purpose varchar(16) [not null]
+  status varchar(16) [not null]
+  supplier_profile_id uuid
+  buyer_user_id varchar(64) [not null]
+  approver_user_id varchar(64) [not null]
+  required_date date
+  target_date_snapshot jsonb [not null]
+  header jsonb [not null]
+  note text [not null]
+  generated_contract_id uuid
+  ordered_contract_id uuid
+  ordered_at timestamptz
+  contract_source varchar(24) [not null]
+  supplier_contract_number varchar(100) [not null]
+  supplier_contract_original_id uuid
+  supplier_contract_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `(("contract_source" = 'generated' AND "supplier_contract_original_id" IS NULL) OR ("contract_source" = 'supplier_upload' AND "supplier_contract_original_id" IS NOT NULL))`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_order_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  order_id uuid [not null]
+  line_no integer [not null]
+  disposition_id uuid
+  unit_price numeric(20,4) [not null]
+  line_amount numeric(20,2) [not null]
+  extra_stock_quantity numeric(22,6) [not null]
+  required_date date
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (order_id, line_no) [unique]
+    (ledger_id, order_id, id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+    `("extra_stock_quantity" >= 0 AND "line_amount" >= 0 AND "unit_price" >= 0 AND "extra_stock_quantity" <= ("quantity"))`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_allocations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  order_line_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  disposition_id uuid
+  quantity numeric(22,6) [not null]
+  allocation_kind varchar(16) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (order_line_id, task_product_id, allocation_kind) [unique]
+  }
+  checks {
+    `("allocation_kind" IN ('task', 'extra_stock') AND "quantity" > 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_contract_versions {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  version_no integer [not null]
+  content_signature varchar(128) [not null]
+  header_snapshot jsonb [not null]
+  lines_snapshot jsonb [not null]
+  total_amount numeric(20,2) [not null]
+  source varchar(24) [not null]
+  original_attachment_id uuid
+  indexes {
+    (ledger_id, id) [unique]
+    (order_id, version_no) [unique]
+    (ledger_id, order_id, id) [unique]
+  }
+  checks {
+    `"total_amount" >= 0`
+    `(("original_attachment_id" IS NULL AND "source" = 'generated') OR ("original_attachment_id" IS NOT NULL AND "source" = 'supplier_upload'))`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 触发器保护不可变内容，允许更新元数据'
+}
+
+Table purchase_reviews {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  contract_id uuid [not null]
+  round_no integer [not null]
+  status varchar(16) [not null]
+  submitted_by_user_id varchar(64) [not null]
+  approver_user_id varchar(64) [not null]
+  reviewed_at timestamptz
+  reason text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (order_id, round_no) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table arrival_followups {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  order_line_id uuid [not null]
+  expected_arrival_date date
+  next_followup_date date
+  delay_reason text [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table return_requests {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  order_id uuid [not null]
+  order_line_id uuid [not null]
+  warehouse_feedback_id uuid [not null]
+  quantity numeric(22,6) [not null]
+  warehouse_return_line_id varchar(128) [unique]
+  warehouse_return_snapshot jsonb [not null]
+  reason varchar(255) [not null]
+  issue_description text [not null]
+  source_snapshot jsonb [not null]
+  status varchar(16) [not null]
+  transport varchar(32) [not null]
+  carrier varchar(160) [not null]
+  tracking_number varchar(160) [not null]
+  handover_contact varchar(100) [not null]
+  handover_phone varchar(100) [not null]
+  return_address text [not null]
+  freight_amount numeric(20,2)
+  freight_bearer varchar(64) [not null]
+  logistics_note text [not null]
+  shipped_at timestamptz
+  cancel_reason text [not null]
+  cancelled_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+    `("freight_amount" IS NULL OR "freight_amount" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table return_resolutions {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  return_id uuid [not null]
+  method varchar(32) [not null]
+  expected_refund_amount numeric(20,2)
+  note text [not null]
+  closed boolean [not null]
+  warehouse_feedback_id uuid
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `"method" IN ('refund', 'resend', 'exchange', 'repair', 'discount_accept')`
+    `("expected_refund_amount" IS NULL OR "expected_refund_amount" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table supplier_contract_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null, unique]
+  order_id uuid [not null]
+  content_signature varchar(128) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_merge_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(128) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, operation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_merge_sources {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  command_id uuid [not null]
+  source_id uuid [not null, unique]
+  target_id uuid [not null]
+  snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `NOT ("source_id" = ("target_id"))`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_inventory_facts {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  company_external_id varchar(128) [not null]
+  company_name varchar(255) [not null]
+  warehouse_external_id varchar(128) [not null]
+  warehouse_name varchar(255) [not null]
+  material_external_id varchar(128) [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  unit varchar(32) [not null]
+  qualified_on_hand numeric(22,6) [not null]
+  reserved_quantity numeric(22,6) [not null]
+  business_reserved_quantity numeric(22,6) [not null]
+  available_quantity numeric(22,6)
+  pending_inspection_quantity numeric(22,6) [not null]
+  allocatable boolean [not null]
+  is_current boolean [not null]
+  content_signature varchar(64) [not null]
+  as_of timestamptz [not null]
+  indexes {
+    (company_external_id, warehouse_external_id, material_external_id) [unique]
+  }
+  checks {
+    `("pending_inspection_quantity" >= 0 AND "qualified_on_hand" >= 0 AND "reserved_quantity" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_material_thresholds {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  material_external_id varchar(128) [not null, unique]
+  item_id uuid
+  item_code varchar(128) [not null]
+  unit varchar(32) [not null]
+  safety_quantity numeric(22,6) [not null]
+  is_current boolean [not null]
+  as_of timestamptz [not null]
+  checks {
+    `"safety_quantity" >= 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table inventory_snapshots {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid [not null]
+  source_app varchar(100) [not null]
+  warehouse_external_id varchar(128) [not null]
+  warehouse_name varchar(255) [not null]
+  source_revision bigint [not null]
+  qualified_on_hand numeric(22,6) [not null]
+  reserved_quantity numeric(22,6) [not null]
+  business_reserved_quantity numeric(22,6) [not null]
+  available_quantity numeric(22,6)
+  pending_inspection_quantity numeric(22,6) [not null]
+  as_of timestamptz [not null]
+  is_current boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, item_id, source_app, warehouse_external_id, source_revision) [unique]
+  }
+  checks {
+    `("pending_inspection_quantity" >= 0 AND "qualified_on_hand" >= 0 AND "reserved_quantity" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：inventory_current_unique；PostgreSQL 触发器保护不可变内容，允许更新元数据'
+}
+
+Table inventory_reservations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  warehouse_reservation_id uuid
+  disposition_id uuid [not null]
+  inventory_snapshot_id uuid
+  warehouse_fact_id uuid
+  quantity numeric(22,6) [not null]
+  status varchar(32) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (disposition_id, inventory_snapshot_id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+    `("inventory_snapshot_id" IS NOT NULL OR "warehouse_fact_id" IS NOT NULL)`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：reservation_warehouse_fact'
+}
+
+Table inventory_transfer_requests {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  warehouse_reservation_id uuid
+  disposition_id uuid [not null]
+  source_snapshot_id uuid
+  warehouse_fact_id uuid
+  target_ledger_id uuid [not null]
+  item_id uuid [not null]
+  quantity numeric(22,6) [not null]
+  status varchar(32) [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("quantity" > 0 AND NOT ("target_ledger_id" = ("ledger_id")))`
+    `("source_snapshot_id" IS NOT NULL OR "warehouse_fact_id" IS NOT NULL)`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：transfer_disposition_unique'
+}
+
+Table inventory_policies {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid [not null]
+  safety_quantity numeric(22,6) [not null]
+  target_quantity numeric(22,6)
+  replenishment_days integer [not null]
+  daily_consumption numeric(22,6) [not null]
+  default_supply varchar(16) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, item_id) [unique]
+  }
+  checks {
+    `("daily_consumption" >= 0 AND "safety_quantity" >= 0)`
+    `("target_quantity" IS NULL OR "target_quantity" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table stock_confirmations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  policy_id uuid [not null]
+  source_signature varchar(128) [not null]
+  document_id uuid [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (policy_id, source_signature) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_orders {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  disposition_id uuid [not null]
+  task_id uuid [not null]
+  workshop_id varchar(128)
+  status varchar(32) [not null]
+  required_date date
+  target_date_snapshot jsonb [not null]
+  progress_snapshot jsonb [not null]
+  external_revision bigint
+  progress_authority varchar(16) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (disposition_id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  order_id uuid [not null]
+  line_no integer [not null]
+  completed_quantity numeric(22,6) [not null]
+  qualified_quantity numeric(22,6) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (order_id, line_no) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+    `("completed_quantity" >= 0 AND "qualified_quantity" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_feedbacks {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  order_line_id uuid
+  production_line_id uuid
+  task_id uuid
+  task_product_id uuid
+  kind varchar(32) [not null]
+  source_app varchar(100) [not null]
+  external_id varchar(160) [not null]
+  source_revision bigint [not null]
+  received_quantity numeric(22,6) [not null]
+  inspected_quantity numeric(22,6) [not null]
+  qualified_quantity numeric(22,6) [not null]
+  abnormal_quantity numeric(22,6) [not null]
+  inspection_required boolean [not null]
+  status varchar(32) [not null]
+  as_of timestamptz [not null]
+  source_snapshot jsonb [not null]
+  is_current boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (order_line_id, source_revision) [unique]
+    (production_line_id, source_revision) [unique]
+    (task_id, source_revision) [unique]
+    (task_product_id, kind, source_revision) [unique]
+  }
+  checks {
+    `(("kind" = 'purchase_receipt' AND "order_line_id" IS NOT NULL AND "production_line_id" IS NULL AND "task_id" IS NULL AND "task_product_id" IS NULL) OR ("kind" = 'production_receipt' AND "order_line_id" IS NULL AND "production_line_id" IS NOT NULL AND "task_id" IS NULL AND "task_product_id" IS NULL) OR ("kind" = 'finished_issue' AND "order_line_id" IS NULL AND "production_line_id" IS NULL AND "task_id" IS NOT NULL AND "task_product_id" IS NULL) OR ("kind" IN ('finished_receipt', 'finished_issue') AND "order_line_id" IS NULL AND "production_line_id" IS NULL AND "task_id" IS NULL AND "task_product_id" IS NOT NULL))`
+    `("abnormal_quantity" >= 0 AND "inspected_quantity" >= 0 AND "qualified_quantity" >= 0 AND "received_quantity" >= 0 AND "inspected_quantity" <= ("received_quantity") AND (("inspection_required" AND "qualified_quantity" <= ("inspected_quantity")) OR (NOT "inspection_required" AND "qualified_quantity" <= ("received_quantity"))) AND "abnormal_quantity" <= ("received_quantity"))`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：warehouse_product_current, warehouse_production_current, warehouse_task_current, warehouse_current_unique；PostgreSQL 触发器保护不可变内容，允许更新元数据'
+}
+
+Table warehouse_publications {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  order_id uuid [not null, unique]
+  line_ids jsonb [not null]
+  publication_version bigint [not null]
+  published_by_name varchar(128) [not null]
+  buyer_name varchar(128) [not null]
+  approver_name varchar(128) [not null]
+  sync_status varchar(16) [not null]
+  sync_error text [not null]
+  synced_at timestamptz
+  warehouse_company_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_dispatch_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  command_key uuid [not null, unique]
+  content_signature varchar(64) [not null]
+  result jsonb [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_messages {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  kind varchar(16) [not null]
+  source_key varchar(160) [not null]
+  source_revision bigint [not null]
+  content_signature varchar(64) [not null]
+  payload jsonb [not null]
+  indexes {
+    (kind, source_key, source_revision) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table finished_inbound_dispatches {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  registration_id uuid [unique]
+  assembly_completion_id uuid [unique]
+  assembly_target_id uuid
+  task_id uuid [not null]
+  operation_id uuid [not null, unique]
+  request_signature varchar(64) [not null]
+  payload jsonb [not null]
+  status varchar(16) [not null]
+  error text [not null]
+  result jsonb [not null]
+  attempts integer [not null]
+  lease_token varchar(32) [not null]
+  lease_until timestamptz
+  next_attempt_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `(registration_id IS NOT NULL AND assembly_completion_id IS NULL AND assembly_target_id IS NULL) OR (registration_id IS NULL AND assembly_completion_id IS NOT NULL AND assembly_target_id IS NOT NULL)`
+  }
+  Note: '已实现；迁移 0001–0067；准备登记与人工装配完成互斥关联'
+}
+
+Table warehouse_sync_bindings {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  company_id varchar(64) [not null]
+  warehouse_ids jsonb [not null]
+  scope_signature varchar(64) [not null]
+  last_success_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_object_bindings {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  company_id varchar(64) [not null]
+  kind varchar(32) [not null]
+  external_id varchar(160) [not null]
+  target_id uuid [not null]
+  unit varchar(32) [not null]
+  source_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, company_id, kind, external_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：warehouse_object_target'
+}
+
+Table warehouse_external_facts {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  kind varchar(16) [not null]
+  source_key varchar(160) [not null]
+  source_revision bigint [not null]
+  target_kind varchar(32) [not null]
+  target_id uuid [not null]
+  payload jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (kind, source_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_sync_runs {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  status varchar(16) [not null]
+  trigger varchar(16) [not null]
+  requested_by_user_id varchar(64) [not null]
+  actor_user_id varchar(64) [not null]
+  is_proxy boolean [not null]
+  started_at timestamptz
+  finished_at timestamptz
+  lease_token varchar(32) [not null]
+  lease_until timestamptz
+  next_attempt_at timestamptz
+  attempts integer [not null]
+  resource_index integer [not null]
+  cursor text [not null]
+  scopes jsonb [not null]
+  success_count integer [not null]
+  failure_count integer [not null]
+  unchanged_count integer [not null]
+  unbound_records jsonb [not null]
+  errors jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：warehouse_one_active_sync'
+}
+
+Table warehouse_sync_pages {
+  id bigint [pk, not null, increment]
+  run_id uuid [not null]
+  resource varchar(16) [not null]
+  page_key varchar(64) [not null]
+  items jsonb [not null]
+  indexes {
+    (run_id, resource, page_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_reservation_history {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  audit_signature varchar(64) [not null]
+  activated_at timestamptz
+  cutover_key uuid
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_reservation_owners {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  product_id uuid [not null]
+  owner_key varchar(160) [not null]
+  split_key varchar(128) [not null]
+  source_signature varchar(64) [not null]
+  remote_id varchar(64) [not null]
+  remote_version bigint [not null]
+  status varchar(32) [not null]
+  facts jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, owner_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table warehouse_reservation_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid
+  signature varchar(64) [not null]
+  status varchar(24) [not null]
+  operation varchar(32) [not null]
+  operation_data jsonb [not null]
+  payload jsonb [not null]
+  operator jsonb [not null]
+  local_result jsonb [not null]
+  remote_result jsonb [not null]
+  error text [not null]
+  attempts integer [not null]
+  lease_token uuid
+  lease_until timestamptz
+  next_attempt_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：warehouse_reservation_active_task'
+}
+
+Table attachments {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  storage_key varchar(255) [not null, unique]
+  filename varchar(255) [not null]
+  size bigint [not null]
+  sha256 varchar(64) [not null]
+  content_type varchar(160) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table attachment_links {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  attachment_id uuid [not null]
+  object_type varchar(32) [not null]
+  object_id uuid [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (attachment_id, object_type, object_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table business_actions {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid
+  object_type varchar(32) [not null]
+  object_id uuid
+  action varchar(100) [not null]
+  effective_user_id varchar(64) [not null]
+  actor_user_id varchar(64) [not null]
+  is_proxy boolean [not null]
+  detail jsonb [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table progress_views {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  user_id varchar(64) [not null]
+  name varchar(100) [not null]
+  configuration jsonb [not null]
+  indexes {
+    (user_id, name) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table user_workspace_preferences {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  user_id varchar(64) [not null]
+  workspace varchar(64) [not null]
+  configuration jsonb [not null]
+  indexes {
+    (user_id, workspace) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table imported_snapshots {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  kind varchar(32) [not null]
+  source_key varchar(255) [not null]
+  source_revision bigint [not null]
+  content_signature varchar(128) [not null]
+  payload jsonb [not null]
+  indexes {
+    (kind, source_key, source_revision) [unique]
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 触发器保护不可变内容，允许更新元数据'
+}
+
+Table material_sync_states {
+  source varchar(32) [pk, not null]
+  checkpoint timestamptz
+  last_full_at timestamptz
+  last_success_at timestamptz
+  last_error text [not null]
+  mode varchar(16) [not null]
+  window_since timestamptz
+  window_until timestamptz
+  cursor text [not null]
+  counts jsonb [not null]
+  lease_owner varchar(32) [not null]
+  lease_until timestamptz
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table material_sync_bindings {
+  source_material_id bigint [pk, not null]
+  item_id uuid [unique]
+  observed_revision timestamptz [not null]
+  applied_revision timestamptz
+  source_snapshot jsonb [not null]
+  status varchar(16) [not null]
+  error_code varchar(64) [not null]
+  error_message text [not null]
+  synced_at timestamptz
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table workshops {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  code varchar(16) [not null]
+  name varchar(100) [not null]
+  staff integer [not null]
+  daily_hours numeric(20,4) [not null]
+  continuation_days numeric(20,4) [not null]
+  short_process_name varchar(100) [not null]
+  min_percent numeric(20,4) [not null]
+  max_percent numeric(20,4) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, code) [unique]
+  }
+  checks {
+    `("continuation_days" >= 0 AND "daily_hours" > 0 AND "daily_hours" <= 24 AND "min_percent" >= 100 AND "staff" > 0 AND "max_percent" > ("min_percent"))`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table workshop_resources {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_id uuid [not null]
+  name varchar(100) [not null]
+  staff integer [not null]
+  enabled boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (workshop_id, name) [unique]
+  }
+  checks {
+    `"staff" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table workshop_operations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_id uuid [not null]
+  position integer [not null]
+  name varchar(100) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (workshop_id, position) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table workshop_tasks {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_id uuid [not null]
+  procurement_task_id uuid [not null]
+  production_line_id uuid
+  assembly_line_id uuid
+  predecessor_id uuid
+  item_name varchar(255) [not null]
+  item_code varchar(128) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  operations jsonb [not null]
+  status varchar(24) [not null]
+  sequence integer [not null]
+  required_date date
+  issued_at timestamptz [not null]
+  cycle integer [not null]
+  rework_start integer [not null]
+  operation_totals jsonb [not null]
+  completed_quantity numeric(22,6) [not null]
+  handed_quantity numeric(22,6) [not null]
+  plan_details jsonb [not null]
+  scheduling_mode varchar(16) [not null]
+  route_segment integer [not null]
+  route_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (assembly_line_id) [unique]
+  }
+  checks {
+    `(("assembly_line_id" IS NULL AND "production_line_id" IS NOT NULL) OR ("assembly_line_id" IS NOT NULL AND "production_line_id" IS NULL))`
+    `("completed_quantity" >= 0 AND "completed_quantity" <= ("quantity") AND "handed_quantity" >= 0 AND "handed_quantity" <= ("completed_quantity") AND "quantity" > 0)`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 条件唯一索引：workshop_legacy_production_unique, workshop_route_segment_unique'
+}
+
+Table production_allocations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_task_id uuid [not null]
+  task_product_id uuid [not null]
+  quantity numeric(22,6) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (workshop_task_id, task_product_id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_reports {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  cycle integer [not null]
+  operation_index integer [not null]
+  operation_name varchar(100) [not null]
+  quantity numeric(22,6) [not null]
+  worker_user_id varchar(64) [not null]
+  worker_name varchar(255) [not null]
+  wage_mode varchar(16) [not null]
+  hours numeric(20,4) [not null]
+  rate numeric(20,4) [not null]
+  wage_amount numeric(20,2) [not null]
+  note varchar(2000) [not null]
+  occurred_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("hours" >= 0 AND "quantity" > 0 AND "rate" >= 0 AND "wage_amount" >= 0)`
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 触发器禁止修改或删除业务历史'
+}
+
+Table production_handoffs {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  cycle integer [not null]
+  decision varchar(16) [not null]
+  quantity numeric(22,6) [not null]
+  recipient_user_id varchar(64) [not null]
+  recipient_name varchar(255) [not null]
+  rework_from integer [not null]
+  note varchar(2000) [not null]
+  occurred_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, cycle) [unique]
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 触发器禁止修改或删除业务历史'
+}
+
+Table workshop_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(64) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, operation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063；PostgreSQL 触发器禁止修改或删除业务历史'
+}
+
+Table warehouse_collaborations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  receipt_basis varchar(32) [not null]
+  source_snapshot jsonb [not null]
+  task_id uuid [not null]
+  kind varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  status varchar(32) [not null]
+  receipt_id uuid
+  company_id varchar(64) [not null]
+  sync_error text [not null]
+  warehouse_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, kind) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_task_sheets {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  workshop_id uuid [not null]
+  number varchar(100) [not null]
+  document_date date [not null]
+  contract_name varchar(255) [not null]
+  order_number varchar(100) [not null]
+  leader_user_id varchar(64) [not null]
+  leader_name varchar(255) [not null]
+  compiler_user_id varchar(64) [not null]
+  compiler_name varchar(255) [not null]
+  task_type varchar(16) [not null]
+  purposes jsonb [not null]
+  notes text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_task_sheet_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(22,6) [not null]
+  sheet_id uuid [not null]
+  production_line_id uuid [not null]
+  line_no integer [not null]
+  level_path varchar(255) [not null]
+  arrival_date date
+  production_number varchar(100) [not null]
+  due_date date [not null]
+  remark varchar(2000) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (sheet_id, line_no) [unique]
+    (sheet_id, production_line_id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table material_process_routes {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  item_id uuid [not null, unique]
+  unit varchar(32) [not null]
+  enabled boolean [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table material_process_steps {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  route_id uuid [not null]
+  position integer [not null]
+  process_code varchar(32) [not null]
+  timed_work_hours numeric(22,6)
+  piece_work_hours numeric(22,6)
+  indexes {
+    (route_id, position) [unique]
+  }
+  checks {
+    `("timed_work_hours" IS NULL OR "timed_work_hours" > 0)`
+    `("piece_work_hours" IS NULL OR "piece_work_hours" > 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table workshop_execution_steps {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  position integer [not null]
+  route_position integer [not null]
+  process_code varchar(32) [not null]
+  name varchar(100) [not null]
+  unit_hours numeric(22,6)
+  hours_source varchar(32) [not null]
+  estimate_hours numeric(22,6)
+  estimate_cycle integer [not null]
+  source_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, id) [unique]
+    (task_id, position) [unique]
+  }
+  checks {
+    `("unit_hours" IS NULL OR "unit_hours" > 0)`
+    `("estimate_hours" IS NULL OR "estimate_hours" > 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_feeding_plans {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  owner_id uuid [not null]
+  bom_line_id uuid [not null]
+  workshop_id uuid [not null]
+  production_scope varchar(100) [not null]
+  material_quantity numeric(22,6) [not null]
+  production_quantity numeric(22,6) [not null]
+  source_signature varchar(128) [not null]
+  source_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (owner_id, production_scope, workshop_id) [unique]
+  }
+  checks {
+    `("material_quantity" > 0 AND "production_quantity" > 0)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_feeding_task_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  plan_id uuid [not null]
+  task_id uuid [not null]
+  quantity numeric(22,6) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (plan_id, task_id) [unique]
+  }
+  checks {
+    `"quantity" >= 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table production_feeding_publications {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  company_id varchar(64) [not null]
+  source_snapshot jsonb [not null]
+  status varchar(24) [not null]
+  error text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table assembly_targets {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  split_key varchar(128) [not null]
+  name varchar(255) [not null]
+  item_code varchar(128) [not null]
+  model varchar(500) [not null]
+  unit varchar(32) [not null]
+  required_quantity numeric(22,6) [not null]
+  completed_before_first_issue numeric(22,6) [not null]
+  manual_completed_quantity numeric(22,6) [not null]
+  manual_completion jsonb [not null]
+  source_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id, split_key) [unique]
+  }
+  checks {
+    `("completed_before_first_issue" >= 0 AND "required_quantity" > 0)`
+    `("manual_completed_quantity" >= 0 AND "manual_completed_quantity" <= "required_quantity")`
+  }
+  Note: '已实现；迁移 0001–0066'
+}
+
+Table assembly_sheets {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  notes text [not null]
+  task_id uuid [not null]
+  number varchar(100) [not null]
+  status varchar(16) [not null]
+  document_date date [not null]
+  task_type varchar(16) [not null]
+  purposes jsonb [not null]
+  contract_name varchar(255) [not null]
+  order_number varchar(100) [not null]
+  group_id uuid [not null]
+  leader_user_id varchar(64) [not null]
+  leader_name varchar(255) [not null]
+  compiler_user_id varchar(64) [not null]
+  compiler_name varchar(255) [not null]
+  issued_at timestamptz
+  issued_by_user_id varchar(64) [not null]
+  recipient_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table assembly_sheet_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  level_path varchar(255) [not null]
+  arrival_date date
+  production_number varchar(100) [not null]
+  remark varchar(2000) [not null]
+  sheet_id uuid [not null]
+  target_id uuid [not null]
+  quantity numeric(22,6) [not null]
+  due_date date [not null]
+  specification_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (sheet_id, target_id) [unique]
+  }
+  checks {
+    `"quantity" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table settlement_policies {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  purchase_order_id uuid [not null]
+  prepay_percent numeric(7,2) [not null]
+  retention_percent numeric(7,2) [not null]
+  retention_release_date date
+  maturity_basis varchar(16) [not null]
+  contract_due_date date
+  settlement_text text [not null]
+  monthly_days integer
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, purchase_order_id) [unique]
+  }
+  checks {
+    `("prepay_percent" >= 0 AND "retention_percent" >= 0 AND "prepay_percent" <= 100 AND "retention_percent" <= 100)`
+    `("maturity_basis" = 'accepted' OR "contract_due_date" IS NOT NULL)`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_expenses {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  category varchar(100) [not null]
+  service_supplier_id uuid
+  issuer_name varchar(255) [not null]
+  payee_supplier_id uuid
+  payee_name varchar(255) [not null]
+  amount numeric(20,2) [not null]
+  registered_date date [not null]
+  status varchar(16) [not null]
+  bank_name varchar(255) [not null]
+  bank_account varchar(160) [not null]
+  settlement_text text [not null]
+  monthly_days integer
+  payment_method varchar(100) [not null]
+  invoice_later boolean [not null]
+  invoice_later_reason text [not null]
+  invoice_due_date date
+  invoice_owner_user_id varchar(64) [not null]
+  invoice_later_approved_at timestamptz
+  invoice_later_approved_by_user_id varchar(64) [not null]
+  note text [not null]
+  voided_at timestamptz
+  voided_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table expense_allocations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  expense_id uuid [not null]
+  purchase_order_id uuid
+  task_id uuid
+  amount numeric(20,2) [not null]
+  allocated_at timestamptz [not null]
+  allocated_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `(("purchase_order_id" IS NOT NULL AND "task_id" IS NULL) OR ("purchase_order_id" IS NULL AND "task_id" IS NOT NULL))`
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table input_invoices {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  invoice_number varchar(100) [not null]
+  invoice_code varchar(100) [not null]
+  issuer_supplier_id uuid
+  issuer_name varchar(255) [not null]
+  issuer_tax_number varchar(80) [not null]
+  invoice_type varchar(100) [not null]
+  invoice_date date [not null]
+  purpose varchar(16) [not null]
+  total_amount numeric(20,2) [not null]
+  tax_rate numeric(7,4)
+  base_amount numeric(20,2)
+  tax_amount numeric(20,2)
+  status varchar(16) [not null]
+  entry_mode varchar(16) [not null]
+  note text [not null]
+  voided_at timestamptz
+  voided_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `"total_amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table invoice_allocations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  invoice_id uuid [not null]
+  purchase_order_id uuid
+  purchase_order_line_id uuid
+  contract_version_id uuid
+  expense_id uuid
+  amount numeric(20,2) [not null]
+  matched_at timestamptz [not null]
+  matched_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `(("purchase_order_id" IS NOT NULL AND "expense_id" IS NULL) OR ("purchase_order_id" IS NULL AND "purchase_order_line_id" IS NULL AND "expense_id" IS NOT NULL))`
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table invoice_reviews {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  invoice_id uuid [not null]
+  result varchar(16) [not null]
+  reason text [not null]
+  reviewed_at timestamptz [not null]
+  reviewed_by_user_id varchar(64) [not null]
+  invoice_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_batches {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  submitted_at timestamptz [not null]
+  submitted_by_user_id varchar(64) [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_drafts {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  supplier_id varchar(128) [not null]
+  supplier_name varchar(255) [not null]
+  payee_name varchar(255) [not null]
+  bank_name varchar(255) [not null]
+  bank_account varchar(160) [not null]
+  amount numeric(20,2) [not null]
+  status varchar(16) [not null]
+  expected_payment_date date [not null]
+  payment_method varchar(100) [not null]
+  settlement_text text [not null]
+  monthly_days integer
+  requester_user_id varchar(64) [not null]
+  note text [not null]
+  invoice_required_later boolean [not null]
+  invoice_due_date date
+  invoice_owner_user_id varchar(64) [not null]
+  lines_snapshot jsonb [not null]
+  submitted_request_id uuid
+  cancelled_at timestamptz
+  cancelled_by_user_id varchar(64) [not null]
+  cancel_reason text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `"amount" > 0`
+    `(NOT "invoice_required_later" OR ("invoice_due_date" IS NOT NULL AND NOT ("invoice_owner_user_id" = '')))`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_requests {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  batch_id uuid
+  resubmission_of_id uuid
+  kind varchar(16) [not null]
+  scenario varchar(16)
+  installment varchar(16) [not null]
+  purchase_order_id uuid
+  expense_id uuid
+  supplier_id varchar(128) [not null]
+  supplier_name varchar(255) [not null]
+  payee_name varchar(255) [not null]
+  bank_name varchar(255) [not null]
+  bank_account varchar(160) [not null]
+  amount numeric(20,2) [not null]
+  status varchar(16) [not null]
+  requested_date date [not null]
+  expected_payment_date date [not null]
+  payment_method varchar(100) [not null]
+  settlement_text text [not null]
+  monthly_days integer
+  requester_user_id varchar(64) [not null]
+  note text [not null]
+  invoice_required_later boolean [not null]
+  invoice_due_date date
+  invoice_owner_user_id varchar(64) [not null]
+  accepted_at timestamptz
+  accepted_by_user_id varchar(64) [not null]
+  returned_at timestamptz
+  return_reason text [not null]
+  withdrawn_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_request_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  line_no integer [not null]
+  purchase_order_id uuid
+  expense_id uuid
+  expense_allocation_id uuid
+  non_order_subject varchar(255) [not null]
+  contract_version_id uuid
+  amount numeric(20,2) [not null]
+  source_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (request_id, line_no) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_invoice_usages {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  request_line_id uuid [not null]
+  invoice_id uuid [not null]
+  invoice_allocation_id uuid [not null]
+  amount numeric(20,2) [not null]
+  provided_at timestamptz [not null]
+  provided_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (request_line_id, invoice_allocation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_transactions {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  request_id uuid [not null]
+  amount numeric(20,2) [not null]
+  payment_date date [not null]
+  payment_method varchar(100) [not null]
+  bank_voucher varchar(160) [not null]
+  payee_name varchar(255) [not null]
+  bank_name varchar(255) [not null]
+  bank_account varchar(160) [not null]
+  note text [not null]
+  registered_at timestamptz [not null]
+  registered_by_user_id varchar(64) [not null]
+  is_void boolean [not null]
+  replaces_transaction_id uuid
+  corrected_at timestamptz
+  correction_reason text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payment_transaction_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  transaction_id uuid [not null]
+  request_id uuid [not null]
+  request_line_id uuid [not null]
+  amount numeric(20,2) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table payable_adjustments {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  purchase_order_id uuid [not null]
+  kind varchar(32) [not null]
+  return_request_id uuid
+  agreement_receipt_id varchar(128) [not null]
+  amount numeric(20,2) [not null]
+  reference varchar(160) [not null]
+  reason text [not null]
+  red_invoice_due_date date
+  red_invoice_reference varchar(160) [not null]
+  red_invoice_recorded_by_user_id varchar(64) [not null]
+  confirmed_at timestamptz [not null]
+  confirmed_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, reference) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table supplier_refunds {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  purchase_order_id uuid [not null]
+  amount numeric(20,2) [not null]
+  received_date date [not null]
+  bank_reference varchar(160) [not null]
+  received_at timestamptz [not null]
+  received_by_user_id varchar(64) [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, bank_reference) [unique]
+  }
+  checks {
+    `"amount" > 0`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table settlement_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(128) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, operation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table supplier_settlement_defaults {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid
+  supplier_id uuid [not null]
+  settlement_method varchar(100) [not null]
+  settlement_terms varchar(255) [not null]
+  payment_method varchar(100) [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (supplier_id) [unique]
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享'
+}
+
+Table supplier_agreements {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid
+  supplier_id uuid [not null]
+  agreement_type varchar(32) [not null]
+  metric varchar(16) [not null]
+  threshold_amount numeric(20,2)
+  threshold_quantity numeric(20,4)
+  item_name varchar(255) [not null]
+  item_code varchar(128) [not null]
+  model varchar(500) [not null]
+  unit varchar(32) [not null]
+  return_amount numeric(20,2)
+  fulfillment_method varchar(100) [not null]
+  effective_from date [not null]
+  effective_to date [not null]
+  owner_user_id varchar(64) [not null]
+  basis text [not null]
+  status varchar(16) [not null]
+  requested_at timestamptz
+  requested_by_user_id varchar(64) [not null]
+  closed_at timestamptz
+  closed_by_user_id varchar(64) [not null]
+  close_reason text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("threshold_amount" IS NOT NULL OR "threshold_quantity" IS NOT NULL)`
+    `"effective_to" >= ("effective_from")`
+    `("threshold_amount" IS NULL OR "threshold_amount" >= 0)`
+    `("threshold_quantity" IS NULL OR "threshold_quantity" >= 0)`
+    `("return_amount" IS NULL OR "return_amount" >= 0)`
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享'
+}
+
+Table agreement_receipts {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid
+  agreement_id uuid [not null]
+  receipt_type varchar(32) [not null]
+  source_id varchar(128) [not null]
+  receipt_date date [not null]
+  amount numeric(20,2) [not null]
+  quantity numeric(20,4) [not null]
+  note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("amount" >= 0 AND "quantity" >= 0)`
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享'
+}
+
+Table supplier_relation_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid
+  operation_id uuid [not null]
+  signature varchar(128) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (operation_id) [unique]
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享'
+}
+
+Table supplier_import_batches {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  file_name varchar(255) [not null]
+  file_digest varchar(64) [not null]
+  statistics jsonb [not null]
+  undone_at timestamptz
+  undone_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table supplier_import_profiles {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  supplier_id uuid
+  name varchar(150) [not null]
+  name_key varchar(150) [not null]
+  contact varchar(2000) [not null]
+  phone varchar(2000) [not null]
+  buyer varchar(2000) [not null]
+  settlement varchar(2000) [not null]
+  account_period varchar(2000) [not null]
+  payment_method varchar(2000) [not null]
+  note text [not null]
+  active boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (name_key) [unique]
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享；PostgreSQL 条件唯一索引：supplier_import_shared_supplier_unique'
+}
+
+Table supplier_import_records {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  profile_id uuid [not null]
+  batch_id uuid [not null]
+  source_line integer [not null]
+  kind varchar(32) [not null]
+  record_date date [not null]
+  number varchar(2000) [not null]
+  number_key varchar(2000) [not null]
+  content text [not null]
+  amount numeric(20,2)
+  status varchar(2000) [not null]
+  buyer varchar(2000) [not null]
+  note text [not null]
+  active boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '0073 已开发，待确认发布；供应商往来全账套共享；PostgreSQL 条件唯一索引：supplier_import_record_source_unique'
+}
+
+Table supplier_import_profile_changes {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  batch_id uuid [not null]
+  profile_id uuid [not null]
+  before jsonb
+  after jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (batch_id, profile_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table supplier_supplies {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  supplier_id uuid [not null]
+  item_id uuid
+  source_item_code varchar(128) [not null]
+  source_item_name varchar(255) [not null]
+  source_model varchar(500) [not null]
+  source_unit varchar(32) [not null]
+  reference_price numeric(20,4)
+  reference_price_date date
+  reference_price_source varchar(16) [not null]
+  reference_price_conflict boolean [not null]
+  import_batch_id uuid
+  source_snapshot jsonb [not null]
+  kind varchar(16) [not null]
+  enabled boolean [not null]
+  is_preferred boolean [not null]
+  note text [not null]
+  source varchar(16) [not null]
+  indexes {
+    (supplier_id, item_id, kind) [unique]
+  }
+  checks {
+    `(NOT "is_preferred" OR "enabled")`
+    `"kind" IN ('purchase', 'outsource')`
+    `("item_id" IS NOT NULL OR (NOT ("source_item_code" = '') AND NOT ("source_item_name" = '') AND NOT ("source_unit" = '')))`
+    `(NOT "is_preferred" OR "item_id" IS NOT NULL)`
+    `("reference_price" IS NULL OR "reference_price" >= 0)`
+    `("reference_price" IS NOT NULL OR "reference_price_date" IS NULL)`
+  }
+  Note: '已实现；迁移 0001–0077；PostgreSQL 条件唯一索引：supplier_supply_source_unique, supplier_supply_preferred_unique'
+}
+
+Table supplier_supply_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  operation_id uuid [not null, unique]
+  signature varchar(128) [not null]
+  result jsonb [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table reminder_tasks {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  task_id uuid
+  purchase_order_id uuid
+  node_key varchar(64) [not null]
+  sender_user_id varchar(64) [not null]
+  sender_name varchar(255) [not null]
+  recipient_user_id varchar(64) [not null]
+  recipient_name varchar(255) [not null]
+  content text [not null]
+  due_date date
+  status varchar(16) [not null]
+  completed_at timestamptz
+  completed_by_user_id varchar(64) [not null]
+  completed_by_name varchar(255) [not null]
+  completion_note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  checks {
+    `(("purchase_order_id" IS NULL AND "task_id" IS NOT NULL) OR ("purchase_order_id" IS NOT NULL AND "task_id" IS NULL))`
+    `"status" IN ('open', 'done')`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table reminder_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(64) [not null]
+  reminder_id uuid [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, operation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table procurement_global_settings {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  key varchar(16) [not null, unique]
+  schema_version integer [not null]
+  data jsonb [not null]
+  checks {
+    `"key" = 'global'`
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table procurement_node_plans {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  object_type varchar(32) [not null]
+  object_id uuid [not null]
+  node_key varchar(32) [not null]
+  cycle_key varchar(100) [not null]
+  planned_start_date date
+  started_at timestamptz
+  standard_days integer [not null]
+  due_date date [not null]
+  completed_at timestamptz
+  rules_snapshot jsonb [not null]
+  indexes {
+    (object_type, object_id, node_key, cycle_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0063'
+}
+
+Table purchase_merge_sources_tasks {
+  id bigint [pk, not null, increment]
+  purchasemergesource_id uuid [not null]
+  procurementtask_id uuid [not null]
+  Note: '已实现；迁移 0001–0063'
+}
+
+Ref: supplier_ledger_profiles.ledger_id > ledgers.id
+Ref: supplier_ledger_profiles.supplier_id > suppliers.id
+Ref: catalog_products.series_id > product_series.id
+Ref: items.catalog_product_id > catalog_products.id
+Ref: items.series_id > product_series.id
+Ref: demand_documents.ledger_id > ledgers.id
+Ref: demand_documents.related_task_id > procurement_tasks.id
+Ref: demand_submissions.document_id > demand_documents.id
+Ref: demand_lines.ledger_id > ledgers.id
+Ref: demand_lines.item_id > items.id
+Ref: demand_lines.document_id > demand_documents.id
+Ref: demand_lines.preferred_supplier_id > suppliers.id
+Ref: procurement_tasks.ledger_id > ledgers.id
+Ref: task_sources.ledger_id > ledgers.id
+Ref: task_sources.task_id > procurement_tasks.id
+Ref: task_sources.document_id > demand_documents.id
+Ref: task_products.ledger_id > ledgers.id
+Ref: task_products.item_id > items.id
+Ref: task_products.task_id > procurement_tasks.id
+Ref: task_products.series_id > product_series.id
+Ref: task_product_sources.ledger_id > ledgers.id
+Ref: task_product_sources.task_id > procurement_tasks.id
+Ref: task_product_sources.task_product_id > task_products.id
+Ref: task_product_sources.document_id > demand_documents.id
+Ref: task_product_sources.demand_line_id > demand_lines.id
+Ref: intake_reviews.ledger_id > ledgers.id
+Ref: intake_reviews.task_id > procurement_tasks.id
+Ref: task_assignments.ledger_id > ledgers.id
+Ref: task_assignments.task_id > procurement_tasks.id
+Ref: task_assignments.task_product_id > task_products.id
+Ref: source_change_requests.ledger_id > ledgers.id
+Ref: source_change_requests.task_id > procurement_tasks.id
+Ref: task_node_operations.ledger_id > ledgers.id
+Ref: task_node_operations.task_id > procurement_tasks.id
+Ref: task_node_records.ledger_id > ledgers.id
+Ref: task_node_records.task_id > procurement_tasks.id
+Ref: task_archives.ledger_id > ledgers.id
+Ref: task_archives.task_id > procurement_tasks.id
+Ref: task_flow_states.ledger_id > ledgers.id
+Ref: task_flow_states.task_id > procurement_tasks.id
+Ref: task_technical_states.ledger_id > ledgers.id
+Ref: task_technical_states.task_product_id > task_products.id
+Ref: task_preparation_registrations.ledger_id > ledgers.id
+Ref: task_preparation_registrations.task_id > procurement_tasks.id
+Ref: task_preparation_registrations.task_product_id > task_products.id
+Ref: task_preparation_registrations.node_record_id > task_node_records.id
+Ref: task_flow_commands.ledger_id > ledgers.id
+Ref: task_flow_commands.task_id > procurement_tasks.id
+Ref: bom_runs.ledger_id > ledgers.id
+Ref: bom_runs.task_product_id > task_products.id
+Ref: bom_run_lines.ledger_id > ledgers.id
+Ref: bom_run_lines.item_id > items.id
+Ref: bom_run_lines.run_id > bom_runs.id
+Ref: bom_run_lines.parent_line_id > bom_run_lines.id
+Ref: material_dispositions.ledger_id > ledgers.id
+Ref: material_dispositions.bom_run_line_id > bom_run_lines.id
+Ref: material_dispositions.target_ledger_id > ledgers.id
+Ref: purchase_orders.ledger_id > ledgers.id
+Ref: purchase_orders.supplier_profile_id > supplier_ledger_profiles.id
+Ref: purchase_orders.generated_contract_id > purchase_contract_versions.id
+Ref: purchase_orders.ordered_contract_id > purchase_contract_versions.id
+Ref: purchase_orders.supplier_contract_original_id > attachments.id
+Ref: purchase_order_lines.ledger_id > ledgers.id
+Ref: purchase_order_lines.item_id > items.id
+Ref: purchase_order_lines.order_id > purchase_orders.id
+Ref: purchase_order_lines.disposition_id > material_dispositions.id
+Ref: purchase_allocations.ledger_id > ledgers.id
+Ref: purchase_allocations.order_id > purchase_orders.id
+Ref: purchase_allocations.order_line_id > purchase_order_lines.id
+Ref: purchase_allocations.task_id > procurement_tasks.id
+Ref: purchase_allocations.task_product_id > task_products.id
+Ref: purchase_allocations.disposition_id > material_dispositions.id
+Ref: purchase_contract_versions.ledger_id > ledgers.id
+Ref: purchase_contract_versions.order_id > purchase_orders.id
+Ref: purchase_contract_versions.original_attachment_id > attachments.id
+Ref: purchase_reviews.ledger_id > ledgers.id
+Ref: purchase_reviews.order_id > purchase_orders.id
+Ref: purchase_reviews.contract_id > purchase_contract_versions.id
+Ref: arrival_followups.ledger_id > ledgers.id
+Ref: arrival_followups.order_id > purchase_orders.id
+Ref: arrival_followups.order_line_id > purchase_order_lines.id
+Ref: return_requests.ledger_id > ledgers.id
+Ref: return_requests.order_id > purchase_orders.id
+Ref: return_requests.order_line_id > purchase_order_lines.id
+Ref: return_requests.warehouse_feedback_id > warehouse_feedbacks.id
+Ref: return_resolutions.ledger_id > ledgers.id
+Ref: return_resolutions.return_id > return_requests.id
+Ref: return_resolutions.warehouse_feedback_id > warehouse_feedbacks.id
+Ref: supplier_contract_commands.ledger_id > ledgers.id
+Ref: supplier_contract_commands.order_id > purchase_orders.id
+Ref: purchase_merge_commands.ledger_id > ledgers.id
+Ref: purchase_merge_sources.ledger_id > ledgers.id
+Ref: purchase_merge_sources.command_id > purchase_merge_commands.id
+Ref: purchase_merge_sources.source_id > purchase_orders.id
+Ref: purchase_merge_sources.target_id > purchase_orders.id
+Ref: warehouse_inventory_facts.item_id > items.id
+Ref: warehouse_material_thresholds.item_id > items.id
+Ref: inventory_snapshots.ledger_id > ledgers.id
+Ref: inventory_snapshots.item_id > items.id
+Ref: inventory_reservations.ledger_id > ledgers.id
+Ref: inventory_reservations.warehouse_reservation_id > warehouse_reservation_owners.id
+Ref: inventory_reservations.disposition_id > material_dispositions.id
+Ref: inventory_reservations.inventory_snapshot_id > inventory_snapshots.id
+Ref: inventory_reservations.warehouse_fact_id > warehouse_inventory_facts.id
+Ref: inventory_transfer_requests.ledger_id > ledgers.id
+Ref: inventory_transfer_requests.warehouse_reservation_id > warehouse_reservation_owners.id
+Ref: inventory_transfer_requests.disposition_id > material_dispositions.id
+Ref: inventory_transfer_requests.source_snapshot_id > inventory_snapshots.id
+Ref: inventory_transfer_requests.warehouse_fact_id > warehouse_inventory_facts.id
+Ref: inventory_transfer_requests.target_ledger_id > ledgers.id
+Ref: inventory_transfer_requests.item_id > items.id
+Ref: inventory_policies.ledger_id > ledgers.id
+Ref: inventory_policies.item_id > items.id
+Ref: stock_confirmations.ledger_id > ledgers.id
+Ref: stock_confirmations.policy_id > inventory_policies.id
+Ref: stock_confirmations.document_id > demand_documents.id
+Ref: production_orders.ledger_id > ledgers.id
+Ref: production_orders.disposition_id > material_dispositions.id
+Ref: production_orders.task_id > procurement_tasks.id
+Ref: production_lines.ledger_id > ledgers.id
+Ref: production_lines.item_id > items.id
+Ref: production_lines.order_id > production_orders.id
+Ref: warehouse_feedbacks.ledger_id > ledgers.id
+Ref: warehouse_feedbacks.order_line_id > purchase_order_lines.id
+Ref: warehouse_feedbacks.production_line_id > production_lines.id
+Ref: warehouse_feedbacks.task_id > procurement_tasks.id
+Ref: warehouse_feedbacks.task_product_id > task_products.id
+Ref: warehouse_publications.ledger_id > ledgers.id
+Ref: warehouse_publications.order_id > purchase_orders.id
+Ref: finished_inbound_dispatches.ledger_id > ledgers.id
+Ref: finished_inbound_dispatches.registration_id > task_preparation_registrations.id
+Ref: finished_inbound_dispatches.assembly_completion_id > task_node_records.id
+Ref: finished_inbound_dispatches.assembly_target_id > assembly_targets.id
+Ref: finished_inbound_dispatches.task_id > procurement_tasks.id
+Ref: warehouse_sync_bindings.ledger_id > ledgers.id
+Ref: warehouse_object_bindings.ledger_id > ledgers.id
+Ref: warehouse_external_facts.ledger_id > ledgers.id
+Ref: warehouse_sync_runs.ledger_id > ledgers.id
+Ref: warehouse_sync_pages.run_id > warehouse_sync_runs.id
+Ref: warehouse_reservation_history.ledger_id > ledgers.id
+Ref: warehouse_reservation_owners.ledger_id > ledgers.id
+Ref: warehouse_reservation_owners.task_id > procurement_tasks.id
+Ref: warehouse_reservation_owners.product_id > task_products.id
+Ref: warehouse_reservation_commands.ledger_id > ledgers.id
+Ref: warehouse_reservation_commands.task_id > procurement_tasks.id
+Ref: attachments.ledger_id > ledgers.id
+Ref: attachment_links.ledger_id > ledgers.id
+Ref: attachment_links.attachment_id > attachments.id
+Ref: material_sync_bindings.item_id > items.id
+Ref: workshops.ledger_id > ledgers.id
+Ref: workshop_resources.ledger_id > ledgers.id
+Ref: workshop_resources.workshop_id > workshops.id
+Ref: workshop_operations.ledger_id > ledgers.id
+Ref: workshop_operations.workshop_id > workshops.id
+Ref: workshop_tasks.ledger_id > ledgers.id
+Ref: workshop_tasks.workshop_id > workshops.id
+Ref: workshop_tasks.procurement_task_id > procurement_tasks.id
+Ref: workshop_tasks.production_line_id > production_lines.id
+Ref: workshop_tasks.assembly_line_id > assembly_sheet_lines.id
+Ref: workshop_tasks.predecessor_id > workshop_tasks.id
+Ref: production_allocations.ledger_id > ledgers.id
+Ref: production_allocations.workshop_task_id > workshop_tasks.id
+Ref: production_allocations.task_product_id > task_products.id
+Ref: production_reports.ledger_id > ledgers.id
+Ref: production_reports.task_id > workshop_tasks.id
+Ref: production_handoffs.ledger_id > ledgers.id
+Ref: production_handoffs.task_id > workshop_tasks.id
+Ref: workshop_commands.ledger_id > ledgers.id
+Ref: warehouse_collaborations.ledger_id > ledgers.id
+Ref: warehouse_collaborations.task_id > workshop_tasks.id
+Ref: warehouse_collaborations.receipt_id > warehouse_feedbacks.id
+Ref: production_task_sheets.ledger_id > ledgers.id
+Ref: production_task_sheets.task_id > procurement_tasks.id
+Ref: production_task_sheets.workshop_id > workshops.id
+Ref: production_task_sheet_lines.ledger_id > ledgers.id
+Ref: production_task_sheet_lines.item_id > items.id
+Ref: production_task_sheet_lines.sheet_id > production_task_sheets.id
+Ref: production_task_sheet_lines.production_line_id > production_lines.id
+Ref: material_process_routes.item_id > items.id
+Ref: material_process_steps.route_id > material_process_routes.id
+Ref: workshop_execution_steps.ledger_id > ledgers.id
+Ref: workshop_execution_steps.task_id > workshop_tasks.id
+Ref: production_feeding_plans.ledger_id > ledgers.id
+Ref: production_feeding_plans.owner_id > warehouse_reservation_owners.id
+Ref: production_feeding_plans.bom_line_id > bom_run_lines.id
+Ref: production_feeding_plans.workshop_id > workshops.id
+Ref: production_feeding_task_lines.ledger_id > ledgers.id
+Ref: production_feeding_task_lines.plan_id > production_feeding_plans.id
+Ref: production_feeding_task_lines.task_id > workshop_tasks.id
+Ref: production_feeding_publications.ledger_id > ledgers.id
+Ref: production_feeding_publications.task_id > workshop_tasks.id
+Ref: assembly_targets.ledger_id > ledgers.id
+Ref: assembly_targets.task_product_id > task_products.id
+Ref: assembly_sheets.ledger_id > ledgers.id
+Ref: assembly_sheets.task_id > procurement_tasks.id
+Ref: assembly_sheets.group_id > workshop_resources.id
+Ref: assembly_sheet_lines.ledger_id > ledgers.id
+Ref: assembly_sheet_lines.sheet_id > assembly_sheets.id
+Ref: assembly_sheet_lines.target_id > assembly_targets.id
+Ref: settlement_policies.ledger_id > ledgers.id
+Ref: settlement_policies.purchase_order_id > purchase_orders.id
+Ref: purchase_expenses.ledger_id > ledgers.id
+Ref: purchase_expenses.service_supplier_id > suppliers.id
+Ref: purchase_expenses.payee_supplier_id > suppliers.id
+Ref: expense_allocations.ledger_id > ledgers.id
+Ref: expense_allocations.expense_id > purchase_expenses.id
+Ref: expense_allocations.purchase_order_id > purchase_orders.id
+Ref: expense_allocations.task_id > procurement_tasks.id
+Ref: input_invoices.ledger_id > ledgers.id
+Ref: input_invoices.issuer_supplier_id > suppliers.id
+Ref: invoice_allocations.ledger_id > ledgers.id
+Ref: invoice_allocations.invoice_id > input_invoices.id
+Ref: invoice_allocations.purchase_order_id > purchase_orders.id
+Ref: invoice_allocations.purchase_order_line_id > purchase_order_lines.id
+Ref: invoice_allocations.contract_version_id > purchase_contract_versions.id
+Ref: invoice_allocations.expense_id > purchase_expenses.id
+Ref: invoice_reviews.ledger_id > ledgers.id
+Ref: invoice_reviews.invoice_id > input_invoices.id
+Ref: payment_batches.ledger_id > ledgers.id
+Ref: payment_drafts.ledger_id > ledgers.id
+Ref: payment_drafts.submitted_request_id > payment_requests.id
+Ref: payment_requests.ledger_id > ledgers.id
+Ref: payment_requests.batch_id > payment_batches.id
+Ref: payment_requests.resubmission_of_id > payment_requests.id
+Ref: payment_requests.purchase_order_id > purchase_orders.id
+Ref: payment_requests.expense_id > purchase_expenses.id
+Ref: payment_request_lines.ledger_id > ledgers.id
+Ref: payment_request_lines.request_id > payment_requests.id
+Ref: payment_request_lines.purchase_order_id > purchase_orders.id
+Ref: payment_request_lines.expense_id > purchase_expenses.id
+Ref: payment_request_lines.expense_allocation_id > expense_allocations.id
+Ref: payment_request_lines.contract_version_id > purchase_contract_versions.id
+Ref: payment_invoice_usages.ledger_id > ledgers.id
+Ref: payment_invoice_usages.request_id > payment_requests.id
+Ref: payment_invoice_usages.request_line_id > payment_request_lines.id
+Ref: payment_invoice_usages.invoice_id > input_invoices.id
+Ref: payment_invoice_usages.invoice_allocation_id > invoice_allocations.id
+Ref: payment_transactions.ledger_id > ledgers.id
+Ref: payment_transactions.request_id > payment_requests.id
+Ref: payment_transactions.replaces_transaction_id > payment_transactions.id
+Ref: payment_transaction_lines.ledger_id > ledgers.id
+Ref: payment_transaction_lines.transaction_id > payment_transactions.id
+Ref: payment_transaction_lines.request_id > payment_requests.id
+Ref: payment_transaction_lines.request_line_id > payment_request_lines.id
+Ref: payable_adjustments.ledger_id > ledgers.id
+Ref: payable_adjustments.purchase_order_id > purchase_orders.id
+Ref: payable_adjustments.return_request_id > return_requests.id
+Ref: supplier_refunds.ledger_id > ledgers.id
+Ref: supplier_refunds.purchase_order_id > purchase_orders.id
+Ref: settlement_commands.ledger_id > ledgers.id
+Ref: supplier_settlement_defaults.ledger_id > ledgers.id
+Ref: supplier_settlement_defaults.supplier_id > suppliers.id
+Ref: supplier_agreements.ledger_id > ledgers.id
+Ref: supplier_agreements.supplier_id > suppliers.id
+Ref: agreement_receipts.ledger_id > ledgers.id
+Ref: agreement_receipts.agreement_id > supplier_agreements.id
+Ref: supplier_relation_commands.ledger_id > ledgers.id
+Ref: supplier_import_batches.ledger_id > ledgers.id
+Ref: supplier_import_profiles.ledger_id > ledgers.id
+Ref: supplier_import_profiles.supplier_id > suppliers.id
+Ref: supplier_import_records.ledger_id > ledgers.id
+Ref: supplier_import_records.profile_id > supplier_import_profiles.id
+Ref: supplier_import_records.batch_id > supplier_import_batches.id
+Ref: supplier_import_profile_changes.ledger_id > ledgers.id
+Ref: supplier_import_profile_changes.batch_id > supplier_import_batches.id
+Ref: supplier_import_profile_changes.profile_id > supplier_import_profiles.id
+Ref: supplier_supplies.supplier_id > suppliers.id
+Ref: supplier_supplies.item_id > items.id
+Ref: reminder_tasks.ledger_id > ledgers.id
+Ref: reminder_tasks.task_id > procurement_tasks.id
+Ref: reminder_tasks.purchase_order_id > purchase_orders.id
+Ref: reminder_commands.ledger_id > ledgers.id
+Ref: reminder_commands.reminder_id > reminder_tasks.id
+Ref: procurement_node_plans.ledger_id > ledgers.id
+Ref: purchase_merge_sources_tasks.purchasemergesource_id > purchase_merge_sources.id
+Ref: purchase_merge_sources_tasks.procurementtask_id > procurement_tasks.id
+Ref: warehouse_feedbacks.(ledger_id, production_line_id) > production_lines.(ledger_id, id)
+Ref: warehouse_feedbacks.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: demand_documents.(ledger_id, related_task_id) > procurement_tasks.(ledger_id, id)
+Ref: demand_lines.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: task_sources.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_sources.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: task_products.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_product_sources.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_product_sources.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: task_product_sources.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: task_product_sources.(ledger_id, demand_line_id) > demand_lines.(ledger_id, id)
+Ref: intake_reviews.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_assignments.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_assignments.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: source_change_requests.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: bom_runs.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: bom_run_lines.(ledger_id, run_id) > bom_runs.(ledger_id, id)
+Ref: bom_run_lines.(ledger_id, parent_line_id) > bom_run_lines.(ledger_id, id)
+Ref: material_dispositions.(ledger_id, bom_run_line_id) > bom_run_lines.(ledger_id, id)
+Ref: purchase_orders.(ledger_id, generated_contract_id) > purchase_contract_versions.(ledger_id, id)
+Ref: purchase_orders.(ledger_id, ordered_contract_id) > purchase_contract_versions.(ledger_id, id)
+Ref: purchase_order_lines.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_order_lines.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, order_line_id) > purchase_order_lines.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: purchase_contract_versions.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_reviews.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_reviews.(ledger_id, contract_id) > purchase_contract_versions.(ledger_id, id)
+Ref: arrival_followups.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: arrival_followups.(ledger_id, order_line_id) > purchase_order_lines.(ledger_id, id)
+Ref: return_requests.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: return_requests.(ledger_id, order_line_id) > purchase_order_lines.(ledger_id, id)
+Ref: return_requests.(ledger_id, warehouse_feedback_id) > warehouse_feedbacks.(ledger_id, id)
+Ref: return_resolutions.(ledger_id, return_id) > return_requests.(ledger_id, id)
+Ref: return_resolutions.(ledger_id, warehouse_feedback_id) > warehouse_feedbacks.(ledger_id, id)
+Ref: inventory_reservations.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: inventory_reservations.(ledger_id, inventory_snapshot_id) > inventory_snapshots.(ledger_id, id)
+Ref: inventory_transfer_requests.(target_ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: inventory_transfer_requests.(ledger_id, source_snapshot_id) > inventory_snapshots.(ledger_id, id)
+Ref: stock_confirmations.(ledger_id, policy_id) > inventory_policies.(ledger_id, id)
+Ref: stock_confirmations.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: production_orders.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: production_orders.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: production_lines.(ledger_id, order_id) > production_orders.(ledger_id, id)
+Ref: warehouse_feedbacks.(ledger_id, order_line_id) > purchase_order_lines.(ledger_id, id)
+Ref: attachment_links.(ledger_id, attachment_id) > attachments.(ledger_id, id)
+Ref: task_assignments.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: task_product_sources.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: task_product_sources.(ledger_id, document_id, demand_line_id) > demand_lines.(ledger_id, document_id, id)
+Ref: task_product_sources.(ledger_id, task_id, document_id) > task_sources.(ledger_id, task_id, document_id)
+Ref: purchase_allocations.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: purchase_allocations.(ledger_id, order_id, order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: arrival_followups.(ledger_id, order_id, order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: return_requests.(ledger_id, order_id, order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: purchase_reviews.(ledger_id, order_id, contract_id) > purchase_contract_versions.(ledger_id, order_id, id)
+Ref: purchase_orders.(ledger_id, id, generated_contract_id) > purchase_contract_versions.(ledger_id, order_id, id)
+Ref: purchase_orders.(ledger_id, id, ordered_contract_id) > purchase_contract_versions.(ledger_id, order_id, id)
+Ref: bom_run_lines.(ledger_id, run_id, parent_line_id) > bom_run_lines.(ledger_id, run_id, id)
+Ref: workshop_resources.(ledger_id, workshop_id) > workshops.(ledger_id, id)
+Ref: workshop_operations.(ledger_id, workshop_id) > workshops.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, workshop_id) > workshops.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, procurement_task_id) > procurement_tasks.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, production_line_id) > production_lines.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, assembly_line_id) > assembly_sheet_lines.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, predecessor_id) > workshop_tasks.(ledger_id, id)
+Ref: production_allocations.(ledger_id, workshop_task_id) > workshop_tasks.(ledger_id, id)
+Ref: production_allocations.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: production_reports.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: production_handoffs.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: warehouse_collaborations.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: warehouse_collaborations.(ledger_id, receipt_id) > warehouse_feedbacks.(ledger_id, id)
+Ref: assembly_targets.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: assembly_sheets.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: assembly_sheets.(ledger_id, group_id) > workshop_resources.(ledger_id, id)
+Ref: assembly_sheet_lines.(ledger_id, sheet_id) > assembly_sheets.(ledger_id, id)
+Ref: assembly_sheet_lines.(ledger_id, target_id) > assembly_targets.(ledger_id, id)
+Ref: reminder_tasks.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: reminder_tasks.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: reminder_commands.(ledger_id, reminder_id) > reminder_tasks.(ledger_id, id)
+Ref: purchase_merge_sources.(ledger_id, command_id) > purchase_merge_commands.(ledger_id, id)
+Ref: purchase_merge_sources.(ledger_id, source_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_merge_sources.(ledger_id, target_id) > purchase_orders.(ledger_id, id)
+// purchase_merge_sources.snapshot / command / source / target 为 PostgreSQL 不可变合单历史；tasks 关联触发器校验同账套。

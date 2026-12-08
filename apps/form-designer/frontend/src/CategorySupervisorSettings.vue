@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import PersonnelPicker from './PersonnelPicker.vue'
+import { supervisorPeople } from './personnel-directory'
 import ResizableDetailDrawer from './ResizableDetailDrawer.vue'
 import CenteredApprovalDialog from './CenteredApprovalDialog.vue'
 import { LoaderCircle, Save, Search, Trash2, Users, X } from '@lucide/vue'
@@ -19,6 +21,7 @@ const originalName = ref('')
 const deleteOpen = ref(false)
 const deleteError = ref('')
 const directory = ref<SupervisorDirectory>({ orgRevision: 0, departments: [], employees: [] })
+const directoryPeople = computed(() => supervisorPeople(directory.value.employees))
 const signature = () => JSON.stringify([name.value, selected.value])
 const dirty = computed(() => ready.value && signature() !== saved.value)
 const departmentNames = computed(() => {
@@ -119,11 +122,13 @@ onBeforeUnmount(() => {
             <li v-for="id in selected" :key="id"><span class="cs-person">{{ personName(id) }}<small>{{ id }}</small></span><button class="cs-icon" :aria-label="'移除管理员' + personName(id)" :disabled="busy" @click="toggle(id)"><X :size="15" /></button></li>
           </ol>
           <p v-else class="cs-empty">尚未设置管理员</p>
+          <PersonnelPicker v-model="selected" :users="directoryPeople" label="搜索管理员" :disabled="busy" :max-selected="50" :show-selection="false">
           <label class="cs-search"><Search :size="16" /><input v-model="query" aria-label="搜索管理员" placeholder="搜索姓名、userId、部门或拼音首字母" :disabled="busy" /></label>
           <div class="cs-candidates" aria-label="管理员候选人员">
             <label v-for="person in candidates" :key="person.userId"><input type="checkbox" :aria-label="'选择管理员' + person.name + ' ' + person.userId" :checked="selected.includes(person.userId)" :disabled="busy || (!selected.includes(person.userId) && selected.length >= 50)" @change="toggle(person.userId)" /><span class="cs-person">{{ person.name }}<small>{{ person.userId }} · {{ departments(person) || '未分配部门' }}</small></span></label>
             <p v-if="!candidates.length" class="cs-empty">没有匹配的人员</p>
           </div>
+          </PersonnelPicker>
         </template>
       </div>
       <footer><button v-if="category && ready" class="aw-button aw-danger cs-delete-button" type="button" :disabled="busy" @click="showDelete"><Trash2 :size="15" />删除分组</button><button class="aw-button" :disabled="busy" @click="close">取消</button><button class="aw-primary" :disabled="busy || loading || !ready || !dirty || !name.trim()" @click="save"><LoaderCircle v-if="busy" :size="15" class="cs-spin" /><Save v-else :size="15" />{{ busy ? '保存中…' : category ? '保存流程设置' : '创建分组' }}</button></footer>

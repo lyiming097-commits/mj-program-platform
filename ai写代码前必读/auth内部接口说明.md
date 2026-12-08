@@ -138,6 +138,8 @@ Auth 启动时读取 `.runtime/apps-registry.json`，把服务名、App ID、启
 
 子系统处理建议：
 
+通过服务凭据验证的 CRM 调用还会收到整数 `orgRevision`。这是当前请求开始验证会话前读取的组织版本。CRM 后台同步模式要求本地已落库快照与该版本一致，再计算业务权限。
+
 ```text
 1. 浏览器请求子系统后端时，子系统从 Authorization: Bearer 或 cookie mj_auth_token 里取 token。
 2. 子系统后端调用 /api/internal/auth/introspect。
@@ -291,6 +293,8 @@ items 最多 500 个
 ### POST /api/internal/org/users/departure-history
 
 CRM 管理员“离职成员”页专用的只读批量接口。请求必须带 CRM App 注册凭据（认证后的 `app_id=crm`）；其他 App 返回403。CRM 后端须先校验当前用户的 CRM 管理员及以上权限，只传 CRM 已有历史名单/交接记录中的 ID。请求体 `{"userIds":["001","002"]}`，必传数组、最多500个，空数组不列出任何人员。响应含 `orgRevision`，多批次必须校验同一版本。
+
+CRM 后端组织同步也使用此接口核实本地已有但从当前启用目录消失的人员是否真正离职；这是服务内部核验，不向普通用户开放历史人员查询。只查询本地已有 ID，与本次目录校验同一 `orgRevision`。仍在职时不执行离职交接，不将历史接口结果补入可选目录；未知身份或状态不完整时不得推断离职。该用途不增加访问权限，也不修改 Auth 部门启用范围。
 
 返回 `items`：每项包含 `userId`、`found`；找到钉钉员工时另返回 `name`、`status`、`pinyin`、`pinyinInitials`。拼音使用 Auth 统一目录转换，供 CRM 历史人员搜索及管理员执行既有员工快照的搜索元数据补齐，不扩充业务候选。只有当前离职人员返回 `formerDingTalkDepartments: [{deptId,name,pathText}]` 和 `formerOrganizationRecordedAt`。当前在职者不返回历史部门，调用方应排除出离职名单；找不到时 `found=false`，不能仅凭姓名推测身份。快照为空时不使用当前部门补齐。
 

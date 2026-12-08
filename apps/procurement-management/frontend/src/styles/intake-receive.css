@@ -1,0 +1,60 @@
+
+  .pm-intake-receive-dialog .pm-product-receipts .pm-intake-card-heading {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+.pm-intake-receive-dialog .pm-product-receipts .pm-table-region {
+    min-height: 0;
+    overflow: visible;
+    border: 1px solid var(--mj-table-border);
+    border-radius: var(--mj-control-radius);
+  }
+/* DataTable's pixel widths suit record lists; this form fits its five columns. */
+.pm-intake-receive-dialog .pm-product-receipts .pm-table {
+    width: 100% !important;
+    min-width: 0;
+  }
+.pm-intake-receive-dialog .pm-product-receipts col { width: auto !important; }
+.pm-intake-receive-dialog .pm-product-receipts col:nth-last-child(4) { width: 22% !important; }
+.pm-intake-receive-dialog .pm-product-receipts col:nth-last-child(3) { width: 14% !important; }
+.pm-intake-receive-dialog .pm-product-receipts col:nth-last-child(2) { width: 18% !important; }
+.pm-intake-receive-dialog .pm-product-receipts col:last-child { width: 16% !important; }
+.pm-intake-receive-dialog .pm-receipt-selectable col:first-child { width: 42px !important; }
+.pm-intake-receive-dialog .pm-product-receipts .pm-table-head {
+    top: calc(-1 * var(--pm-intake-body-padding));
+    z-index: var(--mj-layer-sticky, 10);
+  }
+.pm-intake-receive-dialog .pm-product-receipts :is(th, td) {
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+.pm-intake-receive-dialog .pm-product-receipts th {
+    background: var(--mj-surface-soft);
+    color: var(--mj-body);
+    font-weight: 600;
+  }
+.pm-intake-receive-dialog .pm-product-receipts td {
+    vertical-align: top;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+.pm-intake-receive-dialog .pm-product-receipts .pm-selection-cell {
+    vertical-align: middle;
+  }
+.pm-intake-receive-dialog .pm-product-receipts .pm-selection-cell input {
+    display: block;
+    margin: 0 auto;
+  }
+.pm-intake-receive-dialog .pm-product-receipts .pm-cell-stack { gap: 2px; }
+.pm-intake-receive-dialog .pm-product-receipts .pm-cell-stack > :is(strong, small) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+.pm-intake-receive-dialog .pm-product-receipts .pm-cell-stack small { font-size: 12px; }
+.pm-intake-receive-dialog .pm-product-receipts :is(th, td):nth-last-child(3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+.pm-intake-receive-dialog .pm-receipt-quantity { white-space: normal; }

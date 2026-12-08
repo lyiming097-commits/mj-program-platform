@@ -1,0 +1,5 @@
+/* Historical contract originals remain readable after supplier upload retirement. */
+.pm-contract-original-frame { width:100%;height:100%;min-height:60vh;border:0; }
+.pm-contract-original-image { max-width:100%;height:auto;margin:auto; }
+.platform-detail-drawer-root:has(.pm-contract-original-frame), .platform-detail-drawer-root:has(.pm-contract-original-image) { z-index:190; }
+.platform-detail-drawer-panel:has(.pm-contract-original-frame), .platform-detail-drawer-panel:has(.pm-contract-original-image) { width:min(960px,90vw); }

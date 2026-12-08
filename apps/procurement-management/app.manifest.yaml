@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "procurement-management",
+  "name": "采购订单管理",
+  "description": "采购需求、订单履约与结算协同管理",
+  "icon": "ShoppingCart",
+  "status": "active",
+  "order": 100,
+  "portal": {
+    "visible": true,
+    "path": "/procurement-management/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "procurement-management-backend",
+      "service": "procurement-management-backend",
+      "additionalServices": [
+        "procurement-management-material-worker",
+        "procurement-management-warehouse-worker",
+        "procurement-management-production-worker",
+        "procurement-management-settlement-worker",
+        "procurement-management-commerce-worker"
+      ]
+    }
+  },
+  "gatewayNetworks": [
+    "procurement_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/procurement-management/",
+      "target": "procurement-management-backend",
+      "port": 8000
+    },
+    {
+      "path": "/procurement-management",
+      "exact": true,
+      "target": "procurement-management-frontend"
+    },
+    {
+      "path": "/procurement-management/",
+      "target": "procurement-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "procurement-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "procurement-management-material-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "procurement-management-warehouse-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "procurement-management-production-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "procurement-management-settlement-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "procurement-management-commerce-worker",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "procurement-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "procurement-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        },
+        {
+          "service": "procurement-management-material-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "procurement-management-warehouse-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "procurement-management-production-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "procurement-management-settlement-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "procurement-management-commerce-worker",
+          "env": "DB_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "procurement-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/procurement-management-backend:all-pending-20261204-054300",
+        "container_name": "mj_procurement_management_backend",
+        "depends_on": {
+          "procurement-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "procurement_management_edge_net",
+          "mj_services",
+          "procurement_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/procurement-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "procurement-management-postgres",
+          "DB_NAME": "procurement_management_db",
+          "PROCUREMENT_HISTORY_CLEANUP_PAUSED": "1",
+          "PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION": "${PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION:-1}",
+          "DB_USER": "procurement_management_user",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "${PRODUCT_ARCHIVE_INTERNAL_URL:-http://product-archive-backend:8000/api/internal/product-catalog}",
+          "PRODUCT_ARCHIVE_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_TIMEOUT_SECONDS:-5}",
+          "PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS:-300}",
+          "PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS:-86400}",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "WAREHOUSE_PROCUREMENT_URL": "${WAREHOUSE_PROCUREMENT_URL:-http://warehouse-management-backend:8000/api/internal/warehouse-management/v1/procurement}",
+          "WAREHOUSE_TIMEOUT_SECONDS": "${WAREHOUSE_TIMEOUT_SECONDS:-30}",
+          "COMMERCE_PROCUREMENT_PEER_URL": "http://production-order-new-backend:8000/api/internal/production-order-new/procurement"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        },
+        "volumes": [
+          "procurement_management_media:/app/media"
+        ]
+      },
+      "procurement-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/procurement-management-frontend:all-pending-20261204-054300",
+        "container_name": "mj_procurement_management_frontend",
+        "networks": [
+          "procurement_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/procurement-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "procurement-management-frontend"
+        }
+      },
+      "procurement-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_procurement_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "procurement_management_user",
+          "POSTGRES_DB": "procurement_management_db"
+        },
+        "volumes": [
+          "procurement_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "procurement_management_db_net"
+        ]
+      },
+      "procurement-management-material-worker": {
+        "image": "mj_program/procurement-management-backend:all-pending-20261204-054300",
+        "container_name": "mj_procurement_management_material_worker",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_product_archive_materials",
+          "--watch",
+          "--interval",
+          "300"
+        ],
+        "depends_on": {
+          "procurement-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "procurement_management_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "procurement-management-postgres",
+          "DB_NAME": "procurement_management_db",
+          "PROCUREMENT_HISTORY_CLEANUP_PAUSED": "1",
+          "PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION": "${PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION:-1}",
+          "DB_USER": "procurement_management_user",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "${PRODUCT_ARCHIVE_INTERNAL_URL:-http://product-archive-backend:8000/api/internal/product-catalog}",
+          "PRODUCT_ARCHIVE_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_TIMEOUT_SECONDS:-5}",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/procurement-material-sync.heartbeat').st_mtime < 180"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        }
+      },
+      "procurement-management-warehouse-worker": {
+        "image": "mj_program/procurement-management-backend:all-pending-20261204-054300",
+        "container_name": "mj_procurement_management_warehouse_worker",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_warehouse",
+          "--watch"
+        ],
+        "depends_on": {
+          "procurement-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "procurement_management_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_ENGINE": "postgresql",
+          "DB_HOST": "procurement-management-postgres",
+          "DB_NAME": "procurement_management_db",
+          "PROCUREMENT_HISTORY_CLEANUP_PAUSED": "1",
+          "PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION": "${PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION:-1}",
+          "DB_USER": "procurement_management_user",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "WAREHOUSE_PROCUREMENT_URL": "${WAREHOUSE_PROCUREMENT_URL:-http://warehouse-management-backend:8000/api/internal/warehouse-management/v1/procurement}",
+          "WAREHOUSE_TIMEOUT_SECONDS": "${WAREHOUSE_TIMEOUT_SECONDS:-30}"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/procurement-warehouse-sync.heartbeat').st_mtime < 180"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        }
+      },
+      "procurement-management-production-worker": {
+        "image": "mj_program/procurement-management-backend:all-pending-20261204-054300",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_production_bridge",
+          "--watch"
+        ],
+        "depends_on": {
+          "procurement-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "procurement_management_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_HOST": "procurement-management-postgres",
+          "DB_NAME": "procurement_management_db",
+          "PROCUREMENT_HISTORY_CLEANUP_PAUSED": "1",
+          "PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION": "${PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION:-1}",
+          "DB_USER": "procurement_management_user",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "${PRODUCT_ARCHIVE_INTERNAL_URL:-http://product-archive-backend:8000/api/internal/product-catalog}",
+          "PRODUCT_ARCHIVE_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_TIMEOUT_SECONDS:-5}",
+          "PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS:-300}",
+          "PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS:-86400}",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "WAREHOUSE_PROCUREMENT_URL": "${WAREHOUSE_PROCUREMENT_URL:-http://warehouse-management-backend:8000/api/internal/warehouse-management/v1/procurement}",
+          "WAREHOUSE_TIMEOUT_SECONDS": "${WAREHOUSE_TIMEOUT_SECONDS:-30}",
+          "DB_ENGINE": "postgresql",
+          "AUTH_SERVICE_NAME": "procurement-management-backend"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/production-bridge.heartbeat').st_mtime < 300"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "120s",
+          "retries": 3
+        }
+      },
+      "procurement-management-settlement-worker": {
+        "image": "mj_program/procurement-management-backend:all-pending-20261204-054300",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "process_settlement_jobs",
+          "--watch"
+        ],
+        "depends_on": {
+          "procurement-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "procurement_management_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_HOST": "procurement-management-postgres",
+          "DB_NAME": "procurement_management_db",
+          "PROCUREMENT_HISTORY_CLEANUP_PAUSED": "1",
+          "PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION": "${PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION:-1}",
+          "DB_USER": "procurement_management_user",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "${PRODUCT_ARCHIVE_INTERNAL_URL:-http://product-archive-backend:8000/api/internal/product-catalog}",
+          "PRODUCT_ARCHIVE_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_TIMEOUT_SECONDS:-5}",
+          "PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS:-300}",
+          "PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS:-86400}",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "WAREHOUSE_PROCUREMENT_URL": "${WAREHOUSE_PROCUREMENT_URL:-http://warehouse-management-backend:8000/api/internal/warehouse-management/v1/procurement}",
+          "WAREHOUSE_TIMEOUT_SECONDS": "${WAREHOUSE_TIMEOUT_SECONDS:-30}",
+          "DB_ENGINE": "postgresql",
+          "AUTH_SERVICE_NAME": "procurement-management-backend",
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "2"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/procurement-settlement.heartbeat').st_mtime < 180"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "120s",
+          "retries": 3
+        },
+        "container_name": "mj_procurement_management_settlement_worker",
+        "volumes": [
+          "procurement_management_media:/app/media"
+        ],
+        "ulimits": {
+          "as": {
+            "soft": 7516192768,
+            "hard": 7516192768
+          }
+        }
+      },
+      "procurement-management-commerce-worker": {
+        "image": "mj_program/procurement-management-backend:all-pending-20261204-054300",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "run_commerce_procurement"
+        ],
+        "depends_on": {
+          "procurement-management-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "mj_services",
+          "procurement_management_db_net"
+        ],
+        "environment": {
+          "DB_HOST": "procurement-management-postgres",
+          "DB_NAME": "procurement_management_db",
+          "PROCUREMENT_HISTORY_CLEANUP_PAUSED": "1",
+          "PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION": "${PROCUREMENT_PRE_PURCHASE_REQUIRE_REGISTRATION:-1}",
+          "DB_USER": "procurement_management_user",
+          "PRODUCT_ARCHIVE_INTERNAL_URL": "${PRODUCT_ARCHIVE_INTERNAL_URL:-http://product-archive-backend:8000/api/internal/product-catalog}",
+          "PRODUCT_ARCHIVE_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_TIMEOUT_SECONDS:-5}",
+          "PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_CACHE_TTL_SECONDS:-300}",
+          "PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS": "${PRODUCT_ARCHIVE_BOM_STALE_TTL_SECONDS:-86400}",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "WAREHOUSE_PROCUREMENT_URL": "${WAREHOUSE_PROCUREMENT_URL:-http://warehouse-management-backend:8000/api/internal/warehouse-management/v1/procurement}",
+          "WAREHOUSE_TIMEOUT_SECONDS": "${WAREHOUSE_TIMEOUT_SECONDS:-30}",
+          "COMMERCE_PROCUREMENT_PEER_URL": "http://production-order-new-backend:8000/api/internal/production-order-new/procurement",
+          "DB_ENGINE": "postgresql",
+          "AUTH_COOKIE_NAME": "${AUTH_COOKIE_NAME:-mj_auth_token}",
+          "AUTH_COOKIE_SAMESITE": "${AUTH_COOKIE_SAMESITE:-Lax}",
+          "AUTH_COOKIE_SECURE": "${AUTH_COOKIE_SECURE:-}",
+          "AUTH_HISTORY_RETENTION_DAYS": "${AUTH_HISTORY_RETENTION_DAYS:-180}",
+          "AUTH_INTROSPECTION_TIMEOUT_SECONDS": "${AUTH_INTROSPECTION_TIMEOUT_SECONDS:-3}",
+          "AUTH_INTROSPECTION_URL": "${AUTH_INTROSPECTION_URL:-http://auth-backend:8000/api/internal/auth/introspect}",
+          "AUTH_ORG_INTERNAL_URL": "${AUTH_ORG_INTERNAL_URL:-http://auth-backend:8000/api/internal/org}",
+          "AUTH_SESSION_MAX_AGE_SECONDS": "${AUTH_SESSION_MAX_AGE_SECONDS:-43200}",
+          "AUTH_TOKEN_CLOCK_LEEWAY_SECONDS": "${AUTH_TOKEN_CLOCK_LEEWAY_SECONDS:-30}",
+          "AUTH_TOKEN_TTL_SECONDS": "${AUTH_TOKEN_TTL_SECONDS:-1800}",
+          "CORS_ALLOWED_ORIGINS": "${CORS_ALLOWED_ORIGINS:-}",
+          "CORS_ALLOW_ALL_ORIGINS": "${CORS_ALLOW_ALL_ORIGINS:-0}",
+          "DB_PORT": "5432",
+          "DJANGO_ALLOWED_HOSTS": "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}",
+          "DJANGO_CSRF_TRUSTED_ORIGINS": "${DJANGO_CSRF_TRUSTED_ORIGINS:-}",
+          "DJANGO_DEBUG": "${DJANGO_DEBUG:-0}",
+          "DJANGO_DISABLE_LOCAL_APP_MIGRATIONS": "0",
+          "MEDIA_ROOT": "/app/images",
+          "PYTHONPATH": "/app",
+          "REDIS_URL": "redis://redis:6379/0",
+          "STATIC_ROOT": "/app/staticfiles",
+          "TZ": "Asia/Shanghai"
+        },
+        "volumes": [
+          "procurement_management_media:/app/media"
+        ],
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/commerce-procurement.heartbeat').st_mtime < 1200"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "60s",
+          "retries": 3
+        },
+        "container_name": "mj_procurement_management_commerce_worker"
+      }
+    },
+    "networks": {
+      "procurement_management_edge_net": {
+        "name": "mj_program_procurement_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.44.0/24",
+              "gateway": "198.19.44.1"
+            }
+          ]
+        }
+      },
+      "procurement_management_db_net": {
+        "name": "mj_program_procurement_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.45.0/24",
+              "gateway": "198.19.45.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "procurement_management_postgres_data": {},
+      "procurement_management_media": {}
+    }
+  }
+}

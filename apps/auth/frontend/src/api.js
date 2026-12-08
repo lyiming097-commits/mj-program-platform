@@ -319,7 +319,7 @@ async function request(path, options = {}, params = null, requestOptions = {}) {
     window.clearTimeout(timeoutId);
   }
 
-  let data = await parseJsonResponse(response);
+  const data = response.ok && requestOptions.raw ? null : await parseJsonResponse(response);
 
   if (response.status === 401) {
     const apiError = responseError(response, data, "登录已失效");
@@ -378,7 +378,11 @@ async function request(path, options = {}, params = null, requestOptions = {}) {
     throw responseError(response, data, "请求失败");
   }
   applyAuthTokenRefreshFromResponse(response);
-  return data;
+  return requestOptions.raw ? response : data;
+}
+
+export async function apiFetchRaw(path, options = {}, params = null, requestOptions = {}) {
+  return request(path, options, params, { ...requestOptions, raw: true });
 }
 
 export async function apiGet(path, params = null, requestOptions = {}) {

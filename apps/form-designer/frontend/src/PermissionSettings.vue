@@ -1,8 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { PlatformUnsavedChangesDialog } from '@platform-ui'
 import { apiFetchRaw } from './session'
+import { listDepartmentDirectory } from './api'
+import PersonnelPicker from './PersonnelPicker.vue'
+import PermissionSettingsDesktop from './PermissionSettingsDesktop.vue'
+import type { PermissionRule as Rule } from './permission-settings'
+import { supervisorPeople } from './personnel-directory'
 import type { SupervisorDirectory } from './types'
-type Rule = { permission: string; scopeType: string; targetId: string; targetName: string; sortOrder?: number }
 type PermissionConfiguration = { items: Rule[]; revision: string; orgRevision: string | number }
 type Department = SupervisorDirectory['departments'][number]
 type Employee = SupervisorDirectory['employees'][number]
@@ -19,9 +24,40 @@ const busy = ref(false)
 const dirty = ref(false)
 const error = ref('')
 const notice = ref('')
+const ready = ref(false)
+const conflict = ref(false)
+const desktopMedia = window.matchMedia('(min-width: 961px)')
+const desktop = ref(desktopMedia.matches)
+function updateDesktop() { desktop.value = desktopMedia.matches }
+const discardOpen = ref(false)
+let resolveDiscard: ((allowed: boolean) => void) | null = null
+function finishDiscard(allowed: boolean) {
+  discardOpen.value = false
+  const resolve = resolveDiscard
+  resolveDiscard = null
+  resolve?.(allowed && !busy.value)
+}
+function confirmDiscard() {
+  if (busy.value || discardOpen.value) return Promise.resolve(false)
+  if (!dirty.value) return Promise.resolve(true)
+  discardOpen.value = true
+  return new Promise<boolean>(resolve => { resolveDiscard = resolve })
+}
+watch(items, () => { dirty.value = JSON.stringify(items.value) !== JSON.stringify(savedItems) }, { deep: true, flush: 'sync' })
 const scopes = [{ id: 'department', name: '部门直接成员' }, { id: 'departmentSub', name: '部门及下级' }, { id: 'employee', name: '直接授权人员' }, { id: 'excludedEmployee', name: '排除人员' }]
 const personnelScopes = scopes.filter(item => item.id === 'employee' || item.id === 'excludedEmployee')
 const selectedRules = computed(() => items.value.filter(item => item.permission === permission))
+const directoryPeople = computed(() => supervisorPeople(employees.value))
+const directIds = computed(() => selectedRules.value.filter(rule => rule.scopeType === 'employee').map(rule => rule.targetId))
+function selectDirectMembers(ids: string[]) {
+  if (busy.value || !revision.value) return
+  const existing = new Map(selectedRules.value.filter(rule => rule.scopeType === 'employee').map(rule => [rule.targetId, rule]))
+  items.value = [
+    ...items.value.filter(rule => rule.permission !== permission || rule.scopeType !== 'employee'),
+    ...ids.map(id => existing.get(id) || { permission, scopeType: 'employee', targetId: id, targetName: employees.value.find(person => person.userId === id)?.name || id }),
+  ]
+  dirty.value = true
+}
 const flatDepartments = computed(() => {
   const rows: Array<{ id: string; ancestors: string[] }> = []
   function walk(nodes: Department[], ancestors: string[] = []) {
@@ -71,42 +107,53 @@ function loadRules(config: PermissionConfiguration) {
   dirty.value = false
 }
 async function load() {
-  loading.value = true; error.value = ''
+  if (busy.value && desktop.value) return
+  loading.value = true; error.value = ''; notice.value = ''; ready.value = false
   try {
-    const [rules, directory] = await Promise.all([json<PermissionConfiguration>('permissions'), json<SupervisorDirectory>('permissions/directory')])
-    if (String(rules.orgRevision) !== String(directory.orgRevision)) throw new Error('组织目录已更新，请重新加载权限设置。')
+    const [rules, directory, departmentDirectory] = await Promise.all([json<PermissionConfiguration>('permissions'), json<SupervisorDirectory>('permissions/directory'), desktop.value ? listDepartmentDirectory() : Promise.resolve(null)])
+    if (!String(rules.revision ?? '') || !String(rules.orgRevision ?? '') || !Array.isArray(rules.items) || !Array.isArray(directory.employees) || !Array.isArray(directory.departments)) throw new Error('权限数据不完整，请重新加载。')
+    if (String(rules.orgRevision) !== String(directory.orgRevision) || departmentDirectory && String(rules.orgRevision) !== String(departmentDirectory.orgRevision)) throw new Error('组织目录已更新，请重新加载权限设置。')
+    const departmentById = new Map(departmentDirectory?.items.map(dept => [dept.deptId, dept]) || [])
+    function withSearchFields(nodes: Department[]): Department[] {
+      return nodes.map(node => ({ ...node, pinyin: departmentById.get(node.id)?.pinyin || node.pinyin, pinyinInitials: departmentById.get(node.id)?.pinyinInitials || node.pinyinInitials, children: withSearchFields(node.children || []) }))
+    }
     loadRules(rules)
-    departments.value = directory.departments; employees.value = directory.employees
+    departments.value = withSearchFields(directory.departments); employees.value = directory.employees
+    ready.value = true; conflict.value = false
   } catch (cause) { error.value = cause instanceof Error ? cause.message : '权限设置读取失败' }
   finally { loading.value = false }
 }
 async function save() {
-  if (busy.value || loading.value || !dirty.value) return
+  if (busy.value || loading.value || !dirty.value || desktop.value && (!ready.value || conflict.value)) return
   busy.value = true; error.value = ''; notice.value = ''
   try {
     const data = await json<PermissionConfiguration>('permissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items.value, revision: revision.value, orgRevision: orgRevision.value }) })
     loadRules(data)
     notice.value = '权限已保存。'
   } catch (cause: any) {
-    if (cause.status === 409) { await load(); error.value = '组织或权限配置已变化，已重新加载，请重新选择并确认。' }
+    if (cause.status === 409 && desktop.value) { conflict.value = true; error.value = '权限或组织已更新。当前修改已保留，请重新加载后核对配置再保存。' }
+    else if (cause.status === 409) { await load(); error.value = '组织或权限配置已变化，已重新加载，请重新选择并确认。' }
     else error.value = String(cause)
   } finally { busy.value = false }
 }
-function canLeave() {
+async function canLeave() {
   if (busy.value) return false
   if (!dirty.value) return true
-  if (!window.confirm('权限尚未保存，确定放弃修改吗？')) return false
+  if (desktop.value ? !await confirmDiscard() : !window.confirm('权限尚未保存，确定放弃修改吗？')) return false
   items.value = savedItems.map(item => ({ ...item }))
   dirty.value = false
   return true
 }
+async function reload() { if (await canLeave()) await load() }
+function updateItems(next: Rule[]) { if (ready.value && !busy.value && !loading.value) items.value = next }
 function beforeUnload(event: BeforeUnloadEvent) { if (dirty.value || busy.value) { event.preventDefault(); event.returnValue = '' } }
-defineExpose({ canLeave })
-onMounted(() => { load(); window.addEventListener('beforeunload', beforeUnload) })
-onBeforeUnmount(() => window.removeEventListener('beforeunload', beforeUnload))
+defineExpose({ canLeave, hasPendingChanges: () => dirty.value || busy.value })
+onMounted(() => { load(); window.addEventListener('beforeunload', beforeUnload); desktopMedia.addEventListener('change', updateDesktop) })
+onBeforeUnmount(() => { window.removeEventListener('beforeunload', beforeUnload); desktopMedia.removeEventListener('change', updateDesktop); finishDiscard(false) })
 </script>
 <template>
-  <section class="permission-page" aria-label="权限设置">
+  <PermissionSettingsDesktop v-if="desktop" :items="items" :departments="departments" :employees="employees" :loading="loading" :busy="busy" :ready="ready" :dirty="dirty" :conflict="conflict" :error="error" :notice="notice" @update:items="updateItems" @save="save" @reload="reload" />
+  <section v-else class="permission-page" aria-label="权限设置">
     <header>
       <div><h2>总管理员</h2><p>选择负责审批流程和权限管理的人员。</p></div>
       <button type="button" :disabled="busy || loading || !dirty || !revision || !orgRevision" @click="save">{{ busy ? '保存中…' : '保存权限' }}</button>
@@ -116,6 +163,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', beforeUnload))
     <div v-if="loading">正在加载组织目录…</div>
     <fieldset v-else :disabled="busy || !revision" class="permission-columns">
       <section>
+        <PersonnelPicker :model-value="directIds" :users="directoryPeople" label="搜索授权对象" :disabled="busy || !revision" @update:model-value="selectDirectMembers">
         <input v-model="query" placeholder="搜索姓名、部门、账号或拼音首字母" aria-label="搜索授权对象" />
         <div class="permission-candidates">
           <label v-for="item in candidates" :key="item.id">
@@ -124,6 +172,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', beforeUnload))
           </label>
           <p v-if="!candidates.length">未找到匹配人员。</p>
         </div>
+        </PersonnelPicker>
       </section>
       <section>
         <h2>已选总管理员（{{ effective.length }}）</h2>
@@ -142,6 +191,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', beforeUnload))
       </section>
     </fieldset>
   </section>
+  <PlatformUnsavedChangesDialog :open="discardOpen" @cancel="finishDiscard(false)" @confirm="finishDiscard(true)" />
 </template>
 <style scoped>
 .permission-page { padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #334155; font-size: 14px; }

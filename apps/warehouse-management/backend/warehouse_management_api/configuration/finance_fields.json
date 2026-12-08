@@ -1,0 +1,610 @@
+[
+  {
+    "key": "sourceApprovalFlag",
+    "label": "来源审核标志",
+    "sourceKey": "sourceApprovalFlag",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 8,
+    "builtIn": true
+  },
+  {
+    "key": "sourceClosedFlag",
+    "label": "来源关闭标志",
+    "sourceKey": "sourceClosedFlag",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 9,
+    "builtIn": true
+  },
+  {
+    "key": "sourceVoidFlag",
+    "label": "来源作废标志",
+    "sourceKey": "sourceVoidFlag",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 10,
+    "builtIn": true
+  },
+  {
+    "key": "sourcePostedFlag",
+    "label": "来源记账标志",
+    "sourceKey": "sourcePostedFlag",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 11,
+    "builtIn": true
+  },
+  {
+    "key": "sourceRedBlue",
+    "label": "来源红蓝字",
+    "sourceKey": "sourceRedBlue",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 12,
+    "builtIn": true
+  },
+  {
+    "key": "sourceApprovedByName",
+    "label": "来源审核人",
+    "sourceKey": "sourceApprovedByName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 13,
+    "builtIn": true
+  },
+  {
+    "key": "sourceApprovedAt",
+    "label": "来源审核日期",
+    "sourceKey": "sourceApprovedAt",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 14,
+    "builtIn": true
+  },
+  {
+    "key": "sourceDocumentStatus",
+    "label": "来源单据状态",
+    "sourceKey": "sourceDocumentStatus",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 15,
+    "builtIn": true
+  },
+  {
+    "key": "sourceExecutionStatus",
+    "label": "执行状态",
+    "sourceKey": "sourceExecutionStatus",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 16,
+    "builtIn": true
+  },
+  {
+    "key": "sourceRequisitionStatus",
+    "label": "领料标志",
+    "sourceKey": "sourceRequisitionStatus",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 17,
+    "builtIn": true
+  },
+  {
+    "key": "releasedDate",
+    "label": "下达日期",
+    "sourceKey": "releasedDate",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 18,
+    "builtIn": true
+  },
+  {
+    "key": "releasedByName",
+    "label": "下达人",
+    "sourceKey": "releasedByName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 19,
+    "builtIn": true
+  },
+  {
+    "key": "closedDate",
+    "label": "结案日期",
+    "sourceKey": "closedDate",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 20,
+    "builtIn": true
+  },
+  {
+    "key": "closedByName",
+    "label": "关闭人",
+    "sourceKey": "closedByName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 21,
+    "builtIn": true
+  },
+  {
+    "key": "createdByName",
+    "label": "本系统制单人",
+    "sourceKey": "createdByName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 22,
+    "builtIn": true
+  },
+  {
+    "key": "sourceCreatedByName",
+    "label": "来源制单人",
+    "sourceKey": "sourceCreatedByName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 23,
+    "builtIn": true
+  },
+  {
+    "key": "buyerName",
+    "label": "采购经办",
+    "sourceKey": "buyerName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 24,
+    "builtIn": true
+  },
+  {
+    "key": "departmentName",
+    "label": "部门",
+    "sourceKey": "departmentName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 25,
+    "builtIn": true
+  },
+  {
+    "key": "salespersonName",
+    "label": "业务员",
+    "sourceKey": "salespersonName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 26,
+    "builtIn": true
+  },
+  {
+    "key": "custodianName",
+    "label": "保管",
+    "sourceKey": "custodianName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 27,
+    "builtIn": true
+  },
+  {
+    "key": "acceptorName",
+    "label": "验收",
+    "sourceKey": "acceptorName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 28,
+    "builtIn": true
+  },
+  {
+    "key": "issuerName",
+    "label": "发料",
+    "sourceKey": "issuerName",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 29,
+    "builtIn": true
+  },
+  {
+    "key": "documentCategory",
+    "label": "入出库类型",
+    "sourceKey": "documentCategory",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 30,
+    "builtIn": true
+  },
+  {
+    "key": "summary",
+    "label": "摘要",
+    "sourceKey": "summary",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 31,
+    "builtIn": true
+  },
+  {
+    "key": "purpose",
+    "label": "用途",
+    "sourceKey": "purpose",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 32,
+    "builtIn": true
+  },
+  {
+    "key": "salesMethod",
+    "label": "销售方式",
+    "sourceKey": "salesMethod",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 33,
+    "builtIn": true
+  },
+  {
+    "key": "outsourcedType",
+    "label": "委外类型",
+    "sourceKey": "outsourcedType",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 34,
+    "builtIn": true
+  },
+  {
+    "key": "sourcePrintCount",
+    "label": "来源打印次数",
+    "sourceKey": "sourcePrintCount",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 35,
+    "builtIn": true
+  },
+  {
+    "key": "printCount",
+    "label": "本系统打印发起次数",
+    "sourceKey": "printCount",
+    "description": "Excel截图字段；单据级，只读展示",
+    "enabled": true,
+    "order": 36,
+    "builtIn": true
+  },
+  {
+    "key": "warehouseReviewer",
+    "label": "仓库审核人",
+    "sourceKey": "warehouseReviewer",
+    "description": "Excel截图字段；单据级，只读展示",
+    "enabled": true,
+    "order": 37,
+    "builtIn": true
+  },
+  {
+    "key": "warehouseReviewedAt",
+    "label": "仓库审核日期",
+    "sourceKey": "warehouseReviewedAt",
+    "description": "Excel截图字段；单据级，只读展示",
+    "enabled": true,
+    "order": 38,
+    "builtIn": true
+  },
+  {
+    "key": "warehouseReviewFlag",
+    "label": "本系统审核标志",
+    "sourceKey": "warehouseReviewFlag",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 39,
+    "builtIn": true
+  },
+  {
+    "key": "stockPosted",
+    "label": "本系统记账标志",
+    "sourceKey": "stockPosted",
+    "description": "Excel截图字段；单据级，按真实值查询",
+    "enabled": true,
+    "order": 40,
+    "builtIn": true
+  },
+  {
+    "key": "postedByName",
+    "label": "本系统记账人",
+    "sourceKey": "postedByName",
+    "description": "Excel截图字段；单据级，只读展示",
+    "enabled": true,
+    "order": 41,
+    "builtIn": true
+  },
+  {
+    "key": "unitPrice",
+    "label": "原单单价",
+    "sourceKey": "unitPrice",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 42,
+    "builtIn": true
+  },
+  {
+    "key": "taxInclusiveUnitPrice",
+    "label": "原单实际含税单价",
+    "sourceKey": "taxInclusiveUnitPrice",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 43,
+    "builtIn": true
+  },
+  {
+    "key": "priceTaxTotal",
+    "label": "原单价税合计",
+    "sourceKey": "priceTaxTotal",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 44,
+    "builtIn": true
+  },
+  {
+    "key": "sourceUnitPrice",
+    "label": "来源单价快照",
+    "sourceKey": "sourceUnitPrice",
+    "description": "Excel截图字段；明细级，只读展示",
+    "enabled": true,
+    "order": 45,
+    "builtIn": true
+  },
+  {
+    "key": "sourceAmount",
+    "label": "原单金额快照",
+    "sourceKey": "sourceAmount",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 46,
+    "builtIn": true
+  },
+  {
+    "key": "sourceTaxInclusiveUnitPrice",
+    "label": "原单含税单价快照",
+    "sourceKey": "sourceTaxInclusiveUnitPrice",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 47,
+    "builtIn": true
+  },
+  {
+    "key": "sourcePriceTaxTotal",
+    "label": "原单价税合计快照",
+    "sourceKey": "sourcePriceTaxTotal",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 48,
+    "builtIn": true
+  },
+  {
+    "key": "projectName",
+    "label": "工程项目",
+    "sourceKey": "projectName",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 49,
+    "builtIn": true
+  },
+  {
+    "key": "costObjectCode",
+    "label": "成本对象代码",
+    "sourceKey": "costObjectCode",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 50,
+    "builtIn": true
+  },
+  {
+    "key": "costObjectName",
+    "label": "成本对象",
+    "sourceKey": "costObjectName",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 51,
+    "builtIn": true
+  },
+  {
+    "key": "productCode",
+    "label": "产品代码",
+    "sourceKey": "productCode",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 52,
+    "builtIn": true
+  },
+  {
+    "key": "productName",
+    "label": "产品名称",
+    "sourceKey": "productName",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 53,
+    "builtIn": true
+  },
+  {
+    "key": "productSpecification",
+    "label": "产品规格型号",
+    "sourceKey": "productSpecification",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 54,
+    "builtIn": true
+  },
+  {
+    "key": "auxiliaryAttribute",
+    "label": "辅助属性",
+    "sourceKey": "auxiliaryAttribute",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 55,
+    "builtIn": true
+  },
+  {
+    "key": "auxiliaryUnit",
+    "label": "辅助单位",
+    "sourceKey": "auxiliaryUnit",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 56,
+    "builtIn": true
+  },
+  {
+    "key": "conversionRate",
+    "label": "换算率（快照）",
+    "sourceKey": "conversionRate",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 57,
+    "builtIn": true
+  },
+  {
+    "key": "auxiliaryQuantity",
+    "label": "辅助数量（快照）",
+    "sourceKey": "auxiliaryQuantity",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 58,
+    "builtIn": true
+  },
+  {
+    "key": "plannedUnitPrice",
+    "label": "计划单价（快照）",
+    "sourceKey": "plannedUnitPrice",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 59,
+    "builtIn": true
+  },
+  {
+    "key": "plannedAmount",
+    "label": "计划价金额（快照）",
+    "sourceKey": "plannedAmount",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 60,
+    "builtIn": true
+  },
+  {
+    "key": "planningMode",
+    "label": "计划模式",
+    "sourceKey": "planningMode",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 61,
+    "builtIn": true
+  },
+  {
+    "key": "planningTrackingNo",
+    "label": "计划跟踪号",
+    "sourceKey": "planningTrackingNo",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 62,
+    "builtIn": true
+  },
+  {
+    "key": "lineNote",
+    "label": "明细备注",
+    "sourceKey": "lineNote",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 63,
+    "builtIn": true
+  },
+  {
+    "key": "componentType",
+    "label": "子项类型",
+    "sourceKey": "componentType",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 64,
+    "builtIn": true
+  },
+  {
+    "key": "unitDosage",
+    "label": "单位用量",
+    "sourceKey": "unitDosage",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 65,
+    "builtIn": true
+  },
+  {
+    "key": "standardDosage",
+    "label": "标准用量",
+    "sourceKey": "standardDosage",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 66,
+    "builtIn": true
+  },
+  {
+    "key": "lossRate",
+    "label": "损耗率",
+    "sourceKey": "lossRate",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 67,
+    "builtIn": true
+  },
+  {
+    "key": "scrapQuantity",
+    "label": "报废数量",
+    "sourceKey": "scrapQuantity",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 68,
+    "builtIn": true
+  },
+  {
+    "key": "plannedIssueDate",
+    "label": "计划发料日期",
+    "sourceKey": "plannedIssueDate",
+    "description": "Excel截图字段；明细级，按真实值查询",
+    "enabled": true,
+    "order": 69,
+    "builtIn": true
+  },
+  {
+    "key": "unitCost",
+    "label": "库存单位成本",
+    "sourceKey": "unitCost",
+    "description": "Excel截图字段；明细级，只读展示",
+    "enabled": true,
+    "order": 70,
+    "builtIn": true
+  },
+  {
+    "key": "costAmount",
+    "label": "本次已记账库存成本",
+    "sourceKey": "costAmount",
+    "description": "Excel截图字段；明细级，只读展示",
+    "enabled": true,
+    "order": 71,
+    "builtIn": true
+  },
+  {
+    "key": "receivedQuantity",
+    "label": "累计已记账数量",
+    "sourceKey": "receivedQuantity",
+    "description": "Excel截图字段；明细级，只读展示",
+    "enabled": true,
+    "order": 72,
+    "builtIn": true
+  },
+  {
+    "key": "pendingQuantity",
+    "label": "待办理数量",
+    "sourceKey": "pendingQuantity",
+    "description": "Excel截图字段；明细级，只读展示",
+    "enabled": true,
+    "order": 73,
+    "builtIn": true
+  },
+  {
+    "key": "remainingQuantity",
+    "label": "剩余可登记数量",
+    "sourceKey": "remainingQuantity",
+    "description": "Excel截图字段；明细级，只读展示",
+    "enabled": true,
+    "order": 74,
+    "builtIn": true
+  },
+  {"key":"requiredQuantity","label":"投料需求数量（来源）","sourceKey":"requiredQuantity","description":"Excel截图字段；明细级，按真实值查询","enabled":true,"order":75,"builtIn":true},
+  {"key":"plannedIssueQuantity","label":"计划发料数量（来源）","sourceKey":"plannedIssueQuantity","description":"Excel截图字段；明细级，按真实值查询","enabled":true,"order":76,"builtIn":true},
+  {"key":"sourceDocumentTypeName","label":"来源单据类型（快照）","sourceKey":"sourceDocumentTypeName","description":"Excel截图字段；单据级，保留来源原始类型名称","enabled":true,"order":77,"builtIn":true},
+  {"key":"lossQuantity","label":"损耗数量（来源）","sourceKey":"lossQuantity","description":"Excel截图字段；明细级，不参与自动耗用计算","enabled":true,"order":78,"builtIn":true},
+  {"key":"receiverName","label":"领料人","sourceKey":"receiverName","description":"Excel截图字段；单据级，经办人员描述快照","enabled":true,"order":79,"builtIn":true}
+]

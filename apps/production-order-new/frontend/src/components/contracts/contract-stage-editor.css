@@ -1,0 +1,1046 @@
+.contract-workflow {
+  --contract-border: #dbe3ee;
+  --contract-border-strong: #cbd8e6;
+  --contract-surface: #ffffff;
+  --contract-muted: #64748b;
+  --contract-ink: #0f172a;
+  --contract-accent: #2563eb;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.contract-workflow .contract-stage-header:focus-visible,
+.contract-workflow .contract-stage-actions button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #60a5fa;
+  outline-offset: -2px;
+}
+
+.contract-workflow .contract-stage-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #b8c8da;
+  border-radius: 8px;
+  background: var(--contract-surface);
+  box-shadow: 0 2px 5px rgb(15 23 42 / 8%);
+}
+
+.contract-workflow .contract-stage-card.complete {
+  border-color: #bbf7d0;
+  box-shadow: 0 1px 3px rgb(22 163 74 / 8%);
+}
+
+.contract-workflow .contract-stage-header {
+  display: grid;
+  width: 100%;
+  min-height: 68px;
+  grid-template-columns: max-content minmax(0, 1fr) max-content 18px;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-bottom: 1px solid #c7d5e4;
+  background: #f8fafc;
+  color: var(--contract-ink);
+  padding: 10px 13px;
+  text-align: left;
+}
+
+.contract-workflow .contract-stage-card.complete .contract-stage-header {
+  background: #f8fffb;
+}
+
+.contract-workflow .contract-stage-header:hover {
+  background: #f1f5f9;
+}
+
+.contract-workflow .contract-stage-card.complete .contract-stage-header:hover {
+  background: #f0fdf4;
+}
+
+.contract-workflow .contract-stage-number {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bfdbfe;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.contract-workflow .contract-stage-card.complete .contract-stage-number {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.contract-workflow .contract-stage-header-copy {
+  display: block;
+  min-width: 0;
+}
+
+.contract-workflow .contract-stage-header-copy strong {
+  overflow: hidden;
+  color: var(--contract-ink);
+  font-size: 13px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contract-workflow .contract-stage-header > svg {
+  width: 17px;
+  height: 17px;
+  color: #94a3b8;
+  transition: transform 140ms ease;
+}
+
+.contract-workflow .contract-stage-header > svg.rotated {
+  transform: rotate(180deg);
+}
+
+.contract-workflow .contract-stage-state {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #a16207;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.contract-workflow .contract-stage-state.is-complete {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.contract-workflow .contract-stage-state.is-reviewing {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.contract-workflow .contract-stage-state.is-rejected {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.contract-workflow .contract-stage-body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  background: #fff;
+  padding: 13px;
+}
+
+.contract-workflow .contract-stage-body .form-grid label > span,
+.contract-workflow .contract-stage-body .contract-clause-grid label > span,
+.contract-workflow .contract-stage-body .contract-archive-grid label > span {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.contract-workflow .contract-stage-body .form-grid label > input:not([type="checkbox"]):not([type="file"]),
+.contract-workflow .contract-stage-body .form-grid label > select,
+.contract-workflow .contract-stage-body .form-grid label > .suffix-input > input,
+.contract-workflow .contract-stage-body .form-grid label > .joined-inputs > input {
+  height: 34px;
+  min-height: 34px;
+  border-radius: 6px;
+  padding-inline: 9px;
+  font-size: 12px;
+}
+
+.contract-workflow .contract-stage-body .form-grid label > input:not([type="checkbox"]):not([type="file"]):focus,
+.contract-workflow .contract-stage-body .form-grid label > select:focus,
+.contract-workflow .contract-stage-body .form-grid label > .suffix-input > input:focus,
+.contract-workflow .contract-stage-body .form-grid label > .joined-inputs > input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+  outline: 0;
+}
+
+.contract-workflow .contract-stage-body .crm-customer-label {
+  font-size: 11px;
+}
+
+.contract-workflow .contract-stage-body .crm-customer-combobox > input {
+  height: 34px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.contract-workflow .contract-stage-body .crm-customer-search-icon {
+  top: 9px;
+}
+
+.contract-workflow .contract-stage-body .crm-customer-clear,
+.contract-workflow .contract-stage-body .crm-customer-toggle {
+  top: 3px;
+}
+
+.contract-workflow .customer-business-section {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+}
+
+.contract-workflow .customer-business-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contract-workflow .customer-business-header h3 {
+  margin: 0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.contract-workflow .customer-business-actions {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.contract-workflow .customer-business-actions button,
+.contract-workflow .customer-business-status {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.contract-workflow .customer-business-actions button {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #475569;
+}
+
+.contract-workflow .customer-business-actions button:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.contract-workflow .customer-business-actions button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.contract-workflow .customer-business-actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.contract-workflow .customer-business-actions .customer-business-save {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.contract-workflow .customer-business-actions .customer-business-save:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.contract-workflow .customer-business-actions svg,
+.contract-workflow .customer-business-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.contract-workflow .customer-business-status {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.contract-workflow .customer-business-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px 10px;
+}
+
+.contract-workflow .customer-business-grid label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.contract-workflow .customer-business-grid label > span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.contract-workflow .customer-business-grid input,
+.contract-workflow .customer-business-grid textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  padding: 8px 9px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.contract-workflow .customer-business-grid textarea {
+  resize: vertical;
+}
+
+.contract-workflow .customer-business-grid input[readonly],
+.contract-workflow .customer-business-grid textarea[readonly],
+.contract-workflow .customer-business-grid input:disabled,
+.contract-workflow .customer-business-grid textarea:disabled {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.contract-workflow .customer-business-grid input:focus,
+.contract-workflow .customer-business-grid textarea:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+  outline: 0;
+}
+
+.contract-workflow .customer-business-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.contract-workflow .order-product-subform-viewport {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #cbd8e6;
+  border-radius: 0;
+  background: #fff;
+  cursor: grab;
+  overscroll-behavior: contain;
+  scrollbar-color: #94a3b8 #e2e8f0;
+  scrollbar-width: thin;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.contract-workflow .order-product-subform-viewport:active {
+  cursor: grabbing;
+}
+
+.contract-workflow .order-product-subform-viewport.is-dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+.contract-workflow .external-product-subform-viewport::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+
+.contract-workflow .external-product-subform-viewport::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+.contract-workflow .external-product-subform-viewport::-webkit-scrollbar-thumb {
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+  background: #94a3b8;
+}
+
+.contract-workflow .external-product-subform-viewport::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.contract-workflow .order-product-subform {
+  background: #fff;
+}
+
+.contract-workflow .external-product-subform {
+  --external-product-columns: 150px 100px 200px 160px 72px 88px 125px 90px 130px 170px 150px 190px 110px 110px 80px 130px 240px 170px 200px 50px;
+  width: 2715px;
+  min-width: 2715px;
+  max-width: none;
+}
+
+.contract-workflow .order-product-subform-head,
+.contract-workflow .order-product-subform-row {
+  display: grid;
+  grid-template-columns: var(--external-product-columns);
+  column-gap: 0;
+}
+
+.contract-workflow .order-product-subform-head {
+  min-height: 40px;
+  align-items: center;
+  border-bottom: 1px solid #cbd8e6;
+  background: #f4f7fb;
+  color: #475569;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.contract-workflow .order-product-subform-head > span {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  border-right: 1px solid #d7e1ec;
+  padding: 0 9px;
+}
+
+.contract-workflow .order-product-subform-head > span:last-child {
+  border-right: 0;
+}
+
+.contract-workflow .order-product-subform-row {
+  min-height: 44px;
+  align-items: stretch;
+  border-bottom: 1px solid #dbe5f0;
+  background: #fff;
+  padding: 0;
+}
+
+.contract-workflow .order-product-subform-row:last-child {
+  border-bottom: 0;
+}
+
+.contract-workflow .order-product-subform-row:hover {
+  background: #fbfdff;
+}
+
+.contract-workflow .order-product-cell {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 0;
+  border-right: 1px solid #dbe5f0;
+  padding: 4px 5px;
+}
+
+.contract-workflow .order-product-cell:last-child {
+  border-right: 0;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input:not([type="file"]),
+.contract-workflow .external-product-subform .order-product-cell > select,
+.contract-workflow .external-product-subform .order-product-cell > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  min-height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+  padding: 0 8px;
+  color: #334155;
+  font-size: 12px;
+  outline: 0;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > textarea {
+  resize: none;
+  padding-block: 7px;
+  line-height: 20px;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input:not([type="file"]):not([readonly]):not(:disabled):hover,
+.contract-workflow .external-product-subform .order-product-cell > select:not(:disabled):hover,
+.contract-workflow .external-product-subform .order-product-cell > textarea:not([readonly]):not(:disabled):hover {
+  border-color: #93c5fd;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input:not([type="file"]):focus,
+.contract-workflow .external-product-subform .order-product-cell > select:focus,
+.contract-workflow .external-product-subform .order-product-cell > textarea:focus {
+  border-color: #60a5fa;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input[readonly],
+.contract-workflow .external-product-subform .order-product-cell > textarea[readonly],
+.contract-workflow .external-product-subform .order-product-cell > input:disabled,
+.contract-workflow .external-product-subform .order-product-cell > select:disabled,
+.contract-workflow .external-product-subform .order-product-cell > textarea:disabled {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  cursor: default;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input[type="number"]::-webkit-inner-spin-button,
+.contract-workflow .external-product-subform .order-product-cell > input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > input::placeholder {
+  color: #94a3b8;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > .suffix-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+}
+
+.contract-workflow .external-product-subform .order-product-cell > .suffix-input:focus-within {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+}
+
+.contract-workflow .external-product-subform .order-product-cell > .suffix-input > input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 4px 0 8px;
+  outline: 0;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > .suffix-input > span {
+  flex: 0 0 auto;
+  padding-right: 8px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.contract-workflow .external-product-subform .product-tax-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.contract-workflow .external-product-subform .product-tax-input:hover {
+  border-color: #93c5fd;
+}
+
+.contract-workflow .external-product-subform .product-tax-input:focus-within {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+}
+
+.contract-workflow .external-product-subform .product-tax-input > input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 4px 0 8px;
+  color: #334155;
+  font-size: 12px;
+  outline: 0;
+}
+
+.contract-workflow .external-product-subform .product-tax-input > span {
+  flex: 0 0 auto;
+  padding-right: 8px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.contract-workflow .external-product-subform .order-product-cell > .example-filter,
+.contract-workflow .external-product-subform .order-product-cell > .order-form-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.contract-workflow .external-product-subform .example-filter-trigger {
+  width: 100%;
+  height: 36px !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+  padding: 0 8px !important;
+  color: #334155;
+  font-size: 12px;
+}
+
+.contract-workflow .external-product-subform .example-filter-trigger:hover:not(:disabled) {
+  border: 1px solid #93c5fd;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+}
+
+.contract-workflow .external-product-subform .example-filter-trigger:focus,
+.contract-workflow .external-product-subform .example-filter-trigger.is-open {
+  border: 1px solid #60a5fa;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+  outline: 0;
+}
+
+.contract-workflow .external-product-subform .example-filter-trigger.is-active {
+  border: 1px solid #bfdbfe;
+  background: #fff;
+  color: #1d4ed8;
+}
+
+.contract-workflow .external-product-subform .order-form-select .app-detail-combo {
+  height: 36px;
+  border-color: #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+}
+
+.contract-workflow .external-product-subform .order-form-select .app-detail-combo:hover:not(.is-disabled) {
+  border-color: #93c5fd;
+  background: #fff;
+}
+
+.contract-workflow .external-product-subform .order-form-select .app-detail-combo:focus-within,
+.contract-workflow .external-product-subform .order-form-select .app-detail-combo.is-open {
+  border-color: #60a5fa;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+}
+
+.contract-workflow .external-product-subform .order-form-select .app-detail-combo-input {
+  height: 100%;
+  padding-inline: 8px;
+  font-size: 12px;
+}
+
+.contract-workflow .external-product-subform .product-attachment-cell {
+  overflow: hidden;
+}
+
+.contract-workflow .external-product-subform .product-attachment-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%);
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.contract-workflow .external-product-subform .product-attachment-control:hover {
+  border-color: #93c5fd;
+}
+
+.contract-workflow .external-product-subform .product-attachment-control:focus-within {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 14%);
+}
+
+.contract-workflow .external-product-subform .product-attachment-control > input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contract-workflow .external-product-subform .product-attachment-button {
+  display: inline-flex;
+  height: 28px;
+  min-width: max-content;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.contract-workflow .external-product-subform .product-attachment-button svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+
+.contract-workflow .external-product-subform .product-attachment-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contract-workflow .order-product-cell-label {
+  display: none;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.contract-workflow .order-product-action-cell {
+  justify-content: center;
+}
+
+.contract-workflow .order-product-action-cell .icon-button {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contract-workflow .order-product-action-cell .icon-button:hover {
+  background: #fef2f2;
+}
+
+.contract-workflow .order-product-empty {
+  grid-column: 1 / -1;
+  border-top: 1px solid #eef3f8;
+}
+
+.contract-workflow .crm-product-section-title {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.contract-workflow .crm-product-count {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.contract-workflow .contract-total-summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 17px;
+  flex-wrap: wrap;
+  border-left: 3px solid var(--contract-accent);
+  background: #eff6ff;
+  color: var(--contract-muted);
+  padding: 8px 11px;
+  font-size: 11px;
+}
+
+.contract-workflow .contract-total-summary strong {
+  margin-left: 3px;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contract-workflow .contract-total-summary strong.is-negative {
+  color: #b91c1c;
+}
+
+.contract-workflow .contract-fee-table {
+  display: grid;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--contract-border-strong);
+  background: var(--contract-border-strong);
+}
+
+.contract-workflow .contract-fee-row {
+  --contract-fee-name-width: 112px;
+  --contract-fee-owner-width: 148px;
+  --contract-fee-budget-width: 188px;
+  display: grid;
+  min-width: 728px;
+  grid-template-columns: var(--contract-fee-name-width) var(--contract-fee-owner-width) var(--contract-fee-budget-width) minmax(280px, 1fr);
+  align-items: center;
+  gap: 1px;
+  background: var(--contract-border-strong);
+}
+
+.contract-workflow .contract-fee-row > * {
+  min-width: 0;
+  min-height: 43px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  padding: 4px 7px;
+}
+
+.contract-workflow .contract-fee-row-head {
+  min-height: 35px;
+  align-items: center;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.contract-workflow .contract-fee-row-head > * {
+  display: flex;
+  min-height: 35px;
+  align-items: center;
+  background: #f1f5f9;
+}
+
+.contract-workflow .contract-fee-row label {
+  display: flex;
+  align-items: center;
+}
+
+.contract-workflow .contract-fee-name {
+  display: flex;
+  align-items: center;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.contract-workflow .contract-fee-row input,
+.contract-workflow .contract-fee-row select {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+}
+
+.contract-workflow .contract-fee-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  color: var(--contract-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contract-workflow .contract-fee-budget-cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 5px;
+}
+
+.contract-workflow .contract-fee-budget-cell .icon-button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.contract-workflow .contract-payment-mode {
+  width: fit-content;
+}
+
+.contract-workflow .payment-detail-grid {
+  align-items: end;
+}
+
+.contract-workflow .suffix-input {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.contract-workflow .suffix-input input {
+  width: 100%;
+  padding-right: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.contract-workflow .suffix-input > span {
+  position: absolute;
+  right: 10px;
+  color: #64748b;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.contract-workflow .payment-amount-read {
+  display: grid;
+  min-height: 58px;
+  align-content: center;
+  gap: 3px;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+  padding: 7px 10px;
+}
+
+.contract-workflow .payment-amount-read span {
+  color: var(--contract-muted);
+  font-size: 10px;
+}
+
+.contract-workflow .payment-amount-read strong {
+  color: #1d4ed8;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contract-workflow .contract-delivery-grid textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.contract-workflow .contract-stage-body .contract-delivery-grid .contract-delivery-readonly {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.contract-workflow .contract-clause-grid,
+.contract-workflow .contract-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contract-workflow .contract-clause-grid label,
+.contract-workflow .contract-archive-grid label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.contract-workflow .contract-archive-grid > .attachment-field,
+.contract-workflow .contract-archive-grid .attachment-control,
+.contract-workflow .contract-archive-grid .attachment-toolbar,
+.contract-workflow .contract-archive-grid .attachment-list,
+.contract-workflow .contract-archive-grid .attachment-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.contract-workflow .contract-archive-grid .attachment-toolbar {
+  overflow: hidden;
+}
+
+.contract-workflow .contract-archive-grid .attachment-status,
+.contract-workflow .contract-archive-grid .attachment-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contract-workflow .contract-archive-grid .attachment-status {
+  flex: 1 1 auto;
+}
+
+.contract-workflow .contract-clause-grid label > span,
+.contract-workflow .contract-archive-grid label > span {
+  color: #475569;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.contract-workflow .contract-clause-grid textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.contract-workflow .contract-stage-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid #eef3f8;
+  padding-top: 10px;
+}
+
+.contract-workflow .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

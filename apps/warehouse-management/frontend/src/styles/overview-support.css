@@ -1,0 +1,161 @@
+.wm-overview-support-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 7px;
+}
+
+.wm-overview-support-tabs {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--mj-border);
+  padding: 0 0 7px;
+}
+
+.wm-overview-support-panel {
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius, 7px);
+  background: var(--mj-surface);
+}
+
+.wm-overview-support-panel:focus-visible {
+  outline: 2px solid var(--mj-focus-outline);
+  outline-offset: -2px;
+}
+
+.wm-overview-support-panel .wm-warehouse-occupancy {
+  min-width: 0;
+  padding: 7px;
+}
+
+.wm-overview-support-panel .wm-occupancy-list {
+  gap: 7px;
+}
+
+.wm-overview-support-panel .wm-occupancy-list > div {
+  grid-template-columns: minmax(130px, 1fr) minmax(100px, 1.4fr) 42px;
+  min-height: 38px;
+  padding: 4px 7px;
+}
+
+.wm-overview-support-panel .wm-occupancy-list > div:hover {
+  border-radius: var(--mj-control-radius, 7px);
+  background: var(--mj-primary-soft);
+}
+
+.wm-overview-support-panel .wm-overview-support-empty {
+  margin: 0;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.wm-overview-chart {
+  position: relative;
+  display: flex;
+  min-height: 158px;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 18px 16px 4px;
+}
+
+.wm-overview-chart::before {
+  position: absolute;
+  inset: 18px 16px 24px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--mj-table-border) 0,
+    var(--mj-table-border) 1px,
+    transparent 1px,
+    transparent 30px
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.wm-overview-chart-day {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 32px;
+  height: 122px;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wm-overview-chart-bars {
+  display: flex;
+  height: 94px;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.wm-overview-chart-bars span {
+  width: 8px;
+  height: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--mj-primary);
+}
+
+.wm-overview-chart-bars span.out {
+  background: var(--mj-muted);
+}
+
+.wm-overview-chart-day small {
+  color: var(--mj-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-overview-chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 12px 12px;
+  color: var(--mj-muted);
+  font-size: 11px;
+}
+
+.wm-overview-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wm-overview-chart-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--mj-primary);
+}
+
+.wm-overview-chart-legend i.out {
+  background: var(--mj-muted);
+}
+
+.wm-overview-support-panel .wm-activity-list {
+  max-height: 210px;
+  overflow: auto;
+}
+
+.wm-overview-support-panel .wm-activity-list button {
+  min-width: 0;
+  padding: 7px 10px;
+}
+
+.wm-overview-support-panel .wm-activity-list button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 700px) {
+  .wm-overview-support-panel .wm-occupancy-list > div {
+    grid-template-columns: minmax(110px, 1fr) 72px 40px;
+  }
+}

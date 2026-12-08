@@ -1,0 +1,128 @@
+/* Intake layout follows the prototype; colors and controls use platform tokens. */
+.pm-dialog.pm-intake-dialog {
+  width: min(980px, calc(100vw - 28px));
+  border-radius: var(--mj-dialog-radius);
+  background: var(--mj-surface);
+  color: var(--mj-body);
+}
+.pm-intake-dialog .pm-dialog-header p { overflow-wrap: anywhere; }
+.pm-intake-dialog:has(.pm-product-receipts) > .pm-dialog-header { flex-shrink: 0; }
+.pm-intake-dialog .pm-intake-body {
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 16px;
+}
+.pm-intake-dialog .pm-intake-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--mj-control-radius);
+  background: var(--mj-primary-soft);
+  color: var(--mj-body);
+}
+.pm-intake-status strong {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--mj-surface);
+  color: var(--mj-primary);
+}
+.pm-intake-dialog .pm-intake-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+.pm-intake-meta dt { color: var(--mj-muted); font-size: 12px; margin-bottom: 6px; }
+.pm-intake-meta dd { margin: 0; color: var(--mj-text); overflow-wrap: anywhere; line-height: 1.6; }
+.pm-intake-source { justify-self: start; }
+.pm-intake-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--mj-table-border);
+  border-radius: var(--mj-control-radius);
+}
+.pm-intake-table-scroll table { width: 100%; min-width: 680px; table-layout: fixed; border-collapse: collapse; margin: 0; }
+.pm-intake-table-scroll th { background: var(--mj-surface-soft); color: var(--mj-body); text-align: left; }
+.pm-intake-table-scroll :is(th, td) {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-bottom: 1px solid var(--mj-table-border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.pm-intake-table-scroll th:nth-child(1) { width: 24%; }
+.pm-intake-table-scroll th:nth-child(2) { width: 19%; }
+.pm-intake-table-scroll th:nth-child(3) { width: 12%; }
+.pm-intake-table-scroll th:nth-child(4) { width: 15%; }
+.pm-intake-table-scroll th:nth-child(5) { width: 30%; }
+.pm-intake-table-scroll tbody tr:nth-child(even) { background: var(--mj-surface-soft); }
+.pm-intake-table-scroll tbody tr:hover { background: var(--mj-primary-soft); }
+.pm-intake-table-scroll tbody tr:last-child td { border-bottom: 0; }
+.pm-intake-table-scroll td :is(strong, small) { display: block; }
+.pm-intake-table-scroll td strong { color: var(--mj-text); }
+.pm-intake-table-scroll td small { margin-top: 4px; color: var(--mj-muted); }
+.pm-intake-assignment h3 {
+  margin: 0 0 10px;
+  padding-left: 9px;
+  border-left: 3px solid var(--mj-primary);
+  font-size: 14px;
+  color: var(--mj-text);
+}
+.pm-intake-help { margin: 0 0 12px; font-size: 12px; line-height: 1.6; color: var(--mj-muted); }
+.pm-intake-series-list { border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); overflow: hidden; }
+.pm-intake-series-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 14px;
+  background: var(--mj-surface);
+}
+.pm-intake-series-row + .pm-intake-series-row { border-top: 1px solid var(--mj-border); }
+.pm-intake-series-row :is(strong, small) { display: block; }
+.pm-intake-series-row strong { color: var(--mj-text); }
+.pm-intake-series-row small { margin-top: 5px; font-size: 12px; line-height: 1.6; color: var(--mj-muted); overflow-wrap: anywhere; }
+.pm-intake-series-row .pm-intake-missing, .pm-intake-missing { color: var(--mj-warning); }
+.pm-intake-owner { display: grid; gap: 8px; min-width: 0; }
+.pm-intake-owner-result { display: flex; align-items: center; justify-content: flex-end; gap: 9px; flex-wrap: wrap; }
+.pm-intake-auto { padding: 3px 7px; border-radius: 6px; background: var(--mj-primary-soft); color: var(--mj-primary); font-size: 12px; }
+.pm-intake-owner-result .pm-link { color: var(--mj-primary); font-size: 12px; }
+.pm-intake-dialog .pm-field { margin: 0; }
+.pm-intake-dialog .pm-field :is(input, textarea, select) {
+  min-height: var(--mj-control-height);
+  border-color: var(--mj-border);
+  border-radius: var(--mj-control-radius);
+  background: var(--mj-surface);
+  color: var(--mj-text);
+}
+.pm-intake-dialog .pm-field [aria-invalid="true"] { border-color: var(--mj-danger); }
+.pm-intake-dialog .pm-field textarea { resize: vertical; }
+.pm-intake-dialog .pm-button { min-height: var(--mj-control-height); border-radius: var(--mj-control-radius); }
+.pm-intake-dialog .pm-dialog-footer { border-color: var(--mj-border); background: var(--mj-surface); }
+.pm-intake-history { font-size: 13px; }
+.pm-intake-history summary { cursor: pointer; color: var(--mj-primary); padding: 6px 0; }
+.pm-intake-history article { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface); }
+.pm-intake-history article :is(strong, small) { display: block; }
+.pm-intake-history article strong { color: var(--mj-text); }
+.pm-intake-history small { margin-top: 4px; color: var(--mj-muted); }
+.pm-intake-dialog :is(.pm-intake-history p, .pm-intake-summary p) { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pm-intake-summary { padding: 16px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface-soft); }
+.pm-intake-blockers {
+  padding: 12px 14px;
+  border: 1px solid var(--mj-border);
+  border-left: 3px solid var(--mj-warning);
+  border-radius: var(--mj-control-radius);
+  background: var(--mj-surface-soft);
+  color: var(--mj-warning);
+  overflow-wrap: anywhere;
+}
+.pm-intake-blockers p { margin: 0; }
+/* The shared drawer teleports its root; target the rendered label, not a component class. */
+.platform-detail-drawer-root[aria-labelledby="pm-intake-source-title"] { z-index: calc(var(--mj-layer-dialog) + 5); }
+.platform-detail-drawer-root[aria-labelledby="pm-intake-source-title"] .pm-drawer-body { min-height: 0; overflow: auto; }

@@ -1,0 +1,72 @@
+{
+  "updatedAt": "2026-11-24T04:19:57.504588+00:00",
+  "phase": "procurement final backend, workers and frontend published; production frontend remains at its existing release",
+  "compatibleBackendsPublished": true,
+  "formalFrontendsPublished": false,
+  "preview": {
+    "procurement-management": "https://oa.hzmaijie.com:4433/__preview/start?app=procurement-management",
+    "production-scheduling": "https://oa.hzmaijie.com:4433/__preview/start?app=production-scheduling"
+  },
+  "images": {
+    "procurementReview": "mj_program/procurement-management-backend:task-sheet-review-20261124-0325",
+    "procurementFinalCandidate": "mj_program/procurement-management-backend:task-sheet-final-20261124-0325",
+    "production": "mj_program/production-scheduling-backend:task-sheet-handoff-20261124-0340",
+    "formalFrontends": {
+      "procurement-management-frontend": "mj_program/procurement-management-frontend:all-pending-20261124-040518",
+      "production-scheduling-frontend": "mj_program/production-scheduling-frontend:material-availability-20261124-030944-scoped"
+    },
+    "procurementFinalPublished": "mj_program/procurement-management-backend:all-pending-20261124-040518"
+  },
+  "migrations": {
+    "procurement-management": [
+      "0099",
+      "0100",
+      "0101"
+    ],
+    "production-scheduling": [
+      "0010",
+      "0011"
+    ],
+    "applied": true
+  },
+  "runtime": {
+    "backendAndWorkerHealthy": 6,
+    "newDispatches": 0,
+    "newClaims": 0,
+    "directoryCodes": [
+      "sheet",
+      "wood",
+      "assembly",
+      "electronics"
+    ],
+    "directoryConfigured": false
+  },
+  "validation": {
+    "procurementFrontendUnit": 423,
+    "productionFrontendUnit": 7,
+    "productionPostgresqlFinalImage": 41,
+    "transitionalProcurementPostgresql": 24,
+    "httpScenarios": 7,
+    "serviceAuthenticationCalls": 33
+  },
+  "pending": [
+    "production frontend preview confirmation and separate release",
+    "real authorized browser acceptance",
+    "controlled end-to-end warehouse service acceptance",
+    "real production workshop/process/resource/group configuration before execution"
+  ],
+  "automaticHistoryCleanup": "paused: PROCUREMENT_HISTORY_CLEANUP_PAUSED=1 on all procurement backend/worker services",
+  "backupRoot": "backups/apps/procurement-management/task-sheet-handoff-20261124-014500",
+  "deploymentCompose": "backups/apps/procurement-management/task-sheet-handoff-20261124-014500/after-material-release/compose-review.json",
+  "sourceDriftRecord": "backups/apps/procurement-management/task-sheet-handoff-20261124-014500/after-material-release/source-drift.json",
+  "formalFrontendsByApp": {
+    "procurement-management": true,
+    "production-scheduling": false
+  },
+  "procurementFinalPublication": {
+    "version": "all-pending-20261124-040518",
+    "record": "deployment-all-pending-20261124-040518.md",
+    "servicesHealthy": 5,
+    "newDispatchesCreatedByPublication": 0
+  }
+}

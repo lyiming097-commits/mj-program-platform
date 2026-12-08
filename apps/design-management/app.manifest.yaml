@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "design-management",
+  "name": "定制设计管理系统",
+  "description": "订单定制设计、图纸交付与版本追踪",
+  "icon": "DraftingCompass",
+  "status": "active",
+  "order": 135,
+  "portal": {
+    "visible": true,
+    "path": "/design-management/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "design-management-backend",
+      "service": "design-management-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "design_management_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/design-management/",
+      "target": "design-management-backend",
+      "port": 8000
+    },
+    {
+      "path": "/design-management",
+      "exact": true,
+      "target": "design-management-frontend"
+    },
+    {
+      "path": "/design-management/",
+      "target": "design-management-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "design-management-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "design-management-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "design-management-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "design-management-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/design-management-backend:design-initial-20261201-084925",
+        "container_name": "mj_design_management_backend",
+        "depends_on": {
+          "design-management-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "design_management_edge_net",
+          "mj_services",
+          "design_management_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/design-management/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DJANGO_ALLOWED_HOSTS": "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1},design-management-backend",
+          "DB_HOST": "design-management-postgres",
+          "DB_NAME": "design_management_db",
+          "DB_USER": "design_management_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "DESIGN_DRAWING_ROOT": "/app/uploads"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        },
+        "volumes": [
+          "design_management_drawings:/app/uploads"
+        ]
+      },
+      "design-management-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/design-management-frontend:design-initial-20261201-084925",
+        "container_name": "mj_design_management_frontend",
+        "networks": [
+          "design_management_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/design-management/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "design-management-frontend"
+        }
+      },
+      "design-management-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_design_management_postgres",
+        "environment": {
+          "POSTGRES_USER": "design_management_user",
+          "POSTGRES_DB": "design_management_db"
+        },
+        "volumes": [
+          "design_management_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "design_management_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "design_management_edge_net": {
+        "name": "mj_program_design_management_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.48.0/24",
+              "gateway": "198.19.48.1"
+            }
+          ]
+        }
+      },
+      "design_management_db_net": {
+        "name": "mj_program_design_management_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.49.0/24",
+              "gateway": "198.19.49.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "design_management_postgres_data": {},
+      "design_management_drawings": {}
+    }
+  }
+}

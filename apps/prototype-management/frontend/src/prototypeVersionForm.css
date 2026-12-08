@@ -1,0 +1,166 @@
+/* Card and attachment-row layout copied/adapted from VersionsBoard.vue.
+   Only the two desktop version dialogs use this root; their body owns scrolling. */
+.prototype-version-form-dialog {
+  --prototype-version-body-inset: 16px 18px;
+  --prototype-version-card-gap: 14px;
+  --prototype-version-card-padding: 14px;
+  --prototype-version-card-radius: 7px;
+  --prototype-version-content-gap: 13px;
+  --prototype-version-head-height: 24px;
+  --prototype-version-row-gap: 6px;
+  --prototype-version-row-inset: 6px 8px;
+  --prototype-version-row-radius: 5px;
+  --prototype-version-action-gap: 8px;
+  --prototype-version-action-size: 28px;
+}
+.prototype-version-form-dialog .prototype-version-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--mj-surface-soft);
+  padding: var(--prototype-version-body-inset);
+}
+.prototype-version-form-dialog .prototype-version-form-body fieldset {
+  display: grid;
+  min-width: 0;
+  gap: var(--prototype-version-card-gap);
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.prototype-version-form-dialog .prototype-version-form-card {
+  display: grid;
+  min-width: 0;
+  gap: var(--prototype-version-content-gap);
+  border: 1px solid var(--mj-border);
+  border-radius: var(--prototype-version-card-radius);
+  background: var(--mj-surface);
+  padding: var(--prototype-version-card-padding);
+}
+.prototype-version-form-dialog .prototype-version-form-card-head {
+  display: flex;
+  min-width: 0;
+  min-height: var(--prototype-version-head-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--prototype-version-action-gap);
+  border-bottom: 1px solid var(--mj-border);
+  padding-bottom: var(--prototype-version-action-gap);
+}
+.prototype-version-form-dialog .prototype-version-form-card-head h3,
+.prototype-version-form-dialog .prototype-version-attachment-section h4 {
+  margin: 0;
+  color: var(--mj-body);
+  font-size: var(--mj-text-size);
+  font-weight: 600;
+}
+.prototype-version-form-dialog .prototype-version-form-card-head > span,
+.prototype-version-form-dialog .prototype-version-attachment-list-label,
+.prototype-version-form-dialog .prototype-version-attachment-status {
+  color: var(--mj-muted);
+  font-size: var(--mj-caption-size);
+}
+.prototype-version-form-dialog .prototype-version-attachment-section {
+  display: grid;
+  min-width: 0;
+  gap: var(--prototype-version-action-gap);
+}
+.prototype-version-form-dialog .prototype-version-attachment-section + .prototype-version-attachment-section {
+  border-top: 1px solid var(--mj-border);
+  padding-top: var(--prototype-version-content-gap);
+}
+.prototype-version-form-dialog .prototype-upload-field,
+.prototype-version-form-dialog .prototype-help,
+.prototype-version-form-dialog .prototype-version-attachment-list-label,
+.prototype-version-form-dialog .prototype-version-attachment-status { margin: 0; }
+.prototype-version-form-dialog .prototype-version-attachment-list,
+.prototype-version-form-dialog .prototype-selected-attachment-list {
+  display: grid;
+  min-width: 0;
+  gap: var(--prototype-version-row-gap);
+  margin: 0;
+  border: 0;
+  padding: 0;
+  list-style: none;
+}
+.prototype-version-form-dialog .prototype-version-attachment-row,
+.prototype-version-form-dialog .prototype-selected-attachment-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--prototype-version-action-gap);
+  border: 1px solid var(--mj-border);
+  border-radius: var(--prototype-version-row-radius);
+  padding: var(--prototype-version-row-inset);
+}
+.prototype-version-form-dialog .prototype-version-attachment-info { flex: 1; min-width: 0; }
+.prototype-version-form-dialog .prototype-version-attachment-status { display: flex; min-width: 0; gap: var(--prototype-version-row-gap); }
+.prototype-version-form-dialog .prototype-version-attachment-status > span:last-child { flex-shrink: 0; }
+.prototype-version-form-dialog .prototype-version-replacement-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prototype-version-form-dialog .is-pending-removal .prototype-version-attachment-status { color: var(--mj-danger); }
+.prototype-version-form-dialog .prototype-version-edit-actions { display: flex; flex-shrink: 0; align-items: center; gap: var(--prototype-version-action-gap); }
+.prototype-version-form-dialog .prototype-version-edit-actions button { white-space: nowrap; }
+.prototype-version-form-dialog .prototype-file-preview-button,
+.prototype-version-form-dialog .prototype-file-entry > a > span { flex: 1; min-width: 0; }
+.prototype-version-form-dialog .prototype-file-entry > a { width: 100%; }
+.prototype-version-form-dialog .prototype-version-attachment-picker {
+  display: grid;
+  min-width: 0;
+  gap: var(--prototype-version-action-gap);
+  overflow: visible;
+  background: transparent;
+}
+.prototype-version-form-dialog .prototype-version-attachment-picker > button,
+.prototype-version-form-dialog .prototype-version-attachment-picker > div {
+  border: 1px dashed var(--mj-border);
+  border-radius: var(--prototype-version-row-radius);
+  background: var(--mj-surface-soft);
+}
+.prototype-version-form-dialog .prototype-version-attachment-picker.is-drag-active > button,
+.prototype-version-form-dialog .prototype-version-attachment-picker.is-drag-active > div {
+  border-color: var(--mj-primary);
+  background: var(--mj-primary-soft);
+}
+.prototype-version-form-dialog .prototype-version-attachment-picker > button:focus-visible {
+  outline: 2px solid var(--mj-primary);
+  outline-offset: 2px;
+}
+.prototype-version-form-dialog .prototype-selected-attachment-row > button {
+  width: var(--prototype-version-action-size);
+  height: var(--prototype-version-action-size);
+  border: 1px solid var(--mj-border);
+  border-radius: var(--prototype-version-row-radius);
+  background: var(--mj-surface);
+}
+
+/* Current source-backed version form follows procurement intake approval.
+   Legacy upload dialogs keep their existing layout. */
+.school-version-form-dialog.prototype-version-form-dialog.prototype-version-compact-dialog {
+    --prototype-version-body-inset: 12px;
+    --prototype-version-card-gap: 12px;
+    --prototype-version-card-padding: 10px;
+    --prototype-version-card-radius: var(--mj-control-radius);
+    --prototype-version-content-gap: 12px;
+    --prototype-version-label-width: 132px;
+    width: min(980px, var(--prototype-desktop-width));
+  }
+.prototype-version-compact-dialog .prototype-version-edit-header > div { min-width: 0; }
+.prototype-version-compact-dialog .prototype-version-edit-header p { margin: 3px 0 0; color: var(--mj-muted); font-size: var(--mj-caption-size); }
+.prototype-version-compact-dialog .prototype-version-form-card { gap: var(--prototype-version-action-gap); }
+.prototype-version-compact-dialog .prototype-version-form-card-head { min-height: 20px; padding: 0; border: 0; align-items: baseline; flex-wrap: wrap; }
+.prototype-version-compact-dialog .prototype-version-form-card-head h3 { font-size: 14px; }
+.prototype-version-compact-dialog .prototype-version-notes-card .prototype-field { display: grid; grid-template-columns: var(--prototype-version-label-width) minmax(0, 1fr); gap: 4px var(--prototype-version-content-gap); align-items: start; margin: 0; }
+.prototype-version-compact-dialog .prototype-version-notes-card label { padding-top: var(--prototype-version-action-gap); }
+.prototype-version-compact-dialog .prototype-version-notes-card textarea { min-height: 82px; resize: vertical; }
+.prototype-version-compact-dialog .prototype-version-notes-card .prototype-field-error { grid-column: 2; }
+.prototype-version-attachment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--prototype-version-content-gap); }
+.prototype-version-compact-dialog .prototype-version-attachment-section { align-content: start; }
+.prototype-version-compact-dialog .prototype-version-attachment-section.is-prototype { grid-column: 1 / -1; }
+.prototype-version-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--prototype-version-action-gap); }
+.prototype-version-compact-dialog .prototype-version-attachment-section h4 { font-size: 13px; }
+.prototype-version-group-heading > span { color: var(--mj-muted); font-size: var(--mj-caption-size); line-height: 1.6; }
+.prototype-version-compact-dialog .prototype-version-attachment-picker > div { gap: var(--prototype-version-action-gap); min-height: 0; flex-wrap: wrap; padding: 8px 10px; }
+.prototype-version-compact-dialog .prototype-version-attachment-list-label { display: none; }
+.prototype-version-compact-dialog .prototype-version-form-help { border-top: 1px solid var(--mj-border); padding-top: var(--prototype-version-action-gap); }
+.prototype-version-compact-dialog #school-version-edit-files-error:empty { display: none; }

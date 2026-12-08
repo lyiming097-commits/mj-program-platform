@@ -1,10 +1,35 @@
 import type { ApprovalCreated, ApprovalRecord, AuthUser, CategorySupervisorConfig, FormRecord, FormSchema, FormValues, SupervisorDirectory, WorkflowRunResult, WorkflowPreview, WorkflowSchema, WorkflowTaskInboxItem } from './types'
+import type { DepartmentOption } from './types'
+
 import type { PersonnelFlow, PersonnelImpact, WorkflowCategoryDefinition, WorkflowCategorySettings } from './types'
 
-import { apiFetchRaw, logoutLoginSession } from './session'
+import { loginSessionIdentityKey } from '@platform-ui'
+import { apiFetchRaw, loadLoginSession, logoutLoginSession } from './session'
+import { isPortalEmbedded } from './portal-entry'
 import type { UploadedFileInfo } from './types'
+const pendingReads = new Map<string, Promise<unknown>>()
+async function sharePendingRead<T>(path: string, read: () => Promise<T>): Promise<T> {
+  if (!isPortalEmbedded()) return read()
+  const key = `${loginSessionIdentityKey(loadLoginSession())}:${path}`
+  let pending = pendingReads.get(key) as Promise<T> | undefined
+  if (!pending) {
+    pending = read().finally(() => { if (pendingReads.get(key) === pending) pendingReads.delete(key) })
+    pendingReads.set(key, pending)
+  }
+  // Only share overlapping reads. Later refreshes still check permissions and
+  // current data on the server; editors must not mutate another reader's copy.
+  return structuredClone(await pending)
+}
 function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
-  return apiFetchRaw(input.replace(/^\/api\//, '/api/form-designer/'), { ...init, credentials: 'same-origin' })
+  const headers = new Headers(init.headers)
+  headers.set('X-Approval-Department-Values', 'reference')
+  return apiFetchRaw(input.replace(/^\/api\//, '/api/form-designer/'), { ...init, headers, credentials: 'same-origin' })
+}
+
+export async function listDepartmentDirectory(): Promise<{ items: DepartmentOption[]; orgRevision: number }> {
+  const response = await apiFetch('/api/departments/directory')
+  if (!response.ok) throw await apiError(response, '部门加载失败，请重试')
+  return response.json()
 }
 
 export async function uploadFieldFile(file: File, workflowId: string, fieldId: string, runId?: string, taskId?: string): Promise<UploadedFileInfo> {
@@ -55,9 +80,11 @@ export async function loadForm(id: string): Promise<FormSchema> {
 }
 
 export async function listForms(): Promise<FormSchema[]> {
-  const response = await apiFetch('/api/forms')
-  if (!response.ok) throw new Error('无法读取表单列表')
-  return response.json() as Promise<FormSchema[]>
+  return sharePendingRead('/api/forms', async () => {
+    const response = await apiFetch('/api/forms')
+    if (!response.ok) throw new Error('无法读取表单列表')
+    return response.json() as Promise<FormSchema[]>
+  })
 }
 
 export async function saveForm(form: FormSchema): Promise<FormSchema> {
@@ -111,9 +138,12 @@ export async function loadWorkflow(id: string): Promise<WorkflowSchema> {
 }
 
 export async function listWorkflows(recycle = false): Promise<WorkflowSchema[]> {
-  const response = await apiFetch('/api/workflows' + (recycle ? '?recycle=true' : ''))
-  if (!response.ok) throw new Error('无法读取工作流列表')
-  return response.json() as Promise<WorkflowSchema[]>
+  const path = '/api/workflows' + (recycle ? '?recycle=true' : '')
+  return sharePendingRead(path, async () => {
+    const response = await apiFetch(path)
+    if (!response.ok) throw new Error('无法读取工作流列表')
+    return response.json() as Promise<WorkflowSchema[]>
+  })
 }
 
 export async function listWorkflowAudit(): Promise<Array<{ id: number; action: string; actorId: string; effectiveUserId: string; createdAt: string }>> {
@@ -199,9 +229,11 @@ export async function currentUser(): Promise<AuthUser> {
 export async function logout(): Promise<void> { await logoutLoginSession() }
 
 export async function listUserDirectory(): Promise<AuthUser[]> {
-  const response = await apiFetch('/api/users/directory')
-  if (!response.ok) throw await apiError(response, '无法读取员工目录')
-  return response.json() as Promise<AuthUser[]>
+  return sharePendingRead('/api/users/directory', async () => {
+    const response = await apiFetch('/api/users/directory')
+    if (!response.ok) throw await apiError(response, '无法读取员工目录')
+    return response.json() as Promise<AuthUser[]>
+  })
 }
 
 export async function listTaskInbox(): Promise<WorkflowTaskInboxItem[]> {
@@ -276,9 +308,11 @@ export async function saveCategorySupervisors(payload: { category: string; super
 }
 
 export async function listWorkflowCategories(): Promise<WorkflowCategoryDefinition[]> {
-  const response = await apiFetch('/api/workflow-categories')
-  if (!response.ok) throw await apiError(response, '无法读取流程分类')
-  return response.json()
+  return sharePendingRead('/api/workflow-categories', async () => {
+    const response = await apiFetch('/api/workflow-categories')
+    if (!response.ok) throw await apiError(response, '无法读取流程分类')
+    return response.json()
+  })
 }
 
 export async function getWorkflowCategorySettings(): Promise<WorkflowCategorySettings> {

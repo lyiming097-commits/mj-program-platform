@@ -1,0 +1,66 @@
+
+  .pm-task-workspace.pm-stock-page .pm-stock-tabs-toolbar .pm-page-header {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+.pm-task-workspace.pm-stock-page .pm-stock-tabs-toolbar .pm-page-header-main {
+    display: flex;
+    width: auto;
+  }
+.pm-stock-workspace .pm-stock-view-toolbar {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px 12px;
+    padding: 7px 9px;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface-muted, #f8fafc);
+  }
+.pm-task-workspace .pm-stock-workspace .pm-stock-tabs-toolbar {
+    padding: 0 0 4px;
+    border: 0;
+    border-bottom: 1px solid var(--mj-border);
+    border-radius: 0;
+  }
+.pm-stock-workspace .pm-stock-filter-group {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+.pm-stock-workspace .pm-stock-filter-label {
+    color: var(--mj-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+.pm-stock-workspace .pm-stock-actions {
+    display: flex;
+    align-self: start;
+    justify-content: flex-end;
+  }
+.pm-task-workspace .pm-stock-workspace .pm-metrics {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+.pm-task-workspace .pm-stock-workspace .pm-metric {
+    min-height: 36px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+.pm-task-workspace .pm-stock-workspace .pm-metric > span {
+    white-space: nowrap;
+  }
+.pm-task-workspace .pm-stock-workspace .pm-metric strong {
+    font-size: 16px;
+    line-height: 22px;
+  }

@@ -1,0 +1,18 @@
+[Unit]
+Description=Workspace frontend preview proxy
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/mj_program_platform
+Environment=FRONTEND_PREVIEW_HOST=172.26.0.1
+Environment=FRONTEND_PREVIEW_PORT=5612
+Environment=FRONTEND_PREVIEW_AUTH_ORIGIN=http://127.0.0.1:18080
+ExecStart=/usr/bin/node /usr/local/mj_program_platform/scripts/frontend-preview.mjs
+Restart=always
+RestartSec=2
+KillMode=mixed
+TimeoutStopSec=8
+
+[Install]
+WantedBy=default.target

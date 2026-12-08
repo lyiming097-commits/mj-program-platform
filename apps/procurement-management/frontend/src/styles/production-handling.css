@@ -1,0 +1,6 @@
+/* The task-sheet surface owns the only body scroller and action footer. */
+.pm-dialog.pm-production-handling { width: min(980px, calc(100vw - 28px)); }
+.pm-production-handling .pm-dialog-header { flex-shrink: 0; padding: 12px 16px; }
+.pm-production-handling .pm-dialog-header > div { min-width: 0; overflow-wrap: anywhere; }
+.pm-production-handling .pm-dialog-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.pm-production-handling .pm-dialog-header p { margin-top: 3px; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "help",
+  "name": "我要帮助",
+  "description": "内部求助与协作解决",
+  "icon": "HandHelping",
+  "status": "active",
+  "order": 115,
+  "portal": {
+    "visible": true,
+    "path": "/help/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "help-backend",
+      "service": "help-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "help_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/help/",
+      "target": "help-backend",
+      "port": 8000
+    },
+    {
+      "path": "/help",
+      "exact": true,
+      "target": "help-frontend"
+    },
+    {
+      "path": "/help/",
+      "target": "help-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "help-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "help-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "help-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "help-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/help-backend:${APP_VERSION:-local}",
+        "container_name": "mj_help_backend",
+        "depends_on": {
+          "help-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "help_edge_net",
+          "mj_services",
+          "help_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/help/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "help-postgres",
+          "DB_NAME": "help_db",
+          "DB_USER": "help_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,help-backend,localhost,127.0.0.1",
+          "CORS_ALLOWED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "DJANGO_CSRF_TRUSTED_ORIGINS": "https://oa.hzmaijie.com,https://oa.hzmaijie.com:4433",
+          "MEDIA_ROOT": "/app/uploads",
+          "DATA_UPLOAD_MAX_MEMORY_SIZE": "50331648",
+          "FILE_UPLOAD_MAX_MEMORY_SIZE": "2097152",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "volumes": [
+          "help_uploads:/app/uploads"
+        ],
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "help-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/help-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_help_frontend",
+        "networks": [
+          "help_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/help/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "help-frontend"
+        }
+      },
+      "help-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_help_postgres",
+        "environment": {
+          "POSTGRES_USER": "help_user",
+          "POSTGRES_DB": "help_db"
+        },
+        "volumes": [
+          "help_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "help_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "help_edge_net": {
+        "name": "mj_program_help_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.18.0/24",
+              "gateway": "198.19.18.1"
+            }
+          ]
+        }
+      },
+      "help_db_net": {
+        "name": "mj_program_help_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.19.0/24",
+              "gateway": "198.19.19.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "help_postgres_data": {},
+      "help_uploads": {}
+    }
+  }
+}

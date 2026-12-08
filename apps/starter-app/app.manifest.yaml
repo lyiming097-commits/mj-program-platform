@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-app",
+  "name": "应用模板",
+  "description": "用于后续样式调整的标准空白应用",
+  "icon": "PanelsTopLeft",
+  "status": "active",
+  "order": 100,
+  "portal": {
+    "visible": false,
+    "path": "/starter-app/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "starter-app-backend",
+      "service": "starter-app-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "starter_app_edge_v2_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/starter-app/",
+      "target": "starter-app-backend",
+      "port": 8000
+    },
+    {
+      "path": "/starter-app",
+      "exact": true,
+      "target": "starter-app-frontend"
+    },
+    {
+      "path": "/starter-app/",
+      "target": "starter-app-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "starter-app-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "starter-app-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "starter-app-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "starter-app-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/starter-app-backend:${APP_VERSION:-local}",
+        "container_name": "mj_starter_app_backend",
+        "depends_on": {
+          "starter-app-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "starter_app_edge_v2_net",
+          "mj_services",
+          "starter_app_db_v2_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/starter-app/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "starter-app-postgres",
+          "DB_NAME": "starter_app_db",
+          "DB_USER": "starter_app_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "starter-app-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/starter-app-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_starter_app_frontend",
+        "networks": [
+          "starter_app_edge_v2_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/starter-app/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "starter-app-frontend"
+        }
+      },
+      "starter-app-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_starter_app_postgres",
+        "environment": {
+          "POSTGRES_USER": "starter_app_user",
+          "POSTGRES_DB": "starter_app_db"
+        },
+        "volumes": [
+          "starter_app_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "starter_app_db_v2_net"
+        ]
+      }
+    },
+    "networks": {
+      "starter_app_edge_v2_net": {
+        "name": "mj_program_starter_app_edge_v2",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.10.0/24",
+              "gateway": "198.19.10.1"
+            }
+          ]
+        }
+      },
+      "starter_app_db_v2_net": {
+        "name": "mj_program_starter_app_db_v2",
+        "internal": true,
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.11.0/24",
+              "gateway": "198.19.11.1"
+            }
+          ]
+        }
+      }
+    },
+    "volumes": {
+      "starter_app_postgres_data": {}
+    }
+  }
+}

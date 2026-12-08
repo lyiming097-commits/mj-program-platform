@@ -1,0 +1,138 @@
+--- a/scripts/frontend-preview-apps.py
++++ b/scripts/frontend-preview-apps.py
+@@ -13,6 +13,8 @@
+ root = Path(__file__).resolve().parents[1]
+ apps = []
+ pending = load_pending_apps(root)
++registry_path = root / '.runtime' / 'apps-registry.json'
++installed_ids = {app['id'] for app in json.loads(registry_path.read_text())['apps']} if registry_path.is_file() else None
+ for manifest in discover_manifests(root):
+     app = manifest.data
+     frontend_routes = [
+@@ -28,6 +30,11 @@
+         if not route["exact"] and route["path"] != "/assets/"
+     ]
+     base = min(bases, key=len) if bases else frontend_routes[0]["path"]
++    # New, undeployed Apps need a route already owned by the authenticated preview service.
++    # Business API URLs remain canonical and keep their real authentication/permissions.
++    if installed_ids is not None and app['id'] not in installed_ids:
++        base = f"/__preview/apps/{app['id']}/"
++        frontend_routes = [{"path": base, "exact": False}]
+     apps.append({
+         "id": app["id"],
+         "name": app["name"],
+--- a/apps/production-order-new/backend/production_order_new_api/api/design_bridge.py
++++ b/apps/production-order-new/backend/production_order_new_api/api/design_bridge.py
+@@ -0,0 +1,48 @@
++"""Install in production_order_new_api/api/design_bridge.py; API-only integration."""
++import os
++from urllib.parse import urlencode
++from django.db import transaction
++from django.http import JsonResponse
++from ..procurement_bridge.views import endpoint, body
++from ..procurement_bridge.preparation import order_for
++from ..procurement_bridge.transport import exchange, credentials
++from ..procurement_bridge.protocol import require, BridgeError
++from ..services.order_stage_access import can_enter_order
++
++
++def source_lines(order):
++    return [{'lineId': line.crm_product_line_id or str(line.pk), 'orderNo': order.order_no,
++        'projectName': order.project_name, 'customerName': order.customer_name,
++        'productName': line.product_name, 'specification': line.specification or line.brand_model,
++        'quantity': str(line.quantity), 'unit': line.unit, 'requirements': line.other_note,
++        'expectedDate': '', 'salesperson': order.owner_name, 'commercialOwner': order.business_user_name,
++        'references': ''} for line in order.lines.all() if line.customization_type == 'custom']
++
++
++def peer(data=None, order_id=''):
++    base = os.getenv('COMMERCE_DESIGN_URL', 'http://design-management-backend:8000/api/design-management/internal/commerce')
++    return exchange(base + ('?' + urlencode({'orderId': order_id}) if data is None else ''), data=data, headers=credentials())
++
++
++@endpoint(['GET', 'POST'])
++def design_bridge(request, order_id):
++    # Same object scope as the order workspace; stage completion is independent.
++    order = order_for(request, order_id, write=request.method == 'POST')
++    if request.method == 'POST':
++        payload = body(request)
++        with transaction.atomic():
++            order = order_for(request, order_id, write=True, lock=True)
++            require(not order.deleted_at and not order.archived_at and order.lifecycle not in ('completed', 'cancelled'), '订单已关闭，不能下发设计', 'ORDER_CLOSED', 409)
++            require(payload.get('revision') == order.updated_at.isoformat(), '订单已更新，请保存并刷新后再下发', 'VERSION_CONFLICT', 409)
++            lines = source_lines(order)
++            require(bool(lines) and len(lines) <= 100, '请保存 1 至 100 个定制产品后再下发', 'INVALID_LINES', 400)
++            result = peer({'orderId': str(order.pk), 'sourceVersion': order.updated_at.isoformat(), 'items': lines,
++                'userId': request.auth_user_id, 'actorId': getattr(request, 'auth_actor_user_id', '') or request.auth_user_id})
++        return JsonResponse({'ok': True, 'items': result['items']})
++    tasks, error = None, ''
++    try:
++        tasks = peer(order_id=str(order.pk))['items']
++    except BridgeError as exc:
++        error = str(exc)
++    return JsonResponse({'ok': True, 'items': tasks, 'sourceLines': source_lines(order), 'revision': order.updated_at.isoformat(),
++        'canPublish': can_enter_order(request, order) and not order.deleted_at and not order.archived_at and order.lifecycle not in ('completed','cancelled'), 'syncError': error})
+--- a/apps/production-order-new/frontend/src/components/OrderDesignBridge.vue
++++ b/apps/production-order-new/frontend/src/components/OrderDesignBridge.vue
+@@ -0,0 +1,34 @@
++<script setup>
++import { ref, watch, onBeforeUnmount } from 'vue';
++import { ExternalLink, Send, RefreshCw } from '@lucide/vue';
++import { apiGet, apiPost } from '@/api';
++const props = defineProps({ order: Object, suspended: Boolean });
++const emit = defineEmits(['blocked']);
++const info = ref(null), loading = ref(false), error = ref('');
++let generation = 0;
++const labels = { pending: '待接单', in_progress: '设计中', completed: '已完成' };
++async function load() {
++  const current = ++generation; loading.value = true; error.value = '';
++  try { const data = await apiGet(`/api/production-order-new/sales-orders/${props.order.id}/design-tasks`); if (current === generation) info.value = data; }
++  catch (reason) { if (current === generation) error.value = reason.message; }
++  finally { if (current === generation) loading.value = false; }
++}
++async function publish() {
++  if (loading.value || props.suspended) return;
++  loading.value = true; error.value = ''; emit('blocked', true);
++  try { await apiPost(`/api/production-order-new/sales-orders/${props.order.id}/design-tasks`, { revision: info.value.revision }); await load(); }
++  catch (reason) { error.value = reason.message; }
++  finally { loading.value = false; emit('blocked', false); }
++}
++watch(() => props.order.id, load, { immediate: true });
++onBeforeUnmount(() => { generation++; emit('blocked', false); });
++</script>
++<template>
++  <section class="mt-4 border-t border-slate-200 pt-4" aria-label="定制设计任务">
++    <div class="flex flex-wrap items-center gap-2"><h4 class="mr-auto text-sm font-semibold text-slate-700">定制产品设计</h4><button class="secondary-button inline-flex items-center gap-1" :disabled="loading" @click="load"><RefreshCw :size="14" />刷新</button><a class="secondary-button inline-flex items-center gap-1" :href="`/design-management/tasks/?orderId=${encodeURIComponent(order.id)}`" target="_blank" rel="noopener noreferrer"><ExternalLink :size="14" />打开设计系统</a><button v-if="info?.canPublish" class="primary-button inline-flex items-center gap-1" :disabled="loading || suspended || !info?.sourceLines?.length" @click="publish"><Send :size="14" />下发设计</button></div>
++    <p v-if="error || info?.syncError" class="mt-3 text-sm text-orange-700" role="alert">{{ error || info.syncError }}</p><p v-if="loading" class="mt-3 text-sm text-slate-500" role="status">正在读取设计任务…</p>
++    <p v-if="info" class="mt-2 text-xs text-slate-400">当前已保存 {{ info.sourceLines.length }} 个定制产品；设计状态独立展示，本阶段仍由商务完成确认。</p>
++    <table v-if="info?.items?.length" class="mt-3 w-full text-left text-sm"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="p-2">定制产品</th><th class="p-2">设计人员</th><th class="p-2">状态</th><th class="p-2">交付版本</th></tr></thead><tbody><tr v-for="task in info.items" :key="task.id" class="border-b border-slate-100"><td class="p-2">{{ task.source.productName }}<span v-if="task.hasSourceChange" class="ml-2 text-xs text-orange-600">要求待确认</span></td><td class="p-2">{{ task.assigneeName || '待分配' }}</td><td class="p-2">{{ labels[task.status] }}</td><td class="p-2">{{ task.deliveryCount ? `V${task.deliveryCount}` : '未交付' }}</td></tr></tbody></table>
++    <p v-else-if="info?.items && !loading" class="py-5 text-center text-sm text-slate-400">暂无已下发的设计任务</p>
++  </section>
++</template>
+--- a/apps/production-order-new/backend/production_order_new_api/urls.py
++++ b/apps/production-order-new/backend/production_order_new_api/urls.py
+@@ -235,3 +235,6 @@
+ from .procurement_bridge.views import browser as procurement_browser
+ urlpatterns += [path("sales-orders/<uuid:order_id>/procurement-" + action, procurement_browser, {"action": action}) for action in ("releases", "preparation", "returns", "products")]
+ urlpatterns += [path("sales-orders/<uuid:order_id>/procurement-returns/<uuid:return_id>", procurement_browser, {"action":"returns"})]
++
++from .api.design_bridge import design_bridge
++urlpatterns += [path("sales-orders/<uuid:order_id>/design-tasks", design_bridge)]
+--- a/apps/production-order-new/frontend/src/components/crm-parity/CrmContractList_web.vue
++++ b/apps/production-order-new/frontend/src/components/crm-parity/CrmContractList_web.vue
+@@ -23,6 +23,7 @@
+ import CrmTableSearchField from './CrmTableSearchField.vue';
+ import { validateOrderSaveDraft, validateContractInfoDraft } from './crm-contract-validation.js';
+ import { useDialogFocus } from '@/composables/useDialogFocus';
++import OrderDesignBridge from "@/components/OrderDesignBridge.vue";
+ import OrderProcurementBridge from '@/components/orders/OrderProcurementBridge.vue';
+ import OrderExecutionPanel from '@/components/orders/OrderExecutionPanel.vue';
+ import { useProductionOrderStore } from '@/stores/useProductionOrderStore';
+@@ -2496,6 +2497,7 @@
+             <div v-if="stageConfirmation?.canRecord" class="mt-3 max-w-xs">
+               <PlatformSearchSelect v-model="stageDispositionDraft" :options="[{ value: 'handled', label: '已办理' }, { value: 'not_required', label: '无需办理' }]" aria-label="办理情况" placeholder="请选择办理情况" :disabled="stageControlsBusy" />
+             </div>
++            <OrderDesignBridge v-if="contractWorkspaceTab === 'design'" :key="selected.id" :order="selected" :suspended="suspended || saving" @blocked="executionBlocked=$event" />
+             <OrderProcurementBridge v-if="contractWorkspaceTab === 'procurement'" ref="procurementBridgeRef" :key="selected.id" :order="selected" :suspended="suspended || saving" @blocked="executionBlocked=$event" @changed="refreshExecutionOrder" />
+           </section>
+           <OrderBusinessLedger

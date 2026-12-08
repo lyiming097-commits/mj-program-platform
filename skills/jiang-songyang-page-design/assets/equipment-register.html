@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设备台账</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #eef3f9; --canvas: #f1f5f9; --paper: #fff; --subtle: #f8fafc;
+    --border: #e2e8f0; --line: #e5edf6; --ink: #0f172a; --body: #475569; --muted: #64748b;
+    --blue: #2563eb; --blue-deep: #1d4ed8; --selected: #eff6ff; --danger: #b91c1c;
+    --warning: #92400e; --warning-bg: #fef3c7;
+    --amber: #fcd34d; --amber-hover: #fbbf24; --amber-ink: #78350f;
+    font: 14px/1.5 Inter, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .47; }
+  button, input:not([type=checkbox]), select, textarea {
+    border: 1px solid var(--border); border-radius: 8px; background: var(--paper);
+  }
+  button { min-height: 34px; padding: 5px 11px; white-space: nowrap; }
+  input:not([type=checkbox]), select, textarea { min-width: 0; padding: 6px 9px; }
+  input[type=checkbox] { accent-color: var(--blue); }
+  input::placeholder { color: #6b778b; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .primary { color: white; background: var(--blue); border-color: var(--blue); }
+  .primary:enabled:hover { background: var(--blue-deep); }
+  .quiet, .grip, .danger { border-color: transparent; background: transparent; }
+  .quiet:enabled:hover, .grip:enabled:hover { background: var(--selected); }
+  .danger { color: var(--danger); }
+  .danger:enabled:hover { background: #fef2f2; }
+  .icon { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+  .screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [hidden] { display: none !important; }
+  .shell { display: grid; grid-template: 56px minmax(0, 1fr) / 216px minmax(0, 1fr); height: 100dvh; }
+  .top { grid-column: 1 / -1; background: var(--paper); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+  .top strong { font-size: 16px; }
+  .top small { color: var(--muted); }
+  .module-nav { padding: 14px 10px; background: var(--paper); border-right: 1px solid var(--border); }
+  .module-nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; color: var(--blue-deep); background: var(--selected); text-decoration: none; border-radius: 8px; }
+  .workspace, .workspace-body { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--canvas); }
+  .page-heading { display: flex; flex: none; align-items: center; min-height: 49px; padding: 8px 16px; background: var(--paper); border-bottom: 1px solid var(--border); }
+  .page-heading h1 { display: flex; align-items: center; min-height: 32px; margin: 0; padding: 4px 11px; border-radius: 8px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 500; }
+  .workspace-body { flex: 1; padding: 12px 14px 14px; }
+  h2, h3, p { margin: 0; }
+  h2 { font-size: 16px; } h3 { font-size: 14px; }
+  .toolbar { display: flex; flex: none; align-items: center; min-height: 44px; padding: 6px 10px; gap: 12px; border-bottom: 1px solid var(--border); }
+  .toolbar .actions { flex: none; margin-inline-start: auto; }
+  .toolbar .actions button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 4px 10px; font-size: 13px; font-weight: 500; }
+  .toolbar .actions button:not(.primary) { color: var(--body); }
+  .toolbar .actions button:not(.primary):hover { background: var(--subtle); }
+  .toolbar .actions button.clear-record-filters { padding-inline: 12px; border-color: var(--amber-hover); background: var(--amber); color: var(--amber-ink); }
+  .toolbar .actions button.clear-record-filters:hover { background: var(--amber-hover); }
+  .toolbar .actions .icon { width: 15px; height: 15px; }
+  .actions, .view-tabs { display: flex; align-items: center; gap: 7px; }
+  .view-tabs { min-width: 0; overflow-x: auto; scrollbar-width: thin; margin: -3px; padding: 3px; }
+  .view-tabs button { min-height: 32px; padding: 4px 11px; border-color: transparent; color: var(--body); background: transparent; font-size: 13px; }
+  .view-tabs button:hover { background: var(--subtle); }
+  .view-tabs button[aria-pressed=true] { background: var(--selected); color: var(--blue-deep); }
+  .area { min-height: 0; flex: 1; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .scroll { min-height: 0; flex: 1; overflow: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  thead { position: sticky; top: 0; z-index: 1; background: var(--subtle); }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; font-weight: 600; }
+  td { min-height: 40px; color: var(--body); overflow-wrap: anywhere; }
+  .filters th { padding-block: 3px 7px; }
+  .filters input { width: 100%; height: 32px; font-size: 12px; background: transparent; }
+  .records {
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #adbbcc var(--subtle);
+    scroll-padding-inline-start: var(--record-frozen-width, 0px);
+    scroll-padding-block-start: 80px;
+  }
+  .records table { width: max(100%, var(--record-table-width, 0px)); }
+  .records thead { z-index: 3; }
+  .records thead th { text-align: center; white-space: nowrap; }
+  .records .filters td { padding-block: 4px 6px; background: var(--paper); }
+  .date-filter { display: grid; grid-template-columns: 1.45fr .85fr .85fr 18px; align-items: center; column-gap: 4px; min-width: 0; height: 32px; padding: 0 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); cursor: pointer; }
+  .date-filter[data-precision="month"] { grid-template-columns: 1.45fr 1fr 18px; }
+  .date-filter[data-precision="datetime-local"] { grid-template-columns: 1.45fr .85fr 2.45fr 18px; }
+  .records .date-filter input { display: block; height: 26px; padding: 0 1px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; }
+  .date-segment { position: relative; min-width: 0; }
+  .date-segment + .date-segment::before { position: absolute; top: 50%; left: -4px; width: 4px; height: 1px; background: var(--border); content: ''; pointer-events: none; }
+  .date-segment:focus-within::after { position: absolute; inset: auto 5px 2px; height: 2px; border-radius: 1px; background: var(--blue); content: ''; pointer-events: none; }
+  .records .date-filter input:hover { background: var(--subtle); }
+  .records .date-filter input:focus { outline: none; color: var(--blue-deep); }
+  .records .date-filter input:focus:not([readonly]) { cursor: text; }
+  .date-filter input:focus::placeholder { color: var(--blue-deep); }
+  .date-filter input:placeholder-shown { caret-color: transparent; }
+  .date-filter-clear { display: grid; place-items: center; width: 18px; min-height: 22px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted); }
+  .date-filter-clear:hover { background: var(--selected); color: var(--blue-deep); }
+  .date-filter-clear:disabled { visibility: hidden; }
+  .date-column-heading { position: relative; display: block; padding-inline: 19px; }
+  .date-sort { position: absolute; inset: 50% 0 auto auto; display: grid; place-items: center; width: 20px; min-height: 22px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--muted); transform: translateY(-50%); }
+  .date-sort .icon { width: 14px; height: 14px; }
+  .date-sort:hover, .date-sort[data-direction] { color: var(--blue-deep); background: var(--selected); }
+  .date-sort[data-direction="ascending"] .sort-down, .date-sort[data-direction="descending"] .sort-up { opacity: .35; }
+  .records thead tr > :not(:last-child) { border-inline-end: 1px solid var(--line); }
+  .records .record-pin { position: sticky; left: 0; z-index: 1; }
+  .records .record-pin-name { left: var(--record-index-width); }
+  .records .record-pin-end { box-shadow: 1px 0 0 var(--line), 4px 0 7px -5px rgb(15 23 42 / 24%); }
+  .records th.record-pin { background: var(--subtle); }
+  .records .record-index { width: var(--record-index-width); padding-inline: 3px; text-align: center; }
+  .records tbody td { height: 42px; padding-block: 8px; background: var(--paper); font-size: 13px; line-height: 20px; }
+  .records tbody .record-index { color: var(--muted); font-size: 12px; }
+  .records tbody tr:hover td, .records tbody tr:focus-within td { background: var(--selected); }
+  .records tbody tr[data-record-row] { cursor: pointer; }
+  .record-text { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .record-text-wrap { display: -webkit-box; max-height: 60px; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .record-entry { display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--blue-deep); font-weight: 600; text-align: inherit; user-select: text; }
+  .records td[data-align="center"] { text-align: center; }
+  .records :is([data-column="code"], [data-column="lastInspection"], [data-column="nextMaintenance"], [data-column="calibrationMonth"]) .record-text { font: 12px/20px ui-monospace, Consolas, monospace; }
+  .status-tag { display: inline-block; max-width: 100%; overflow: hidden; padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--subtle); color: var(--body); font-size: 12px; font-weight: 600; line-height: 16px; text-overflow: ellipsis; vertical-align: middle; white-space: nowrap; }
+  .records .status-tag { border-radius: 5px; }
+  .status-tag[data-status="在用"] { background: var(--selected); border-color: #dbeafe; color: var(--blue-deep); }
+  .status-tag[data-status="待维保"] { background: var(--warning-bg); border-color: #fde68a; color: var(--warning); }
+  .value-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .value-tags span { max-width: 100%; padding: 1px 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--subtle); color: var(--body); font-size: 12px; font-weight: 500; line-height: 18px; }
+  .single-picker { position: relative; display: inline-block; vertical-align: middle; width: 100%; }
+  .single-picker input { width: 100%; padding-right: 26px; text-overflow: ellipsis; }
+  .single-picker input[readonly] { cursor: pointer; }
+  .single-picker input[aria-expanded=true] { border-color: var(--blue); outline: 2px solid #dbeafe; outline-offset: 0; }
+  .single-picker.filter-active input[readonly] { color: var(--blue-deep); background: var(--selected); border-color: #bfdbfe; }
+  .single-picker .chevron { position: absolute; pointer-events: none; inset: 0 8px 0 auto; display: grid; place-items: center; color: var(--muted); }
+  .single-picker .chevron svg { width: 13px; height: 13px; }
+  .single-picker:has(input[aria-expanded=true]) .chevron svg { transform: rotate(180deg); }
+  .picker-popup { position: fixed; z-index: 7; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); box-shadow: 0 8px 20px rgb(15 23 42 / 13%); overflow: auto; overscroll-behavior: contain; font-size: 13px; }
+  .picker-option { display: flex; align-items: center; justify-content: space-between; gap: 9px; min-height: 31px; padding: 4px 8px; border-radius: 5px; color: var(--body); cursor: pointer; }
+  .picker-option-skip { color: var(--muted); }
+  .picker-option[aria-selected=true] { color: var(--blue-deep); background: var(--selected); }
+  .picker-option[data-active=true] { color: var(--ink); background: #e2e8f0; }
+  .picker-option[aria-selected=true][data-active=true] { color: var(--blue-deep); background: #dbeafe; }
+  .picker-popup[data-date] { scrollbar-width: thin; scrollbar-color: var(--border) transparent; box-shadow: 0 4px 14px rgb(15 23 42 / 9%); }
+  .picker-popup[data-date] .picker-option { min-height: 28px; font-variant-numeric: tabular-nums; }
+  .picker-popup[data-date] .picker-option[data-active=true] { color: var(--blue-deep); background: var(--selected); }
+  .picker-popup[data-date] .picker-option[aria-selected=true][data-active=true] { background: #dbeafe; }
+  .date-picker-step { position: sticky; top: -4px; z-index: 1; display: flex; justify-content: space-between; gap: 4px; padding: 5px 8px; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .picker-option-multiple, .picker-select-all { justify-content: flex-start; }
+  .picker-select-all { margin-bottom: 3px; border-bottom: 1px solid var(--line); border-radius: 0; font-weight: 600; }
+  .picker-select-all:hover:not(:has(:disabled)) { background: var(--subtle); }
+  .picker-select-all:has(:disabled) { color: var(--muted); opacity: .65; cursor: default; }
+  .picker-check { appearance: none; display: grid; flex: none; place-items: center; width: 14px; height: 14px; margin: 0; border: 1px solid #94a3b8; border-radius: 2px; background: var(--paper); cursor: inherit; }
+  .picker-check:is(:checked, :indeterminate), [aria-selected=true] > .picker-check { border-color: var(--blue); background: var(--blue); }
+  .picker-check:checked::after, [aria-selected=true] > .picker-check::after { width: 6px; height: 3px; border: solid var(--paper); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); content: ''; }
+  .picker-check:indeterminate::after { width: 7px; height: 2px; background: var(--paper); content: ''; }
+  .picker-empty { padding: 6px 8px; color: var(--muted); }
+  .picker-footer { position: sticky; bottom: -4px; display: flex; justify-content: space-between; gap: 8px; padding: 4px 2px 2px; border-top: 1px solid var(--border); background: var(--paper); }
+  .picker-footer button { min-height: 26px; padding: 2px 7px; font-size: 12px; }
+  .pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 4px 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  .pager nav { grid-column: 2; display: flex; align-items: center; gap: 2px; padding: 2px 4px; background: var(--subtle); border: 1px solid var(--border); border-radius: 7px; }
+  .pager button { min-width: 24px; min-height: 24px; padding: 1px 6px; background: transparent; border-color: transparent; border-radius: 5px; }
+  .pager button:enabled:hover, .pager button[aria-current=page] { color: var(--blue-deep); background: var(--paper); border-color: var(--border); }
+  .pager .ellipsis { padding-inline: 3px; }
+  .empty { padding: 24px 10px; text-align: center; color: var(--muted); }
+  dialog { border: 0; color: var(--ink); background: var(--paper); padding: 0; }
+  dialog::backdrop { background: rgb(15 23 42 / 33%); }
+  .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; max-width: 100vw; max-height: 100dvh; height: 100dvh; box-shadow: -8px 0 32px rgb(15 23 42 / 13%); }
+  .drawer[open] { display: flex; flex-direction: column; animation: enter .22s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes enter { from { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { .drawer[open] { animation: none; } }
+  .dialog-heading { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; border-bottom: 1px solid var(--border); }
+  .dialog-heading span:first-child { display: flex; align-items: center; gap: 8px; }
+  .dialog-heading .icon { color: var(--blue); }
+  .close { width: 30px; min-height: 30px; padding: 0; font-size: 22px; line-height: 1; }
+  .detail { width: min(760px, 50vw); }
+  .detail .dialog-heading { gap: 12px; }
+  .detail .dialog-heading h2 { min-width: 0; overflow-wrap: anywhere; }
+  .detail .dialog-heading .close { flex: none; }
+  .detail-body { padding: 16px; background: var(--canvas); }
+  .detail-group { padding: 16px; margin-bottom: 12px; background: var(--paper); border: 1px solid var(--border); border-radius: 8px; }
+  .detail-group h3 { border-left: 3px solid var(--blue); padding-left: 8px; margin-bottom: 8px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; margin: 0; }
+  .detail-field { display: grid; align-content: start; gap: 4px; min-width: 0; padding-block: 8px; border-bottom: 1px solid var(--line); }
+  .detail-field-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  .detail-field-label .icon { width: 14px; height: 14px; }
+  .detail-field-label .required { color: var(--danger); }
+  .detail-field dd { margin: 0; color: var(--ink); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .detail-field input, .detail-field textarea { display: block; width: 100%; font-size: 13px; }
+  .detail-field input { height: 34px; }
+  .detail-field textarea { height: 96px; resize: none; overflow: auto; }
+  .date-field { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 34px; padding-inline: 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); }
+  .date-field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 2px #dbeafe; }
+  .date-field > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 13px ui-monospace, Consolas, monospace; }
+  .date-field > span[data-placeholder], .date-field .icon { color: var(--muted); }
+  .date-field .icon { flex: none; }
+  .date-field > input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+  .detail-field-wide { grid-column: 1 / -1; }
+  .detail-field-wide dd { font-weight: 400; white-space: pre-wrap; }
+  .detail-field .choice-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .choice-buttons button { min-height: 26px; padding: 2px 8px; border-radius: 6px; color: var(--body); font-size: 12px; }
+  .choice-buttons button[aria-pressed=true] { border-color: #bfdbfe; background: var(--selected); color: var(--blue-deep); }
+  .rich-field { overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); }
+  .rich-toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 7px; border-bottom: 1px solid var(--line); background: var(--subtle); }
+  .rich-toolbar button { min-height: 25px; padding: 2px 8px; font-size: 12px; }
+  .rich-editor { height: 112px; overflow: auto; padding: 8px 10px; font-size: 13px; overflow-wrap: anywhere; }
+  .rich-editor:focus-visible { outline-offset: -2px; }
+  .rich-editor:empty::before { color: var(--muted); content: attr(data-placeholder); pointer-events: none; }
+  .rich-value { font-size: 14px; overflow-wrap: anywhere; white-space: normal; }
+  .rich-value p, .rich-value div, .rich-editor p { margin: 0; }
+  .rich-value img, .rich-editor img { display: block; max-width: 100%; max-height: 180px; object-fit: contain; }
+  .rich-value ul, .rich-editor ul { margin: 4px 0; padding-inline-start: 20px; }
+  .attachment-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border: 1px dashed var(--border); border-radius: 8px; color: var(--muted); font-size: 12px; }
+  .attachment-box[data-drag-over] { border-color: var(--blue); background: var(--selected); }
+  .attachment-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .attachment-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; padding-block: 4px; border-bottom: 1px solid var(--line); font-size: 13px; overflow-wrap: anywhere; }
+  .attachment-items li > span { flex: 1; min-width: 110px; }
+  .attachment-items :is(a, button) { min-height: 24px; padding: 2px 6px; color: var(--blue-deep); font-size: 12px; }
+  .attachment-preview { width: min(760px, 90vw); padding: 0; border: 1px solid var(--border); border-radius: 10px; }
+  .attachment-preview img { display: block; max-width: 100%; max-height: 70dvh; margin: 0 auto; padding: 10px; object-fit: contain; }
+  .manager { width: min(1080px, 90vw); }
+  .manager-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 216px minmax(0, 1fr); }
+  .manager-sidebar { min-height: 0; display: flex; flex-direction: column; gap: 7px; padding: 11px 8px 8px; background: var(--subtle); border-right: 1px solid var(--border); }
+  .view-nav { display: flex; flex-direction: column; gap: 4px; padding: 2px; }
+  .view-row { display: flex; align-items: center; flex: none; position: relative; gap: 5px; min-width: 0; border-radius: 6px; padding: 1px 3px; }
+  .view-row[aria-current=true], .view-row:hover { background: var(--selected); }
+  .view-row[draggable=true], tr[draggable=true], .grip { cursor: grab; user-select: none; }
+  .view-pick { display: flex; align-items: center; flex: 1; min-width: 0; gap: 8px; text-align: left; padding: 4px 2px; cursor: inherit; color: var(--body); }
+  .view-pick[aria-pressed=true] { color: var(--blue-deep); font-weight: 600; }
+  .view-pick .label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .view-pick .icon:last-child { color: var(--muted); }
+  .grip { min-height: 25px; width: 22px; flex: none; padding: 2px; color: var(--muted); }
+  .new-view { align-self: stretch; text-align: left; color: var(--body); }
+  .manager-editor { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .editor-inner { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 15px 16px 0; }
+  .name-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--body); }
+  .name-heading label { white-space: nowrap; }
+  #view-name { width: 100%; height: 36px; margin: 4px 0 6px; }
+  .note { min-height: 18px; color: var(--muted); font-size: 12px; }
+  .field-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 38px; flex: none; margin-top: 10px; border-bottom: 1px solid var(--border); }
+  .field-tabs { display: flex; align-items: stretch; align-self: stretch; }
+  .field-tabs button { border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; }
+  .field-tabs button[aria-selected=true] { border-color: var(--blue); color: var(--blue-deep); font-weight: 600; }
+  .filter-info { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: 12px; }
+  .filter-info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .filter-info button { min-height: 26px; padding: 1px 7px; color: var(--warning); background: var(--warning-bg); border-color: #fde68a; }
+  .field-scroll { margin-top: 5px; }
+  .field-table th, .field-table td { padding: 4px 8px; }
+  .field-table thead th { padding-top: 7px; }
+  .field-table .filters th { padding-top: 3px; }
+  .field-table .center { text-align: center; }
+  .field-table .number { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 5px; }
+  .field-table .number b { grid-column: 2; white-space: nowrap; }
+  .field-table .group th { background: var(--subtle); }
+  .field-table .muted-row { color: var(--muted); background: #fafbfd; }
+  [data-cut=before] { box-shadow: inset 0 2px var(--blue); }
+  [data-cut=after] { box-shadow: inset 0 -2px var(--blue); }
+  .moved { animation: moved .55s ease-out; }
+  @keyframes moved { 0%, 45% { background: #dbeafe; } }
+  .error { color: var(--danger); padding: 3px 16px; font-size: 12px; }
+  .dialog-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; flex: none; min-height: 54px; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--border); }
+  .dialog-footer .actions, .dialog-footer > button { grid-column: 2; }
+  .dialog-footer small { color: var(--muted); font-size: 12px; }
+  .confirm { width: min(440px, 92vw); border: 1px solid var(--border); border-radius: 12px; padding: 17px; box-shadow: 0 12px 35px rgb(15 23 42 / 18%); }
+  .confirm p { margin-block: 10px 16px; color: var(--body); }
+  .confirm .actions { justify-content: flex-end; }
+  @media (max-width: 840px) { .shell { grid-template-columns: 150px minmax(0, 1fr); } .manager-layout { grid-template-columns: 164px minmax(0, 1fr); } }
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="columns" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5v14m6-14v14" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></symbol>
+  <symbol id="eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5c5-1 9 3 11 7a14 14 0 0 1-3 4M7 7a15 15 0 0 0-4 5c3 5 7 7 12 6m-6-7a3 3 0 0 0 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6m6 4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="filter-x" viewBox="0 0 24 24"><path d="M4 7h16M7 12h7m-4 5h2m4-3 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="file-text" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="hash" viewBox="0 0 24 24"><path d="M10 4 7 20m10-16-3 16M5 9h15M4 15h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9zM8 8h.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h5a4.5 4.5 0 0 1 4.5 4.5V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="map-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v5m8-5v5M4 11h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="paperclip" viewBox="0 0 24 24"><path d="m9 12 5-5a2 2 0 0 1 3 3l-7 7a4 4 0 0 1-6-6l8-8a5 5 0 0 1 7 7l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+<div class="shell">
+  <header class="top"><strong>设备管理工作台</strong><small id="storage-mode" role="status">本地演示数据</small></header>
+  <nav class="module-nav" aria-label="模块"><a href="#records" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#columns"/></svg>设备台账</a></nav>
+  <main id="records" class="workspace" aria-label="设备台账">
+    <header class="page-heading"><h1>设备列表</h1></header>
+    <div class="workspace-body">
+      <section class="area" aria-label="设备列表">
+        <div class="toolbar" role="group" aria-label="设备台账工具栏">
+          <div id="view-tabs" class="view-tabs" role="group" aria-label="设备视图"></div>
+          <div class="actions" role="group" aria-label="设备台账操作">
+            <button id="open-manager" type="button"><svg class="icon" aria-hidden="true"><use href="#settings"/></svg>视图管理</button>
+            <button id="clear-record-filters" class="clear-record-filters" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#filter-x"/></svg>清除筛选</button>
+            <button id="add-record" class="primary" type="button"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>新增设备</button>
+          </div>
+        </div>
+        <div id="record-scroll" class="scroll records"><table aria-label="设备台账"><colgroup></colgroup><thead></thead><tbody></tbody></table><p id="record-empty" class="empty" hidden></p></div>
+        <footer class="pager"><span id="record-count" role="status"></span><nav id="pagination" aria-label="设备列表分页"></nav></footer>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="detail" class="drawer detail" aria-labelledby="detail-title">
+  <header class="dialog-heading"><h2 id="detail-title"></h2><button class="quiet close" type="button" aria-label="关闭设备详情" data-close>×</button></header>
+  <div id="detail-content" class="scroll detail-body"></div>
+  <p id="detail-error" class="error" role="alert"></p>
+  <footer class="dialog-footer"><div id="detail-actions" class="actions"></div></footer>
+</dialog>
+<dialog id="attachment-preview" class="attachment-preview" aria-labelledby="attachment-title">
+  <header class="dialog-heading"><h2 id="attachment-title"></h2><button class="quiet close" type="button" aria-label="关闭附件预览" data-close>×</button></header>
+  <img alt="">
+</dialog>
+<dialog id="manager" class="drawer manager" aria-labelledby="manager-title">
+  <header class="dialog-heading"><span><svg class="icon" aria-hidden="true"><use href="#columns"/></svg><h2 id="manager-title">视图管理</h2></span><button class="quiet close" type="button" aria-label="关闭视图管理" data-close>×</button></header>
+  <div class="manager-layout">
+    <aside class="manager-sidebar"><nav id="manage-views" class="scroll view-nav" aria-label="管理视图顺序"></nav><button class="quiet new-view" id="new-view" type="button">＋ 新增视图</button></aside>
+    <section class="manager-editor" aria-label="当前视图设置">
+      <div class="editor-inner">
+        <div class="name-heading"><label for="view-name">视图名称</label><div class="actions"><label><input id="view-visible" type="checkbox"> 显示视图</label><button id="delete-view" class="danger" type="button">删除视图</button></div></div>
+        <input id="view-name" maxlength="40" autocomplete="off" aria-describedby="manager-error" required>
+        <p id="view-note" class="note"></p>
+        <div class="field-bar">
+          <div class="field-tabs" role="tablist" aria-label="视图字段"><button id="list-tab" type="button" role="tab" aria-controls="field-panel" data-tab="list">列表字段</button><button id="detail-tab" type="button" role="tab" aria-controls="field-panel" data-tab="detail">详情字段</button></div>
+          <div id="filter-info" class="filter-info" hidden><span>清除筛选后可调整顺序</span><button id="clear-fields" type="button">清除筛选</button></div>
+        </div>
+        <div id="field-panel" class="scroll field-scroll" role="tabpanel" aria-labelledby="list-tab">
+          <table class="field-table" aria-label="字段显示与顺序">
+            <colgroup><col style="width:76px"><col><col style="width:108px"></colgroup>
+            <thead><tr><th scope="col"><div class="number"><b>序号</b></div></th><th scope="col">字段名称</th><th scope="col" class="center">显示</th></tr><tr class="filters"><td></td><td><input type="search" id="search-fields" aria-label="搜索字段名称" placeholder="搜索字段名称"></td><td id="field-filter-slot"></td></tr></thead>
+          </table>
+          <p id="field-empty" class="empty" hidden>没有符合条件的字段</p>
+        </div>
+      </div>
+      <p id="manager-error" class="error" role="alert"></p>
+      <footer class="dialog-footer"><small id="field-count" role="status"></small><button id="save-view" class="primary" type="button">保存当前视图</button></footer>
+    </section>
+  </div>
+  <p id="drag-announcement" class="screen-reader" role="status"></p>
+</dialog>
+<dialog id="confirmation" class="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="actions" id="confirm-actions"></div>
+</dialog>
+<script>
+  'use strict';
+
+  const byId = id => document.getElementById(id);
+  const copy = value => structuredClone(value);
+  const newLocalId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  const icon = (id, label = '') => `<svg class="icon" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="#${id}"/></svg>`;
+  const fields = {
+    name: { label: '设备名称', icon: 'file-text', group: '基本信息', listWidth: 220, wrap: true, required: true },
+    code: { label: '编号', icon: 'hash', group: '基本信息', listWidth: 116, center: true, required: true },
+    category: { label: '设备类别', icon: 'tag', group: '基本信息', listWidth: 136, center: true, options: ['装配设备', '检测设备', '仓储设备'] },
+    owner: { label: '维护人', icon: 'user', group: '使用维护', listWidth: 108, center: true },
+    location: { label: '放置位置', icon: 'map-pin', group: '使用维护', listWidth: 160, wrap: true },
+    status: { label: '状态', icon: 'circle-check', group: '使用维护', listWidth: 108, center: true, options: ['在用', '待维保', '备用'] },
+    note: { label: '说明', icon: 'file-text', group: '使用维护', listWidth: 220, wrap: true, multiline: true },
+    lastInspection: { label: '最近巡检日期', icon: 'calendar', group: '巡检与维保', listWidth: 152, dateType: 'date' },
+    tags: { label: '设备标签', icon: 'tag', group: '基本信息', listWidth: 176, multiple: true, options: ['关键设备', '计量设备', '安全联锁', '备件保障'] },
+    nextMaintenance: { label: '计划维保时间', icon: 'calendar', group: '巡检与维保', listWidth: 192, dateType: 'datetime-local' },
+    calibrationMonth: { label: '下次检定月份', icon: 'calendar', group: '巡检与维保', listWidth: 134, dateType: 'month' },
+    inspectionCycle: { label: '巡检周期', icon: 'calendar', group: '巡检与维保', listWidth: 108, center: true, bubbles: true, options: ['每周', '每月', '每季度'] },
+    inspectionItems: { label: '巡检项目', icon: 'circle-check', group: '巡检与维保', listWidth: 170, bubbles: true, multiple: true, options: ['外观检查', '功能测试', '安全检查', '计量核对'] },
+    maintenanceLog: { label: '维保记录', icon: 'file-text', group: '巡检与维保', listWidth: 220, wrap: true, rich: true },
+    attachments: { label: '设备附件', icon: 'paperclip', group: '巡检与维保', listWidth: 180, wrap: true, attachments: true },
+  };
+  const recordIndexWidth = 48;
+  function blankRecord() {
+    return Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.multiple || field.attachments ? [] : '']));
+  }
+
+  function fieldConfig(keys) {
+    return Object.keys(fields).map(key => ({ key, visible: keys.includes(key) }));
+  }
+  function makeView(id, name, list, detail, hidden = false) {
+    return { id, name, hidden, list: fieldConfig(list), detail: fieldConfig(detail) };
+  }
+  const sampleEquipment = [
+    ['EQ-024', '扭矩校准台', '检测设备', '周宁', '检测区 A', '在用', '每季度校准一次。'],
+    ['EQ-031', '移动式升降平台', '仓储设备', '陈洁', '成品库西侧', '待维保', '维保前检查液压及限位装置。'],
+    ['EQ-036', '气动压装机', '装配设备', '刘洋', '装配线 2', '在用', ''],
+    ['EQ-042', '绝缘耐压测试仪', '检测设备', '周宁', '检测区 B', '备用', ''],
+    ['EQ-047', '电动托盘搬运车', '仓储设备', '陈洁', '物料库入口', '在用', ''],
+    ['EQ-052', '定位与夹紧工作台', '装配设备', '刘洋', '装配线 1', '在用', ''],
+    ['EQ-063', '台式数显量具', '检测设备', '周宁', '量具间', '待维保', '等待标定。'],
+  ];
+  const initial = {
+    views: [
+      makeView('overview', '综合视图', ['name', 'code', 'category', 'owner', 'location', 'status', 'lastInspection', 'tags'], Object.keys(fields)),
+      makeView('maintain', '维保视图', ['name', 'code', 'owner', 'location', 'status', 'lastInspection', 'nextMaintenance', 'calibrationMonth'], Object.keys(fields).filter(key => key !== 'category')),
+      makeView('location', '位置清单', ['name', 'code', 'category', 'location'], ['name', 'category', 'location'], true),
+    ],
+    records: [
+      ...sampleEquipment,
+      ['EQ-071', '总装车间大型零部件自动定位与精密测量一体化工作站', '检测设备', '刘洋', '总装车间二楼精测区', '在用', ''],
+      ['EQ-072', '智能视觉检测与追溯工作站 VisionInspectionTraceabilityControlUnitSeriesX9024IntegratedLineMasterModule', '检测设备', '周宁', '检测区 B', '待维保', ''],
+    ].map(([code, name, category, owner, location, status, note], index) => ({
+      ...blankRecord(), id: code, code, name, category, owner, location, status, note,
+      lastInspection: `2026-11-${20 + index}`,
+      nextMaintenance: status === '待维保' ? `2026-12-0${index + 1}T09:00` : '',
+      calibrationMonth: category === '检测设备' ? '2027-01' : '',
+      tags: category === '检测设备' ? ['关键设备', '计量设备'] : ['备件保障'],
+      inspectionCycle: index % 2 ? '每月' : '每周',
+      inspectionItems: ['外观检查', category === '检测设备' ? '计量核对' : '功能测试'],
+      maintenanceLog: index === 0 ? '<p><strong>巡检结果</strong></p><p>扭矩读数记录齐全，复核合格。</p>' : '',
+    })),
+  };
+  const sampleSites = ['装配楼', '设备间', '备件库', '检测中心', '周转库', '一号工位', '二号工位'];
+  const equipmentTemplates = initial.records.slice(0, sampleEquipment.length);
+  for (const [siteIndex, site] of sampleSites.entries()) {
+    for (const [equipmentIndex, equipment] of equipmentTemplates.entries()) {
+      const code = `EQ-${101 + siteIndex * sampleEquipment.length + equipmentIndex}`;
+      const lastInspection = siteIndex < 2 ? `${siteIndex === 0 ? '2025-11' : '2026-10'}-${20 + equipmentIndex}` : equipment.lastInspection;
+      initial.records.push({ ...equipment, id: code, code, name: `${site}${equipment.name}`, location: site, lastInspection });
+    }
+  }
+  const storageKey = 'mj-page-design:equipment-register:v1';
+  let canStore = true;
+  let data = readData();
+  let visibleViewId = data.views.find(view => !view.hidden).id;
+  let recordFilters = {};
+  let recordSort = null;
+  let page = 1;
+  const pageSize = 50;
+  const detail = byId('detail');
+  const manager = byId('manager');
+  const confirmDialog = byId('confirmation');
+  let detailDraft = null;
+  let detailSnapshot = null;
+  let detailReturnId = '';
+  let editingRecord = false;
+  let creatingRecord = false;
+  let managerDraft = null;
+  let fieldTab = 'list';
+  let closedGroups = new Set();
+  let filteredGroups = new Set();
+  let currentDrag = null;
+  let suppressClick = false;
+  let controlPointer = false;
+  let confirmActions = [];
+  let openPicker = null;
+  let recordPointer = null;
+  let attachmentLoad = null;
+  let imagePaste = null;
+
+  const pickerPopup = document.createElement('div');
+  pickerPopup.className = 'picker-popup';
+  pickerPopup.hidden = true;
+
+  function choiceOptions(labels) {
+    return labels.map(label => ({ value: label, label }));
+  }
+
+  function pickerOptions(empty, labels) {
+    return [{ value: '', label: empty }, ...choiceOptions(labels)];
+  }
+
+  function picker(kind, key, label, value, options) {
+    const id = kind === 'field' ? 'filter-fields' : `picker-${kind}-${key}`;
+    const multiple = Array.isArray(value);
+    const filtered = kind !== 'edit' && (multiple ? value.length : value) ? ' filter-active' : '';
+    const display = pickerDisplay(kind, value, options);
+    const stored = multiple ? JSON.stringify(value) : value;
+    return `<span class="single-picker${filtered}"><input id="${id}" type="text" role="combobox" aria-label="${escape(label)}" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" autocomplete="off" readonly value="${escape(display)}" title="${escape(display)}" data-picker-kind="${kind}" data-picker-key="${key}" data-multiple="${multiple}" data-value="${escape(stored)}" data-options="${escape(JSON.stringify(options))}"><span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>`;
+  }
+
+  function pickerDisplay(kind, value, options) {
+    if (Array.isArray(value)) return value.join('、') || (kind === 'edit' ? '请选择' : '全部');
+    return options.find(option => option.value === value)?.label || '';
+  }
+
+  function writePickerValue(input, value) {
+    const options = JSON.parse(input.dataset.options);
+    const multiple = Array.isArray(value);
+    input.dataset.value = multiple ? JSON.stringify(value) : value;
+    input.value = pickerDisplay(input.dataset.pickerKind, value, options);
+    input.title = input.value;
+    input.closest('.single-picker').classList.toggle('filter-active', input.dataset.pickerKind !== 'edit' && Boolean(multiple ? value.length : value));
+  }
+
+  function positionPicker() {
+    if (!openPicker) return;
+    const { input } = openPicker;
+    if (!input.isConnected || !input.getClientRects().length || input.closest('dialog:not([open])')) {
+      closePicker();
+      return;
+    }
+    const rect = (input.closest('.date-filter') || input).getBoundingClientRect();
+    let { left, right } = rect;
+    const recordScroll = input.closest('.records');
+    if (recordScroll) {
+      const viewport = recordScroll.getBoundingClientRect();
+      const frozenEdge = input.closest('tr').querySelector('.record-pin-end').getBoundingClientRect().right;
+      left = Math.max(left, input.closest('.record-pin') ? viewport.left : frozenEdge);
+      right = Math.min(right, viewport.left + recordScroll.clientWidth);
+      if (right <= left) {
+        closePicker();
+        return;
+      }
+    }
+    const gap = 5;
+    const margin = 8;
+    const below = window.innerHeight - rect.bottom - margin;
+    const above = rect.top - margin;
+    const flipped = below < Math.min(160, pickerPopup.scrollHeight + gap) && above > below;
+    const maxHeight = Math.min(260, (flipped ? above : below) - gap);
+    const popupWidth = Math.min(Math.max(124, right - left), window.innerWidth - margin * 2);
+    Object.assign(pickerPopup.style, {
+      width: `${popupWidth}px`, maxHeight: `${Math.max(24, maxHeight)}px`,
+      left: `${Math.min(Math.max(margin, left), window.innerWidth - popupWidth - margin)}px`, top: '', bottom: '',
+    });
+    if (flipped) pickerPopup.style.bottom = `${window.innerHeight - rect.top + gap}px`;
+    else pickerPopup.style.top = `${rect.bottom + gap}px`;
+  }
+
+  function highlightOption(index, reveal = true) {
+    if (!openPicker) return;
+    const options = [...pickerPopup.querySelectorAll('[role=option]')];
+    openPicker.highlight = Math.max(-1, Math.min(options.length - 1, index));
+    const active = options[openPicker.highlight];
+    for (const item of options) item.dataset.active = String(item === active);
+    if (active) {
+      openPicker.input.setAttribute('aria-activedescendant', active.id);
+      if (reveal) {
+        const bounds = pickerPopup.getBoundingClientRect();
+        const option = active.getBoundingClientRect();
+        const top = bounds.top + (pickerPopup.querySelector('.date-picker-step')?.offsetHeight || 0);
+        if (option.top < top) pickerPopup.scrollTop -= top - option.top;
+        else if (option.bottom > bounds.bottom) pickerPopup.scrollTop += option.bottom - bounds.bottom;
+      }
+    } else openPicker.input.removeAttribute('aria-activedescendant');
+  }
+
+  function renderPickerOptions(activeIndex) {
+    const { input, options, selected, date } = openPicker;
+    const query = input.value.trim().toLocaleLowerCase();
+    const dateOptions = date ? datePickerOptions(input, openPicker.dateQuery) : null;
+    const matches = dateOptions?.options || options.filter(option => option.label.toLocaleLowerCase().includes(query));
+    const currentValue = date ? normalizeDateFilter(input.value) : input.dataset.value;
+    openPicker.matches = matches;
+    const items = matches.map((option, index) => {
+      const checked = !option.skip && (selected ? selected.has(option.value) : currentValue === option.value);
+      const box = selected ? '<span class="picker-check" aria-hidden="true"></span>' : '';
+      const mark = !selected && checked ? '<span aria-hidden="true">✓</span>' : '';
+      const variant = selected ? ' picker-option-multiple' : option.skip ? ' picker-option-skip' : '';
+      return `<div class="picker-option${variant}" id="picker-option-${index}" role="option" aria-selected="${checked}" data-option="${index}">${box}<span>${escape(option.label)}</span>${mark}</div>`;
+    });
+    const selectAll = selected ? `<label class="picker-option picker-select-all"><input class="picker-check" type="checkbox" tabindex="-1" data-picker-select-all ${matches.length ? '' : 'disabled'}><span>${query ? '全选当前结果' : '全选'}</span></label>` : '';
+    const footer = selected ? '<div class="picker-footer"><button type="button" tabindex="-1" data-picker-action="cancel">取消</button><button type="button" class="primary" tabindex="-1" data-picker-action="apply">完成</button></div>' : '';
+    const step = dateOptions ? `<div class="date-picker-step" aria-live="polite"><span>${dateOptions.caption}</span><span>${escape(dateOptions.parent)}</span></div>` : '';
+    const empty = (dateOptions ? dateOptions.empty : !items.length) ? '<p class="picker-empty" role="status">没有匹配选项</p>' : '';
+    pickerPopup.innerHTML = `${step}${selectAll}<div id="single-picker-options" role="listbox" ${selected ? 'aria-multiselectable="true"' : ''} aria-label="${escape(input.getAttribute('aria-label'))}候选">${items.join('')}</div>${empty}${footer}`;
+    if (selected) {
+      const checkbox = pickerPopup.querySelector('[data-picker-select-all]');
+      const count = matches.filter(option => selected.has(option.value)).length;
+      checkbox.checked = count > 0 && count === matches.length;
+      checkbox.indeterminate = count > 0 && count < matches.length;
+    }
+    positionPicker();
+    const selectedIndex = matches.findIndex(option => !option.skip && currentValue === option.value);
+    const firstValueIndex = matches[0]?.skip ? 1 : 0;
+    const firstOption = date || !query ? Math.max(firstValueIndex, selectedIndex) : 0;
+    highlightOption(activeIndex ?? firstOption);
+  }
+
+  function showPicker(input, dateQuery = '') {
+    const date = input.hasAttribute('data-date-picker');
+    if (date) input = availableDateSegment(input);
+    if (openPicker?.input === input) return;
+    closePicker(true);
+    const selected = input.dataset.multiple === 'true' ? new Set(JSON.parse(input.dataset.value)) : null;
+    openPicker = { input, selected, date, dateQuery, options: date ? [] : JSON.parse(input.dataset.options), highlight: -1, matches: [] };
+    (input.closest('dialog') || document.body).append(pickerPopup);
+    pickerPopup.toggleAttribute('data-date', date);
+    if (!date) {
+      input.readOnly = false;
+      input.placeholder = '搜索选项';
+      input.value = '';
+      input.removeAttribute('title');
+    }
+    input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-controls', 'single-picker-options');
+    if (selected) input.setAttribute('aria-description', '方向键浏览，首项按向上键到全选，Enter 勾选或取消，Tab 应用，Esc 放弃本次选择');
+    pickerPopup.hidden = false;
+    renderPickerOptions();
+    input.focus({ preventScroll: true });
+    if (date && !dateQuery) input.select();
+  }
+
+  function closePicker(apply = false) {
+    if (!openPicker) return;
+    const { input, selected, date } = openPicker;
+    openPicker = null;
+    pickerPopup.hidden = true;
+    pickerPopup.replaceChildren();
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-controls');
+    input.removeAttribute('aria-activedescendant');
+    if (date) return;
+    input.removeAttribute('aria-description');
+    input.readOnly = true;
+    input.placeholder = '';
+    if (apply && selected) applyPickerValue(input, [...selected]);
+    else writePickerValue(input, selected ? JSON.parse(input.dataset.value) : input.dataset.value);
+  }
+
+  function chooseOption(index) {
+    const { input, matches, selected, date } = openPicker;
+    const option = matches[index];
+    if (!option) return;
+    if (date) {
+      const segments = dateSegments(input);
+      const index = Number(input.dataset.datePicker);
+      if (input.value !== option.value || option.skip) {
+        input.value = option.value;
+        for (const segment of segments.slice(index + 1)) segment.value = '';
+      }
+      applyDateSegments(input);
+      if (!option.skip && segments[index + 1]) showPicker(segments[index + 1]);
+      else closePicker();
+      return;
+    }
+    if (selected) {
+      if (selected.has(option.value)) selected.delete(option.value);
+      else selected.add(option.value);
+      renderPickerOptions(index);
+      return;
+    }
+    writePickerValue(input, option.value);
+    closePicker();
+    input.focus({ preventScroll: true });
+    applyPickerValue(input, option.value);
+  }
+
+  function applyPickerValue(input, value) {
+    const { pickerKind, pickerKey } = input.dataset;
+    writePickerValue(input, value);
+    if (pickerKind === 'record') {
+      recordFilters[pickerKey] = value;
+      page = 1;
+      renderTable(false);
+    }
+    if (pickerKind === 'field') applyFieldFilters();
+    if (pickerKind === 'edit') detailDraft[pickerKey] = value;
+  }
+
+  function restoreData(saved) {
+    const seeds = new Map(initial.records.map(record => [record.id, record]));
+    const defaultViews = new Map(initial.views.map(view => [view.id, view]));
+    const reconstructFields = (current, fallback) => {
+      const valid = current.filter(field => Object.hasOwn(fields, field.key));
+      const existing = new Set(valid.map(field => field.key));
+      return [...valid, ...fallback.filter(field => !existing.has(field.key))];
+    };
+    return {
+      records: saved.records.map(record => {
+        const seed = seeds.get(record.id);
+        const current = { ...blankRecord(), ...seed, ...record };
+        current.maintenanceLog = cleanRichHTML(current.maintenanceLog);
+        current.attachments = Array.isArray(current.attachments) ? current.attachments.filter(item => item && attachmentSource(item.source)) : [];
+        for (const [key, field] of Object.entries(fields)) {
+          if (field.multiple) current[key] = Array.isArray(current[key]) ? current[key].filter(option => field.options.includes(option)) : [];
+        }
+        return current;
+      }),
+      views: saved.views.map(view => {
+        const defaults = defaultViews.get(view.id);
+        return {
+          ...view,
+          list: reconstructFields(view.list, defaults?.list || fieldConfig([])),
+          detail: reconstructFields(view.detail, defaults?.detail || fieldConfig([])),
+        };
+      }),
+    };
+  }
+
+  function readData() {
+    let raw;
+    try {
+      raw = localStorage.getItem(storageKey);
+      localStorage.setItem(`${storageKey}:available`, '1');
+      localStorage.removeItem(`${storageKey}:available`);
+    } catch {
+      canStore = false;
+      byId('storage-mode').textContent = '本地演示数据 · 仅当前页面可保存';
+    }
+    if (raw) {
+      try {
+        const value = JSON.parse(raw);
+        if (Array.isArray(value.records) && Array.isArray(value.views) && value.views.some(view => !view.hidden)) return restoreData(value);
+      } catch { /* Invalid stored samples start from the initial records. */ }
+    }
+    return copy(initial);
+  }
+
+  function writeData(value, errorId) {
+    if (canStore) {
+      try { localStorage.setItem(storageKey, JSON.stringify(value)); }
+      catch {
+        byId(errorId).textContent = '本地存储写入失败，请检查浏览器存储空间后重试。';
+        return false;
+      }
+    }
+    data = value;
+    byId(errorId).textContent = '';
+    return true;
+  }
+
+  function activeView() { return data.views.find(view => view.id === visibleViewId); }
+  function managerSaved() { return data.views.find(view => view.id === managerDraft?.id); }
+  function managerDirty() { return managerDraft && JSON.stringify(managerDraft) !== JSON.stringify(managerSaved()); }
+  function recordDirty() {
+    return editingRecord && (attachmentLoad === detailDraft || imagePaste === detailDraft || JSON.stringify(detailDraft) !== JSON.stringify(detailSnapshot));
+  }
+  function fieldFilterActive() { return Boolean(byId('search-fields').value.trim() || byId('filter-fields').dataset.value); }
+
+  function statusTag(status) {
+    if (!status) return '—';
+    const value = escape(status);
+    return `<span class="status-tag" data-status="${value}" title="${value}">${value}</span>`;
+  }
+
+  function richTextValue(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    for (const image of template.content.querySelectorAll('img')) image.replaceWith(` ${image.alt} `);
+    for (const line of template.content.querySelectorAll('p, div, li, blockquote, br')) line.after(' ');
+    return template.content.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function fieldText(key, value) {
+    if (!value) return '';
+    const field = fields[key];
+    if (field.dateType) return value.replace('T', ' ');
+    if (field.rich) return richTextValue(value);
+    if (field.attachments) return value.map(item => item.name).join('、');
+    if (field.multiple) return value.join('、');
+    return value;
+  }
+
+  function valueTags(values) {
+    if (!values.length) return '—';
+    return `<span class="value-tags">${values.map(value => `<span title="${escape(value)}">${escape(value)}</span>`).join('')}</span>`;
+  }
+
+  function renderRecordCell(record, key, entryKey, pin) {
+    const field = fields[key];
+    const value = escape(fieldText(key, record[key]) || '—');
+    let text = `<span class="record-text${field.wrap ? ' record-text-wrap' : ''}" title="${value}">${value}</span>`;
+    if (field.multiple && key !== entryKey) text = valueTags(record[key]);
+    if (key === 'status') text = statusTag(record[key]);
+    const content = key === entryKey
+      ? `<button class="record-entry" type="button" data-record="${escape(record.id)}" aria-label="查看${escape(record.name)}">${text}</button>`
+      : text;
+    const alignment = field.center || field.dateType ? ' data-align="center"' : '';
+    return `<td data-column="${key}"${alignment}${pin}>${content}</td>`;
+  }
+
+  function renderTable(resetHeader = true) {
+    const visibleViews = data.views.filter(view => !view.hidden);
+    if (!visibleViews.some(view => view.id === visibleViewId)) {
+      visibleViewId = visibleViews[0].id;
+      recordFilters = {};
+      recordSort = null;
+      page = 1;
+    }
+    const view = activeView();
+    const columns = view.list.filter(field => field.visible).map(field => field.key);
+    if (recordSort && !columns.includes(recordSort.key)) recordSort = null;
+    const entryKey = columns.includes('name') ? 'name' : columns[0];
+    const pinnedName = columns[0] === 'name';
+    const indexClass = `record-index record-pin${pinnedName ? '' : ' record-pin-end'}`;
+    const pin = key => pinnedName && key === 'name' ? ' class="record-pin record-pin-name record-pin-end"' : '';
+    const scroll = byId('record-scroll');
+    const table = scroll.querySelector('table');
+    if (resetHeader) {
+      byId('view-tabs').innerHTML = visibleViews.map(item => `<button type="button" data-view-tab="${item.id}" aria-pressed="${item.id === view.id}">${escape(item.name)}</button>`).join('');
+      const minWidth = columns.reduce((width, key) => width + fields[key].listWidth, recordIndexWidth);
+      const frozenWidth = columns.length ? recordIndexWidth + (pinnedName ? fields.name.listWidth : 0) : 0;
+      scroll.style.setProperty('--record-frozen-width', `${frozenWidth}px`);
+      table.style.setProperty('--record-table-width', columns.length ? `${minWidth}px` : '0px');
+      table.style.setProperty('--record-index-width', `${recordIndexWidth}px`);
+      table.querySelector('colgroup').innerHTML = columns.length
+        ? `<col class="record-index">${columns.map(key => key === entryKey ? '<col>' : `<col style="width:${fields[key].listWidth}px">`).join('')}`
+        : '';
+      table.tHead.innerHTML = columns.length
+        ? `<tr><th scope="col" class="${indexClass}">序号</th>${columns.map(key => recordHeading(key, pin(key))).join('')}</tr>
+           <tr class="filters"><td class="${indexClass}"></td>${columns.map(key => `<td${pin(key)}>${recordFilter(key)}</td>`).join('')}</tr>`
+        : '';
+    }
+    const hasFilters = columns.some(key => Boolean(recordFilters[key]?.length));
+    byId('clear-record-filters').hidden = !hasFilters;
+    const matching = data.records.filter(record => columns.every(key => matchesField(record[key], key, recordFilters[key])));
+    if (recordSort) {
+      const { key, direction } = recordSort;
+      const order = direction === 'ascending' ? 1 : -1;
+      matching.sort((first, second) => {
+        const a = first[key];
+        const b = second[key];
+        if (!a || !b) return Number(Boolean(b)) - Number(Boolean(a));
+        return order * a.localeCompare(b);
+      });
+    }
+    updateDateSort(table.tHead);
+    const pages = Math.max(1, Math.ceil(matching.length / pageSize));
+    page = Math.min(page, pages);
+    const start = (page - 1) * pageSize;
+    const rows = matching.slice(start, start + pageSize);
+    table.tBodies[0].innerHTML = columns.length ? rows.map((record, index) => `<tr data-record-row="${escape(record.id)}"><td class="${indexClass}">${start + index + 1}</td>${columns.map(key => renderRecordCell(record, key, entryKey, pin(key))).join('')}</tr>`).join('') : '';
+    byId('record-empty').hidden = Boolean(columns.length && rows.length);
+    byId('record-empty').textContent = columns.length ? '没有符合条件的设备' : '当前视图没有显示字段';
+    byId('record-count').textContent = `共 ${matching.length} 台 · 每页 ${pageSize} 台`;
+    renderPagination(pages);
+  }
+
+  function renderPagination(pageCount) {
+    const nearPages = pageCount <= 7 ? Array.from({ length: pageCount }, (_, index) => index + 1)
+      : [...new Set([1, ...Array.from({ length: 5 }, (_, index) => Math.min(Math.max(page - 2, 2), pageCount - 5) + index), pageCount])];
+    const indexButtons = nearPages.map((value, index) => {
+      const gap = index && value - nearPages[index - 1] > 1 ? '<span class="ellipsis" aria-hidden="true">…</span>' : '';
+      return `${gap}<button type="button" data-page-action="${value}" aria-label="第 ${value} 页" ${page === value ? 'aria-current="page"' : ''}>${value}</button>`;
+    });
+    byId('pagination').innerHTML = `<button type="button" data-page-action="previous" ${page === 1 ? 'disabled' : ''}>上一页</button>${indexButtons.join('')}<button type="button" data-page-action="next" ${page === pageCount ? 'disabled' : ''}>下一页</button>`;
+  }
+
+  function matchesField(value, key, condition) {
+    if (!condition) return true;
+    const field = fields[key];
+    if (field.multiple) return !condition.length || condition.some(option => value.includes(option));
+    if (field.options) return value === condition;
+    if (field.dateType) return fieldText(key, value).startsWith(normalizeDateFilter(condition));
+    return fieldText(key, value).toLocaleLowerCase().includes(condition.toLocaleLowerCase());
+  }
+
+  function normalizeDateFilter(value) {
+    return value.trim().replace(/t/i, ' ');
+  }
+
+  const dateUnits = ['年', '月', '日'];
+
+  function dateSegments(input) {
+    return [...input.closest('.date-filter').querySelectorAll('[data-date-picker]')];
+  }
+
+  function dateSegmentReady(value, index) {
+    return index === 0 ? /^\d{4}$/.test(value) : /^(0[1-9]|1[0-2])$/.test(value);
+  }
+
+  function availableDateSegment(input) {
+    const preceding = dateSegments(input).slice(0, Number(input.dataset.datePicker));
+    return preceding.find((segment, index) => !dateSegmentReady(segment.value, index)) || input;
+  }
+
+  function datePickerOptions(input, query) {
+    const index = Number(input.dataset.datePicker);
+    const parent = dateSegments(input).slice(0, index).map(segment => segment.value).join('-');
+    const prefix = parent ? `${parent}-` : '';
+    const length = index === 0 ? 4 : 2;
+    const values = new Set();
+    for (const record of data.records) {
+      const value = record[input.dataset.recordFilter];
+      if (value.startsWith(prefix)) {
+        const part = value.slice(prefix.length, prefix.length + length);
+        if (part.length === length && part.startsWith(query.slice(0, length))) values.add(part);
+      }
+    }
+    const unit = dateUnits[index];
+    const options = [...values].sort().map(value => ({ value, label: `${value} ${unit}` }));
+    if (index > 0) options.unshift({ value: '', label: '暂不选择', skip: true });
+    return { caption: ['选年份', '选月份', '选日期'][index], parent, options, empty: !values.size };
+  }
+
+  function applyDateSegments(input) {
+    const segments = dateSegments(input);
+    const values = segments.map(segment => segment.value);
+    for (const segment of segments) {
+      const available = availableDateSegment(segment);
+      segment.readOnly = available !== segment;
+      if (segment.readOnly) segment.setAttribute('aria-description', `点此先选${dateUnits[available.dataset.datePicker]}`);
+      else segment.removeAttribute('aria-description');
+    }
+    input.closest('.date-filter').querySelector('[data-clear-date]').disabled = !values[0];
+    filterRecords(input, values.filter(Boolean).join('-'));
+  }
+
+  function inputDateSegment(input) {
+    const index = Number(input.dataset.datePicker);
+    const segments = dateSegments(input);
+    const original = (recordFilters[input.dataset.recordFilter] || '').split('-')[index] || '';
+    const typed = input.value;
+    const time = index === 2 && input.closest('.date-filter').dataset.precision === 'datetime-local';
+    const value = time
+      ? typed.replace(/[^\d Tt:]/g, '').replace(/t/i, ' ').match(/^\d{0,2}(?: \d{0,2}(?::\d{0,2})?)?/)[0]
+      : typed.replace(/\D/g, '').slice(0, index === 0 ? 4 : 2);
+    if (input.value !== value) input.value = value;
+    if (value !== original) {
+      for (const segment of segments.slice(index + 1)) segment.value = '';
+      applyDateSegments(input);
+    }
+    if (segments[index + 1] && dateSegmentReady(value, index) && value !== original) {
+      showPicker(segments[index + 1]);
+    } else if (openPicker?.input === input) {
+      openPicker.dateQuery = value;
+      renderPickerOptions();
+    } else {
+      showPicker(input, value);
+    }
+  }
+
+  function recordHeading(key, pin) {
+    const field = fields[key];
+    const label = `<span id="heading-${key}">${field.label}</span>`;
+    const content = field.dateType
+      ? `<span class="date-column-heading">${label}<button type="button" class="date-sort" data-date-sort="${key}"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sort-up" d="M5 6l3-3 3 3"/><path class="sort-down" d="M5 10l3 3 3-3"/></svg></button></span>`
+      : label;
+    return `<th scope="col" data-column="${key}" aria-labelledby="heading-${key}"${pin}>${content}</th>`;
+  }
+
+  function updateDateSort(header) {
+    header.querySelector('[aria-sort]')?.removeAttribute('aria-sort');
+    for (const button of header.querySelectorAll('[data-date-sort]')) {
+      const key = button.dataset.dateSort;
+      const direction = recordSort?.key === key ? recordSort.direction : '';
+      if (direction) {
+        button.dataset.direction = direction;
+        header.querySelector(`[data-column="${key}"]`).setAttribute('aria-sort', direction);
+      } else {
+        delete button.dataset.direction;
+      }
+      const field = fields[key].label;
+      const label = direction === 'descending' ? `取消${field}排序` : `按${field}${direction === 'ascending' ? '降序' : '升序'}排序`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+  }
+
+  function recordFilter(key) {
+    const field = fields[key];
+    const value = recordFilters[key] || '';
+    const label = `筛选${field.label}`;
+    if (field.multiple) return picker('record', key, label, value || [], choiceOptions(field.options));
+    if (field.options) return picker('record', key, label, value, pickerOptions('全部', field.options));
+    if (!field.dateType) return `<input type="search" data-record-filter="${key}" aria-label="搜索${field.label}" placeholder="搜索${field.label}" value="${escape(value)}">`;
+    const parts = value.split('-');
+    const units = field.dateType === 'month' ? dateUnits.slice(0, 2) : dateUnits;
+    const segments = units.map((unit, index) => {
+      const missing = units.slice(0, index).findIndex((_, preceding) => !dateSegmentReady(parts[preceding] || '', preceding));
+      const placeholder = index === 2 && field.dateType === 'datetime-local' ? '日 时:分' : unit;
+      return `<span class="date-segment"><input type="text" ${index < 2 || field.dateType === 'date' ? 'inputmode="numeric"' : ''} role="combobox" data-date-picker="${index}" data-record-filter="${key}" aria-label="${field.label} · ${placeholder}" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" autocomplete="off" placeholder="${placeholder}" value="${escape(parts[index])}"${missing >= 0 ? ` readonly aria-description="点此先选${units[missing]}"` : ''}></span>`;
+    });
+    return `<div class="date-filter" data-precision="${field.dateType}" role="group" aria-label="搜索${field.label}">${segments.join('')}<button type="button" class="date-filter-clear" data-clear-date aria-label="清除${field.label}筛选" ${value ? '' : 'disabled'}>×</button></div>`;
+  }
+
+  function filterRecords(input, value = input.value) {
+    recordFilters[input.dataset.recordFilter] = value;
+    page = 1;
+    renderTable(false);
+  }
+
+  function openDetail(id) {
+    detailReturnId = id || '';
+    creatingRecord = !id;
+    const blank = blankRecord();
+    detailSnapshot = copy(id ? data.records.find(record => record.id === id) : { ...blank, id: newLocalId(), status: '在用' });
+    detailDraft = copy(detailSnapshot);
+    editingRecord = creatingRecord;
+    renderDetail();
+    detail.showModal();
+  }
+
+  function imageSource(source) {
+    return typeof source === 'string' && /^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(source) ? source : '';
+  }
+
+  function attachmentSource(source) {
+    return imageSource(source) || (typeof source === 'string' && /^data:application\/octet-stream;base64,[a-z0-9+/=]*$/i.test(source) ? source : '');
+  }
+
+  function cleanRichHTML(html) {
+    const template = document.createElement('template');
+    template.innerHTML = String(html || '');
+    const permitted = new Set(['p', 'div', 'b', 'strong', 'i', 'em', 'ul', 'ol', 'li', 'blockquote']);
+    const excluded = new Set(['script', 'style', 'iframe', 'svg', 'math', 'object', 'template']);
+    const serialize = node => {
+      if (node.nodeType === Node.TEXT_NODE) return escape(node.textContent);
+      if (node.nodeType !== Node.ELEMENT_NODE || excluded.has(node.localName)) return '';
+      const tag = node.localName;
+      if (tag === 'br') return '<br>';
+      if (tag === 'img') {
+        const source = imageSource(node.getAttribute('src'));
+        return source ? `<img src="${source}" alt="${escape(node.getAttribute('alt') || '维保图片')}">` : '';
+      }
+      const children = [...node.childNodes].map(serialize).join('');
+      return permitted.has(tag) ? `<${tag}>${children}</${tag}>` : children;
+    };
+    const cleaned = [...template.content.childNodes].map(serialize).join('');
+    return richTextValue(cleaned).trim() || cleaned.includes('<img ') ? cleaned : '';
+  }
+
+  function attachmentItems(items, editing) {
+    if (!items.length) return editing ? '' : '—';
+    const rows = items.map((item, index) => {
+      const href = attachmentSource(item.source);
+      const name = escape(item.name);
+      const preview = imageSource(href) ? `<button type="button" data-preview-attachment="${index}" aria-label="预览 ${name}">预览</button>` : '';
+      const remove = editing ? `<button type="button" data-remove-attachment="${index}" aria-label="移除 ${name}">移除</button>` : '';
+      return `<li><span>${name}</span>${preview}<a href="${href}" download="${name}" aria-label="下载 ${name}">下载</a>${remove}</li>`;
+    });
+    return `<ul class="attachment-items">${rows.join('')}</ul>`;
+  }
+
+  function detailValue(key) {
+    const field = fields[key];
+    const value = detailDraft[key];
+    if (key === 'status') return statusTag(value);
+    if (field.multiple) return valueTags(value);
+    if (field.rich && value) return `<div class="rich-value">${cleanRichHTML(value)}</div>`;
+    if (field.attachments) return attachmentItems(value, false);
+    return escape(fieldText(key, value) || '—');
+  }
+
+  function renderDetail() {
+    byId('detail-title').textContent = creatingRecord ? '新增设备' : detailDraft.name;
+    byId('detail-error').textContent = '';
+    const keys = editingRecord ? Object.keys(fields) : activeView().detail.filter(field => field.visible).map(field => field.key);
+    const content = [...new Set(keys.map(key => fields[key].group))].map(group => {
+      const rows = keys.filter(key => fields[key].group === group).map(key => {
+        const field = fields[key];
+        const rowClass = field.multiline || field.rich || field.attachments ? 'detail-field detail-field-wide' : 'detail-field';
+        const caption = `${icon(field.icon)}<span>${field.label}</span>`;
+        if (editingRecord) {
+          const id = field.options && !field.bubbles ? `picker-edit-${key}` : `edit-${key}`;
+          const required = field.required ? '<span class="required" aria-hidden="true">*</span>' : '';
+          const label = field.rich || field.bubbles
+            ? `<div class="detail-field-label" id="${id}-label">${caption}</div>`
+            : `<label class="detail-field-label" for="${id}">${caption}${required}</label>`;
+          return `<div class="${rowClass}" data-detail-field="${key}">${label}${fieldInput(key, id)}</div>`;
+        }
+        return `<div class="${rowClass}" data-detail-field="${key}"><dt class="detail-field-label">${caption}</dt><dd>${detailValue(key)}</dd></div>`;
+      });
+      const tag = editingRecord ? 'div' : 'dl';
+      return `<section class="detail-group"><h3>${group}</h3><${tag} class="detail-grid">${rows.join('')}</${tag}></section>`;
+    });
+    byId('detail-content').innerHTML = content.join('') || '<p class="empty">当前视图没有显示详情字段</p>';
+    byId('detail-actions').innerHTML = editingRecord ? '<button class="primary" type="button" data-detail="save">保存</button>' : '<button class="primary" type="button" data-detail="edit">编辑</button>';
+  }
+
+  function fieldInput(key, id) {
+    const field = fields[key];
+    const value = detailDraft[key];
+    if (field.multiline) return `<textarea id="${id}" rows="3" data-edit="${key}">${escape(value)}</textarea>`;
+    if (field.dateType) {
+      const placeholder = { date: '年-月-日', 'datetime-local': '年-月-日 时:分', month: '年-月' }[field.dateType];
+      return `<div class="date-field"><span aria-hidden="true" ${value ? '' : 'data-placeholder'} data-date-placeholder="${placeholder}">${escape(fieldText(key, value) || placeholder)}</span>${icon('calendar')}<input id="${id}" type="${field.dateType}" data-edit="${key}" value="${escape(value)}"></div>`;
+    }
+    if (field.bubbles) {
+      const selected = field.multiple ? value : [value];
+      const options = field.options.map(option => `<button type="button" aria-pressed="${selected.includes(option)}" data-choice="${escape(option)}">${escape(option)}</button>`);
+      return `<div class="choice-buttons" role="group" aria-labelledby="${id}-label" data-choice-field="${key}">${options.join('')}</div>`;
+    }
+    if (field.multiple) return picker('edit', key, field.label, value, choiceOptions(field.options));
+    if (field.options) return picker('edit', key, field.label, value, pickerOptions('请选择', field.options));
+    if (field.rich) {
+      return `<div class="rich-field">
+        <div class="rich-toolbar" role="group" aria-label="维保记录格式">
+          <button type="button" data-rich-command="bold">加粗</button>
+          <button type="button" data-rich-command="italic">斜体</button>
+          <button type="button" data-rich-command="insertUnorderedList">项目列表</button>
+        </div>
+        <div id="${id}" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="${id}-label" data-rich-field="${key}" data-placeholder="输入维保记录，可粘贴文字或图片">${cleanRichHTML(value)}</div>
+      </div>`;
+    }
+    if (field.attachments) {
+      return `<div class="attachment-box" data-attachment-drop><button type="button" data-add-attachment>添加附件</button><span>也可拖入，单个文件限 1 MB</span></div>
+        <input id="${id}" type="file" multiple hidden data-attachment-input>
+        <div id="equipment-attachment-items">${attachmentItems(value, true)}</div>`;
+    }
+    return `<input id="${id}" type="text" data-edit="${key}" value="${escape(value)}" ${field.required ? 'required' : ''}>`;
+  }
+
+  function fileDataURL(file, type) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(type === file.type ? file : new Blob([file], { type }));
+    });
+  }
+
+  function refreshAttachmentList() {
+    byId('equipment-attachment-items').innerHTML = attachmentItems(detailDraft.attachments, true);
+  }
+
+  async function addAttachments(fileList) {
+    const files = [...fileList];
+    const draft = detailDraft;
+    if (!files.length || attachmentLoad === draft) return;
+    if (files.some(file => file.size > 1024 * 1024)) {
+      byId('detail-error').textContent = '单个附件限 1 MB，请调整后重试。';
+      return;
+    }
+    attachmentLoad = draft;
+    try {
+      const attachments = await Promise.all(files.map(async file => ({
+        name: file.name,
+        source: await fileDataURL(file, /^image\/(png|jpeg|gif|webp)$/.test(file.type) ? file.type : 'application/octet-stream'),
+      })));
+      if (detailDraft === draft && detail.open && editingRecord) {
+        draft.attachments.push(...attachments);
+        refreshAttachmentList();
+        byId('detail-error').textContent = '';
+      }
+    } catch {
+      if (detailDraft === draft && detail.open) byId('detail-error').textContent = '读取附件失败，请重新选择。';
+    } finally {
+      if (attachmentLoad === draft) attachmentLoad = null;
+    }
+  }
+
+  function richRange(editor) {
+    const selection = window.getSelection();
+    if (selection.rangeCount && editor.contains(selection.getRangeAt(0).commonAncestorContainer)) return selection.getRangeAt(0).cloneRange();
+    const range = document.createRange();
+    range.selectNodeContents(editor);
+    range.collapse(false);
+    return range;
+  }
+
+  function formatRichText(editor, command, value = null, range = richRange(editor)) {
+    editor.focus({ preventScroll: true });
+    const selection = window.getSelection();
+    if (!editor.contains(range.commonAncestorContainer)) {
+      range.selectNodeContents(editor);
+      range.collapse(false);
+    }
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.execCommand(command, false, value);
+    detailDraft[editor.dataset.richField] = cleanRichHTML(editor.innerHTML);
+  }
+
+  async function pasteRichText(event) {
+    const editor = event.target.closest('[data-rich-field]');
+    if (!editor || !event.clipboardData) return;
+    event.preventDefault();
+    const image = [...event.clipboardData.files].find(file => /^image\/(png|jpeg|gif|webp)$/.test(file.type));
+    if (image) {
+      const draft = detailDraft;
+      if (imagePaste === draft) return;
+      if (image.size > 1024 * 1024) {
+        byId('detail-error').textContent = '粘贴的图片限 1 MB，请调整后重试。';
+        return;
+      }
+      const range = richRange(editor);
+      imagePaste = draft;
+      try {
+        const source = imageSource(await fileDataURL(image, image.type));
+        if (source && detailDraft === draft && editor.isConnected && detail.open) {
+          if (document.activeElement === editor) {
+            formatRichText(editor, 'insertHTML', `<img src="${source}" alt="维保图片">`, range);
+          } else {
+            const inlineImage = new Image();
+            inlineImage.src = source;
+            inlineImage.alt = '维保图片';
+            range.deleteContents();
+            range.insertNode(inlineImage);
+            draft[editor.dataset.richField] = cleanRichHTML(editor.innerHTML);
+          }
+          byId('detail-error').textContent = '';
+        }
+      } catch {
+        if (detailDraft === draft && editor.isConnected && detail.open) byId('detail-error').textContent = '读取粘贴图片失败，请重试。';
+      } finally {
+        if (imagePaste === draft) imagePaste = null;
+      }
+      return;
+    }
+    const html = cleanRichHTML(event.clipboardData.getData('text/html'));
+    if (html) formatRichText(editor, 'insertHTML', html);
+    else formatRichText(editor, 'insertText', event.clipboardData.getData('text/plain'));
+  }
+
+  function saveRecord(afterSave) {
+    if (imagePaste === detailDraft) {
+      byId('detail-error').textContent = '粘贴的图片正在读取，请稍后保存。';
+      return;
+    }
+    if (attachmentLoad === detailDraft) {
+      byId('detail-error').textContent = '附件正在读取，请稍后保存。';
+      return;
+    }
+    closePicker(true);
+    const updated = Object.fromEntries(Object.entries(detailDraft).map(([key, value]) => [key, typeof value === 'string' ? value.trim() : value]));
+    const invalid = Object.keys(fields).find(key => fields[key].required && !updated[key]);
+    if (invalid) {
+      byId('detail-error').textContent = `请输入${fields[invalid].label}`;
+      detail.querySelector(`[data-edit="${invalid}"]`).focus();
+      return;
+    }
+    if (data.records.some(record => record.id !== updated.id && record.code === updated.code)) {
+      byId('detail-error').textContent = '编号已存在，请修改后重试。';
+      detail.querySelector('[data-edit="code"]').focus();
+      return;
+    }
+    const records = creatingRecord ? [updated, ...data.records] : data.records.map(record => record.id === updated.id ? updated : record);
+    if (!writeData({ ...data, records }, 'detail-error')) return;
+    renderTable(false);
+    creatingRecord = false;
+    editingRecord = false;
+    detailDraft = copy(updated);
+    detailSnapshot = copy(updated);
+    renderDetail();
+    detail.querySelector('[data-detail=edit]').focus({ preventScroll: true });
+    afterSave?.();
+  }
+
+  function closeDetail() {
+    detail.close();
+    const original = [...document.querySelectorAll('[data-record]')].find(button => button.dataset.record === detailReturnId);
+    (original || byId('add-record')).focus({ preventScroll: true });
+  }
+
+  function renderViewNav(movedId) {
+    byId('manage-views').innerHTML = data.views.map(view => {
+      const current = view.id === managerDraft.id;
+      return `<div class="view-row${movedId === view.id ? ' moved' : ''}" aria-current="${current}" data-sort-kind="view" data-sort-key="${view.id}" draggable="true">
+        <button class="grip" type="button" aria-label="拖动排序：${escape(view.name)}" aria-keyshortcuts="ArrowUp ArrowDown" title="整行可拖动，按 ↑ / ↓ 调整">${icon('dots')}</button>
+        <button class="quiet view-pick" type="button" aria-pressed="${current}" data-view-pick="${view.id}">${icon('columns')}<span class="label" title="${escape(view.name)}">${escape(view.name)}</span>${view.hidden ? icon('eye-off', '已隐藏') : ''}</button>
+      </div>`;
+    }).join('');
+  }
+
+  function resetFieldFilters() {
+    if (openPicker?.input === byId('filter-fields')) closePicker();
+    byId('search-fields').value = '';
+    writePickerValue(byId('filter-fields'), '');
+    filteredGroups = new Set();
+  }
+
+  function selectManagedView(id) {
+    managerDraft = copy(data.views.find(view => view.id === id));
+    fieldTab = 'list';
+    closedGroups = new Set();
+    resetFieldFilters();
+    byId('field-panel').scrollTop = 0;
+    byId('view-name').value = managerDraft.name;
+    byId('manager-error').textContent = '';
+    byId('view-name').removeAttribute('aria-invalid');
+    renderViewNav();
+    renderFields();
+  }
+
+  function renderManagedStatus() {
+    const view = managerSaved();
+    const lastVisible = !view.hidden && data.views.filter(item => !item.hidden).length === 1;
+    byId('view-visible').checked = !managerDraft.hidden;
+    byId('view-visible').disabled = lastVisible;
+    byId('delete-view').disabled = lastVisible;
+    byId('view-note').textContent = lastVisible ? '至少保留一个显示的视图' : !managerDraft.hidden && managerDraft.list.every(field => !field.visible) ? '当前视图没有显示的列表字段' : '';
+    byId('save-view').disabled = !managerDirty();
+    const set = managerDraft[fieldTab];
+    byId('field-count').textContent = `显示 ${set.filter(field => field.visible).length} / ${set.length}${managerDirty() ? ' · 未保存' : ''}`;
+  }
+
+  function renderFields(movedKey) {
+    const panel = byId('field-panel');
+    const table = panel.querySelector('table');
+    const filtering = fieldFilterActive();
+    const query = byId('search-fields').value.trim().toLocaleLowerCase();
+    const visibility = byId('filter-fields').dataset.value;
+    const set = managerDraft[fieldTab];
+    const collapsed = filtering ? filteredGroups : closedGroups;
+    const groups = fieldTab === 'detail' ? [...new Set(set.map(field => fields[field.key].group))] : ['list'];
+    let matches = 0;
+    for (const body of Array.from(table.tBodies)) body.remove();
+    for (const group of groups) {
+      const members = set.filter(field => fieldTab === 'list' || fields[field.key].group === group);
+      const matching = members.filter(field => fields[field.key].label.toLocaleLowerCase().includes(query) && (!visibility || field.visible === (visibility === 'shown')));
+      if (!matching.length) continue;
+      matches += matching.length;
+      const heading = fieldTab === 'detail' ? `<tr class="group"><th colspan="3" scope="rowgroup"><button class="quiet" type="button" data-group="${group}" aria-expanded="${!collapsed.has(group)}">${collapsed.has(group) ? '▸' : '▾'} ${group} · ${members.filter(field => field.visible).length} / ${members.length}</button></th></tr>` : '';
+      const body = table.createTBody();
+      body.innerHTML = heading + matching.map(field => fieldRow(field, members.indexOf(field), group, collapsed.has(group), filtering, movedKey)).join('');
+    }
+    for (const tab of manager.querySelectorAll('[role=tab]')) {
+      tab.setAttribute('aria-selected', tab.dataset.tab === fieldTab);
+      tab.tabIndex = tab.dataset.tab === fieldTab ? 0 : -1;
+    }
+    panel.setAttribute('aria-labelledby', `${fieldTab}-tab`);
+    byId('filter-info').hidden = !filtering;
+    byId('field-empty').hidden = Boolean(matches);
+    renderManagedStatus();
+  }
+
+  function fieldRow(field, index, group, collapsed, filtering, movedKey) {
+    const { key, visible } = field;
+    const label = fields[key].label;
+    return `<tr draggable="${!filtering}" data-sort-kind="field" data-sort-key="${key}" data-sort-group="${group}" class="${visible ? '' : 'muted-row'}${movedKey === key ? ' moved' : ''}" ${collapsed ? 'hidden' : ''}>
+      <td><div class="number"><button class="grip" type="button" aria-label="拖动排序：${label}" aria-keyshortcuts="ArrowUp ArrowDown" ${filtering ? 'disabled' : ''}>${icon('dots')}</button><span>${index + 1}</span></div></td><td>${label}</td><td class="center"><input type="checkbox" data-field="${key}" aria-label="显示${label}" ${visible ? 'checked' : ''}></td></tr>`;
+  }
+
+  function requestConfirmation(title, message, actions) {
+    byId('confirm-title').textContent = title;
+    byId('confirm-message').textContent = message;
+    confirmActions = actions;
+    byId('confirm-actions').innerHTML = actions.map(({ label, type }, index) => `<button type="button" class="${type || ''}" data-confirm="${index}">${label}</button>`).join('');
+    confirmDialog.showModal();
+    byId('confirm-actions').firstElementChild.focus();
+  }
+
+  function protectDraft(dirty, action, save) {
+    if (!dirty) { action(); return; }
+    requestConfirmation('是否放弃修改', '当前修改尚未保存。', [
+      { label: '继续编辑' }, { label: '确认放弃', type: 'danger', run: action }, { label: '保存后继续', type: 'primary', run: () => save(action) },
+    ]);
+  }
+
+  function saveView(afterSave) {
+    const name = managerDraft.name.trim();
+    const duplicate = data.views.some(view => view.id !== managerDraft.id && view.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+    if (!name || duplicate) {
+      byId('manager-error').textContent = name ? '已有同名视图，请更换名称。' : '请输入视图名称。';
+      byId('view-name').setAttribute('aria-invalid', 'true');
+      byId('view-name').focus();
+      return;
+    }
+    const saved = copy(managerDraft);
+    saved.name = name;
+    saved.list = visibleFirst(saved.list);
+    const groups = [...new Set(saved.detail.map(field => fields[field.key].group))];
+    saved.detail = groups.flatMap(group => visibleFirst(saved.detail.filter(field => fields[field.key].group === group)));
+    const views = data.views.map(view => view.id === saved.id ? saved : view);
+    if (!writeData({ ...data, views }, 'manager-error')) return;
+    managerDraft = copy(saved);
+    byId('view-name').value = name;
+    renderViewNav();
+    renderFields();
+    renderTable();
+    if (document.activeElement === document.body || document.activeElement === byId('save-view')) manager.focus({ preventScroll: true });
+    afterSave?.();
+  }
+
+  function visibleFirst(list) {
+    return [...list.filter(field => field.visible), ...list.filter(field => !field.visible)];
+  }
+
+  function createView() {
+    let name = '新视图';
+    let count = 1;
+    while (data.views.some(view => view.name === name)) name = `新视图 ${++count}`;
+    const view = makeView(newLocalId(), name, [], [], true);
+    if (!writeData({ ...data, views: [...data.views, view] }, 'manager-error')) return;
+    selectManagedView(view.id);
+    manager.querySelector(`[data-view-pick="${view.id}"]`).scrollIntoView({ block: 'nearest' });
+    byId('view-name').focus({ preventScroll: true });
+    byId('view-name').select();
+  }
+
+  function moveItem(kind, key, group, destination) {
+    const list = kind === 'view' ? data.views : managerDraft[fieldTab];
+    const members = list.filter(item => kind === 'view' || fieldTab === 'list' || fields[item.key].group === group);
+    const identity = item => item.id ?? item.key;
+    const from = members.findIndex(item => identity(item) === key);
+    if (from < 0 || destination < 0 || destination >= members.length || from === destination) return;
+    const slots = new Set(members.map(identity));
+    const [item] = members.splice(from, 1);
+    members.splice(destination, 0, item);
+    let index = 0;
+    const reordered = list.map(entry => slots.has(identity(entry)) ? members[index++] : entry);
+    if (kind === 'view') {
+      if (!writeData({ ...data, views: reordered }, 'manager-error')) return;
+      renderViewNav(key);
+      renderTable();
+    } else {
+      managerDraft[fieldTab] = reordered;
+      renderFields(key);
+    }
+    const row = [...manager.querySelectorAll(`[data-sort-kind="${kind}"]`)].find(entry => entry.dataset.sortKey === key);
+    row?.scrollIntoView({ block: 'nearest' });
+    row?.querySelector('.grip')?.focus({ preventScroll: true });
+    byId('drag-announcement').textContent = `${item.name || fields[item.key].label}已移动到第 ${destination + 1} 位`;
+  }
+
+  function sortableRows(row) {
+    return [...manager.querySelectorAll(`[data-sort-kind="${row.dataset.sortKind}"]`)].filter(entry => entry.dataset.sortGroup === row.dataset.sortGroup);
+  }
+
+  function clearDrop() {
+    manager.querySelector('[data-cut]')?.removeAttribute('data-cut');
+  }
+
+  function installDrawerClose(dialog, requestClose) {
+    let pressedOutside = false;
+    const outside = event => {
+      const bounds = dialog.getBoundingClientRect();
+      return event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right);
+    };
+    dialog.querySelector('[data-close]').addEventListener('click', requestClose);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); requestClose(); });
+    dialog.addEventListener('pointerdown', event => { pressedOutside = outside(event); });
+    dialog.addEventListener('click', event => {
+      if (pressedOutside && outside(event)) requestClose();
+      pressedOutside = false;
+    });
+  }
+
+  function setFieldTab(tab) {
+    if (fieldTab === tab) return;
+    fieldTab = tab;
+    resetFieldFilters();
+    renderFields();
+    byId('field-panel').scrollTop = 0;
+  }
+
+  function applyFieldFilters() {
+    filteredGroups = new Set();
+    renderFields();
+    byId('field-panel').scrollTop = 0;
+  }
+
+  byId('field-filter-slot').innerHTML = picker('field', 'visibility', '字段显示筛选', '', [
+    { value: '', label: '全部' }, { value: 'shown', label: '已显示' }, { value: 'hidden', label: '已隐藏' },
+  ]);
+
+  document.addEventListener('click', event => {
+    if (event.target.matches('[data-picker-kind]')) showPicker(event.target);
+  });
+  function closePickerOutside(event) {
+    if (!openPicker || event.target === openPicker.input || pickerPopup.contains(event.target)) return;
+    // Applying a pending filter can move the view management button before its click lands.
+    if (openPicker.selected && openPicker.input.dataset.pickerKind === 'record' && event.target.closest('#open-manager')) return;
+    closePicker(true);
+  }
+  document.addEventListener('pointerdown', closePickerOutside, true);
+  document.addEventListener('focusin', closePickerOutside);
+  document.addEventListener('input', event => {
+    if (event.target === openPicker?.input && !openPicker.date && !event.isComposing) renderPickerOptions();
+  });
+  document.addEventListener('compositionend', event => {
+    if (event.target === openPicker?.input && !openPicker.date) renderPickerOptions();
+  });
+  document.addEventListener('keydown', event => {
+    const input = event.target;
+    if (!input.matches('[data-picker-kind], [data-date-picker]') || event.isComposing) return;
+    const date = input.hasAttribute('data-date-picker');
+    if (!openPicker && (['Enter', 'ArrowDown', 'ArrowUp'].includes(event.key) || (!date && event.key === ' '))) {
+      event.preventDefault();
+      showPicker(input);
+      return;
+    }
+    if (openPicker?.input !== input) return;
+    if (event.key === 'Tab') { closePicker(true); return; }
+    if (!['Escape', 'Enter', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    if (date && ['Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const { highlight, matches } = openPicker;
+    if (event.key === 'Escape') closePicker();
+    if (event.key === 'Enter') chooseOption(highlight);
+    if (event.key === 'ArrowDown') highlightOption(highlight + 1);
+    if (event.key === 'ArrowUp') {
+      const selectAll = pickerPopup.querySelector('[data-picker-select-all]:enabled');
+      if (highlight === 0 && selectAll) selectAll.focus();
+      else highlightOption(Math.max(0, highlight - 1));
+    }
+    if (event.key === 'Home') highlightOption(0);
+    if (event.key === 'End') highlightOption(matches.length - 1);
+  }, true);
+  pickerPopup.addEventListener('pointerdown', event => {
+    if (event.target.closest('[data-option], .picker-select-all, .picker-footer button')) event.preventDefault();
+  });
+  pickerPopup.addEventListener('keydown', event => {
+    if (!openPicker || !event.target.matches('[data-picker-select-all]')) return;
+    const { input } = openPicker;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      event.target.click();
+    }
+    if (event.key === 'ArrowDown' || event.key === 'Escape' || event.key === 'Tab') {
+      input.focus({ preventScroll: true });
+      if (event.key === 'ArrowDown') highlightOption(0);
+      else closePicker(event.key === 'Tab');
+      if (event.key !== 'Tab') {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }
+  });
+  pickerPopup.addEventListener('change', event => {
+    const checkbox = event.target;
+    if (!openPicker || !checkbox.matches('[data-picker-select-all]')) return;
+    const hadFocus = document.activeElement === checkbox;
+    const { matches, selected, highlight } = openPicker;
+    for (const { value } of matches) {
+      if (checkbox.checked) selected.add(value);
+      else selected.delete(value);
+    }
+    renderPickerOptions(highlight);
+    if (hadFocus) pickerPopup.querySelector('[data-picker-select-all]')?.focus({ preventScroll: true });
+  });
+  pickerPopup.addEventListener('click', event => {
+    if (!openPicker) return;
+    const action = event.target.closest('[data-picker-action]');
+    if (action) {
+      openPicker.input.focus({ preventScroll: true });
+      closePicker(action.dataset.pickerAction === 'apply');
+      return;
+    }
+    const option = event.target.closest('[data-option]');
+    if (option) {
+      openPicker.input.focus({ preventScroll: true });
+      chooseOption(Number(option.dataset.option));
+    }
+  });
+  window.addEventListener('resize', positionPicker);
+  window.addEventListener('scroll', event => {
+    if (event.target !== pickerPopup) positionPicker();
+  }, true);
+  document.addEventListener('animationend', positionPicker);
+
+  byId('view-tabs').addEventListener('click', event => {
+    const id = event.target.closest('[data-view-tab]')?.dataset.viewTab;
+    if (!id || id === visibleViewId) return;
+    visibleViewId = id;
+    recordFilters = {};
+    recordSort = null;
+    page = 1;
+    renderTable();
+    byId('view-tabs').querySelector(`[data-view-tab="${id}"]`).focus({ preventScroll: true });
+  });
+  const recordScroll = byId('record-scroll');
+  byId('clear-record-filters').addEventListener('click', event => {
+    if (event.currentTarget.hidden) return;
+    const hadFocus = document.activeElement === event.currentTarget;
+    closePicker();
+    recordFilters = {};
+    page = 1;
+    renderTable();
+    if (hadFocus) byId('add-record').focus({ preventScroll: true });
+  });
+  const onRecordFilterInput = event => {
+    const input = event.target;
+    if (!input.matches('[data-record-filter]') || event.isComposing) return;
+    if (input.hasAttribute('data-date-picker')) inputDateSegment(input);
+    else filterRecords(input);
+  };
+  recordScroll.addEventListener('input', onRecordFilterInput);
+  recordScroll.addEventListener('compositionend', onRecordFilterInput);
+  recordScroll.addEventListener('paste', event => {
+    if (!event.target.matches('[data-date-picker]')) return;
+    const value = normalizeDateFilter(event.clipboardData.getData('text'));
+    if (!/^\d{4}-\d{2}(?:-\d{2}(?: \d{2}:\d{2})?)?$/.test(value)) return;
+    event.preventDefault();
+    const values = value.split('-');
+    if (!dateSegmentReady(values[1], 1)) return;
+    const segments = dateSegments(event.target);
+    if (segments[2] && event.target.closest('.date-filter').dataset.precision === 'date') values[2] = values[2]?.slice(0, 2);
+    for (const [index, segment] of segments.entries()) segment.value = values[index] || '';
+    applyDateSegments(event.target);
+    closePicker();
+  });
+  byId('record-scroll').addEventListener('pointerdown', event => {
+    recordPointer = { x: event.clientX, y: event.clientY };
+  });
+  byId('record-scroll').addEventListener('click', event => {
+    const clearDate = event.target.closest('[data-clear-date]');
+    if (clearDate) {
+      const segments = dateSegments(clearDate);
+      for (const segment of segments) segment.value = '';
+      applyDateSegments(segments[0]);
+      segments[0].focus({ preventScroll: true });
+      return;
+    }
+    const dateFilter = event.target.closest('.date-filter');
+    if (dateFilter) {
+      const segment = event.target.matches('[data-date-picker]') ? event.target : dateFilter.querySelector('[data-date-picker]');
+      showPicker(segment);
+      return;
+    }
+    const sortButton = event.target.closest('[data-date-sort]');
+    if (sortButton) {
+      const key = sortButton.dataset.dateSort;
+      const direction = recordSort?.key === key ? recordSort.direction : '';
+      recordSort = direction === 'descending' ? null : { key, direction: direction === 'ascending' ? 'descending' : 'ascending' };
+      page = 1;
+      renderTable(false);
+      byId('record-scroll').scrollTop = 0;
+      return;
+    }
+    const row = event.target.closest('[data-record-row]');
+    if (!row) return;
+    const moved = recordPointer && Math.hypot(event.clientX - recordPointer.x, event.clientY - recordPointer.y) > 5;
+    const selection = window.getSelection();
+    const selectedRowText = !selection.isCollapsed && row.contains(selection.anchorNode);
+    if (event.detail && (moved || selectedRowText)) return;
+    const entry = event.target.closest('[data-record]');
+    if (entry || !event.target.closest('a, button, input, label, [contenteditable], [role=combobox]')) openDetail(row.dataset.recordRow);
+  });
+  byId('pagination').addEventListener('click', event => {
+    const action = event.target.closest('[data-page-action]')?.dataset.pageAction;
+    if (!action) return;
+    const target = action === 'previous' ? page - 1 : action === 'next' ? page + 1 : Number(action);
+    if (target === page) return;
+    page = target;
+    renderTable(false);
+    byId('record-scroll').scrollTop = 0;
+    const pagination = byId('pagination');
+    (pagination.querySelector(`[data-page-action="${action}"]:enabled`) || pagination.querySelector('[aria-current=page]')).focus({ preventScroll: true });
+  });
+  byId('add-record').addEventListener('click', () => openDetail());
+  byId('detail-content').addEventListener('input', event => {
+    const { edit, richField } = event.target.dataset;
+    if (edit) {
+      detailDraft[edit] = event.target.value;
+      const dateDisplay = event.target.parentElement.querySelector('[data-date-placeholder]');
+      if (dateDisplay) {
+        dateDisplay.textContent = fieldText(edit, event.target.value) || dateDisplay.dataset.datePlaceholder;
+        dateDisplay.toggleAttribute('data-placeholder', !event.target.value);
+      }
+    }
+    if (richField) detailDraft[richField] = cleanRichHTML(event.target.innerHTML);
+  });
+  byId('detail-content').addEventListener('pointerdown', event => {
+    if (event.target.closest('[data-rich-command]')) event.preventDefault();
+  });
+  byId('detail-content').addEventListener('click', event => {
+    if (event.target.parentElement.matches('.date-field') && event.target.matches('input')) {
+      try { event.target.showPicker?.(); } catch { /* Keep the browser's native date controls available. */ }
+    }
+    const choice = event.target.closest('[data-choice]');
+    if (choice) {
+      const group = choice.closest('[data-choice-field]');
+      const key = group.dataset.choiceField;
+      const value = choice.dataset.choice;
+      const previous = detailDraft[key];
+      if (fields[key].multiple) {
+        detailDraft[key] = previous.includes(value) ? previous.filter(item => item !== value) : [...previous, value];
+      } else detailDraft[key] = previous === value ? '' : value;
+      const selection = fields[key].multiple ? detailDraft[key] : [detailDraft[key]];
+      for (const button of group.querySelectorAll('[data-choice]')) button.setAttribute('aria-pressed', String(selection.includes(button.dataset.choice)));
+    }
+    const format = event.target.closest('[data-rich-command]');
+    if (format) formatRichText(format.closest('.rich-field').querySelector('[data-rich-field]'), format.dataset.richCommand);
+    if (event.target.closest('[data-add-attachment]')) byId('edit-attachments').click();
+    const remove = event.target.closest('[data-remove-attachment]');
+    if (remove) {
+      detailDraft.attachments.splice(Number(remove.dataset.removeAttachment), 1);
+      refreshAttachmentList();
+      detail.querySelector('[data-add-attachment]').focus({ preventScroll: true });
+    }
+    const preview = event.target.closest('[data-preview-attachment]');
+    if (preview) {
+      const item = detailDraft.attachments[Number(preview.dataset.previewAttachment)];
+      const dialog = byId('attachment-preview');
+      const image = dialog.querySelector('img');
+      image.src = imageSource(item.source);
+      image.alt = item.name;
+      byId('attachment-title').textContent = item.name;
+      dialog.showModal();
+    }
+  });
+  byId('detail-content').addEventListener('paste', pasteRichText);
+  byId('detail-content').addEventListener('change', event => {
+    if (!event.target.matches('[data-attachment-input]')) return;
+    addAttachments(event.target.files);
+    event.target.value = '';
+  });
+  byId('detail-content').addEventListener('dragover', event => {
+    const zone = event.target.closest('[data-attachment-drop]');
+    if (!zone || !event.dataTransfer.types.includes('Files')) return;
+    event.preventDefault();
+    zone.dataset.dragOver = '';
+  });
+  byId('detail-content').addEventListener('dragleave', event => {
+    const zone = event.target.closest('[data-attachment-drop]');
+    if (zone && !zone.contains(event.relatedTarget)) delete zone.dataset.dragOver;
+  });
+  byId('detail-content').addEventListener('drop', event => {
+    const zone = event.target.closest('[data-attachment-drop]');
+    if (zone) {
+      event.preventDefault();
+      delete zone.dataset.dragOver;
+      addAttachments(event.dataTransfer.files);
+      return;
+    }
+    const editor = event.target.closest('[data-rich-field]');
+    if (editor) {
+      event.preventDefault();
+      formatRichText(editor, 'insertText', event.dataTransfer.getData('text/plain'));
+    }
+  });
+  byId('attachment-preview').querySelector('[data-close]').addEventListener('click', () => byId('attachment-preview').close());
+  byId('attachment-preview').addEventListener('close', event => event.target.querySelector('img').removeAttribute('src'));
+  byId('detail-actions').addEventListener('click', event => {
+    if (event.target.dataset.detail === 'save') saveRecord();
+    if (event.target.dataset.detail === 'edit') {
+      editingRecord = true;
+      renderDetail();
+      detail.querySelector('input')?.focus({ preventScroll: true });
+    }
+  });
+  installDrawerClose(detail, () => protectDraft(recordDirty(), closeDetail, saveRecord));
+  installDrawerClose(manager, () => protectDraft(managerDirty(), () => manager.close(), saveView));
+  byId('open-manager').addEventListener('click', () => {
+    closePicker(true);
+    selectManagedView(visibleViewId);
+    manager.showModal();
+    manager.querySelector('[data-close]').focus({ preventScroll: true });
+  });
+  byId('view-name').addEventListener('input', event => {
+    managerDraft.name = event.target.value;
+    event.target.removeAttribute('aria-invalid');
+    byId('manager-error').textContent = '';
+    renderManagedStatus();
+  });
+  byId('view-name').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && managerDirty()) saveView();
+  });
+  byId('view-visible').addEventListener('change', event => { managerDraft.hidden = !event.target.checked; renderManagedStatus(); });
+  byId('new-view').addEventListener('click', () => protectDraft(managerDirty(), createView, saveView));
+  byId('save-view').addEventListener('click', () => saveView());
+  byId('delete-view').addEventListener('click', () => {
+    const view = managerSaved();
+    requestConfirmation('删除视图', `删除「${view.name}」？这会移除该视图的配置。`, [
+      { label: '取消' }, { label: '确认删除', type: 'danger', run: () => {
+        const views = data.views.filter(item => item.id !== view.id);
+        if (!writeData({ ...data, views }, 'manager-error')) return;
+        renderTable();
+        selectManagedView(visibleViewId);
+        manager.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+      } },
+    ]);
+  });
+  byId('confirm-actions').addEventListener('click', event => {
+    const index = event.target.dataset.confirm;
+    if (index === undefined) return;
+    confirmDialog.close();
+    confirmActions[Number(index)].run?.();
+  });
+  byId('manage-views').addEventListener('click', event => {
+    if (suppressClick && event.detail > 0) return;
+    const id = event.target.closest('[data-view-pick]')?.dataset.viewPick;
+    if (id && id !== managerDraft.id) protectDraft(managerDirty(), () => {
+      selectManagedView(id);
+      manager.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+    }, saveView);
+  });
+  for (const tab of manager.querySelectorAll('[role=tab]')) {
+    tab.addEventListener('click', () => setFieldTab(tab.dataset.tab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 'list' : event.key === 'End' ? 'detail' : fieldTab === 'list' ? 'detail' : 'list';
+      setFieldTab(next);
+      byId(`${next}-tab`).focus();
+    });
+  }
+  byId('search-fields').addEventListener('input', applyFieldFilters);
+  byId('clear-fields').addEventListener('click', event => {
+    resetFieldFilters();
+    renderFields();
+    byId('field-panel').scrollTop = 0;
+    (event.detail === 0 ? byId(`${fieldTab}-tab`) : manager).focus({ preventScroll: true });
+  });
+  byId('field-panel').addEventListener('click', event => {
+    const button = event.target.closest('[data-group]');
+    if (!button) return;
+    const group = button.dataset.group;
+    const collapsed = fieldFilterActive() ? filteredGroups : closedGroups;
+    if (collapsed.has(group)) collapsed.delete(group); else collapsed.add(group);
+    renderFields();
+    [...manager.querySelectorAll('[data-group]')].find(entry => entry.dataset.group === group)?.focus({ preventScroll: true });
+  });
+  byId('field-panel').addEventListener('change', event => {
+    const input = event.target;
+    if (!input.dataset.field) return;
+    const field = managerDraft[fieldTab].find(item => item.key === input.dataset.field);
+    const inputs = [...manager.querySelectorAll('[data-field]')].filter(item => !item.closest('tr').hidden);
+    const position = inputs.indexOf(input);
+    field.visible = input.checked;
+    renderFields();
+    const updated = [...manager.querySelectorAll('[data-field]')].filter(item => !item.closest('tr').hidden);
+    const next = updated.find(item => item.dataset.field === field.key) || updated[Math.min(position, updated.length - 1)] || byId(`${fieldTab}-tab`);
+    next.focus({ preventScroll: true });
+  });
+  manager.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    controlPointer = Boolean(event.target.closest('input, select'));
+  });
+  manager.addEventListener('dragstart', event => {
+    const row = event.target.closest('[data-sort-kind]');
+    if (!row || !row.draggable || controlPointer) { event.preventDefault(); return; }
+    currentDrag = row;
+    suppressClick = true;
+    const bounds = row.getBoundingClientRect();
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', row.dataset.sortKey);
+    event.dataTransfer.setDragImage(row, event.clientX - bounds.left, event.clientY - bounds.top);
+  });
+  manager.addEventListener('dragover', event => {
+    const row = event.target.closest('[data-sort-kind]');
+    clearDrop();
+    if (!currentDrag || !row || row === currentDrag || row.dataset.sortKind !== currentDrag.dataset.sortKind || row.dataset.sortGroup !== currentDrag.dataset.sortGroup) return;
+    event.preventDefault();
+    const bounds = row.getBoundingClientRect();
+    row.dataset.cut = event.clientY >= bounds.top + bounds.height / 2 ? 'after' : 'before';
+    const scroll = row.closest('.scroll');
+    const region = scroll.getBoundingClientRect();
+    const inset = row.dataset.sortKind === 'field' ? scroll.querySelector('thead').offsetHeight : 0;
+    if (event.clientY < region.top + inset + 18) scroll.scrollTop -= 14;
+    if (event.clientY > region.bottom - 18) scroll.scrollTop += 14;
+  });
+  manager.addEventListener('drop', event => {
+    const row = event.target.closest('[data-cut]');
+    if (!row || !currentDrag) return;
+    event.preventDefault();
+    const rows = sortableRows(row);
+    const from = rows.indexOf(currentDrag);
+    const target = rows.indexOf(row);
+    const destination = target + Number(row.dataset.cut === 'after') - Number(from < target);
+    moveItem(row.dataset.sortKind, currentDrag.dataset.sortKey, row.dataset.sortGroup, destination);
+    currentDrag = null;
+    clearDrop();
+  });
+  manager.addEventListener('dragend', () => { currentDrag = null; clearDrop(); });
+  manager.addEventListener('keydown', event => {
+    if (event.isComposing || !event.target.matches('.grip:enabled') || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    const row = event.target.closest('[data-sort-kind]');
+    const index = sortableRows(row).indexOf(row);
+    event.preventDefault();
+    moveItem(row.dataset.sortKind, row.dataset.sortKey, row.dataset.sortGroup, index + (event.key === 'ArrowUp' ? -1 : 1));
+  });
+  window.addEventListener('beforeunload', event => {
+    if ((manager.open && managerDirty()) || (detail.open && recordDirty())) { event.preventDefault(); event.returnValue = ''; }
+  });
+  renderTable();
+</script>
+</html>

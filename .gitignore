@@ -28,6 +28,7 @@ apps/*/backend/**/*.pyc
 .DS_Store
 .env
 .env.*
+!.env.example
 !.env.docker.example
 *.env.docker
 !*env.docker.example
@@ -38,13 +39,16 @@ secrets/apps/
 .vscode/
 .postgres/
 .local/
+.codegraph/
 logs/
 export/
 backups/
 *.log
 nohup.out
+/apps/dev-management/exports/开发管理-离线演示.html
+/apps/dev-management/frontend/offline/assets.ndjson
 
-# Build caches, virtual environments, and local credentials
+# Local credentials, caches and generated verification output
 *.tsbuildinfo
 **/.venv/
 **/venv/
@@ -54,6 +58,12 @@ nohup.out
 *.pem
 *.key
 *.pfx
+*.secret
+*.token
+**/artifacts/
+**/test-results/
+**/playwright-report/
+**/offline-demo/
 
-# Original full-platform CI is archived in .github/workflow-reference/.
+# CI configuration is retained under .github/workflow-reference/.
 /.github/workflows/auth-portal-checks.yml

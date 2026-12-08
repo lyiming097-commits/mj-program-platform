@@ -1,0 +1,682 @@
+[
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.agreementreceipt",
+    "table": "agreement_receipts",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.demandline",
+    "table": "demand_lines",
+    "field": "line_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.demandline",
+    "table": "demand_lines",
+    "field": "unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.employeeadvance",
+    "table": "employee_advances",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.expenseallocation",
+    "table": "expense_allocations",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.expensebeneficiary",
+    "table": "expense_beneficiaries",
+    "field": "business_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.expensebeneficiary",
+    "table": "expense_beneficiaries",
+    "field": "price",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.expensecostline",
+    "table": "expense_cost_lines",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.inputinvoice",
+    "table": "input_invoices",
+    "field": "base_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.inputinvoice",
+    "table": "input_invoices",
+    "field": "tax_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.inputinvoice",
+    "table": "input_invoices",
+    "field": "total_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.invoiceallocation",
+    "table": "invoice_allocations",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.invoiceproductline",
+    "table": "invoice_product_lines",
+    "field": "net_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.invoiceproductline",
+    "table": "invoice_product_lines",
+    "field": "tax_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.invoiceproductline",
+    "table": "invoice_product_lines",
+    "field": "total_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.payableadjustment",
+    "table": "payable_adjustments",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymentdraft",
+    "table": "payment_drafts",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymentinvoiceusage",
+    "table": "payment_invoice_usages",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymentrequest",
+    "table": "payment_requests",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymentrequestline",
+    "table": "payment_request_lines",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymentrequestline",
+    "table": "payment_request_lines",
+    "field": "discount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymenttransaction",
+    "table": "payment_transactions",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.paymenttransactionline",
+    "table": "payment_transaction_lines",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.productionreport",
+    "table": "production_reports",
+    "field": "wage_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.purchasecontractversion",
+    "table": "purchase_contract_versions",
+    "field": "total_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.purchaseexpense",
+    "table": "purchase_expenses",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "line_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.returncontrolfollowup",
+    "table": "supplier_return_followups",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.returnrequest",
+    "table": "return_requests",
+    "field": "freight_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.returnresolution",
+    "table": "return_resolutions",
+    "field": "expected_refund_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.settlementpolicy",
+    "table": "settlement_policies",
+    "field": "prepay_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.supplieragreement",
+    "table": "supplier_agreements",
+    "field": "mould_fee",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.supplieragreement",
+    "table": "supplier_agreements",
+    "field": "return_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.supplieragreement",
+    "table": "supplier_agreements",
+    "field": "threshold_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.supplierimportrecord",
+    "table": "supplier_import_records",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.supplierrefund",
+    "table": "supplier_refunds",
+    "field": "amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.suppliersupply",
+    "table": "supplier_supplies",
+    "field": "reference_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0117_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.productionreport",
+    "table": "production_reports",
+    "field": "rate",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0118_money_precision_rate"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "procurement-management",
+    "model": "procurement_management_api.invoiceproductline",
+    "table": "invoice_product_lines",
+    "field": "unit_price",
+    "before": {
+      "digits": 20,
+      "places": 6
+    },
+    "migrations": [
+      "0119_invoice_price_precision_capacity"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  }
+]

@@ -1,4 +1,6 @@
 from unittest.mock import patch
+from datetime import date, datetime
+from decimal import Decimal
 
 from django.core.cache import cache
 from django.db import connection
@@ -8,7 +10,9 @@ from django.utils import timezone
 
 from . import crm_source, services, views
 from .models import AppPermissionRule, PrivateAttachment, ProjectNode, ServiceProject
+from .presales_task_models import PresalesTask, PresalesWorkLog
 from .presales_task_schedule import sync_presales_task_schedules
+from .presales_overview import presales_overview
 from .presales_statistics import _number, presales_statistics
 from .tests import CleanDomainMixin, RequestMixin
 
@@ -33,6 +37,179 @@ class PresalesStatisticsTests(RequestMixin, CleanDomainMixin, TestCase):
         with patch.object(views, "sync_crm_presales"), CaptureQueriesContext(connection) as queries:
             response = presales_statistics(request)
         return response, len(queries)
+
+    def overview(self, *, allowed=(), admin=True, **query):
+        request = self.request("get", "/api/after-sales/presales/overview", query=query, admin=admin)
+        crm_source._remember_scope(request, list(allowed), synced=True)
+        with patch.object(views, "sync_crm_presales"), CaptureQueriesContext(connection) as queries:
+            response = presales_overview(request)
+        return response, len(queries)
+
+    def test_overview_combines_authorized_projects_nodes_tasks_and_year_work_logs(self):
+        first = self.project("年度本地项目", info={"amount": "100000", "nature": ["集成", "图文"]})
+        first.actual_start_date = date(2026, 3, 3)
+        first.save(update_fields=["actual_start_date"])
+        first.status = ServiceProject.STATUS_IN_PROGRESS
+        first.save(update_fields=["status"])
+        first.nodes.filter(node_key="early-plan").update(status=ProjectNode.STATUS_COMPLETED)
+        crm = self.project("年度 CRM 项目", source="overview-visible", snapshot={
+            "stage": "方案渗透", "amount": "250000", "integrationWorkTypes": ["家具"],
+        })
+        crm.actual_start_date = date(2026, 10, 1)
+        crm.status = ServiceProject.STATUS_COMPLETED
+        crm.save(update_fields=["actual_start_date", "status"])
+        old = self.project("往年项目", info={"amount": "999999"})
+        old.actual_start_date = date(2025, 12, 31)
+        old.save(update_fields=["actual_start_date"])
+        self.project("未授权 CRM 项目", source="overview-hidden", snapshot={"stage": "挂网投标", "amount": "888888"})
+
+        task_rows = [
+            ("OV-NEW", "not_started", "not_submitted"),
+            ("OV-DOING", "in_progress", "rejected"),
+            ("OV-REVIEW", "pending_review", "pending"),
+            ("OV-DONE", "completed", "approved"),
+            ("OV-PAUSED", "paused", "not_submitted"),
+            ("OV-CANCELLED", "cancelled", "withdrawn"),
+        ]
+        created_tasks = []
+        for code, status, review_status in task_rows:
+            created_tasks.append(PresalesTask.objects.create(
+                code=code, project=first, title=code, category="其他", priority="normal", urgency="一般",
+                assignee_user_id="overview-person", assignee_name="统计人员", status=status,
+                review_status=review_status,
+            ))
+        deleted = PresalesTask.objects.create(
+            code="OV-DELETED", project=first, title="已删除", category="其他", priority="normal", urgency="一般",
+            assignee_user_id="overview-person", assignee_name="统计人员", status="not_started", deleted_at=timezone.now(),
+        )
+        work = PresalesWorkLog.objects.create(
+            task=created_tasks[0], contributor_user_id="overview-person", contributor_name="统计人员",
+            work_date=date(2026, 6, 7), hours=Decimal("2.50"), request_key="overview-valid",
+        )
+        PresalesWorkLog.objects.create(
+            task=created_tasks[1], contributor_user_id="overview-person", contributor_name="统计人员",
+            work_date=date(2025, 12, 31), hours=Decimal("4.00"), request_key="overview-outside-year",
+        )
+        PresalesWorkLog.objects.create(
+            task=created_tasks[1], contributor_user_id="overview-person", contributor_name="统计人员",
+            work_date=date(2026, 7, 1), hours=Decimal("1.00"), request_key="overview-voided", voided_at=timezone.now(),
+        )
+        self.assertTrue(deleted.deleted_at)
+        self.assertTrue(work.pk)
+
+        response, query_count = self.overview(year="2026", allowed=["overview-visible"])
+        self.assertEqual(response.status_code, 200, self.data(response))
+        payload = self.data(response)
+        self.assertLess(query_count, 12)
+        self.assertEqual(payload["dateBasis"], "actualStartDateOrLocalCreatedDate")
+        self.assertEqual(payload["metrics"], {
+            "projectCount": 2, "projectAmount": "350000.00", "knownProjectAmountCount": 2,
+            "projectTotalArea": None, "designTotalArea": None,
+            "knownProjectAreaCount": 0, "knownDesignAreaCount": 0,
+            "designContractAmount": None, "designFeeReceived": None, "activeProjectCount": 1,
+            "taskCount": 5, "taskCompletionRate": 20.0, "workHours": "2.50",
+        })
+        self.assertEqual([(row["month"], row["projectCount"], row["amount"]) for row in payload["monthlyProjectAmounts"] if row["projectCount"]], [
+            (3, 1, "100000.00"), (10, 1, "250000.00"),
+        ])
+        self.assertEqual({row["label"]: row["projectCount"] for row in payload["natureDistribution"]}, {
+            "集成": 1, "图文": 1, "家具": 1,
+        })
+        self.assertEqual({row["label"]: row["projectCount"] for row in payload["crmStageDistribution"]}, {
+            "未关联 CRM": 1, "方案渗透": 1,
+        })
+        early_plan = next(row for row in payload["nodeProgress"] if row["nodeKey"] == "early-plan")
+        self.assertEqual((early_plan["completedCount"], early_plan["enabledProjectCount"]), (1, 2))
+        self.assertEqual({row["key"]: row["count"] for row in payload["taskExecution"]["statuses"]}, {
+            "not_started": 1, "in_progress": 0, "pending_review": 1, "completed": 1,
+            "rejected": 1, "paused": 1,
+        })
+        self.assertEqual(payload["workloadRanking"][0]["actualHours"], "2.50")
+        self.assertEqual([row["name"] for row in payload["recentProjects"]], ["年度 CRM 项目", "年度本地项目"])
+        self.assertEqual(payload["crmScopeReady"], True)
+
+    def test_overview_rejects_invalid_year_and_is_a_read_only_management_route(self):
+        response, _ = self.overview(year="20x6")
+        self.assertEqual(response.status_code, 400)
+        response, _ = self.overview(period="invalid")
+        self.assertEqual(self.data(response)["code"], "INVALID_OVERVIEW_PERIOD")
+        response, _ = self.overview(basis="invalid")
+        self.assertEqual(self.data(response)["code"], "INVALID_OVERVIEW_BASIS")
+        request = self.request("post", "/api/after-sales/presales/overview")
+        self.assertEqual(presales_overview(request).status_code, 405)
+        from django.urls import resolve
+        route = resolve("/api/after-sales/presales/overview")
+        self.assertEqual(route.func, presales_overview)
+
+    def test_overview_periods_filter_project_cohorts_using_shanghai_calendar_ranges(self):
+        rows = {}
+        for label, started in (("week-before", date(2026, 11, 1)), ("week-start", date(2026, 11, 2)),
+                               ("week-end", date(2026, 11, 8)), ("next-week", date(2026, 11, 9)),
+                               ("previous-month", date(2026, 10, 31)), ("next-quarter", date(2027, 1, 1))):
+            rows[label] = self.project(label)
+            rows[label].actual_start_date = started
+            rows[label].save(update_fields=["actual_start_date"])
+
+        with patch("after_sales_api.presales_overview.timezone.localdate", return_value=date(2026, 11, 6)):
+            week, _ = self.overview(period="week")
+            month, _ = self.overview(period="month")
+            quarter, _ = self.overview(period="quarter")
+            year, _ = self.overview(period="year", year="2026")
+            all_time, _ = self.overview(period="all")
+
+        week_payload = self.data(week)
+        self.assertEqual(week_payload["dateRange"], {"start": "2026-11-02", "endExclusive": "2026-11-09"})
+        self.assertEqual(week_payload["metrics"]["projectCount"], 2)
+        self.assertEqual(sum(row["projectCount"] for row in week_payload["monthlyProjectAmounts"]), 2)
+        self.assertEqual(self.data(month)["dateRange"], {"start": "2026-11-01", "endExclusive": "2026-12-01"})
+        self.assertEqual(self.data(month)["metrics"]["projectCount"], 4)
+        self.assertEqual(self.data(quarter)["dateRange"], {"start": "2026-10-01", "endExclusive": "2027-01-01"})
+        self.assertEqual(self.data(quarter)["metrics"]["projectCount"], 5)
+        self.assertEqual(self.data(year)["dateRange"], {"start": "2026-01-01", "endExclusive": "2027-01-01"})
+        self.assertEqual(self.data(year)["metrics"]["projectCount"], 5)
+        self.assertEqual(self.data(all_time)["dateRange"], {"start": None, "endExclusive": None})
+        self.assertEqual(self.data(all_time)["metrics"]["projectCount"], 6)
+
+    def test_overview_scheme_penetration_basis_uses_only_crm_stage_history_dates(self):
+        started = self.project("CRM方案渗透-本周", source="crm-scheme-started", snapshot={
+            "stage": "方案渗透", "schemePenetrationAt": "2026-11-03T08:00:00+08:00",
+        })
+        completed = self.project("CRM方案渗透-本周末", source="crm-scheme-completed", snapshot={
+            "stage": "标前准备", "schemePenetrationAt": "2026-11-08T17:00:00+08:00",
+        })
+        before_range = self.project("CRM方案渗透-周期外", source="crm-scheme-before", snapshot={
+            "stage": "方案渗透", "schemePenetrationAt": "2026-11-01T23:59:00+08:00",
+        })
+        unknown = self.project("CRM方案渗透-历史缺失", source="crm-scheme-unknown", snapshot={
+            "stage": "方案渗透",
+        })
+        next_week = self.project("CRM方案渗透-下周", source="crm-scheme-next", snapshot={
+            "stage": "方案渗透", "schemePenetrationAt": "2026-11-09T00:00:00+08:00",
+        })
+        local_project = self.project("独立本地项目", info={"amount": "123"})
+        for project in (started, completed, before_range, unknown, next_week, local_project):
+            project.actual_start_date = date(2025, 1, 1)
+            project.save(update_fields=["actual_start_date"])
+        # Service workflow milestone dates must not substitute for CRM history.
+        ProjectNode.objects.filter(project=unknown, node_key="early-plan").update(
+            status=ProjectNode.STATUS_COMPLETED,
+            actual_start_at=timezone.make_aware(datetime(2026, 11, 4, 9, 0)),
+        )
+
+        with patch("after_sales_api.presales_overview.timezone.localdate", return_value=date(2026, 11, 6)):
+            response, _ = self.overview(
+                period="week", basis="scheme_penetration",
+                allowed=["crm-scheme-started", "crm-scheme-completed", "crm-scheme-before",
+                         "crm-scheme-unknown", "crm-scheme-next"],
+            )
+
+        payload = self.data(response)
+        self.assertEqual(response.status_code, 200, payload)
+        self.assertEqual(payload["dateBasis"], "crmOpportunitySchemePenetrationAt")
+        self.assertEqual(payload["metrics"]["projectCount"], 2)
+        self.assertEqual(payload["metrics"]["projectAmount"], None)
+        self.assertEqual([row["statDate"] for row in payload["recentProjects"]], ["2026-11-08", "2026-11-03"])
+        self.assertEqual(sum(row["projectCount"] for row in payload["monthlyProjectAmounts"]), 2)
 
     def test_all_projects_are_counted_before_detail_pagination_and_deleted_or_other_types_are_excluded(self):
         for index in range(24):
@@ -157,6 +334,48 @@ class PresalesStatisticsTests(RequestMixin, CleanDomainMixin, TestCase):
         self.assertEqual(item["completedTaskCount"], 2)
         self.assertTrue(all(task["isCompleted"] for task in item["tasks"]))
         self.assertEqual(item["tasks"][0]["actualEndDate"], timezone.localdate(node.completed_at).isoformat())
+
+    def test_overview_area_totals_use_maintained_fields_once_with_the_same_date_and_visibility_scope(self):
+        local = self.project("面积本地项目", info={"totalArea": "12.10", "designArea": "5.20", "area": "9999", "nature": ["集成", "图文"]})
+        crm = self.project("面积 CRM 项目", source="area-visible", info={"totalArea": "22.20", "designArea": "6.05"}, snapshot={
+            "stage": "方案渗透", "integrationEngineeringArea": "88888", "schemePenetrationAt": "2025-05-01T00:00:00+08:00",
+        })
+        zero = self.project("零面积项目", info={"totalArea": "0", "designArea": "0"})
+        unknown = self.project("未维护面积项目", info={"area": "77777"})
+        invalid = self.project("历史无效面积项目")
+        ServiceProject.objects.filter(pk=invalid.pk).update(business_data={"projectInfo": {"totalArea": True, "designArea": "NaN"}})
+        ServiceProject.objects.filter(pk__in=[local.pk, crm.pk, zero.pk, unknown.pk, invalid.pk]).update(actual_start_date=date(2026, 5, 1))
+        old = self.project("往年面积项目", info={"totalArea": "900", "designArea": "800"})
+        ServiceProject.objects.filter(pk=old.pk).update(actual_start_date=date(2025, 5, 1))
+        self.project("不可见面积项目", source="area-hidden", info={"totalArea": "66666", "designArea": "55555"})
+        deleted = self.project("已删除面积项目", info={"totalArea": "44444", "designArea": "33333"})
+        ServiceProject.objects.filter(pk=deleted.pk).update(deleted_at=timezone.now())
+
+        response, query_count = self.overview(year="2026", allowed=["area-visible"])
+        self.assertEqual(response.status_code, 200, self.data(response))
+        metrics = self.data(response)["metrics"]
+        self.assertEqual((metrics["projectCount"], metrics["projectTotalArea"], metrics["designTotalArea"]), (5, "34.30", "11.25"))
+        self.assertEqual((metrics["knownProjectAreaCount"], metrics["knownDesignAreaCount"]), (3, 3))
+        self.assertLess(query_count, 12)
+
+        response, _ = self.overview(year="2025", basis="scheme_penetration", allowed=["area-visible"])
+        metrics = self.data(response)["metrics"]
+        self.assertEqual((metrics["projectCount"], metrics["projectTotalArea"], metrics["designTotalArea"]), (1, "22.20", "6.05"))
+        response, _ = self.overview(year="2026", period="all", allowed=["area-visible"])
+        metrics = self.data(response)["metrics"]
+        self.assertEqual((metrics["projectTotalArea"], metrics["designTotalArea"]), ("934.30", "811.25"))
+
+    def test_overview_area_totals_preserve_zero_and_leave_unknown_or_empty_ranges_null(self):
+        project = self.project("仅项目面积明确为零", info={"totalArea": "0", "designArea": None, "area": "100"})
+        ServiceProject.objects.filter(pk=project.pk).update(actual_start_date=date(2026, 5, 1))
+        response, _ = self.overview(year="2026")
+        metrics = self.data(response)["metrics"]
+        self.assertEqual((metrics["projectTotalArea"], metrics["designTotalArea"]), ("0.00", None))
+        self.assertEqual((metrics["knownProjectAreaCount"], metrics["knownDesignAreaCount"]), (1, 0))
+        response, _ = self.overview(year="2024")
+        metrics = self.data(response)["metrics"]
+        self.assertEqual((metrics["projectTotalArea"], metrics["designTotalArea"]), (None, None))
+        self.assertEqual((metrics["knownProjectAreaCount"], metrics["knownDesignAreaCount"]), (0, 0))
 
     def test_multivalue_natures_and_multiple_design_owners_never_duplicate_the_global_summary(self):
         project = self.project("交叉分类项目", info={"nature": ["设备", "家具", "设备"], "amount": "100.01"})

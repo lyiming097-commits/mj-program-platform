@@ -1,0 +1,38 @@
+# Isolated migration and concurrency checks. Uses no platform data or secrets.
+services:
+  frontend-check:
+    image: mj-test/form-designer-frontend:integration-20261110
+    build:
+      context: ../../..
+      dockerfile: apps/form-designer/frontend/Dockerfile
+  check:
+    image: mj-test/form-designer:integration-20261110
+    build:
+      context: ../../..
+      dockerfile: apps/form-designer/backend/Dockerfile
+    environment:
+      DJANGO_SECRET_KEY: isolated-check-only
+      DB_HOST: postgres
+      DB_NAME: form_designer_check
+      DB_USER: form_designer_check
+      DB_PASSWORD: isolated-test-only
+    entrypoint: []
+    command: ['python', 'manage.py', 'test', 'form_designer_api', '--noinput']
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: docker.m.daocloud.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: form_designer_check
+      POSTGRES_USER: form_designer_check
+      POSTGRES_PASSWORD: isolated-test-only
+    ports:
+      - '127.0.0.1:15439:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U form_designer_check -d form_designer_check']
+      interval: 1s
+      timeout: 3s
+      retries: 30

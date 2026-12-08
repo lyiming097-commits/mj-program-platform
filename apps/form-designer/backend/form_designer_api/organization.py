@@ -1,13 +1,20 @@
 from contextvars import ContextVar
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
+from time import monotonic
 import urllib.error
 import urllib.request
 
 from .errors import HTTPException
+from .performance import organization_timing
 
 _snapshot = ContextVar('form_designer_organization', default=None)
+# Process-local immutable copy. Every new request still reads departments from
+# Auth and verifies orgRevision before reusing employees; failures never fall back.
+_shared_snapshot = None
+SNAPSHOT_MAX_AGE = 60
 
 
 class SnapshotMiddleware:
@@ -23,6 +30,11 @@ class SnapshotMiddleware:
 
 
 def post_internal(path, payload):
+    with organization_timing():
+        return _post_internal(path, payload)
+
+
+def _post_internal(path, payload):
     secret_file = os.getenv('AUTH_SERVICE_INTROSPECTION_SECRET_FILE')
     secret = Path(secret_file).read_text(encoding='utf-8').strip() if secret_file else os.getenv('AUTH_SERVICE_INTROSPECTION_SECRET', '')
     if not secret:
@@ -44,14 +56,25 @@ def post_internal(path, payload):
 
 
 def organization_snapshot(*, refresh=False):
+    global _shared_snapshot
     cache = _snapshot.get()
     if cache is not None and cache.get('value') and not refresh:
         return cache['value']
+    scope = (os.getenv('AUTH_ORG_INTERNAL_URL', 'http://auth-backend:8000/api/internal/org').rstrip('/'),
+             os.getenv('SERVICE_NAME', 'form-designer-backend'))
     for _attempt in range(3):
         revision = None
         all_items = []
         consistent = True
+        reused = False
         for endpoint in ['departments/search', 'users/search']:
+            shared = _shared_snapshot
+            if (endpoint == 'users/search' and not refresh and shared is not None
+                    and shared[0] == scope and monotonic() - shared[1] < SNAPSHOT_MAX_AGE
+                    and shared[2][2] == revision):
+                all_items.append(deepcopy(shared[2][1]))
+                reused = True
+                continue
             items, offset = [], 0
             while True:
                 data = post_internal(endpoint, {
@@ -86,8 +109,11 @@ def organization_snapshot(*, refresh=False):
             all_items.append(items)
         if consistent:
             value = (*all_items, revision)
+            if not reused:
+                _shared_snapshot = (scope, monotonic(), deepcopy(value))
             if cache is not None:
                 cache['value'] = value
+                cache.pop('routing_users', None)
             return value
     raise HTTPException(503, '组织架构持续变化，请稍后重试')
 
@@ -100,9 +126,33 @@ def manager_ids(department):
     return [str(value) for value in (department.get('managerUserIds') or [department.get('managerUserId')]) if value]
 
 
+def nearest_approval_managers(user_id, memberships, departments, active_user_ids):
+    """Resolve each membership to its nearest valid level in the Auth snapshot."""
+    result = []
+    for membership in memberships:
+        current, visited = membership, set()
+        while current in departments and current not in visited:
+            visited.add(current)
+            department = departments[current]
+            managers = [manager for manager in manager_ids(department)
+                        if manager != user_id and manager in active_user_ids]
+            if managers:
+                result.extend(managers)
+                break
+            # Only follow published, enabled departments; never reconstruct a
+            # missing ancestor from display paths or cross an incomplete chain.
+            parent = department.get('parentDeptId')
+            current = str(parent) if parent is not None else ''
+    return list(dict.fromkeys(result))
+
+
 def routing_users():
     departments, employees, _revision = organization_snapshot()
+    cache = _snapshot.get()
+    if cache is not None and 'routing_users' in cache:
+        return deepcopy(cache['routing_users'])
     department_map = {department_id(item): item for item in departments}
+    active_user_ids = {str(item.get('userId', item.get('id', ''))) for item in employees}
     users = []
     for employee in employees:
         user_id = str(employee.get('userId', employee.get('id', '')))
@@ -115,9 +165,21 @@ def routing_users():
             'role': 'manager' if is_manager else 'employee',
             'department': '、'.join(department_map.get(dept, {}).get('name', dept) for dept in memberships),
             'departmentIds': memberships,
+            'pinyin': employee.get('pinyin') or '',
+            'pinyinInitials': employee.get('pinyinInitials') or '',
+            'departments': [{
+                'deptId': dept,
+                'name': department_map.get(dept, {}).get('name') or dept,
+                'pinyin': department_map.get(dept, {}).get('pinyin') or '',
+                'pinyinInitials': department_map.get(dept, {}).get('pinyinInitials') or '',
+                'departmentPathText': department_map.get(dept, {}).get('departmentPathText') or '',
+            } for dept in memberships],
             'managerUsername': str(employee.get('managerUserId') or (managers[0] if managers else '')) or None,
             'managerUserIds': managers,
+            'approvalManagerUserIds': nearest_approval_managers(user_id, memberships, department_map, active_user_ids),
         })
+    if cache is not None:
+        cache['routing_users'] = deepcopy(users)
     return users
 
 

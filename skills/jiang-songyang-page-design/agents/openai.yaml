@@ -1,0 +1,4 @@
+interface:
+  display_name: "江颂扬页面设计"
+  short_description: "按已确认的交互偏好生成桌面业务页，支持独立 HTML 和已有项目"
+  default_prompt: "使用 $jiang-songyang-page-design 生成设备台账，做成可直接打开并操作的独立 HTML，包含列表、详情和视图管理。"

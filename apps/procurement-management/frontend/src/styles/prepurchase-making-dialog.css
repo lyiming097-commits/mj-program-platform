@@ -1,0 +1,75 @@
+/* Desktop purchase making reuses the intake approval dialog shell and cards. */
+.pm-prepurchase-making-section { display: contents; }
+
+.pm-dialog.pm-prepurchase-making-dialog {
+    --pm-making-field-columns: 2;
+  }
+
+.pm-prepurchase-making-dialog > .pm-dialog-header, .pm-prepurchase-making-dialog > .pm-form-error { flex-shrink: 0; }
+
+.pm-prepurchase-making-dialog .pm-prepurchase-making-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--mj-workspace);
+  }
+
+.pm-prepurchase-making-dialog .pm-form-grid {
+    grid-template-columns: repeat(var(--pm-making-field-columns), minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+
+.pm-prepurchase-making-dialog .pm-field { gap: 4px; }
+
+.pm-prepurchase-making-dialog .platform-search-select {
+    min-width: 0;
+    --platform-search-select-height: var(--mj-control-height);
+  }
+
+.pm-prepurchase-making-dialog .pm-table-region {
+    flex: none;
+    min-height: 0;
+    max-height: none;
+    border: 1px solid var(--mj-table-border);
+    border-radius: var(--mj-control-radius);
+  }
+
+.pm-prepurchase-making-dialog .pm-table :is(th, td) { padding: 8px 10px; }
+
+.pm-prepurchase-making-dialog .pm-table td { vertical-align: top; }
+
+/* Required markers belong to column headings; native required validation stays on each input. */
+
+.pm-prepurchase-making-dialog .pm-table tbody .pm-validation-required { display: none; }
+
+.pm-prepurchase-making-dialog .pm-table :is(strong, small) { display: block; white-space: normal; overflow-wrap: anywhere; }
+
+.pm-prepurchase-making-dialog .pm-table small { margin-top: 3px; color: var(--mj-muted); }
+
+.pm-prepurchase-making-dialog .pm-table input {
+    height: var(--mj-control-height);
+    padding: 6px 8px;
+    border: 1px solid var(--mj-border);
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+    color: var(--mj-text);
+  }
+
+.pm-prepurchase-making-dialog .pm-table input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; }
+
+.pm-prepurchase-making-dialog .pm-prepurchase-making-body > .pm-info-section { margin: 0; }
+
+.pm-prepurchase-making-dialog .pm-dialog-footer { justify-content: center; }
+
+.pm-prepurchase-making-checks {
+    min-width: 0;
+    padding: var(--mj-space-2, 8px) var(--mj-space-3, 12px);
+    border: 1px solid var(--mj-border);
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+
+.pm-prepurchase-making-checks summary { color: var(--mj-primary); cursor: pointer; }
+
+.pm-prepurchase-making-checks[open] summary { margin-bottom: var(--mj-space-2, 8px); }
+
+.pm-prepurchase-making-checks .pm-info-section { margin-bottom: var(--mj-space-2, 8px); }

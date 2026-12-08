@@ -1,0 +1,82 @@
+.pm-purchase-body, .pm-purchase-execution-body, .pm-purchase-fulfillment { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pm-purchase-body > *, .pm-purchase-fulfillment > * { flex-shrink: 0; }
+.pm-contract-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.pm-contract-wide-field { grid-column: 1 / -1; }
+.pm-purchase-body dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pm-contract-fold { min-width: 0; }
+.pm-contract-fold > summary { cursor: pointer; }
+.pm-contract-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.pm-contract-table-scroll::-webkit-scrollbar { display: none; }
+.pm-contract-table-scroll table { width: 100%; min-width: 590px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.pm-contract-table-scroll :is(th, td) { padding: 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--mj-border); font-size: 13px; }
+.pm-contract-table-scroll th { color: var(--mj-body); background: var(--mj-surface-soft); font-weight: 600; }
+.pm-contract-table-scroll th:first-child { width: 25%; }
+.pm-contract-table-scroll th:nth-child(2) { width: 19%; }
+.pm-contract-table-scroll th:last-child { width: 108px; }
+.pm-contract-table-scroll :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) { text-align: right; font-variant-numeric: tabular-nums; }
+.pm-contract-table-scroll tr:last-child td { border-bottom: 0; }
+.pm-contract-table-scroll td :is(strong, small) { display: block; }
+.pm-contract-table-scroll td small { margin-top: 3px; color: var(--mj-muted); font-size: 12px; }
+.pm-dialog.pm-purchase-detail-dialog {
+    width: min(980px, calc(100vw - 48px));
+    border-radius: var(--mj-dialog-radius);
+  }
+.pm-purchase-detail-dialog > .pm-dialog-header { flex-shrink: 0; }
+.pm-purchase-detail-dialog .pm-dialog-header > div { min-width: 0; }
+.pm-purchase-detail-dialog .pm-dialog-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.pm-purchase-detail-dialog .pm-dialog-header p { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pm-purchase-detail-dialog .pm-purchase-detail-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 12px;
+    padding: 12px;
+    background: var(--mj-workspace);
+    overscroll-behavior: contain;
+  }
+.pm-purchase-detail-dialog .pm-info-section {
+    margin: 0;
+    padding: 10px;
+    border-color: var(--mj-border);
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+.pm-purchase-detail-dialog .pm-info-section h3 { font-size: 14px; line-height: 20px; margin-bottom: 6px; }
+.pm-purchase-detail-dialog .pm-fields-grid { gap: 8px 12px; }
+.pm-purchase-detail-dialog .pm-fields-grid dt { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 12px; }
+.pm-purchase-detail-dialog .pm-fields-grid dd { line-height: 20px; }
+.pm-purchase-detail-dialog .pm-contract-fold {
+    padding: 0 10px;
+    border: 1px solid var(--mj-border);
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+.pm-purchase-detail-dialog .pm-contract-fold > .pm-info-section { padding: 10px 0; border: 0; border-top: 1px solid var(--mj-border); border-radius: 0; }
+.pm-purchase-detail-dialog > .pm-purchase-detail-footer { justify-content: center; flex-wrap: wrap; background: var(--mj-surface); }
+.pm-purchase-detail-dialog > .pm-form-error { flex: 0 0 auto; }
+.pm-purchase-order-editing .pm-inline-purchase-form {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+  }
+.pm-purchase-order-editing .pm-contract-editor-body {
+    flex: 1 1 auto;
+    padding: 12px;
+    background: var(--mj-workspace);
+    overscroll-behavior: contain;
+  }
+.pm-purchase-order-editing .pm-contract-form-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+.pm-purchase-order-editing .pm-form-section { margin: 0; }
+.pm-purchase-order-editing .pm-dialog-footer { justify-content: center; }
+.pm-purchase-execution-body.pm-task-drawer-body {
+    gap: 10px;
+    padding: 12px;
+    overscroll-behavior: contain;
+  }
+.pm-contract-fold > summary { padding: 10px 0; cursor: pointer; font-size: 14px; font-weight: 600; line-height: 20px; }

@@ -1,8 +1,8 @@
-.platform-content{padding-top:56px;min-height:100vh}.platform-content.authenticated{margin-left:216px}
+.platform-content{--approval-shell-top:56px;--approval-management-bar:48px;padding-top:var(--approval-shell-top);min-height:100vh}.platform-content.authenticated{margin-left:216px}
 .platform-content .employee-topbar,.platform-content .workspace-sidebar{display:none}
-.platform-content .employee-app{min-height:calc(100vh - 56px);height:calc(100vh - 56px);display:block}
-.platform-content .employee-main{margin:0;width:100%;height:calc(100vh - 56px);overflow:auto}
-.platform-content .app-shell{position:relative;height:calc(100vh - 56px);min-height:0}
+.platform-content .employee-app{min-height:calc(100vh - var(--approval-shell-top));height:calc(100vh - var(--approval-shell-top));display:block}
+.platform-content .employee-main{margin:0;width:100%;height:calc(100vh - var(--approval-shell-top));overflow:auto}
+.platform-content .app-shell{position:relative;height:calc(100vh - var(--approval-shell-top));min-height:0}
 .platform-content .app-shell > .designer-layout{height:100%}
 .platform-content .applications-dialog,.platform-content .employee-dialog{max-width:100%;width:100%;border-radius:0;box-shadow:none;max-height:100%;height:100%}
 .platform-mobile-nav{display:none}
@@ -10,17 +10,22 @@
 
 .contract-drawer .employee-dialog,.contract-drawer .applications-dialog,.contract-drawer .record-dialog{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;box-shadow:none;display:flex;flex-direction:column}.contract-drawer .employee-dialog-body,.contract-drawer .applications-dialog-body,.contract-drawer .record-dialog-body{overflow:auto;flex:1}
 
-.management-navigation{height:48px;display:flex;align-items:center;gap:8px;overflow-x:auto;padding:0 18px;background:#fff;border-bottom:1px solid #e2e8f0;box-sizing:border-box}
+.management-navigation{height:var(--approval-management-bar);display:flex;align-items:center;gap:8px;overflow-x:auto;padding:0 18px;background:#fff;border-bottom:1px solid #e2e8f0;box-sizing:border-box}
 .platform-content.approval-editor-visible .management-navigation{justify-content:safe center}
+/* Desktop editor navigation is provided by the platform's approval tabs. */
+@media (min-width: 801px) {
+  .platform-content.approval-editor-visible { --approval-management-bar: 40px; }
+  .platform-content.approval-editor-visible .management-back { display: none; }
+}
 .management-navigation button{display:flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#64748b;font-size:13px;cursor:pointer}
 .management-navigation button:hover,.management-navigation button.active{background:#eff6ff;color:#2563eb}.management-navigation .management-back{margin-right:12px;color:#334155}
-.platform-content.management-open .app-shell{height:calc(100vh - 104px)}
+.platform-content.management-open .app-shell{height:calc(100vh - var(--approval-shell-top) - var(--approval-management-bar))}
 .platform-mobile-nav button{display:flex;align-items:center;gap:7px}
 @media(max-width:800px){.management-navigation{padding:0 10px;gap:4px}.management-navigation .management-back{margin-right:4px}.platform-content.management-open .app-shell{height:calc(100vh - 148px)}}
 
-.platform-content.authenticated.without-primary-nav{margin-left:0;padding-top:56px}
-.platform-content.without-primary-nav .employee-main,.platform-content.without-primary-nav .employee-app,.platform-content.without-primary-nav .app-shell,.platform-content.without-primary-nav .approval-workspace,.platform-content.without-primary-nav .approval-status-page{height:calc(100vh - 56px);min-height:0}
-.platform-content.without-primary-nav.management-open .app-shell{height:calc(100vh - 104px)}
+.platform-content.authenticated.without-primary-nav{margin-left:0;padding-top:var(--approval-shell-top)}
+.platform-content.without-primary-nav .employee-main,.platform-content.without-primary-nav .employee-app,.platform-content.without-primary-nav .app-shell,.platform-content.without-primary-nav .approval-workspace,.platform-content.without-primary-nav .approval-status-page{height:calc(100vh - var(--approval-shell-top));min-height:0}
+.platform-content.without-primary-nav.management-open .app-shell{height:calc(100vh - var(--approval-shell-top) - var(--approval-management-bar))}
 .portal-top-tabs {
   position: fixed;
   z-index: 81;
@@ -96,6 +101,7 @@
 .approval-navigation button[aria-current="page"] { background: #eaf3ff; color: #2563eb; font-weight: 600; }
 
 @media (max-width: 800px) {
+  .platform-mobile-nav { z-index: 35; }
   .portal-top-tabs { display: none; }
   .approval-navigation {
     inset: 100px 0 auto;
@@ -117,6 +123,7 @@
   .platform-content.approval-navigation-open .approval-status-page { height: calc(100vh - 146px); min-height: 0; }
   .portal-top-tabs.approval-center-open {
     display: flex;
+    z-index: 35;
     top: 56px;
     left: 0;
     right: 0;
@@ -130,4 +137,24 @@
   .portal-top-tabs button { flex: none; white-space: nowrap; }
   .platform-content.authenticated.approval-editor-visible { padding-top: 100px; }
   .platform-content.management-open.approval-editor-visible .app-shell { height: calc(100vh - 148px); }
+}
+
+/* Portal supplies the platform header; the application keeps business navigation. */
+.platform-content.is-portal-embedded {
+  --approval-shell-top: 0px;
+  padding-top: var(--approval-shell-top);
+}
+.platform-content.is-portal-embedded :is(.employee-app, .employee-main, .app-shell, .approval-workspace, .approval-status-page) {
+  height: calc(100vh - var(--approval-shell-top));
+  min-height: 0;
+}
+.platform-content.is-portal-embedded.management-open .app-shell {
+  height: calc(100vh - var(--approval-shell-top) - var(--approval-management-bar));
+}
+.platform-content.is-portal-embedded .approval-navigation { top: 0; }
+@media (max-width: 800px) {
+  .platform-content.is-portal-embedded.approval-navigation-open {
+    --approval-shell-top: 46px;
+    padding-top: var(--approval-shell-top);
+  }
 }

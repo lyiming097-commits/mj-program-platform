@@ -1,4 +1,5 @@
-const STORAGE_KEY = "mj-after-sales:presales-pages:v2";
+// Discard pages cached before the four-stage list filter was released.
+const STORAGE_KEY = "mj-after-sales:presales-pages:v3";
 const MAX_PAGES = 12;
 
 export function projectListIdentity(session) {

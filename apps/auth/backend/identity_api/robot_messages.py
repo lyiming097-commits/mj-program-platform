@@ -410,6 +410,9 @@ def application_service_enabled(app_id, service_name):
 
 
 def sender_is_valid(batch):
+    from .notification_robot import active_notice, is_notification_batch
+    if is_notification_batch(batch):
+        return active_notice(batch) is not None
     if batch.source_service:
         return bool(batch.source_app_id and application_service_enabled(batch.source_app_id, batch.source_service))
     employee = Employee.objects.filter(user_id=batch.effective_user_id).first()
@@ -425,6 +428,7 @@ def sender_is_valid(batch):
 
 
 def deliver_batch(batch_id):
+    from .notification_robot import is_notification_batch, recipient_is_valid
     batch = RobotMessageBatch.objects.filter(pk=batch_id).first()
     if not batch:
         return
@@ -438,6 +442,8 @@ def deliver_batch(batch_id):
         directory = _OrganizationDirectory()
         if not sender_is_valid(batch):
             result = {"status": "failed", "message": "发送人的账号、应用服务或发送权限已失效"}
+        elif is_notification_batch(batch) and not recipient_is_valid(batch, recipient):
+            result = {"status": "failed", "message": "通知已失效或收件人已不在通知接收名单内", "error_code": "notification_unavailable"}
         elif batch.created_at < timezone.now() - timedelta(hours=1):
             result = {"status": "failed", "message": "排队超过一小时，任务已取消", "error_code": "queue_expired"}
         elif batch.robot_code != current_robot:

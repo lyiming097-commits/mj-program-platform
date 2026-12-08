@@ -1,0 +1,129 @@
+.pm-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.pm-button:not(.pm-primary):not(.pm-danger):hover:enabled {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  background: #f8fafc;
+}
+.pm-button.pm-primary {
+  background: var(--mj-primary);
+  border-color: var(--mj-primary);
+  color: #fff;
+}
+.pm-button.pm-primary:hover:enabled {
+  background: var(--mj-primary-hover);
+}
+.pm-button.pm-danger {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+.pm-button:disabled,
+.pm-icon-button:disabled,
+.pm-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pm-button.pm-small {
+  font-size: 12px;
+  min-height: 30px;
+  padding: 4px 9px;
+}
+.pm-button small {
+  color: var(--mj-muted);
+  font-size: 11px;
+}
+.pm-icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+}
+.pm-icon-button:hover:enabled {
+  background: #e2e8f0;
+  color: var(--mj-primary);
+}
+.pm-link,
+.pm-cell-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--mj-primary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.pm-link:hover:enabled,
+.pm-cell-link:hover {
+  text-decoration: underline;
+}
+.pm-muted {
+  color: var(--mj-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.pm-text-danger,
+.pm-metric strong.pm-text-danger {
+  color: var(--mj-danger);
+}
+.pm-badge {
+  display: inline-flex;
+  max-width: 100%;
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.pm-badge-danger {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+.pm-badge-warning {
+  color: #b45309;
+  background: #fffbeb;
+}
+.pm-badge-success {
+  color: #047857;
+  background: #ecfdf5;
+}
+.pm-notice,
+.pm-inline-warning {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 11px;
+  font-size: 12px;
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+  border-radius: 5px;
+}
+.pm-inline-warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}

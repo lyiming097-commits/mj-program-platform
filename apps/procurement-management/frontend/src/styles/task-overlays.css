@@ -1,0 +1,339 @@
+/* Only task-owned slot content marks a shared drawer; its width and behavior
+   continue to come from PlatformDetailDrawer. */
+:is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) {
+    container: task-detail / inline-size;
+    background: var(--mj-workspace);
+  }
+:is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) .pm-drawer-header {
+    gap: 10px;
+    padding: 12px;
+  }
+.pm-drawer-header:has(> .pm-task-detail-header-actions) { flex-wrap: wrap; }
+.pm-drawer-header > .pm-task-detail-heading {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+.pm-drawer-header > .pm-task-detail-header-actions {
+    display: flex;
+    max-width: 100%;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+.pm-task-detail-header-actions .pm-icon-button { flex-shrink: 0; }
+:is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) .pm-drawer-icon {
+    border-radius: 50%;
+  }
+:is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) .pm-drawer-header h2 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+.pm-task-detail-title-desktop { display: inline; }
+:is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) .pm-drawer-header .pm-icon-button {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+.pm-task-drawer-body {
+    padding: 4px;
+    background: var(--mj-workspace);
+    scrollbar-gutter: stable;
+  }
+.pm-task-drawer-body :is(.pm-info-section, .pm-detail-hero) {
+    margin: 0 0 4px;
+    padding: 4px;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
+  }
+.pm-task-drawer-body .pm-info-section:last-child {
+    margin-bottom: 0;
+  }
+.pm-task-drawer-body .pm-section-heading {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+.pm-task-drawer-body .pm-info-section h3 {
+    margin-bottom: 10px;
+    padding-left: 9px;
+    border-left: 3px solid var(--mj-primary);
+    color: var(--mj-text);
+    font-size: 14px;
+    line-height: 20px;
+  }
+.pm-task-drawer-body .pm-section-heading h3 {
+    margin-bottom: 0;
+  }
+.pm-node-reminder-actions, .pm-node-reminder-actions .pm-toolbar {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+.pm-node-reminder-actions {
+    justify-content: flex-end;
+  }
+.pm-task-header-reminder .pm-node-reminder-label { display: none; }
+.pm-node-reminder-label {
+    color: var(--mj-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+.pm-node-reminder-actions .pm-toolbar {
+    justify-content: flex-end;
+    gap: 4px;
+  }
+.pm-node-reminder-actions .pm-button {
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+.pm-node-reminder-error {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--mj-danger);
+    font-size: 12px;
+    text-align: right;
+  }
+.pm-task-drawer-body .pm-fields-grid {
+    gap: 12px 18px;
+  }
+.pm-task-drawer-body .pm-fields-grid dt {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+.pm-task-drawer-body .pm-fields-grid dd {
+    color: var(--mj-text);
+    font-size: 14px;
+    line-height: 21px;
+    font-variant-numeric: tabular-nums;
+  }
+.pm-task-drawer-body .pm-flow-axis {
+    padding-top: 0;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+.pm-task-drawer-body .pm-axis-schedule-row {
+    grid-template-columns: none;
+    grid-auto-columns: 112px;
+    grid-auto-flow: column;
+    min-width: 0;
+  }
+.pm-task-drawer-body .pm-axis-schedule-row :is(span, small, strong) {
+    font-size: 12px;
+    line-height: 17px;
+  }
+.pm-task-drawer-body .pm-flow-axis button {
+    flex-basis: 112px;
+    padding: 42px 6px 7px;
+    font-size: 13px;
+  }
+.pm-task-drawer-body .pm-flow-axis > .pm-disabled-hint.is-disabled { flex-basis: 112px; }
+.pm-task-drawer-body .pm-flow-axis button > span {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+.pm-task-drawer-body .pm-flow-axis button small {
+    font-size: 12px;
+    line-height: 17px;
+    white-space: normal;
+  }
+.pm-task-drawer-body .pm-execution-node-summary.is-server { display: none; }
+.pm-task-drawer-body .pm-task-execution-detail:not(.pm-task-intake-flow) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    margin: 0 0 4px;
+    padding: 0 4px;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
+  }
+.pm-task-drawer-body .pm-task-execution-detail:not(.pm-task-intake-flow) > .pm-info-section {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid var(--mj-border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-node-overview { order: 0; }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-execution-error { order: 2; }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-operation-list-section { order: 3; }
+.pm-task-drawer-body .pm-task-execution-detail > :is(.pm-business-panel, .pm-execution-table, .pm-execution-subblock) { order: 4; }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-node-state { order: 5; }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-execution-records { order: 6; }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-execution-record-composer { order: 7; }
+.pm-task-drawer-body .pm-task-execution-flow > * { order: 0; }
+.pm-task-drawer-body .pm-task-execution-flow > .pm-operation-list-section { order: 0; }
+.pm-task-drawer-body .pm-task-execution-flow > .pm-task-execution-detail {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-execution-error {
+    flex: 0 0 auto;
+    margin: 12px 0 0;
+  }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-node-state {
+    flex: 0 0 auto;
+    margin: 10px 0;
+  }
+.pm-task-drawer-body .pm-task-execution-detail > .pm-execution-record-composer {
+    border-bottom: 0;
+  }
+.pm-task-drawer-body .pm-task-execution-detail [data-overview-field="purchase-order"], .pm-task-drawer-body .pm-task-execution-detail [data-overview-field="permission"] {
+    display: none;
+  }
+.pm-task-drawer-body .pm-operation-list-desktop { display: grid; gap: 8px; }
+.pm-task-drawer-body .pm-operation-item {
+    min-width: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--mj-border);
+  }
+.pm-task-drawer-body .pm-operation-item:last-of-type { border-bottom: 0; }
+.pm-task-drawer-body .pm-operation-item-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(132px, 0.55fr);
+    align-items: center;
+    gap: 10px;
+  }
+.pm-task-drawer-body .pm-operation-item-heading h4 {
+    min-width: 0;
+    margin: 0;
+    color: var(--mj-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+.pm-task-drawer-body .pm-operation-item-heading label, .pm-task-drawer-body .pm-operation-note {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+    color: var(--mj-muted);
+    font-size: 12px;
+  }
+.pm-task-drawer-body .pm-operation-item-heading select, .pm-task-drawer-body .pm-operation-note textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--mj-border);
+    border-radius: var(--mj-control-radius);
+    padding: 6px 8px;
+    background: var(--mj-surface);
+    color: var(--mj-text);
+    font: inherit;
+  }
+.pm-task-drawer-body .pm-operation-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    margin: 10px 0;
+  }
+.pm-task-drawer-body .pm-operation-values > div { min-width: 0; }
+.pm-task-drawer-body .pm-operation-values dt { margin-bottom: 3px; color: var(--mj-muted); font-size: 12px; }
+.pm-task-drawer-body .pm-operation-values dd { margin: 0; color: var(--mj-text); font-size: 13px; line-height: 19px; overflow-wrap: anywhere; }
+.pm-task-drawer-body .pm-operation-note textarea { min-height: 54px; resize: vertical; }
+.pm-task-drawer-body .pm-operation-actions { display: flex; min-height: 18px; flex-wrap: wrap; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 4px; }
+.pm-task-drawer-body .pm-operation-save-status { font-size: 12px; }
+.pm-task-drawer-body .pm-operation-list-section > .pm-muted { margin: 0; }
+:is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) .pm-drawer-footer {
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+  }
+.pm-task-dialog .pm-dialog-header {
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+.pm-task-dialog.pm-dialog-wide {
+    width: 1100px;
+  }
+.pm-task-dialog .pm-dialog-body {
+    padding: 12px;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+.pm-task-dialog .pm-dialog-body:has(> .pm-form-section, > .pm-contract-stage) {
+    background: var(--mj-workspace);
+  }
+.pm-task-dialog :is(.pm-form-section, .pm-contract-stage) {
+    margin: 0 0 7px;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+  }
+.pm-task-dialog .pm-form-section {
+    padding: 12px;
+  }
+.pm-task-dialog .pm-form-section h3 {
+    margin-bottom: 12px;
+    padding-left: 9px;
+    border-left: 3px solid var(--mj-primary);
+    color: var(--mj-text);
+    font-size: 14px;
+    line-height: 20px;
+  }
+.pm-task-dialog .pm-contract-stage > summary {
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+.pm-task-dialog .pm-form-grid {
+    gap: 12px 16px;
+  }
+.pm-task-dialog .pm-dialog-body > .pm-form-grid {
+    margin-bottom: 7px;
+    padding: 12px;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+  }
+.pm-task-dialog .pm-field {
+    gap: 5px;
+  }
+.pm-task-dialog .pm-field :is(input, select, textarea) {
+    border-radius: var(--mj-control-radius);
+  }
+.pm-task-dialog .pm-form-table-scroll {
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+  }
+.pm-task-dialog .pm-edit-table {
+    min-width: 960px;
+  }
+.pm-task-dialog .pm-dialog-footer {
+    gap: 7px;
+    padding: 10px 16px;
+    background: var(--mj-surface);
+  }
+.pm-task-dialog .pm-form-error {
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+:is(.pm-task-dialog, .pm-task-drawer-body) .pm-button, :is(.pm-task-detail-panel, .platform-detail-drawer-panel:has(> .pm-task-drawer-body)) > .pm-drawer-footer .pm-button {
+    min-height: var(--mj-control-height);
+    border-radius: 7px;
+  }
+@container task-detail (max-width: 440px) {
+    .pm-task-drawer-body .pm-fields-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pm-task-drawer-body .pm-operation-item-heading { grid-template-columns: minmax(0, 1fr); }
+    .pm-task-drawer-body .pm-operation-values { grid-template-columns: minmax(0, 1fr); }
+  }

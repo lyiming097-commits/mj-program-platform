@@ -1,0 +1,18 @@
+
+.ws-form-body select, .ws-form-body input:not(.platform-picker-trigger):not([type=checkbox]), .ws-form-body textarea{min-width:0;max-width:100%;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:7px 9px;min-height:34px;font:inherit;color:inherit}
+.ws-records{list-style:none;padding:0;display:grid;gap:12px}
+.ws-records li{display:grid;gap:5px;font-size:13px;border-bottom:1px solid #e2e8f0;padding-bottom:8px}
+.ws-records li span{color:#475569}
+.ws-command-form{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.ws-form-body{border:0;margin:0;padding:16px;overflow:auto;min-height:0;display:block}
+.ws-form-body .pm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ws-form-body .pm-field{display:flex;flex-direction:column;gap:6px}
+.ws-form-body .pm-field-wide{grid-column:1/-1}
+.ws-form-body h3{font-size:15px;margin:16px 0 8px}
+.ws-form-body select, .ws-form-body input:not(.platform-picker-trigger):not([type=checkbox]){width:100%}
+.ws-choice{display:inline-flex;gap:8px;margin:8px 16px 8px 0;align-items:center}
+.ws-form-error{color:#dc2626;padding:10px 16px;border-top:1px solid #fecaca;margin:0;white-space:pre-wrap}
+.ws-config-row{display:grid;grid-template-columns:minmax(150px,1fr) 80px 120px 70px;align-items:end;gap:10px;margin:10px 0}
+.ws-assembly-line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #e2e8f0;padding:12px 0}
+.ws-assembly-line>.pm-field{flex:1;min-width:140px}
+.ws-assembly-line>label:first-child{flex-basis:100%}

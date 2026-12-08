@@ -1,0 +1,29 @@
+ARG NGINX_IMAGE=docker.m.daocloud.io/library/nginx:1.27-alpine
+
+FROM ${NGINX_IMAGE} AS build
+
+ARG ALPINE_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/alpine
+RUN sed -i "s|https://dl-cdn.alpinelinux.org/alpine|${ALPINE_MIRROR}|g; s|http://dl-cdn.alpinelinux.org/alpine|${ALPINE_MIRROR}|g" /etc/apk/repositories \
+    && apk add --no-cache nodejs npm
+
+WORKDIR /app
+
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+COPY apps/product-archive/frontend/package.json apps/product-archive/frontend/package-lock.json ./
+RUN npm config set registry "${NPM_REGISTRY}" \
+    && npm config set replace-registry-host always \
+    && npm ci
+
+COPY apps/product-archive/frontend ./
+COPY packages/platform-ui /platform-ui
+COPY scripts/frontend-preview-vite.mjs /scripts/frontend-preview-vite.mjs
+
+ARG VITE_API_BASE_URL=
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+
+RUN npm run build
+
+FROM ${NGINX_IMAGE}
+COPY apps/product-archive/frontend/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80

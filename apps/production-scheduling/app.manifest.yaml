@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "production-scheduling",
+  "name": "生产排程",
+  "description": "车间生产执行、联合排程与共享产能管理",
+  "icon": "CalendarDays",
+  "status": "active",
+  "order": 110,
+  "portal": {
+    "visible": true,
+    "path": "/production-scheduling/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "production-scheduling-backend",
+      "service": "production-scheduling-backend",
+      "additionalServices": [
+        "production-scheduling-production-worker",
+        "production-scheduling-material-worker"
+      ]
+    }
+  },
+  "gatewayNetworks": [
+    "production_scheduling_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/production-scheduling/",
+      "target": "production-scheduling-backend",
+      "port": 8000
+    },
+    {
+      "path": "/production-scheduling",
+      "exact": true,
+      "target": "production-scheduling-frontend"
+    },
+    {
+      "path": "/production-scheduling/",
+      "target": "production-scheduling-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "production-scheduling-backend",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "production-scheduling-production-worker",
+          "env": "DJANGO_SECRET_KEY"
+        },
+        {
+          "service": "production-scheduling-material-worker",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "production-scheduling-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "production-scheduling-postgres",
+          "env": "POSTGRES_PASSWORD"
+        },
+        {
+          "service": "production-scheduling-production-worker",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "production-scheduling-material-worker",
+          "env": "DB_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "production-scheduling-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/production-scheduling-backend:all-pending-20261130-012524",
+        "container_name": "mj_production_scheduling_backend",
+        "depends_on": {
+          "production-scheduling-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "production_scheduling_edge_net",
+          "mj_services",
+          "production_scheduling_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/production-scheduling/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "production-scheduling-postgres",
+          "DB_NAME": "production_scheduling_db",
+          "DB_USER": "production_scheduling_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "DJANGO_ALLOWED_HOSTS": "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1},production-scheduling-backend"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        },
+        "volumes": [
+          "production_scheduling_media:/app/media"
+        ]
+      },
+      "production-scheduling-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/production-scheduling-frontend:all-pending-20261130-012524",
+        "container_name": "mj_production_scheduling_frontend",
+        "networks": [
+          "production_scheduling_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/production-scheduling/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "production-scheduling-frontend"
+        }
+      },
+      "production-scheduling-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_production_scheduling_postgres",
+        "environment": {
+          "POSTGRES_USER": "production_scheduling_user",
+          "POSTGRES_DB": "production_scheduling_db"
+        },
+        "volumes": [
+          "production_scheduling_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "production_scheduling_db_net"
+        ]
+      },
+      "production-scheduling-production-worker": {
+        "image": "mj_program/production-scheduling-backend:all-pending-20261130-012524",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_production_bridge",
+          "--watch"
+        ],
+        "depends_on": {
+          "production-scheduling-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "production_scheduling_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_HOST": "production-scheduling-postgres",
+          "DB_NAME": "production_scheduling_db",
+          "DB_USER": "production_scheduling_user",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "DB_ENGINE": "postgresql",
+          "AUTH_SERVICE_NAME": "production-scheduling-backend"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/production-bridge.heartbeat').st_mtime < 300"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "120s",
+          "retries": 3
+        }
+      },
+      "production-scheduling-material-worker": {
+        "image": "mj_program/production-scheduling-backend:all-pending-20261130-012524",
+        "restart": "unless-stopped",
+        "command": [
+          "python",
+          "manage.py",
+          "sync_process_materials",
+          "--watch"
+        ],
+        "depends_on": {
+          "production-scheduling-backend": {
+            "condition": "service_healthy"
+          }
+        },
+        "networks": [
+          "production_scheduling_db_net",
+          "mj_services"
+        ],
+        "environment": {
+          "DB_HOST": "production-scheduling-postgres",
+          "DB_NAME": "production_scheduling_db",
+          "DB_USER": "production_scheduling_user",
+          "RUN_MIGRATIONS": "0",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0",
+          "DB_ENGINE": "postgresql",
+          "AUTH_SERVICE_NAME": "production-scheduling-backend"
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import os,time; assert time.time()-os.stat('/tmp/process-material-sync.heartbeat').st_mtime < 300"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "start_period": "120s",
+          "retries": 3
+        }
+      }
+    },
+    "networks": {
+      "production_scheduling_edge_net": {
+        "name": "mj_program_production_scheduling_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.32.0/24",
+              "gateway": "198.19.32.1"
+            }
+          ]
+        }
+      },
+      "production_scheduling_db_net": {
+        "name": "mj_program_production_scheduling_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.33.0/24",
+              "gateway": "198.19.33.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "production_scheduling_postgres_data": {},
+      "production_scheduling_media": {}
+    }
+  }
+}

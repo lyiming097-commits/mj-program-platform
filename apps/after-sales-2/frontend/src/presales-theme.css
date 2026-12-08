@@ -1,0 +1,74 @@
+/* Desktop presales theme, based on 售前项目管理平台-1.html.
+   No layout, grid, flow geometry or platform chrome rules belong here. */
+.as-presales-theme {
+  --ps-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ps-title: 24px; --ps-detail-title: 20px; --ps-section-title: 15px;
+  --ps-body: 14px; --ps-table: 13.5px; --ps-table-head: 12.5px; --ps-caption: 12px;
+  --ps-button-height: 32px; --ps-button-font: 12.5px; --ps-radius: 6px;
+  --ps-blue: #1a6ee4; --ps-blue-dark: #1554b0; --ps-blue-soft: #e8f1fd;
+  --ps-bg: #f4f6fb; --ps-panel: #fff; --ps-border: #e6eaf2;
+  --ps-text: #1e2430; --ps-secondary: #5c6579; --ps-hint: #939cad;
+  --ps-urgent-bg: #fff2dc; --ps-urgent-text: #a65d00;
+  --ps-critical-bg: #fff1f2; --ps-critical-text: #b42318;
+  --as-primary: var(--ps-blue); --as-primary-dark: var(--ps-blue-dark);
+  --as-bg: var(--ps-bg); --as-soft: var(--ps-bg); --as-panel: var(--ps-panel);
+  --as-border: var(--ps-border); --as-text: var(--ps-text); --as-muted: var(--ps-secondary);
+  --platform-project-blue: var(--ps-blue); --platform-project-blue-soft: var(--ps-blue-soft);
+  --platform-project-soft: var(--ps-bg);
+  font-family:var(--ps-font); font-size:var(--ps-body); color:var(--ps-text);
+  -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+}
+.as-presales-platform.as-presales-theme { background:var(--ps-bg); }
+.as-presales-theme :is(button,input,select,textarea) { font-family:inherit; }
+/* Semantic roles win over older screen-specific type sizes. */
+.as-presales-theme h1 { font-size:var(--ps-title) !important; font-weight:700; }
+.as-presales-theme :is(.as-presales-query-heading,.as-task-workspace-heading,.as-task-heading,.as-overview-heading) h2,
+.as-presales-theme .as-statistics-title { font-size:var(--ps-title) !important; font-weight:700; color:var(--ps-text); }
+.as-presales-theme :is(.as-project-read-title h1,.as-task-drawer-head h1,.as-task-drawer-head h2,.as-modal__head h2) { font-size:var(--ps-detail-title) !important; font-weight:700; }
+.as-presales-theme :is(h2,h3) { font-size:var(--ps-section-title) !important; font-weight:600; }
+.as-presales-theme :is(.as-task-card-title,.as-platform-task-card strong) { font-size:var(--ps-body) !important; font-weight:600; }
+.as-presales-theme :is(.as-task-note,.as-query-legacy-filter,.as-overview-legend,.as-presales-query-summary,.as-project-read-summary-fields dt,.as-platform-task-overview dt,.as-task-field>label,.as-task-field>span,.as-task-info-grid dt,.as-project-read-fields dt,small) { font-size:var(--ps-caption); color:var(--ps-secondary); }
+.as-presales-theme :is(.as-platform-task-overview dd,.as-task-info-grid dd,.as-project-read-fields dd,.as-platform-basic-fields dd) { font-size:var(--ps-body) !important; }
+.as-presales-theme :is(table,.as-presales-query-table table,.as-center-task-table,.as-project-view-table table) { font-size:var(--ps-table) !important; }
+.as-presales-theme :is(table thead th,.as-template-table thead th) { font-size:var(--ps-table-head) !important; font-weight:600; background:var(--ps-bg); color:var(--ps-secondary); }
+.as-presales-theme :is(.as-presales-query-link,.as-project-view-table .as-task-text-button) { font-size:var(--ps-table); }
+.as-presales-theme :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select,.platform-picker-trigger) { font-size:var(--ps-body) !important; }
+.as-presales-theme :is(.as-button,.as-project-read-tabs button,.as-presales-query-modes button,.as-task-view-controls button) {
+  min-height:var(--ps-button-height); font-size:var(--ps-button-font) !important;
+  border-radius:var(--ps-radius); font-weight:500;
+}
+.as-presales-theme .as-button--primary { background:var(--ps-blue); border-color:var(--ps-blue); color:#fff; }
+.as-presales-theme .as-button--primary:hover:not(:disabled) { background:var(--ps-blue-dark); }
+.as-presales-theme .as-button--secondary { background:var(--ps-panel); border-color:var(--ps-border); color:var(--ps-secondary); }
+.as-presales-theme :is(.as-task-text-button,.as-presales-query-link) { color:var(--ps-blue); }
+.as-presales-theme :is(.as-project-read-tabs,.as-platform-project-detail .as-project-read-tabs) { background:transparent; box-shadow:none; }
+.as-presales-theme .as-project-read-tabs button { border:1px solid var(--ps-border); background:var(--ps-panel); color:var(--ps-secondary); }
+.as-presales-theme .as-project-read-tabs button[aria-selected=true] { background:var(--ps-blue); border-color:var(--ps-blue); color:#fff; }
+.as-presales-theme :is(button,[role=tab]):focus-visible { outline:2px solid var(--ps-blue); outline-offset:2px; }
+/* Selected condition and keyboard focus are different states. */
+.as-presales-theme .platform-picker-control.is-selected:not(.is-disabled) { background:var(--ps-blue-soft); border-color:var(--ps-blue); color:var(--ps-blue-dark); }
+.as-presales-theme .platform-picker-control:focus-within { box-shadow:0 0 0 2px #d6e6fc; }
+.as-presales-theme .platform-picker-trigger { color:inherit; }
+.as-presales-picker-menu.as-presales-theme { background:var(--ps-panel); border-color:var(--ps-border); font:var(--ps-body)/1.55 var(--ps-font); }
+.as-presales-picker-menu .platform-picker-option.is-selected { background:var(--ps-blue-soft); color:var(--ps-blue-dark); }
+.as-presales-picker-menu .platform-picker-option.is-active { outline:2px solid var(--ps-blue); outline-offset:-2px; }
+/* One palette for project tags, task tags and the edit radio choices. */
+.as-presales-theme :is(.as-query-urgency,.as-platform-project-urgency,.as-presales-project-tag[data-kind=urgency]) { background:var(--ps-blue-soft); color:var(--ps-blue-dark); font-size:var(--ps-caption); border-radius:4px; }
+.as-presales-theme :is([data-urgency="紧急"],.as-presales-project-tag[data-kind=urgency][data-value="紧急"]) { background:var(--ps-urgent-bg); color:var(--ps-urgent-text); }
+.as-presales-theme :is([data-urgency="非常紧急"],.as-presales-project-tag[data-kind=urgency][data-value="非常紧急"]) { background:var(--ps-critical-bg); color:var(--ps-critical-text); }
+.as-presales-theme .as-task-create-priority label:has(input:checked) { color:var(--ps-blue-dark); }
+.as-presales-theme .as-presales-project-tag { font-size:var(--ps-caption); }
+/* Flow cards keep their compact dimensions and their own type hierarchy. */
+.as-presales-theme .as-real-flow-node-heading strong { font-size:12px !important; }
+.as-presales-theme .as-real-flow-node :is(small,time) { font-size:11px !important; }
+.as-presales-theme :is(.money-panel-head h2,.money-section-head h2,.as-accounting-head h2,.as-task-workspace>header h1) { font-size:var(--ps-section-title) !important; font-weight:600; }
+.as-presales-theme :is(.as-task-field label,.as-task-create-priority legend,.as-task-card-meta dt,.money-scope-note,.money-unit) { font-size:var(--ps-caption); color:var(--ps-secondary); }
+.as-presales-theme.as-area-editor { font-size:var(--ps-body); }
+.as-presales-theme .as-task-create-priority label { font-size:var(--ps-body); }
+.as-presales-platform.as-presales-theme .as-page-head h1 { font-size:var(--ps-title); font-weight:700; }
+
+.as-presales-platform.as-presales-theme .as-presales-view-tabs button[aria-selected=true] { background:var(--ps-blue); border-color:var(--ps-blue); color:#fff; }
+
+.as-presales-date-menu.as-presales-theme { font:var(--ps-body)/1.55 var(--ps-font); color:var(--ps-secondary); border-color:var(--ps-border); }
+.as-presales-date-menu .platform-date-grid button.is-selected { background:var(--ps-blue); color:#fff; }
+.as-presales-date-menu footer { color:var(--ps-blue); border-color:var(--ps-border); }

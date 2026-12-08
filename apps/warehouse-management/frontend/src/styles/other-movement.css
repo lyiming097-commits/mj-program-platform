@@ -1,0 +1,166 @@
+.wm-other-movement-form {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.wm-other-movement-fields {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.wm-other-section,
+.wm-other-lines,
+.wm-other-batch-group {
+  min-width: 0;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-panel-radius, 8px);
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+}
+
+.wm-other-section h3,
+.wm-other-lines h3,
+.wm-other-batch-group-heading h3 {
+  margin: 0;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+.wm-other-section .wm-form-grid {
+  gap: 7px;
+}
+
+.wm-other-section > .wm-form-field {
+  margin-top: 7px;
+}
+
+.wm-other-lines {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.wm-other-lines .wm-line-heading {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.wm-other-lines .wm-form-lines {
+  margin-top: 0;
+}
+
+.wm-other-lines-summary {
+  margin: 0;
+  color: var(--mj-muted);
+  font-size: 12px;
+}
+
+.wm-other-advanced-section,
+.wm-other-line-advanced-list,
+.wm-other-batch-group-body {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.wm-other-line-advanced-list {
+  margin-top: 7px;
+}
+
+.wm-other-batch-group {
+  margin-bottom: 7px;
+  padding: 10px;
+}
+
+.wm-other-batch-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.wm-other-batch-group-heading p {
+  margin: 3px 0 0;
+  color: var(--mj-muted);
+  font-size: 12px;
+}
+
+.wm-other-batch-group-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.wm-other-group-error {
+  margin-left: 7px;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.wm-other-batch-group-body {
+  margin-top: 10px;
+}
+
+.wm-outbound-batch-bulk {
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  background: var(--mj-surface-soft);
+  padding: 7px;
+}
+
+.wm-outbound-batch-bulk > summary {
+  cursor: pointer;
+  color: var(--mj-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wm-outbound-batch-bulk-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.wm-outbound-batch-bulk-fields > label {
+  display: grid;
+  min-width: 150px;
+  gap: 5px;
+  color: var(--mj-body);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.wm-outbound-batch-bulk-fields input {
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid var(--mj-border-strong);
+  border-radius: 7px;
+  background: #fff;
+  padding: 0 9px;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .wm-other-batch-group-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wm-other-batch-group-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

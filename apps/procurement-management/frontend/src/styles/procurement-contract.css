@@ -1,0 +1,18 @@
+.pm-page-header { flex-wrap: wrap; }
+.pm-page-header h1 { font-size: 18px; }
+.pm-context-field { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mj-muted); }
+.pm-context-field select { max-width: 165px; height: 34px; border: 1px solid var(--mj-border); border-radius: 8px; background: white; padding: 0 7px; color: var(--mj-text); font-size: 12px; }
+.pm-inline-axis { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.pm-inline-axis li { padding: 2px 5px; border: 1px solid #bfdbfe; color: #2563eb; border-radius: 4px; font-size: 12px; }
+.pm-inline-axis .passed { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+.pm-inline-axis .current { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+.pm-progress-cell { display: flex; align-items: center; gap: 7px; }
+.pm-progress-cell progress { width: 58px; height: 5px; accent-color: #2563eb; }
+.pm-contract-stage { border: 1px solid var(--mj-border); border-radius: 8px; margin-top: 12px; background: white; }
+.pm-contract-stage summary { padding: 10px 12px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.pm-contract-stage > .pm-form-grid { padding: 0 12px 12px; }
+.pm-contract-stage .pm-form-total { margin: 0 12px 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+.pm-contract-preview { margin-top: 12px; }
+.pm-stock-draft-row { border-bottom: 1px solid var(--mj-border); padding: 12px 0; }
+.pm-contract-preview img, .pm-contract-paper { display: block; width: 100%; max-width: 595px; height: auto; margin: 12px auto 0; border: 1px solid var(--mj-border); }
+.pm-header-actions { flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "procurement-intelligence",
+  "name": "招采情报",
+  "description": "招采信息获取、筛选与管理",
+  "icon": "Radar",
+  "status": "active",
+  "order": 60,
+  "portal": {
+    "visible": true,
+    "path": "/procurement-intelligence/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "procurement-intelligence-backend",
+      "service": "procurement-intelligence-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "procurement_intelligence_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/procurement-intelligence/",
+      "target": "procurement-intelligence-backend",
+      "port": 8000
+    },
+    {
+      "path": "/procurement-intelligence",
+      "exact": true,
+      "target": "procurement-intelligence-frontend"
+    },
+    {
+      "path": "/procurement-intelligence/",
+      "target": "procurement-intelligence-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "procurement-intelligence-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "procurement-intelligence-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "procurement-intelligence-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    },
+    {
+      "id": "lecai-credentials",
+      "file": "lecai-credentials.secret",
+      "required": false,
+      "mounts": [
+        {
+          "service": "procurement-intelligence-backend",
+          "env": "LECAI_CREDENTIALS"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "procurement-intelligence-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/procurement-intelligence-backend:${APP_VERSION:-local}",
+        "container_name": "mj_procurement_intelligence_backend",
+        "depends_on": {
+          "procurement-intelligence-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "procurement_intelligence_edge_net",
+          "mj_services",
+          "procurement_intelligence_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/procurement-intelligence/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "procurement-intelligence-postgres",
+          "DB_NAME": "procurement_intelligence_db",
+          "DB_USER": "procurement_intelligence_user",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "procurement-intelligence-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/procurement-intelligence-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_procurement_intelligence_frontend",
+        "networks": [
+          "procurement_intelligence_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/procurement-intelligence/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "procurement-intelligence-frontend"
+        }
+      },
+      "procurement-intelligence-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_procurement_intelligence_postgres",
+        "environment": {
+          "POSTGRES_USER": "procurement_intelligence_user",
+          "POSTGRES_DB": "procurement_intelligence_db"
+        },
+        "volumes": [
+          "procurement_intelligence_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "procurement_intelligence_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "procurement_intelligence_edge_net": {
+        "name": "mj_program_procurement_intelligence_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.20.0/24",
+              "gateway": "198.19.20.1"
+            }
+          ]
+        }
+      },
+      "procurement_intelligence_db_net": {
+        "name": "mj_program_procurement_intelligence_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.21.0/24",
+              "gateway": "198.19.21.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "procurement_intelligence_postgres_data": {}
+    }
+  }
+}

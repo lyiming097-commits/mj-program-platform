@@ -1,0 +1,67 @@
+/* Shared project dialog and action controls, including weekly reports. */
+.pd-primary-button,
+.pd-danger-button,
+.pd-quiet-button,
+.pd-text-button,
+.pd-icon-button {
+  display: inline-flex;
+  min-height: 33px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #c7d2dc;
+  border-radius: 6px;
+  background: #fff;
+  color: #425064;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pd-primary-button {
+  border-color: #246bfe;
+  background: #246bfe;
+  padding: 0 11px;
+  color: #fff;
+  box-shadow: 0 3px 8px rgb(36 107 254 / 18%);
+}
+
+.pd-primary-button:hover { border-color: #174ed9; background: #174ed9; }
+.pd-danger-button { border-color: #dc5b56; background: #dc5b56; padding: 0 11px; color: #fff; box-shadow: 0 3px 8px rgb(220 91 86 / 16%); }
+.pd-danger-button:hover { border-color: #b83f3a; background: #b83f3a; }
+.pd-primary-button:disabled,
+.pd-danger-button:disabled,
+.pd-quiet-button:disabled { cursor: not-allowed; opacity: 0.6; }
+.pd-quiet-button { background: #f8fafc; padding: 0 10px; }
+.pd-quiet-button:hover { border-color: #a9c2ff; background: #eef4ff; color: #1f57c9; }
+.pd-icon-button { width: 32px; border-color: transparent; }
+.pd-icon-button:hover { border-color: #c7d2dc; background: #f8fafc; color: #1f2933; }
+.pd-icon-button--danger { color: #c2413e; }
+.pd-icon-button--danger:hover { border-color: #f1c4c1; background: #fff5f4; color: #a52c29; }
+.pd-modal {
+  display: flex;
+  width: min(680px, calc(var(--platform-layout-width, 100vw) - 32px));
+  max-height: calc(100dvh - 92px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dbe5ef;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgb(15 23 42 / 22%);
+}
+
+.pd-modal-head {
+  display: flex;
+  min-height: 76px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 20px;
+}
+
+.pd-modal-head h2 { margin: 3px 0 0; color: #0f172a; font-size: 18px; line-height: 24px; }
+.pd-modal-head p { margin: 3px 0 0; color: #64748b; font-size: 11px; }
+.pd-modal .pd-icon-button { width: 32px; height: 32px; border-color: transparent; }
+.pd-modal .pd-icon-button:hover { border-color: #dbe5ef; background: #f8fafc; color: #0f172a; }

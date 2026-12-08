@@ -7,6 +7,7 @@ COPY apps/competitive/frontend/package.json apps/competitive/frontend/package-lo
 RUN npm config set registry "${NPM_REGISTRY}" && npm ci
 COPY apps/competitive/frontend ./
 COPY packages/platform-ui /platform-ui
+COPY scripts/frontend-preview-vite.mjs /scripts/frontend-preview-vite.mjs
 ARG VITE_API_BASE_URL=
 ARG VITE_DING_CORP_ID=
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}

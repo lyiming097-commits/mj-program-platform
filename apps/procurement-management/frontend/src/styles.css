@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "./platform-tokens.css";
+@import "./styles/checkbox-controls.css";
+@import "./styles/filter-controls.css";
+@import "./styles/settlement.css";
+@import "./styles/supplier-relations.css";
+@import "./styles/procurement-tables.css";
+@import "./styles/toast.css";
+@import "./styles/loading.css";
+@import "./styles/focus.css";
+@import "./styles/form-validation.css";
+
+:root {
+  min-width: 320px;
+  color: var(--mj-text);
+  background: var(--mj-page);
+  font-family: var(--mj-font);
+  font-size: var(--mj-text-size);
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { min-height: 100%; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow: hidden;
+  background: var(--mj-page);
+}
+
+button, a, input, select, textarea { font: inherit; letter-spacing: 0; }
+
+.procurement-app {
+  --procurement-top-inset: 56px;
+  --platform-shell-top-inset: var(--procurement-top-inset);
+}
+
+.procurement-app.is-portal-embedded {
+  --procurement-top-inset: 0px;
+}
+
+.procurement-sidebar-shell {
+  position: fixed;
+  top: var(--platform-shell-top-inset, 0px);
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  width: 216px;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+  background: #fff;
+}
+.procurement-sidebar-shell > .procurement-sidebar-navigation {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.procurement-ledger-switcher {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid #e2e8f0;
+  padding: 9px 8px 10px;
+}
+.procurement-ledger-switcher > label {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+.procurement-ledger-switcher .platform-search-select, .procurement-ledger-switcher .platform-select-control {
+  width: 100%;
+  min-width: 0;
+}
+.procurement-ledger-switcher .platform-select-control {
+  min-height: 34px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.procurement-ledger-hint, .procurement-ledger-status, .procurement-ledger-error {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.procurement-ledger-hint, .procurement-ledger-status { color: #64748b; }
+.procurement-ledger-error { color: #b91c1c; }
+
+.procurement-main {
+  position: fixed;
+  inset: var(--procurement-top-inset) 0 0 216px;
+  min-width: 0;
+  overflow-y: auto;
+  background: #f1f5f9;
+  padding: var(--procurement-page-padding, 24px);
+}
+
+.procurement-workspace, .procurement-workspace-layout, .procurement-settings-layout {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.procurement-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid #dbe5ef; padding: 4px 0 18px; }
+.procurement-page-kicker, .procurement-empty-state-kicker { margin: 0 0 5px; color: #64748b; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.procurement-page-header h1, .procurement-empty-state h1 { margin: 0; color: #0f172a; font-size: 24px; font-weight: 750; line-height: 1.25; }
+.procurement-page-header p:last-child { margin: 7px 0 0; color: #64748b; font-size: 14px; line-height: 1.6; }
+
+.procurement-panel, .procurement-empty-state, .procurement-entry-card, .procurement-settings-links, .procurement-status-panel { border: 1px solid #dbe5ef; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 4%); }
+.procurement-subnav { display: flex; min-height: 42px; align-items: center; gap: 6px; overflow-x: auto; border-bottom: 1px solid #dbe5ef; padding-bottom: 8px; }
+.procurement-subnav-item { flex: 0 0 auto; min-height: 34px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #475569; cursor: pointer; padding: 0 13px; font-size: 14px; font-weight: 650; }
+.procurement-subnav-item:hover { background: #eaf2ff; color: #1d4ed8; }
+.procurement-subnav-item.active { border-color: #bfdbfe; background: #dbeafe; color: #1d4ed8; }
+
+.procurement-entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.procurement-entry-card { display: grid; min-height: 112px; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; cursor: pointer; padding: 18px; text-align: left; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.procurement-entry-card:hover { border-color: #93c5fd; box-shadow: 0 5px 16px rgb(37 99 235 / 10%); transform: translateY(-1px); }
+.procurement-entry-card strong, .procurement-entry-card small { display: block; }
+.procurement-entry-card strong { color: #0f172a; font-size: 15px; }
+.procurement-entry-card small { margin-top: 5px; color: #64748b; font-size: 13px; line-height: 1.5; }
+.procurement-entry-icon { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 8px; background: #eff6ff; color: #2563eb; }
+.procurement-entry-icon svg { width: 20px; height: 20px; }
+.procurement-entry-arrow { color: #94a3b8; font-size: 25px; line-height: 1; }
+
+.procurement-empty-state { display: flex; min-height: 300px; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 44px 24px; text-align: center; }
+.procurement-empty-state-icon { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 10px; background: #eff6ff; color: #2563eb; }
+.procurement-empty-state-icon svg { width: 25px; height: 25px; }
+.procurement-empty-state h1 { font-size: 20px; }
+.procurement-empty-state > p:last-child { max-width: 520px; margin: 8px 0 0; color: #64748b; font-size: 14px; line-height: 1.6; }
+
+.procurement-settings-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; }
+.procurement-setting-link { display: flex; min-height: 92px; align-items: center; gap: 12px; border: 0; background: #fff; color: #2563eb; cursor: pointer; padding: 18px; text-align: left; }
+.procurement-setting-link:hover, .procurement-setting-link.active { background: #eff6ff; }
+.procurement-setting-link span { display: flex; flex-direction: column; gap: 4px; }
+.procurement-setting-link strong { color: #0f172a; font-size: 14px; }
+.procurement-setting-link small { color: #64748b; font-size: 12px; }
+.procurement-permission-panel { min-height: 0; flex: 1; }
+.procurement-denied-panel { display: flex; min-height: 180px; align-items: center; gap: 14px; padding: 24px; }
+.procurement-denied-panel h2 { margin: 0; color: #0f172a; font-size: 16px; }
+.procurement-denied-panel p { margin: 6px 0 0; color: #64748b; font-size: 14px; }
+
+.procurement-status-panel { display: flex; min-height: 140px; align-items: center; justify-content: center; gap: 10px; padding: 24px; color: #64748b; }
+.procurement-status-error { justify-content: space-between; color: #b91c1c; }
+.procurement-status-error p { margin: 0; font-weight: 650; }
+.procurement-status-error span { display: block; margin-top: 5px; color: #7f1d1d; font-size: 13px; }
+.procurement-alert { margin-bottom: 14px; border-radius: 8px; padding: 11px 14px; font-size: 14px; }
+.procurement-alert-error { border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; }
+.procurement-button { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; border-radius: 7px; cursor: pointer; padding: 0 13px; font-size: 14px; font-weight: 650; }
+.procurement-button-secondary { border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+.procurement-button-secondary:hover { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+
+.procurement-main { --procurement-page-padding: 7px; }
+@media (max-width: 1100px) { .procurement-main { padding: var(--procurement-page-padding, 18px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+/* One desktop workspace; narrow viewports keep the same navigation and columns. */
+.procurement-app { --procurement-min-width: 768px; min-width: var(--procurement-min-width); }
+.procurement-app .procurement-sidebar-navigation { display:flex !important; }
+.procurement-app .procurement-main { min-width:calc(var(--procurement-min-width) - var(--platform-sidebar-width, 220px)); }

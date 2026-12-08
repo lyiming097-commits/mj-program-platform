@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "crm",
+  "name": "CRM",
+  "description": "客户、拜访、商机业务",
+  "icon": "Briefcase",
+  "status": "active",
+  "order": 10,
+  "portal": {
+    "visible": true,
+    "path": "/crm/v-CQ5kTBzO/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "crm-backend",
+      "service": "crm-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "crm_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/images/",
+      "target": "crm-backend",
+      "port": 8000
+    },
+    {
+      "path": "/api/crm/",
+      "target": "crm-backend",
+      "port": 8000
+    },
+    {
+      "path": "/crm",
+      "exact": true,
+      "target": "crm-frontend"
+    },
+    {
+      "path": "/crm/",
+      "target": "crm-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "crm-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "crm-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "crm-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    },
+    {
+      "id": "dingtalk-client-secret",
+      "file": "dingtalk-client.secret",
+      "required": false,
+      "mounts": [
+        {
+          "service": "crm-backend",
+          "env": "DINGTALK_CLIENT_SECRET"
+        }
+      ]
+    },
+    {
+      "id": "lecai-credentials",
+      "file": "lecai-credentials.secret",
+      "required": false,
+      "mounts": [
+        {
+          "service": "crm-backend",
+          "env": "LECAI_CREDENTIALS"
+        }
+      ]
+    },
+    {
+      "id": "procurement-credential-key",
+      "file": "procurement-credential-key.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "crm-backend",
+          "env": "CRM_PROCUREMENT_CREDENTIAL_KEY"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "crm-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/crm-backend:commerce-independent-20261201-064410",
+        "container_name": "mj_crm_backend",
+        "depends_on": {
+          "crm-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "volumes": [
+          "crm_media_images:/app/images",
+          "crm_media_files:/app/files",
+          "crm_thumb_cache:/app/.thumb_cache"
+        ],
+        "networks": [
+          "crm_edge_net",
+          "mj_services",
+          "crm_db_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/crm/backend/Dockerfile",
+          "args": {
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "APT_MIRROR": "${APT_MIRROR:-mirrors.aliyun.com}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "CRM_ORGANIZATION_SYNC_BACKGROUND": "${CRM_ORGANIZATION_SYNC_BACKGROUND:-0}",
+          "CRM_DINGTALK_CLIENT_ID": "${CRM_DINGTALK_CLIENT_ID:-}",
+          "CRM_DINGTALK_CORP_ID": "${CRM_DINGTALK_CORP_ID:-}",
+          "CRM_DINGTALK_AGENT_ID": "${CRM_DINGTALK_AGENT_ID:-}",
+          "DINGTALK_CLIENT_ID": "${CRM_DINGTALK_CLIENT_ID:-}",
+          "DINGTALK_CORP_ID": "${CRM_DINGTALK_CORP_ID:-}",
+          "DINGTALK_AGENT_ID": "${CRM_DINGTALK_AGENT_ID:-}",
+          "PRODUCT_ARCHIVE_CATALOG_URL": "${PRODUCT_ARCHIVE_CATALOG_URL:-http://product-archive-backend:8000/api/internal/product-catalog/}",
+          "PRODUCT_ARCHIVE_CATALOG_TIMEOUT_SECONDS": "${PRODUCT_ARCHIVE_CATALOG_TIMEOUT_SECONDS:-8}",
+          "CRM_PROCUREMENT_API_BASE_URL": "${CRM_PROCUREMENT_API_BASE_URL:-http://procurement-intelligence-backend:8000}",
+          "MAIJIE_MALL_INTERNAL_URL": "${MAIJIE_MALL_INTERNAL_URL:-http://maijie-mall-backend:8000/api/internal/maijie-mall/v1/}",
+          "MAIJIE_MALL_INTERNAL_TIMEOUT_SECONDS": "${MAIJIE_MALL_INTERNAL_TIMEOUT_SECONDS:-5}",
+          "DB_HOST": "crm-postgres",
+          "DB_NAME": "crm_db",
+          "DB_USER": "crm_user",
+          "DJANGO_ALLOWED_HOSTS": "oa.hzmaijie.com,crm-backend,localhost,127.0.0.1",
+          "DJANGO_DISABLE_LOCAL_APP_MIGRATIONS": "0",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        }
+      },
+      "crm-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/crm-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_crm_frontend",
+        "networks": [
+          "crm_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/crm/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "ALPINE_MIRROR": "${ALPINE_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "crm-frontend"
+        }
+      },
+      "crm-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_crm_postgres",
+        "environment": {
+          "POSTGRES_USER": "crm_user",
+          "POSTGRES_DB": "crm_db"
+        },
+        "volumes": [
+          "crm_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "crm_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "crm_edge_net": {
+        "name": "mj_program_crm_edge"
+      },
+      "crm_db_net": {
+        "name": "mj_program_crm_db",
+        "internal": true
+      }
+    },
+    "volumes": {
+      "crm_postgres_data": {},
+      "crm_media_images": {},
+      "crm_media_files": {},
+      "crm_thumb_cache": {}
+    }
+  }
+}

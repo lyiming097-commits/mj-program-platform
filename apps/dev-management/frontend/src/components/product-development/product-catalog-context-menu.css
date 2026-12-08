@@ -1,0 +1,17 @@
+/* Shared by the requirement mind map and materials product catalog. */
+.product-catalog-context-menu { position: fixed; z-index: var(--pd-context-menu-z-index, 90); width: 190px; max-height: calc(100vh - 16px); overflow-y: auto; border: 1px solid #d7dce4; border-radius: 7px; background: #fff; padding: 4px; color: #344156; box-shadow: 0 12px 30px rgb(15 23 42 / 16%); outline: 0; }
+.product-catalog-context-menu button { display: flex; width: 100%; min-height: 34px; align-items: center; gap: 9px; border: 0; border-radius: 4px; background: transparent; padding: 7px 9px; color: inherit; font: inherit; font-size: 11px; font-weight: 700; line-height: 18px; text-align: left; cursor: pointer; }
+.product-catalog-context-menu button.is-section-start { margin-top: 4px; border-top: 1px solid #e5e8ed; border-radius: 0 0 4px 4px; padding-top: 8px; }
+.product-catalog-context-menu button:hover:not(:disabled),
+.product-catalog-context-menu button:focus-visible { background: #eef2ff; color: #002fa7; outline: 0; }
+.product-catalog-context-menu button svg { flex: 0 0 auto; color: #687386; }
+.product-catalog-context-menu button:hover:not(:disabled) svg,
+.product-catalog-context-menu button:focus-visible svg { color: #002fa7; }
+.product-catalog-context-menu button.is-danger-action { margin-top: 4px; border-top: 1px solid #fee2e2; border-radius: 0 0 4px 4px; padding-top: 8px; color: #b42318; }
+.product-catalog-context-menu button.is-danger-action:hover:not(:disabled),
+.product-catalog-context-menu button.is-danger-action:focus-visible { background: #fff1f0; color: #b42318; }
+.product-catalog-context-menu button.is-danger-action svg,
+.product-catalog-context-menu button.is-danger-action:hover:not(:disabled) svg,
+.product-catalog-context-menu button.is-danger-action:focus-visible svg { color: #b42318; }
+.product-catalog-context-menu button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.product-catalog-context-menu button:disabled { opacity: .45; cursor: not-allowed; }

@@ -1,0 +1,22 @@
+.pd-task-owner-group { overflow: hidden; border: 1px solid #dce3ea; border-radius: 8px; background: #fff; }
+.pd-task-nested-groups { display: grid; gap: 8px; padding: 8px; background: #f8fafc; }
+.pd-task-owner-subgroup { border-radius: 7px; }
+.pd-task-owner-subgroup > .pd-task-owner-head { padding-left: 20px; background: #f2efff; }
+.pd-task-status-subgroup { border-color: #e5e7eb; border-radius: 6px; }
+.pd-task-status-subgroup > .pd-task-owner-head { padding: 8px 12px 8px 28px; background: #fff6e8; }
+.pd-task-direct-status-subgroup > .pd-task-owner-head { padding-left: 20px; }
+.pd-task-department-group > .pd-task-owner-head { background: #eef4ff; }
+.pd-task-project-group > .pd-task-owner-head,
+.pd-task-project-group > .pd-task-owner-head:hover { background: transparent; }
+.pd-task-time-group-1 > .pd-task-owner-head { background: #fff4e5; }
+.pd-task-time-group-2 > .pd-task-owner-head { background: #eef7ff; }
+.pd-task-time-group-3 > .pd-task-owner-head { background: #eef9f2; }
+.pd-task-time-group-4 > .pd-task-owner-head { background: #f3efff; }
+.pd-task-time-group-5 > .pd-task-owner-head { background: #f4f5f7; }
+.pd-task-owner-head { display: flex; width: 100%; min-height: 42px; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-bottom: 1px solid #dce3ea; background: #f8fafc; padding: 10px 12px; color: #1f2933; cursor: pointer; text-align: left; }
+.pd-task-owner-head:hover { background: #eef4ff; }
+.pd-task-owner-title { display: inline-flex; min-width: 0; align-items: center; gap: 8px; }
+.pd-task-owner-head strong { font-size: 14px; }
+.pd-task-owner-head span { color: #687386; font-size: 12px; }
+.pd-task-owner-head i { color: #246bfe; font-style: normal; font-size: 12px; white-space: nowrap; }
+.pd-task-owner-summary { color: #687386; font-size: 12px; font-weight: 400; white-space: nowrap; }

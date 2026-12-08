@@ -1,0 +1,44 @@
+
+  .procurement-settings-content-toolbar.is-management .procurement-settings-toolbar-heading { min-height: 34px; }
+.procurement-settings-workspace .procurement-settings-management-content {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+.procurement-settings-workspace .procurement-settings-management-content :is(.ledger-maintenance-embedded, .procurement-settings-permissions-embedded) {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 7px;
+    padding: 7px;
+  }
+.ledger-maintenance-embedded .ledger-maintenance-header, .procurement-settings-permissions-embedded > .procurement-page-header {
+    min-width: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    border: 0;
+    padding: 0;
+  }
+.ledger-maintenance-embedded .ledger-maintenance-header h1, .procurement-settings-permissions-embedded .procurement-page-header h1 {
+    margin: 0 0 4px;
+    color: var(--mj-text);
+    font-size: 16px;
+    line-height: 22px;
+  }
+.procurement-settings-permissions-embedded .procurement-page-header p {
+    margin: 0;
+    color: var(--mj-muted);
+    font-size: 13px;
+  }
+.ledger-maintenance-embedded .ledger-maintenance-panel {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    box-shadow: none;
+  }
+.ledger-maintenance-embedded .ledger-maintenance-filters { flex: 0 0 auto; flex-wrap: wrap; }
+.ledger-maintenance-embedded .ledger-maintenance-table-wrap { min-height: 0; flex: 1 1 auto; overflow: auto; }
+.ledger-maintenance-embedded .ledger-maintenance-table th { position: sticky; top: 0; z-index: 1; }
+.procurement-settings-permissions-embedded .procurement-permission-panel { box-shadow: none; }

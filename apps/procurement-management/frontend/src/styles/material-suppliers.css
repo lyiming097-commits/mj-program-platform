@@ -1,0 +1,51 @@
+  .pm-supplier-material-workspace { display:flex; min-height:0; height:100%; flex-direction:column; gap:12px; }
+  .pm-material-directory { display:flex; min-height:0; flex:1; flex-direction:column; overflow:hidden; padding:12px; gap:8px; }
+  .pm-material-directory .pm-table-region { min-height:0; flex:1; }
+  .pm-supplier-directory-shell, .pm-supplier-list-panel { display:flex; min-width:0; min-height:0; flex:1; flex-direction:column; }
+  .pm-material-directory .pm-table .pm-material-count { display:flex; flex-direction:column; font-variant-numeric:tabular-nums; }
+  .pm-material-count small { color:var(--mj-text-muted,#64748b); }
+  .pm-material-directory tr.pm-material-group td { background:var(--mj-surface,#fff); }
+  .pm-material-directory tr.pm-material-group-alt td { background:var(--mj-surface-muted,#f8fafc); }
+  .pm-material-directory tr:hover td { background:var(--mj-primary-light,#eff6ff); }
+  .pm-supplier-detail-body { padding:0; }
+  .pm-supplier-detail-content { min-height:0; height:auto; }
+  .pm-supplier-detail-content .pm-supplier-layout { display:block; }
+  .pm-supplier-detail-content .pm-supplier-content { min-height:0; overflow:visible; border:0; border-radius:0; background:transparent; }
+  .pm-supplier-detail-content .pm-supplier-header { flex-wrap:wrap; }
+  .pm-supplier-detail-content .pm-supplier-header-actions { flex-wrap:wrap; }
+  .pm-supplier-detail-content .pm-supplier-tabbar { display:flex; flex-wrap:wrap; }
+  .pm-supplier-detail-content .pm-home-tabs { flex-wrap:wrap; }
+  .pm-supplier-detail-content .pm-home-tabs button { min-width:0; }
+  .pm-supplier-list-card { overflow:hidden; padding:var(--mj-space-3,12px); gap:var(--mj-space-2,8px); }
+  .pm-supplier-page-header { display:flex; align-items:center; justify-content:space-between; min-width:0; flex:none; height:var(--mj-control-height); gap:var(--mj-space-3,12px); }
+  .pm-supplier-view-tabs { flex:none; white-space:nowrap; }
+  .pm-supplier-view-tabs button { white-space:nowrap; }
+  .pm-material-directory.pm-directory-embedded { padding:0; }
+  .pm-supplier-directory { display:flex; flex-direction:column; flex:1; min-width:0; min-height:0; overflow:hidden; gap:var(--mj-space-2,8px); }
+  .pm-supplier-directory .pm-table-region { min-height:0; flex:1; }
+  .pm-supplier-directory-name { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+  .pm-material-directory .pm-supplier-money { text-align:left; }
+  .pm-material-directory .pm-table :is(th,td) { padding-inline:var(--mj-space-1,4px); }
+  .pm-material-directory .pm-table-head > tr:first-child > th { white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
+  .pm-material-directory .pm-material-cell-wrap, .pm-material-directory .pm-material-count { white-space:normal; overflow-wrap:anywhere; }
+  .pm-supplier-page-actions { flex:none; min-width:0; justify-content:flex-end; gap:var(--mj-space-2,8px); margin:0; }
+  .pm-material-supplier-cell { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--mj-space-1,4px); min-width:0; }
+  .pm-material-supplier-name { min-width:0; max-width:100%; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+  .pm-material-supplier-actions {
+      --pm-material-supplier-action-size:24px;
+      --pm-material-supplier-action-gap:2px;
+      display:grid; grid-template-columns:repeat(2,var(--pm-material-supplier-action-size)); align-items:center;
+      gap:var(--pm-material-supplier-action-gap); padding-left:var(--mj-space-1,4px); border-left:1px solid var(--mj-table-border);
+    }
+  .pm-material-supplier-actions > .pm-disabled-host { display:flex; align-items:center; justify-content:center; }
+  .pm-material-supplier-actions .pm-material-supplier-remove { grid-column:2; }
+  .pm-material-supplier-actions .pm-icon-button { width:var(--pm-material-supplier-action-size); height:var(--pm-material-supplier-action-size); padding:0; }
+  .pm-material-supplier-actions .pm-danger { color:var(--mj-danger); }
+  .pm-material-supplier-dialog .pm-dialog-footer { justify-content:center; }
+
+  @media (min-width:768px) {
+    /* Keep the directory footer compact so the table receives the saved height. */
+    .pm-supplier-list-card { padding-bottom:var(--mj-space-1,4px); }
+    .pm-supplier-list-panel :is(.pm-material-directory,.pm-supplier-directory) { row-gap:var(--mj-space-1,4px); }
+    .pm-supplier-list-panel .pm-supply-pagination { flex:0 0 auto; padding-block:0; }
+  }

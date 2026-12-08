@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1980" viewBox="0 0 1640 1980">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6c8aaa"/></marker></defs>
+<rect width="1640" height="1980" fill="#f4f6fb"/>
+<style>text{font-family:"WenQuanYi Zen Hei",sans-serif;fill:#24354b} .title{font-size:28px;font-weight:700}.head{font-size:20px;font-weight:600}.body{font-size:17px}.note{font-size:16px;fill:#52677d}</style>
+<text x="44" y="48" class="title" text-anchor="start">迈杰服务 · 售前业务逻辑（2026-11-19 预览候选）</text>
+<text x="44" y="82" class="note" text-anchor="start">保留项目等级及个人自审例外；本轮未正式发布。原逻辑 JPG 保留作为历史参考。</text>
+<rect x="30" y="110" width="1580" height="95" rx="12" fill="white" stroke="#dbe3ef"/>
+<text x="50" y="145" class="head" text-anchor="start">数据来源与启动日期</text>
+<text x="50" y="178" class="note" text-anchor="start">CRM：客户、销售、金额、类型；启动取首次“方案渗透”记录。非CRM取本地实际启动；缺失不使用创建日期。</text>
+<rect x="30" y="230" width="240" height="560" rx="12" fill="white" stroke="#dbe3ef"/>
+<text x="50" y="265" class="head" text-anchor="start">三套人员分别保存</text>
+<text x="50" y="298" class="note" text-anchor="start">项目五角色：</text>
+<text x="50" y="327" class="note" text-anchor="start">销售／设计／方案／</text>
+<text x="50" y="356" class="note" text-anchor="start">招投标／商务</text>
+<text x="50" y="385" class="note" text-anchor="start"></text>
+<text x="50" y="414" class="note" text-anchor="start">执行节点配置人员</text>
+<text x="50" y="443" class="note" text-anchor="start">审批、结果、结束节点</text>
+<text x="50" y="472" class="note" text-anchor="start">按真实办理规则处理</text>
+<text x="50" y="501" class="note" text-anchor="start"></text>
+<text x="50" y="530" class="note" text-anchor="start">任务负责人／审核人</text>
+<text x="50" y="559" class="note" text-anchor="start">随任务独立保存</text>
+<text x="50" y="588" class="note" text-anchor="start"></text>
+<text x="50" y="617" class="note" text-anchor="start">任务完成不自动通过节点</text>
+<rect x="30" y="820" width="240" height="330" rx="12" fill="white" stroke="#dbe3ef"/>
+<text x="50" y="855" class="head" text-anchor="start">日期各有用途</text>
+<text x="50" y="888" class="note" text-anchor="start">项目启动：统计与筛选</text>
+<text x="50" y="917" class="note" text-anchor="start">启动时间止：CRM年月</text>
+<text x="50" y="946" class="note" text-anchor="start">任务期限：计划截止日</text>
+<text x="50" y="975" class="note" text-anchor="start"></text>
+<text x="50" y="1004" class="note" text-anchor="start">七岗绩效面积保留</text>
+<text x="50" y="1033" class="note" text-anchor="start">项目总面积按项目去重</text>
+<text x="50" y="1062" class="note" text-anchor="start">已知0与缺失分别统计</text>
+<text x="50" y="1091" class="note" text-anchor="start">金额按确认日期统计</text>
+<text x="645" y="220" class="head" text-anchor="middle">项目流程（十九节点）</text>
+<text x="1140" y="230" class="head" text-anchor="start">任务与成果（独立闭环）</text>
+<path d="M645.0 302 V326.0 H425.0 V350" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M645.0 302 V326.0 H865.0 V350" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 422 V446.0 H865.0 V470" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425.0 422 V506.0 H645.0 V590" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 542 V566.0 H645.0 V590" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M645.0 662 V686.0 H645.0 V710" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M645.0 782 V806.0 H425.0 V830" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M645.0 782 V806.0 H865.0 V830" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425.0 902 V926.0 H425.0 V950" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 902 V926.0 H865.0 V950" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425.0 1022 V1046.0 H425.0 V1070" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 1022 V1046.0 H865.0 V1070" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425.0 1142 V1166.0 H425.0 V1190" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 1142 V1166.0 H865.0 V1190" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425.0 1262 V1286.0 H425.0 V1310" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 1262 V1286.0 H865.0 V1310" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425.0 1382 V1406.0 H645.0 V1430" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M865.0 1382 V1406.0 H645.0 V1430" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M645.0 1502 V1526.0 H645.0 V1550" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M645.0 1622 V1646.0 H645.0 V1670" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 342 V371.0 H1320.0 V400" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 472 V501.0 H1320.0 V530" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 602 V631.0 H1320.0 V660" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 732 V761.0 H1320.0 V790" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 862 V891.0 H1320.0 V920" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 992 V1021.0 H1320.0 V1050" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320.0 1122 V1151.0 H1320.0 V1180" fill="none" stroke="#8da6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="550" y="230" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="645.0" y="272" class="body" text-anchor="middle">1. 前期立项</text>
+<rect x="330" y="350" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="425.0" y="392" class="body" text-anchor="middle">2. 前期方案</text>
+<rect x="770" y="350" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="392" class="body" text-anchor="middle">3. 预算匹配</text>
+<rect x="770" y="470" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="512" class="body" text-anchor="middle">4. 项目申报</text>
+<rect x="550" y="590" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="645.0" y="632" class="body" text-anchor="middle">5. 前期结果</text>
+<rect x="550" y="710" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="645.0" y="752" class="body" text-anchor="middle">6. 后期立项</text>
+<rect x="330" y="830" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="425.0" y="872" class="body" text-anchor="middle">7. 后期方案</text>
+<rect x="770" y="830" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="872" class="body" text-anchor="middle">8. 设备方案</text>
+<rect x="330" y="950" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="425.0" y="992" class="body" text-anchor="middle">9. 工程预算</text>
+<rect x="770" y="950" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="992" class="body" text-anchor="middle">10. 设备预算</text>
+<rect x="330" y="1070" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="425.0" y="1112" class="body" text-anchor="middle">11. 工程成本管控</text>
+<rect x="770" y="1070" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="1112" class="body" text-anchor="middle">12. 设备成本管控</text>
+<rect x="330" y="1190" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="425.0" y="1232" class="body" text-anchor="middle">13. 效果图</text>
+<rect x="770" y="1190" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="1232" class="body" text-anchor="middle">14. 招标方案</text>
+<rect x="330" y="1310" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="425.0" y="1352" class="body" text-anchor="middle">15. 平面设计</text>
+<rect x="770" y="1310" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="865.0" y="1352" class="body" text-anchor="middle">16. 投标准备</text>
+<rect x="550" y="1430" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="645.0" y="1472" class="body" text-anchor="middle">17. 结项结果</text>
+<rect x="550" y="1550" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="645.0" y="1592" class="body" text-anchor="middle">18. 施工图</text>
+<rect x="550" y="1670" width="190" height="72" rx="9" fill="#ffffff" stroke="#d4dfec" stroke-width="2"/>
+<text x="645.0" y="1712" class="body" text-anchor="middle">19. 售前项目结束</text>
+<rect x="1140" y="270" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="312" class="body" text-anchor="middle">发布者创建任务</text>
+<rect x="1140" y="400" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="442" class="body" text-anchor="middle">负责人开始任务</text>
+<rect x="1140" y="530" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="572" class="body" text-anchor="middle">登记具名成果与多附件版本</text>
+<rect x="1140" y="660" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="702" class="body" text-anchor="middle">负责人提交审核</text>
+<rect x="1140" y="790" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="832" class="body" text-anchor="middle">指定审核人通过／打回</text>
+<rect x="1140" y="920" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="962" class="body" text-anchor="middle">通过或无需审核完成后生效</text>
+<rect x="1140" y="1050" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="1092" class="body" text-anchor="middle">按成果项取最新有效版本</text>
+<rect x="1140" y="1180" width="360" height="72" rx="9" fill="#eff6ff" stroke="#4b8fe8" stroke-width="2"/>
+<text x="1320.0" y="1222" class="body" text-anchor="middle">项目／节点查看、售中交接</text>
+<path d="M1520 826 H1560 V566 H1510" fill="none" stroke="#c3863c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1533" y="710" class="note" text-anchor="start">退回</text>
+<text x="1533" y="740" class="note" text-anchor="start">重提</text>
+<text x="1360" y="900" class="note" text-anchor="start">仅审核通过</text>
+<rect x="1080" y="1320" width="500" height="220" rx="12" fill="white" stroke="#dbe3ef"/>
+<text x="1100" y="1355" class="head" text-anchor="start">角色边界</text>
+<text x="1100" y="1388" class="note" text-anchor="start">负责人：开始、草稿、提交；无需审核时完成</text>
+<text x="1100" y="1417" class="note" text-anchor="start">发布者／系统及服务管理员：维护、取消、重开</text>
+<text x="1100" y="1446" class="note" text-anchor="start">指定审核人：按当前快照通过／打回</text>
+<text x="1100" y="1475" class="note" text-anchor="start">撤回仅本次提交人；管理员不能代执行或代审</text>
+<text x="1100" y="1504" class="note" text-anchor="start">陈子耀个人例外仍须开始、提交和审核</text>
+<rect x="1080" y="1570" width="500" height="185" rx="12" fill="white" stroke="#dbe3ef"/>
+<text x="1100" y="1605" class="head" text-anchor="start">紧急建议：按上海自然日</text>
+<text x="1100" y="1638" class="note" text-anchor="start">今天截止或逾期 → 非常紧急；明天 → 紧急</text>
+<text x="1100" y="1667" class="note" text-anchor="start">后天及以后 → 一般；未设截止 → 无建议</text>
+<text x="1100" y="1696" class="note" text-anchor="start">手选或“采用建议”后保存；静默刷新不改值</text>
+<text x="1100" y="1725" class="note" text-anchor="start">成果版本按序号取最新；旧版晚审核不覆盖新版</text>
+<rect x="30" y="1790" width="1580" height="145" rx="12" fill="white" stroke="#dbe3ef"/>
+<text x="50" y="1825" class="head" text-anchor="start">成果十类与兼容边界</text>
+<text x="50" y="1858" class="note" text-anchor="start">需求文件、方案清单、布局CAD/PDF、效果图设计方案、施工图、强弱电图、家具清单、主材清单、灯具清单、线材清单。</text>
+<text x="50" y="1887" class="note" text-anchor="start">稳定成果项ID；人工选择新增／更新；一版可有多附件；私有授权下载。旧文件无证据只归类，不制造生效记录。</text>
+<text x="50" y="1916" class="note" text-anchor="start">统一前端预览连接生产API；未发布能力显示“未接入”。完整写入、并发和权限验证使用隔离环境，不写生产测试数据。</text>
+</svg>

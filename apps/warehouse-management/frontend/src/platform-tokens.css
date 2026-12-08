@@ -1,0 +1,71 @@
+/* Canonical platform defaults. Copied with the App source by scaffold.py. */
+:root {
+  --mj-primary: #2563eb;
+  --mj-primary-hover: #1d4ed8;
+  --mj-primary-soft: #eff6ff;
+  --mj-page: #eef3f9;
+  --mj-workspace: #f1f5f9;
+  --mj-surface: #ffffff;
+  --mj-surface-soft: #f8fafc;
+  --mj-border: #e2e8f0;
+  --mj-border-strong: #cbd5e1;
+  --mj-table-border: #e5edf6;
+  --mj-text: #0f172a;
+  --mj-body: #475569;
+  --mj-muted: #64748b;
+  --mj-danger: #dc2626;
+  --mj-success: #047857;
+  --mj-warning: #b45309;
+  --mj-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mj-text-size: 14px;
+  --mj-caption-size: 12px;
+  --mj-control-height: 36px;
+  --mj-filter-height: 32px;
+  --mj-table-filter-height: 28px;
+  --mj-choice-height: 26px;
+  --mj-choice-radius: 6px;
+  --mj-choice-gap: 6px;
+  --mj-choice-padding: 10px;
+  --mj-control-radius: 8px;
+  --mj-panel-radius: 8px;
+  --mj-card-gap: 7px;
+  --mj-dialog-radius: 12px;
+  --mj-focus-outline: #2563eb;
+  --mj-focus-border: #60a5fa;
+  --mj-focus-ring: 0 0 0 3px rgb(96 165 250 / 13%);
+  --mj-focus-ring-compact: 0 0 0 2px rgb(96 165 250 / 14%);
+  --mj-focus-outline-soft: rgb(36 107 254 / 45%);
+  --mj-focus-danger-ring: 0 0 0 2px rgb(220 38 38 / 14%);
+  --mj-filter-border: #d8e2ee;
+  --mj-filter-surface: #f8fafc;
+  --mj-filter-hover-border: #93c5fd;
+  --mj-filter-selected-border: #bfdbfe;
+  --mj-filter-selected-surface: #eff6ff;
+  --mj-filter-selected-text: #2563eb;
+  --mj-filter-radius: 6px;
+  --mj-filter-focus-ring: 0 0 0 2px rgb(96 165 250 / 16%);
+  --mj-sidebar-width: 216px;
+  --mj-space: 12px;
+  --mj-layer-drawer: 70;
+  --mj-layer-nested-drawer: 80;
+  --mj-layer-menu: 90;
+  --mj-layer-dialog: 170;
+  --mj-layer-dialog-menu: 180;
+  --mj-layer-confirm: 260;
+  --mj-layer-feedback: 240;
+  --mj-drawer-duration: 220ms;
+  --mj-drawer-easing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-blue-600: var(--mj-primary);
+  --color-blue-700: var(--mj-primary-hover);
+  --color-blue-50: var(--mj-primary-soft);
+  --color-slate-50: var(--mj-surface-soft);
+  --color-slate-100: var(--mj-workspace);
+  --color-slate-200: var(--mj-border);
+  --color-slate-500: var(--mj-muted);
+  --color-slate-600: var(--mj-body);
+  --color-slate-900: var(--mj-text);
+  --color-red-600: var(--mj-danger);
+}

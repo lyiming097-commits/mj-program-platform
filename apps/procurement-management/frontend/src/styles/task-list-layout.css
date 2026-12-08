@@ -1,0 +1,104 @@
+
+  .pm-task-workspace .pm-task-card-body-home { container: task-list / inline-size; }
+
+.pm-task-workspace .pm-task-list-layout {
+    --pm-list-row: 2;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(180px, 1fr);
+    gap: var(--pm-task-gap) 0;
+    overflow: visible;
+  }
+
+.pm-task-workspace .pm-task-list-layout.has-table-heading {
+    --pm-list-row: 3;
+    grid-template-rows: auto auto minmax(180px, 1fr);
+  }
+
+.pm-task-workspace .pm-task-list-layout.is-open { row-gap: var(--pm-task-gap); }
+
+.pm-task-workspace .pm-task-list-layout :is(.pm-task-list-container, .pm-task-view-content, .pm-task-table-frame) {
+    display: contents;
+  }
+
+.pm-task-workspace :is(.pm-task-list-heading, .pm-task-table-heading) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--pm-task-gap);
+    grid-column: 1 / -1;
+  }
+
+.pm-task-workspace .pm-task-table-heading {
+    position: relative;
+    gap: 0;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+  }
+
+.pm-task-workspace .pm-workflow-workspace .pm-task-list-heading > .pm-node-tabs { order: -1; }
+
+.pm-task-workspace .pm-task-table-heading > .pm-grid-toolbar {
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 0;
+  }
+
+.pm-task-workspace .pm-task-list-layout .pm-task-list-pane {
+    display: flex;
+    min-width: 0;
+    min-height: 180px;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: var(--pm-list-row);
+    overflow: hidden;
+    border: 1px solid var(--mj-border);
+    border-radius: 8px;
+    background: var(--mj-surface);
+  }
+
+.pm-task-workspace .pm-task-list-layout > :is(.pm-task-splitter, .pm-task-detail-panel) {
+    min-height: 0;
+    grid-row: var(--pm-list-row);
+  }
+
+.pm-task-workspace .pm-task-list-layout > .pm-task-splitter { grid-column: 2; }
+
+.pm-task-workspace .pm-task-list-layout > .pm-task-detail-panel { grid-column: 3; }
+
+.pm-task-workspace .pm-task-detail-panel > .pm-task-detail-body {
+    /* Keep positioned node content within the detail scroll boundary. */
+    position: relative;
+  }
+
+.pm-task-workspace .pm-task-list-layout .pm-table-footer { flex: 0 0 auto; }
+
+.pm-task-workspace .pm-task-list-layout .pm-view-menu-panel {
+    max-height: min(560px, calc(100vh - 300px));
+    z-index: 20;
+  }
+
+@media (max-width: 1200px) {
+  .pm-task-workspace .pm-task-list-layout.is-open {
+    display: flex;
+    flex: 1 1 auto;
+    height: 100%;
+    flex-direction: column;
+    gap: var(--pm-task-gap);
+  }
+
+  /* Share the available height so stacked panes keep their own scroll areas. */
+  .pm-task-workspace .pm-task-list-layout.is-open .pm-task-list-pane {
+    flex: 2 1 0;
+    height: auto;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .pm-task-workspace .pm-task-list-layout.is-open > .pm-task-detail-panel {
+    flex: 3 1 0;
+    height: auto;
+    min-height: 0;
+  }
+}

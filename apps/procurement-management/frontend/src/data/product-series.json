@@ -1,0 +1,2310 @@
+{
+  "version": 1,
+  "source": "产品采购分工-2026.3.25.xlsx",
+  "series": [
+    {
+      "id": "series-001",
+      "name": "壁挂机系列",
+      "sourceName": "壁挂机系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-002",
+      "name": "常态化录播系列",
+      "sourceName": "常态化录播系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-003",
+      "name": "个性机柜系列",
+      "sourceName": "个性机柜系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-004",
+      "name": "固定排桌",
+      "sourceName": "固定排桌",
+      "category": "自制家具",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-005",
+      "name": "互联单板系列",
+      "sourceName": "互联单板系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-006",
+      "name": "互联套板系列",
+      "sourceName": "互联套板系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-007",
+      "name": "计算机桌",
+      "sourceName": "计算机桌",
+      "category": "自制家具",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-008",
+      "name": "讲台配件系列",
+      "sourceName": "讲台配件系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-009",
+      "name": "教学扩声系列",
+      "sourceName": "教学扩声系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-010",
+      "name": "礼堂椅",
+      "sourceName": "礼堂椅",
+      "category": "自制家具",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-011",
+      "name": "融合平台系列",
+      "sourceName": "融合平台系列",
+      "category": "自制设备",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-012",
+      "name": "书写交互屏系列",
+      "sourceName": "书写交互屏系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-013",
+      "name": "数字时钟系类",
+      "sourceName": "数字时钟系类",
+      "category": "自制设备",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-014",
+      "name": "物联网系列",
+      "sourceName": "物联网系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-015",
+      "name": "信息发布系列",
+      "sourceName": "信息发布系列",
+      "category": "自制设备",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-016",
+      "name": "研讨拼桌",
+      "sourceName": "研讨拼桌",
+      "category": "自制家具",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-017",
+      "name": "智慧助教系列",
+      "sourceName": "智慧助教系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-018",
+      "name": "智能白板系列",
+      "sourceName": "智能白板系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-019",
+      "name": "智能班牌系列",
+      "sourceName": "智能班牌系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-020",
+      "name": "智能讲台系列",
+      "sourceName": "智能讲台系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-021",
+      "name": "智能门禁系列",
+      "sourceName": "智能门禁系列",
+      "category": "自制设备",
+      "owner": "谢凯波"
+    },
+    {
+      "id": "series-022",
+      "name": "智能演讲台系列",
+      "sourceName": "智能演讲台系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-023",
+      "name": "中控系列",
+      "sourceName": "中控系列",
+      "category": "自制设备",
+      "owner": "龙茹茹"
+    },
+    {
+      "id": "series-024",
+      "name": "自助机系列",
+      "sourceName": "自助机系列",
+      "category": "自制设备",
+      "owner": "郑海燕"
+    },
+    {
+      "id": "series-025",
+      "name": "外加工业务",
+      "sourceName": "外加工业务",
+      "category": "外加工业务",
+      "owner": "龙茹茹"
+    }
+  ],
+  "products": [
+    {
+      "id": "product-001",
+      "name": "壁挂式多媒体教学一体机",
+      "seriesId": "series-001",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "TE1800-BF1600",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.05.0033"
+        }
+      ]
+    },
+    {
+      "id": "product-002",
+      "name": "AI智能资源处理器",
+      "seriesId": "series-002",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "CHRB-E",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.22.0009"
+        }
+      ]
+    },
+    {
+      "id": "product-003",
+      "name": "高灵敏智能全向拾音器",
+      "seriesId": "series-002",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "SPRB-C3",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.22.0008"
+        }
+      ]
+    },
+    {
+      "id": "product-004",
+      "name": "教育云镜教师摄像机",
+      "seriesId": "series-002",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "HCRB-DTF",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.22.0006"
+        }
+      ]
+    },
+    {
+      "id": "product-005",
+      "name": "教育云镜学生摄像机",
+      "seriesId": "series-002",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "HCRB-DSF",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.22.0007"
+        }
+      ]
+    },
+    {
+      "id": "product-006",
+      "name": "钢制个性机柜",
+      "seriesId": "series-003",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "SEC-B10",
+          "specification": "钢制10U机柜",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5116"
+        },
+        {
+          "model": "SEC-B20",
+          "specification": "钢制20U机柜",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5117"
+        }
+      ]
+    },
+    {
+      "id": "product-007",
+      "name": "木质个性机柜",
+      "seriesId": "series-003",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "WEC-B20",
+          "specification": "木质20U机柜",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5115"
+        }
+      ]
+    },
+    {
+      "id": "product-008",
+      "name": "固定排桌",
+      "seriesId": "series-004",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZPZ-03",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0758"
+        },
+        {
+          "model": "ZPZ-01",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0759"
+        },
+        {
+          "model": "ZPZ-02",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0760"
+        }
+      ]
+    },
+    {
+      "id": "product-009",
+      "name": "弧形固定排桌",
+      "seriesId": "series-004",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZPZ-04-H",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0763"
+        },
+        {
+          "model": "ZPZ-05-H",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0761"
+        },
+        {
+          "model": "ZPZ-06-H",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0762"
+        },
+        {
+          "model": "ZPZ-08-H",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0764"
+        },
+        {
+          "model": "ZPZ-07-H",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0765"
+        }
+      ]
+    },
+    {
+      "id": "product-010",
+      "name": "卡座",
+      "seriesId": "series-004",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZKZ-01",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（6人位）",
+          "code": "9.1.17.0757"
+        }
+      ]
+    },
+    {
+      "id": "product-011",
+      "name": "连体固定排桌椅",
+      "seriesId": "series-004",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZPZ-LTZ-01",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位",
+          "code": "9.1.17.0766"
+        }
+      ]
+    },
+    {
+      "id": "product-012",
+      "name": "常规书写白板",
+      "seriesId": "series-005",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "WB-C108E",
+          "specification": "108寸常规白板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0169"
+        },
+        {
+          "model": "WB-C100E",
+          "specification": "100寸常规白板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0168"
+        },
+        {
+          "model": "WB-C92E",
+          "specification": "92寸常规白板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0167"
+        },
+        {
+          "model": "WB-C86E",
+          "specification": "86寸常规白板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0166"
+        },
+        {
+          "model": "WB-C113E",
+          "specification": "113寸常规白板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0170"
+        }
+      ]
+    },
+    {
+      "id": "product-013",
+      "name": "常规书写绿板",
+      "seriesId": "series-005",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "WB-C113G",
+          "specification": "113寸常规绿板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0165"
+        },
+        {
+          "model": "WB-C108G",
+          "specification": "108寸常规绿板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0164"
+        },
+        {
+          "model": "WB-C100G",
+          "specification": "100寸常规绿板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0163"
+        },
+        {
+          "model": "WB-C92G",
+          "specification": "92寸常规绿板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0162"
+        },
+        {
+          "model": "WB-C86G",
+          "specification": "86寸常规绿板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0161"
+        }
+      ]
+    },
+    {
+      "id": "product-014",
+      "name": "互联书写白板",
+      "seriesId": "series-005",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "IWB-C92EM",
+          "specification": "92寸互联白板-2*1.2",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0153"
+        },
+        {
+          "model": "IWB-C11316EM",
+          "specification": "113寸互联白板副板-1.6*1.5",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0160"
+        },
+        {
+          "model": "IWB-C10016EM",
+          "specification": "100寸互联白板副板-1.6*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0159"
+        },
+        {
+          "model": "IWB-C10010EM",
+          "specification": "100寸互联白板副板-1*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0158"
+        },
+        {
+          "model": "IWB-C8610EM",
+          "specification": "86寸互联白板副板-1*1.2",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0157"
+        },
+        {
+          "model": "IWB-C86EM",
+          "specification": "86寸互联白板-1.8*1.2",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0152"
+        },
+        {
+          "model": "IWB-C113EM",
+          "specification": "113寸互联白板-2.4*1.5",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0156"
+        },
+        {
+          "model": "IWB-C108EM",
+          "specification": "108寸互联白板-2.4*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0155"
+        },
+        {
+          "model": "IWB-C100EM",
+          "specification": "100寸互联白板-2.1*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0154"
+        }
+      ]
+    },
+    {
+      "id": "product-015",
+      "name": "互联书写绿板",
+      "seriesId": "series-005",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "IWB-C10016GM",
+          "specification": "100寸互联绿板副板-1.6*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0150"
+        },
+        {
+          "model": "IWB-C10010GM",
+          "specification": "100寸互联绿板副板-1.0*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0149"
+        },
+        {
+          "model": "IWB-C8610GM",
+          "specification": "86寸互联绿板副板-1.0*1.2",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0148"
+        },
+        {
+          "model": "IWB-C113GM",
+          "specification": "113寸互联绿板-2.4*1.5",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0147"
+        },
+        {
+          "model": "IWB-C108GM",
+          "specification": "108寸互联绿板-2.4*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0146"
+        },
+        {
+          "model": "IWB-C100GM",
+          "specification": "100寸互联绿板-2.1*1.3",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0145"
+        },
+        {
+          "model": "IWB-C11316GM",
+          "specification": "113寸互联绿板副板-1.6*1.5",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0151"
+        },
+        {
+          "model": "IWB-C92GM",
+          "specification": "92寸互联绿板-2*1.2",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0144"
+        },
+        {
+          "model": "IWB-C86GM",
+          "specification": "86寸互联绿板-1.8*1.2",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0143"
+        }
+      ]
+    },
+    {
+      "id": "product-016",
+      "name": "壁挂式互联升降书写套板",
+      "seriesId": "series-006",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "VPCB-E92GM",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0163"
+        },
+        {
+          "model": "VPCB-E108GM",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "暂无"
+        }
+      ]
+    },
+    {
+      "id": "product-017",
+      "name": "互联推拉书写套板",
+      "seriesId": "series-006",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "HBTM-B92GM",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0132"
+        }
+      ]
+    },
+    {
+      "id": "product-018",
+      "name": "落地式互联升降书写套板",
+      "seriesId": "series-006",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "VPCB-F100G1S",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0171"
+        }
+      ]
+    },
+    {
+      "id": "product-019",
+      "name": "三联互联升降书写套板",
+      "seriesId": "series-006",
+      "lifecycle": "新产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "VPCB-I92GM",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.08.0176"
+        }
+      ]
+    },
+    {
+      "id": "product-020",
+      "name": "微动升降式互联书写板",
+      "seriesId": "series-006",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "VPCB-G108GM",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "暂无"
+        }
+      ]
+    },
+    {
+      "id": "product-021",
+      "name": "站立式互联升降书写套板",
+      "seriesId": "series-006",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "VPCB-C92GM",
+          "specification": "92寸自平衡立柱升降套板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0131"
+        },
+        {
+          "model": "VPCB-B108GM",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "彭工说还未设计好"
+        },
+        {
+          "model": "VPCB-B92GM",
+          "specification": "92寸联动立柱升降套板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0129"
+        }
+      ]
+    },
+    {
+      "id": "product-022",
+      "name": "办公桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "BGZ-01",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套",
+          "code": ""
+        }
+      ]
+    },
+    {
+      "id": "product-023",
+      "name": "互动分组研讨计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-YT-603",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（6人位）",
+          "code": "9.1.17.0770"
+        }
+      ]
+    },
+    {
+      "id": "product-024",
+      "name": "计算机控制台",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-KZ-301",
+          "specification": "",
+          "brand": "优学",
+          "unit": "张（3人位）",
+          "code": "9.1.17.0784"
+        }
+      ]
+    },
+    {
+      "id": "product-025",
+      "name": "六角计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-602",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（6人位）",
+          "code": "9.1.17.0775"
+        }
+      ]
+    },
+    {
+      "id": "product-026",
+      "name": "六人计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-604",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（6人位）",
+          "code": "9.1.17.0774"
+        }
+      ]
+    },
+    {
+      "id": "product-027",
+      "name": "六人升降计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-601",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（6人位）",
+          "code": "9.1.17.0772"
+        }
+      ]
+    },
+    {
+      "id": "product-028",
+      "name": "六人组翻板计算机",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-FB-601",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（6人位）",
+          "code": "9.1.17.0773"
+        }
+      ]
+    },
+    {
+      "id": "product-029",
+      "name": "三角计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-305",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（3人位）",
+          "code": "9.1.17.0769"
+        }
+      ]
+    },
+    {
+      "id": "product-030",
+      "name": "双人电动升降计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-SJ-201",
+          "specification": "",
+          "brand": "优学",
+          "unit": "张（2人位）",
+          "code": "9.1.17.0776"
+        }
+      ]
+    },
+    {
+      "id": "product-031",
+      "name": "双人翻板计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "新产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-FB-201",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（2人位）",
+          "code": "9.1.17.0777"
+        },
+        {
+          "model": "ZJSJ-FB-202",
+          "specification": "",
+          "brand": "优学",
+          "unit": "张（2人位）",
+          "code": "9.1.17.0778"
+        }
+      ]
+    },
+    {
+      "id": "product-032",
+      "name": "双人计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-CG-203",
+          "specification": "",
+          "brand": "优学",
+          "unit": "张（2人位）",
+          "code": "9.1.17.0781"
+        },
+        {
+          "model": "ZJSJ-CG-204",
+          "specification": "",
+          "brand": "优学",
+          "unit": "张（2人位）",
+          "code": "9.1.17.0779"
+        },
+        {
+          "model": "ZJSJ-CG-202",
+          "specification": "",
+          "brand": "优学",
+          "unit": "张（2人位）",
+          "code": "9.1.17.0780"
+        }
+      ]
+    },
+    {
+      "id": "product-033",
+      "name": "四人计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-404",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（4人位）",
+          "code": "9.1.17.0782"
+        }
+      ]
+    },
+    {
+      "id": "product-034",
+      "name": "五角升降桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-503",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（5人位）",
+          "code": "9.1.17.0771"
+        }
+      ]
+    },
+    {
+      "id": "product-035",
+      "name": "语音计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "新产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-YY-203",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（2人位）",
+          "code": "9.1.17.0787"
+        },
+        {
+          "model": "ZJSJ-YY-202",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（2人位）",
+          "code": "9.1.17.0786"
+        },
+        {
+          "model": "ZJSJ-YY-201",
+          "specification": "",
+          "brand": "优学",
+          "unit": "位（2人位）",
+          "code": ""
+        }
+      ]
+    },
+    {
+      "id": "product-036",
+      "name": "圆形计算机桌",
+      "seriesId": "series-007",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-XZ-603",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套    (6人位）",
+          "code": "9.1.17.0783"
+        }
+      ]
+    },
+    {
+      "id": "product-037",
+      "name": "电脑仓模块",
+      "seriesId": "series-008",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "CWCP-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "个",
+          "code": "4.2.04.5270"
+        }
+      ]
+    },
+    {
+      "id": "product-038",
+      "name": "讲台接口盒模块",
+      "seriesId": "series-008",
+      "lifecycle": "新产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "IBCP-6",
+          "specification": "（无线充+接口+话筒位）模块",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0246"
+        },
+        {
+          "model": "IBCP-5",
+          "specification": "（接口）模块",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0245"
+        },
+        {
+          "model": "IBCP-4",
+          "specification": "（无线充+接口）模块",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0232"
+        }
+      ]
+    },
+    {
+      "id": "product-039",
+      "name": "收纳抽屉模块",
+      "seriesId": "series-008",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "SDCP-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "个",
+          "code": "4.2.04.5307"
+        }
+      ]
+    },
+    {
+      "id": "product-040",
+      "name": "无线手持话筒模块",
+      "seriesId": "series-008",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "WMCP-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.04.5273"
+        }
+      ]
+    },
+    {
+      "id": "product-041",
+      "name": "显示器支架 电脑支架",
+      "seriesId": "series-008",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "NB F80",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "个",
+          "code": "9.3.02.1932"
+        }
+      ]
+    },
+    {
+      "id": "product-042",
+      "name": "信号传输终端",
+      "seriesId": "series-008",
+      "lifecycle": "成熟产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "CTSFT-BHU",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "个",
+          "code": "9.1.13.0008"
+        }
+      ]
+    },
+    {
+      "id": "product-043",
+      "name": "桌面隐藏式高拍仪模块",
+      "seriesId": "series-008",
+      "lifecycle": "成熟产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "TCCP-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.04.5276"
+        }
+      ]
+    },
+    {
+      "id": "product-044",
+      "name": "教学扩声高保真音箱",
+      "seriesId": "series-009",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "PS-B120B",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "对",
+          "code": "9.1.02.0031"
+        }
+      ]
+    },
+    {
+      "id": "product-045",
+      "name": "教学扩声数字音频处理器",
+      "seriesId": "series-009",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "DAP-B150",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.02.0029"
+        }
+      ]
+    },
+    {
+      "id": "product-046",
+      "name": "数字无线教学手持话筒",
+      "seriesId": "series-009",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "IPS-C2.4G",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.02.0030"
+        }
+      ]
+    },
+    {
+      "id": "product-047",
+      "name": "无线领夹式麦克风",
+      "seriesId": "series-009",
+      "lifecycle": "待开发",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "WIM-1(2.4G无线）",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "个",
+          "code": "9.1.02.0033"
+        }
+      ]
+    },
+    {
+      "id": "product-048",
+      "name": "礼堂椅",
+      "seriesId": "series-010",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZLTY-FB-02",
+          "specification": "",
+          "brand": "优学",
+          "unit": "把",
+          "code": "9.1.17.0768"
+        },
+        {
+          "model": "ZLTY-FB-01",
+          "specification": "",
+          "brand": "优学",
+          "unit": "把",
+          "code": "9.1.17.0767"
+        }
+      ]
+    },
+    {
+      "id": "product-049",
+      "name": "测试产品",
+      "seriesId": "series-011",
+      "lifecycle": "待开发",
+      "previousOwner": "",
+      "variants": [
+        {
+          "model": "T-001",
+          "specification": "test",
+          "brand": "迈杰",
+          "unit": "T",
+          "code": ""
+        }
+      ]
+    },
+    {
+      "id": "product-050",
+      "name": "智慧校园管理融合平台V3.0",
+      "seriesId": "series-011",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "EISW-4",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "A.0.01.006"
+        },
+        {
+          "model": "EISW-3",
+          "specification": "在线巡课",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "A.0.01.005"
+        },
+        {
+          "model": "EISW-1",
+          "specification": "设备接入授权",
+          "brand": "迈杰",
+          "unit": "点",
+          "code": "A.0.01.002"
+        },
+        {
+          "model": "EISW-B",
+          "specification": "基础平台",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "A.0.01.001"
+        },
+        {
+          "model": "EISW-9",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "暂无"
+        },
+        {
+          "model": "EISW-8",
+          "specification": "教室预约",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "A.0.01.009"
+        },
+        {
+          "model": "EISW-5",
+          "specification": "在线巡课",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "A.0.01.004"
+        }
+      ]
+    },
+    {
+      "id": "product-051",
+      "name": "交互式智能书写屏",
+      "seriesId": "series-012",
+      "lifecycle": "成熟产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "IWCP-D2410MD02",
+          "specification": "融合屏（纯显示）",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0022"
+        },
+        {
+          "model": "IWCP-B21MD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0007"
+        },
+        {
+          "model": "IWCP-B23CD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0008"
+        },
+        {
+          "model": "IWCP-B23MD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0009"
+        },
+        {
+          "model": "IWCP-D2410MD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0013"
+        },
+        {
+          "model": "IWCP-C21CD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0010"
+        },
+        {
+          "model": "IWCP-B21CD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0006"
+        },
+        {
+          "model": "IWCP-C21MD",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.20.0011"
+        }
+      ]
+    },
+    {
+      "id": "product-052",
+      "name": "壁挂式信息发布终端",
+      "seriesId": "series-013",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "CSFT-CL01",
+          "specification": "液晶数字时钟",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.19.0003"
+        }
+      ]
+    },
+    {
+      "id": "product-053",
+      "name": "窗帘控制面板",
+      "seriesId": "series-014",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "WCPZK-B01",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "块",
+          "code": "9.1.13.0030"
+        }
+      ]
+    },
+    {
+      "id": "product-054",
+      "name": "窗帘控制模块",
+      "seriesId": "series-014",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ECZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.04.5309"
+        }
+      ]
+    },
+    {
+      "id": "product-055",
+      "name": "灯光控制面板",
+      "seriesId": "series-014",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "LPZK-B01",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "块",
+          "code": "9.1.13.0027"
+        }
+      ]
+    },
+    {
+      "id": "product-056",
+      "name": "灯光控制面板组件",
+      "seriesId": "series-014",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "LPZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "块",
+          "code": "4.2.05.2688"
+        }
+      ]
+    },
+    {
+      "id": "product-057",
+      "name": "灯光控制模块",
+      "seriesId": "series-014",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "LZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.04.5308"
+        }
+      ]
+    },
+    {
+      "id": "product-058",
+      "name": "空调控制模块",
+      "seriesId": "series-014",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ACZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.04.5310"
+        }
+      ]
+    },
+    {
+      "id": "product-059",
+      "name": "空间环境分析仪",
+      "seriesId": "series-014",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "EMZK-1P",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.04.5299"
+        }
+      ]
+    },
+    {
+      "id": "product-060",
+      "name": "幕布控制器",
+      "seriesId": "series-014",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "CPMZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.05.2551"
+        }
+      ]
+    },
+    {
+      "id": "product-061",
+      "name": "物联网控制中心",
+      "seriesId": "series-014",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "IOTZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5267"
+        }
+      ]
+    },
+    {
+      "id": "product-062",
+      "name": "智能灯光控制器",
+      "seriesId": "series-014",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "LZK-B01",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0026"
+        }
+      ]
+    },
+    {
+      "id": "product-063",
+      "name": "智能空调控制器",
+      "seriesId": "series-014",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ACZK-C01",
+          "specification": "中央空调氟机网关",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0029"
+        },
+        {
+          "model": "ACZK-B01",
+          "specification": "红外空调控制面板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0028"
+        }
+      ]
+    },
+    {
+      "id": "product-064",
+      "name": "媒资内容传输终端",
+      "seriesId": "series-015",
+      "lifecycle": "新产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "MLPET-B01",
+          "specification": "楼道信发盒子",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.19.0004"
+        }
+      ]
+    },
+    {
+      "id": "product-065",
+      "name": "互动研讨计算机桌",
+      "seriesId": "series-016",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZJSJ-YT-601",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（8人位）",
+          "code": "9.1.17.0755"
+        },
+        {
+          "model": "ZJSJ-YT-602",
+          "specification": "",
+          "brand": "优学",
+          "unit": "套（8人位）",
+          "code": "9.1.17.0756"
+        }
+      ]
+    },
+    {
+      "id": "product-066",
+      "name": "智慧助教软件V4.0",
+      "seriesId": "series-017",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "EASW-B",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "A.0.01.012"
+        },
+        {
+          "model": "EASW-D",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.3.02.1155"
+        },
+        {
+          "model": "EASW-C",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "4.2.05.2453"
+        }
+      ]
+    },
+    {
+      "id": "product-067",
+      "name": "智慧助教无尘白板",
+      "seriesId": "series-018",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "TIWB1609LS3-2B92I-V04",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.18.0004+4.2.04.5027+4.2.07.0003+4.2.04.5144"
+        },
+        {
+          "model": "TIWB1609LS3-2B108I-V04",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.18.0005+4.2.04.5027+4.2.07.0003+4.2.04.5144"
+        },
+        {
+          "model": "TIWB1609LS2-3B108I",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.11.0052+4.2.04.5027+4.2.07.0014"
+        },
+        {
+          "model": "TIWB1609LS2-3B92I",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.11.0051+4.2.04.5027+4.2.07.0014"
+        },
+        {
+          "model": "TIWB1609L-2B92IP",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.10.0080+9.1.05.0033+9.1.02.0017"
+        },
+        {
+          "model": "TIWB1609L-2B92I",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.10.0082+9.1.05.0033+9.1.02.0017"
+        },
+        {
+          "model": "TIWB1609LS2-3B108I-V04",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.11.0052+4.2.04.5027+4.2.07.0003+4.2.04.5144"
+        },
+        {
+          "model": "TIWB1609LS2-3B92I-V04",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.11.0051+4.2.04.5027+4.2.07.0003+4.2.04.5144"
+        },
+        {
+          "model": "TIWB1609LS1-1B92PL-V03",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5076+4.2.04.5027+4.2.07.0003+4.2.05.0425+9.1.11.0002"
+        }
+      ]
+    },
+    {
+      "id": "product-068",
+      "name": "智能信息展示屏",
+      "seriesId": "series-019",
+      "lifecycle": "新产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "ECS-C21HP",
+          "specification": "21.5寸电子班牌",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.19.0006"
+        },
+        {
+          "model": "ECS-C15HP",
+          "specification": "15.6寸电子班牌",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.19.0005"
+        },
+        {
+          "model": "ECS-B21HA",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.19.0002"
+        },
+        {
+          "model": "ECS-B13HA",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.19.0001"
+        }
+      ]
+    },
+    {
+      "id": "product-069",
+      "name": "多功能电子讲台",
+      "seriesId": "series-020",
+      "lifecycle": "成熟产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "ELCP-H22C",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.12.0167"
+        },
+        {
+          "model": "ELCP-L",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0175"
+        },
+        {
+          "model": "ELCP-BF",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0116"
+        },
+        {
+          "model": "ELCP-C",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0087"
+        },
+        {
+          "model": "ELCP-I",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0180"
+        },
+        {
+          "model": "ELCP-I2S",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0203"
+        },
+        {
+          "model": "ELCP-LC",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0202"
+        },
+        {
+          "model": "ELCP-I1N",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0201"
+        },
+        {
+          "model": "ELCP-CED21M",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0142"
+        },
+        {
+          "model": "ELCP-H",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0178"
+        },
+        {
+          "model": "ELCP-B",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0117"
+        },
+        {
+          "model": "ELCP-GE",
+          "specification": "尊享款讲桌",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0160"
+        },
+        {
+          "model": "ELCP-JS",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0199"
+        },
+        {
+          "model": "ELCP-I2",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0185"
+        },
+        {
+          "model": "ELCP-M",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0177"
+        }
+      ]
+    },
+    {
+      "id": "product-070",
+      "name": "机架式无线主控器",
+      "seriesId": "series-021",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZGIL-DG",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.3.02.2069"
+        }
+      ]
+    },
+    {
+      "id": "product-071",
+      "name": "联网智能锁",
+      "seriesId": "series-021",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "CIL-DGNK",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "把",
+          "code": "9.3.02.2068"
+        }
+      ]
+    },
+    {
+      "id": "product-072",
+      "name": "天线扩展模块",
+      "seriesId": "series-021",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "ZGIL-1G",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "个",
+          "code": "9.3.02.2070"
+        }
+      ]
+    },
+    {
+      "id": "product-073",
+      "name": "一体式门禁",
+      "seriesId": "series-021",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "EGIL-EWNKF",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.3.02.2067"
+        }
+      ]
+    },
+    {
+      "id": "product-074",
+      "name": "多功能电子演讲台",
+      "seriesId": "series-022",
+      "lifecycle": "成熟产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "ELCP-E",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0086+9.3.02.1090"
+        },
+        {
+          "model": "ELCP-K43C",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0173"
+        }
+      ]
+    },
+    {
+      "id": "product-075",
+      "name": "升降式移动演讲台",
+      "seriesId": "series-022",
+      "lifecycle": "成熟产品",
+      "previousOwner": "郑海燕",
+      "variants": [
+        {
+          "model": "MECP-B",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0005"
+        },
+        {
+          "model": "MECP-DE",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0179"
+        }
+      ]
+    },
+    {
+      "id": "product-076",
+      "name": "8路串口扩展器",
+      "seriesId": "series-023",
+      "lifecycle": "淘汰产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "KS-UA8",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5372"
+        }
+      ]
+    },
+    {
+      "id": "product-077",
+      "name": "多媒体设备集中控制器",
+      "seriesId": "series-023",
+      "lifecycle": "拟淘汰",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "SMZK-1",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5290"
+        }
+      ]
+    },
+    {
+      "id": "product-078",
+      "name": "智慧教室融合终端",
+      "seriesId": "series-023",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "SIZK-G01",
+          "specification": "简易中控主机",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0025"
+        },
+        {
+          "model": "SIZK-B10N",
+          "specification": "融合中控10寸面板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0019"
+        },
+        {
+          "model": "SIZK-F01",
+          "specification": "融合中控主机",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0020"
+        },
+        {
+          "model": "SIZK-B10S",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5319"
+        },
+        {
+          "model": "SIZK-B10SC",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "4.2.04.5409"
+        }
+      ]
+    },
+    {
+      "id": "product-079",
+      "name": "智慧教室智控面板",
+      "seriesId": "series-023",
+      "lifecycle": "成熟产品",
+      "previousOwner": "龙茹茹",
+      "variants": [
+        {
+          "model": "CPZK-D10",
+          "specification": "简易中控10寸面板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0024"
+        },
+        {
+          "model": "CPZK-B01",
+          "specification": "融合中控边框面板",
+          "brand": "迈杰",
+          "unit": "套",
+          "code": "9.1.13.0023"
+        }
+      ]
+    },
+    {
+      "id": "product-080",
+      "name": "移动式自助服务终端",
+      "seriesId": "series-024",
+      "lifecycle": "成熟产品",
+      "previousOwner": "谢凯波",
+      "variants": [
+        {
+          "model": "MSM-B",
+          "specification": "",
+          "brand": "迈杰",
+          "unit": "台",
+          "code": "9.1.12.0174"
+        }
+      ]
+    },
+    {
+      "id": "product-081",
+      "name": "外加工业务",
+      "seriesId": "series-025",
+      "lifecycle": "",
+      "previousOwner": "龙茹茹",
+      "variants": []
+    }
+  ],
+  "matchRules": [
+    {
+      "seriesId": "series-023",
+      "terms": [
+        "中控",
+        "多媒体设备集中控制器",
+        "智慧教室融合终端",
+        "智慧教室智控面板",
+        "串口扩展器"
+      ]
+    },
+    {
+      "seriesId": "series-012",
+      "terms": [
+        "交互式智能书写屏",
+        "书写交互屏"
+      ]
+    },
+    {
+      "seriesId": "series-016",
+      "terms": [
+        "研讨拼桌",
+        "互动研讨计算机桌"
+      ]
+    },
+    {
+      "seriesId": "series-018",
+      "terms": [
+        "智慧助教无尘白板",
+        "智能白板"
+      ]
+    },
+    {
+      "seriesId": "series-014",
+      "terms": [
+        "物联网",
+        "窗帘控制",
+        "灯光控制",
+        "空调控制",
+        "空间环境分析仪",
+        "幕布控制"
+      ]
+    },
+    {
+      "seriesId": "series-019",
+      "terms": [
+        "智能班牌",
+        "智能信息展示屏"
+      ]
+    },
+    {
+      "seriesId": "series-020",
+      "terms": [
+        "多功能电子讲台",
+        "电子讲台",
+        "智能讲台"
+      ]
+    },
+    {
+      "seriesId": "series-001",
+      "terms": [
+        "壁挂机",
+        "壁挂式多媒体"
+      ]
+    },
+    {
+      "seriesId": "series-005",
+      "terms": [
+        "互联书写白板",
+        "互联书写绿板",
+        "常规书写白板",
+        "常规书写绿板"
+      ]
+    },
+    {
+      "seriesId": "series-006",
+      "terms": [
+        "互联升降书写",
+        "互联推拉书写",
+        "互联套板",
+        "互联书写套板"
+      ]
+    },
+    {
+      "seriesId": "series-008",
+      "terms": [
+        "讲台配件",
+        "讲台接口盒",
+        "电脑仓模块",
+        "收纳抽屉模块",
+        "显示器支架",
+        "电脑支架",
+        "信号传输终端",
+        "高拍仪模块"
+      ]
+    },
+    {
+      "seriesId": "series-011",
+      "terms": [
+        "融合平台",
+        "智慧校园管理"
+      ]
+    },
+    {
+      "seriesId": "series-015",
+      "terms": [
+        "信息发布",
+        "媒资内容传输"
+      ]
+    },
+    {
+      "seriesId": "series-017",
+      "terms": [
+        "智慧助教软件",
+        "智慧助教系列"
+      ]
+    },
+    {
+      "seriesId": "series-021",
+      "terms": [
+        "门禁",
+        "联网智能锁",
+        "无线主控器",
+        "天线扩展模块"
+      ]
+    },
+    {
+      "seriesId": "series-024",
+      "terms": [
+        "自助机",
+        "自助服务终端"
+      ]
+    },
+    {
+      "seriesId": "series-002",
+      "terms": [
+        "录播",
+        "摄像机",
+        "资源处理器",
+        "全向拾音器"
+      ]
+    },
+    {
+      "seriesId": "series-009",
+      "terms": [
+        "教学扩声",
+        "扩声",
+        "音箱",
+        "音频处理器",
+        "话筒",
+        "麦克风"
+      ]
+    },
+    {
+      "seriesId": "series-022",
+      "terms": [
+        "电子演讲台",
+        "移动演讲台"
+      ]
+    },
+    {
+      "seriesId": "series-004",
+      "terms": [
+        "固定排桌",
+        "卡座"
+      ]
+    },
+    {
+      "seriesId": "series-007",
+      "terms": [
+        "计算机桌",
+        "电脑桌",
+        "办公桌"
+      ]
+    },
+    {
+      "seriesId": "series-013",
+      "terms": [
+        "数字时钟",
+        "时钟"
+      ]
+    },
+    {
+      "seriesId": "series-010",
+      "terms": [
+        "礼堂椅"
+      ]
+    },
+    {
+      "seriesId": "series-025",
+      "terms": [
+        "外加工"
+      ]
+    },
+    {
+      "seriesId": "series-003",
+      "terms": [
+        "机柜",
+        "柜体"
+      ]
+    }
+  ]
+}

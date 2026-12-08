@@ -1,0 +1,19 @@
+
+.ws-document-order-context { flex: 0 0 auto; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; min-width: 0; color: var(--mj-muted); font-size: 12px; overflow-wrap: anywhere; }
+.ws-document-order-context strong { color: var(--mj-text); }
+:is(.ws-document-lines, .ws-document-preview) .ws-document-group > td {
+    position: static; min-width: 0; max-width: none; padding: 6px 8px; height: auto;
+    text-align: left; white-space: normal; background: var(--mj-surface-soft); box-shadow: none;
+  }
+.ws-document-group-toggle { position: sticky; left: 8px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; max-width: min(840px, calc(100vw - 96px)); min-height: 30px; border: 0; padding: 4px 0; background: transparent; color: var(--mj-body); font: inherit; text-align: left; cursor: pointer; }
+.ws-document-group-toggle > strong { display: inline; color: var(--mj-text); }
+.ws-document-group-toggle > span { font-size: 12px; }
+.ws-document-group-toggle:focus-visible { outline: 2px solid var(--mj-primary); outline-offset: 2px; }
+.ws-document-preview-region { container-type: inline-size; }
+.ws-document-group-heading { position: sticky; left: 8px; width: calc(100cqw - 20px); }
+:is(.ws-document-lines, .ws-document-preview) .ws-document-current-line > td { background: var(--mj-primary-soft); }
+.ws-document-totals { margin-top: 12px; border-top: 1px solid var(--mj-border); padding-top: 8px; }
+.ws-document-totals h4 { margin: 0 0 6px; font-size: 13px; color: var(--mj-text); }
+.ws-document-totals table { min-width: 660px; }
+.ws-document-totals :is(th, td) { padding: 6px 8px; font-size: 12px; }
+.ws-document-totals small { display: block; color: var(--mj-muted); }

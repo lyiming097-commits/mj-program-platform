@@ -1,0 +1,109 @@
+/* Local desktop presentation based on procurement intake approval; no shared UI changes. */
+body.proposal-detail-dialog-open { overflow: hidden; }
+.proposal-detail-backdrop {
+  --proposal-dialog-width: 980px;
+  --proposal-dialog-inset: 24px;
+  --proposal-dialog-body-inset: 12px;
+  --proposal-dialog-card-inset: 10px;
+  position: fixed;
+  inset: 0;
+  z-index: var(--mj-layer-dialog, 170);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--proposal-dialog-inset);
+  background: rgb(15 23 42 / 38%);
+}
+.proposal-detail-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--proposal-dialog-width), 100%);
+  max-height: calc(100dvh - var(--proposal-dialog-inset) * 2);
+  min-width: 0;
+  overflow: hidden;
+  outline: none;
+  border-radius: var(--mj-dialog-radius, 10px);
+  background: var(--mj-surface, #fff);
+  color: var(--mj-body, #475569);
+  box-shadow: 0 20px 60px rgb(15 23 42 / 20%);
+}
+.proposal-detail-dialog > .proposal-detail-header {
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--mj-border);
+  box-shadow: none;
+}
+.proposal-detail-dialog .proposal-detail-heading { min-width: 0; }
+.proposal-detail-dialog .proposal-detail-icon { display: none; }
+.proposal-detail-dialog .proposal-detail-heading > div { min-width: 0; }
+.proposal-detail-dialog .proposal-detail-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.proposal-detail-dialog .proposal-detail-header h2 { margin: 0; font-size: 17px; font-weight: 650; line-height: 24px; color: var(--mj-text); }
+.proposal-detail-dialog .proposal-detail-header p { margin: 5px 0 0; color: var(--mj-muted); font-size: 12px; overflow-wrap: anywhere; }
+.proposal-detail-dialog .proposal-detail-title-row .proposal-badge { height: auto; padding: 3px 8px; line-height: 18px; }
+.proposal-detail-dialog .proposal-detail-header > button { width: 36px; height: 36px; min-height: 36px; padding: 0; flex-shrink: 0; }
+.proposal-detail-dialog > .proposal-detail-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--proposal-dialog-body-inset);
+  background: var(--mj-workspace, #f8fafc);
+  scrollbar-width: thin;
+}
+.proposal-detail-dialog .proposal-detail-body .proposal-card {
+  display: block;
+  min-width: 0;
+  padding: var(--proposal-dialog-card-inset);
+  margin: 0 0 12px;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius, 8px);
+  background: var(--mj-surface);
+  box-shadow: none;
+}
+.proposal-detail-dialog .proposal-detail-body .proposal-card:last-child { margin-bottom: 0; }
+.proposal-detail-dialog .proposal-card h3 { margin: 0 0 8px; color: var(--mj-text); font-size: 14px; line-height: 20px; }
+.proposal-detail-dialog .proposal-card h3::before { display: none; }
+.proposal-detail-dialog .proposal-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 12px; }
+.proposal-detail-dialog .proposal-fields > div { padding: 4px 0; border: 0; }
+.proposal-detail-dialog .proposal-fields dt { margin-bottom: 3px; color: var(--mj-muted); }
+.proposal-detail-dialog .proposal-fields dd { font-size: 14px; font-weight: 500; line-height: 20px; color: var(--mj-text); }
+.proposal-detail-dialog .proposal-detail-body :is(img, video) { max-width: 100%; }
+.proposal-detail-dialog .proposal-phase-head { gap: 8px 12px; }
+.proposal-detail-dialog .proposal-phase-head .proposal-badge { min-height: 0; padding: 3px 8px; font-size: 12px; line-height: 18px; }
+.proposal-detail-dialog .proposal-phase-note { margin-top: 8px; padding-top: 8px; }
+.proposal-detail-dialog .proposal-phase-actions,
+.proposal-detail-dialog .proposal-processing-buttons { display: none; }
+.proposal-detail-dialog .proposal-records h3 { padding: 0; margin-bottom: 8px; }
+.proposal-detail-dialog .proposal-records td { padding: 8px 10px; }
+.proposal-detail-dialog .proposal-records td:first-child { padding: 8px 10px; }
+.proposal-detail-dialog > :is(.record-footer, .prototype-drawer-footer) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--mj-border);
+  background: var(--mj-surface);
+}
+.proposal-detail-dialog .proposal-footer-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.proposal-detail-dialog :is(.button, .prototype-button) { min-height: 36px; font-size: 13px; }
+.proposal-detail-dialog .proposal-delete-button { margin-right: auto; padding: 6px 12px; font-size: 13px; line-height: 22px; }
+.proposal-detail-dialog .processing-form { margin-top: 12px; }
+.proposal-detail-dialog > .proposal-detail-task-host { flex-shrink: 0; min-height: 0; }
+.proposal-detail-task-host > .attachment-task-panel[data-testid] {
+  position: static;
+  width: 100%;
+  max-width: none;
+  max-height: 160px;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 1100px) {
+  .proposal-detail-backdrop { --proposal-dialog-inset: 16px; }
+  .proposal-detail-dialog .proposal-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

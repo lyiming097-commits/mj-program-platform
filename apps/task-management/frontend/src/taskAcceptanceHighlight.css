@@ -1,0 +1,30 @@
+/* Acceptance feedback never changes a task's status colour or its geometry.
+   The expanded shell uses the same glow, including native top-layer cards. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .mind-node-position.is-acceptance-highlighted > .mind-node.kind-task,
+  .task-board-card.is-acceptance-highlighted {
+    --task-acceptance-halo: color-mix(in srgb, var(--task-primary) 45%, transparent);
+    --task-acceptance-halo-soft: color-mix(in srgb, var(--task-primary) 22%, transparent);
+    --task-card-focus-outline: 3px solid var(--task-primary);
+    --task-card-focus-offset: 3px;
+    outline: var(--task-card-focus-outline);
+    outline-offset: var(--task-card-focus-offset);
+  }
+  .mind-node-position.is-acceptance-highlighted > .mind-node.kind-task,
+  .mind-node-position.is-acceptance-highlighted > .mind-node.kind-task .mind-task-card-surface,
+  .task-board-card.is-acceptance-highlighted,
+  .task-board-card.is-acceptance-highlighted .mind-task-card-surface {
+    box-shadow: var(--task-card-inset-border-shadow, inset 0 0 transparent), 0 0 0 5px var(--task-acceptance-halo-soft), 0 0 24px 6px var(--task-acceptance-halo);
+    animation: task-acceptance-glow 1.2s ease-in-out 5;
+  }
+  @keyframes task-acceptance-glow {
+    0%, 100% { box-shadow: var(--task-card-inset-border-shadow, inset 0 0 transparent), 0 0 0 4px var(--task-acceptance-halo-soft), 0 0 16px 3px var(--task-acceptance-halo); }
+    50% { box-shadow: var(--task-card-inset-border-shadow, inset 0 0 transparent), 0 0 0 8px var(--task-acceptance-halo-soft), 0 0 32px 9px var(--task-acceptance-halo); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mind-node-position.is-acceptance-highlighted > .mind-node.kind-task,
+    .mind-node-position.is-acceptance-highlighted > .mind-node.kind-task .mind-task-card-surface,
+    .task-board-card.is-acceptance-highlighted,
+    .task-board-card.is-acceptance-highlighted .mind-task-card-surface { animation: none; }
+  }
+}

@@ -1,8 +1,8 @@
 import { createPlatformSessionStore, createPlatformApiClient, loginSessionIdentityKey, startSessionKeepAlive } from '@platform-ui'
 import { API_BASE_URL } from './config'
-const store = createPlatformSessionStore({ apiBaseUrl: API_BASE_URL, additionalAllowedKeys: ['canManageApp', 'canDesign'] })
+const store = createPlatformSessionStore({ apiBaseUrl: API_BASE_URL })
 export const { apiFetchRaw } = createPlatformApiClient({ apiBaseUrl: API_BASE_URL, sessionStore: store })
-export const { logoutLoginSession, loadLoginSession } = store
+export const { logoutLoginSession, loadLoginSession, saveLoginSession } = store
 let stop: (() => void) | undefined
 let identity = ''
 const changed = (event: Event) => {

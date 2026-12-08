@@ -1,0 +1,91 @@
+/* These desktop dialogs share intake approval's shell, cards and form controls. */
+.pm-prepurchase-balance-section { display: contents; }
+
+.pm-dialog.pm-prepurchase-review-dialog {
+    width: min(980px, calc(100vw - 48px));
+  }
+
+.pm-prepurchase-review-dialog > :is(.pm-dialog-header, .pm-dialog-footer, .pm-form-error) {
+    flex-shrink: 0;
+  }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-review-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    background: var(--mj-workspace);
+  }
+
+.pm-prepurchase-review-dialog .pm-dialog-footer { justify-content: center; }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-review-meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-review-versions, .pm-prepurchase-review-dialog .pm-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mj-space-2, 8px) var(--mj-space-3, 12px);
+  }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-balance-totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-variant-numeric: tabular-nums;
+  }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-balance-totals dd {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+.pm-prepurchase-review-dialog .pm-field { gap: var(--mj-space-1, 4px); }
+
+.pm-prepurchase-review-dialog .pm-form-grid input[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-review-notice {
+    margin: var(--mj-space-3, 12px) 0 0;
+    color: var(--mj-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+.pm-prepurchase-review-dialog .is-warning { color: var(--mj-warning); }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-differences {
+    max-width: 100%;
+    overflow: auto;
+    border: 1px solid var(--mj-table-border);
+    border-radius: var(--mj-control-radius);
+  }
+
+.pm-prepurchase-differences .pm-table { width: 100%; min-width: 600px; table-layout: fixed; }
+
+.pm-prepurchase-differences .pm-table :is(th, td) {
+    padding: var(--mj-space-2, 8px) var(--mj-space-3, 12px);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+
+.pm-prepurchase-differences .pm-table thead th:nth-child(-n+2) { width: 20%; }
+
+.pm-prepurchase-differences .pm-table tbody th { position: static; background: transparent; color: var(--mj-text); font-weight: 500; }
+
+.pm-prepurchase-review-dialog .pm-prepurchase-cancel-balance {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mj-space-2, 8px);
+    margin: var(--mj-space-3, 12px) 0;
+    color: var(--mj-text);
+    cursor: pointer;
+  }
+
+.pm-prepurchase-cancel-balance input { flex: none; margin-top: var(--mj-space-1, 4px); }
+
+.pm-prepurchase-cancel-balance small { display: block; margin-top: var(--mj-space-1, 4px); color: var(--mj-muted); font-size: 12px; }
+
+@media (max-width: 1023px) {
+  .pm-prepurchase-review-dialog .pm-prepurchase-review-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

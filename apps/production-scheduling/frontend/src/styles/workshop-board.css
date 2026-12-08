@@ -1,0 +1,33 @@
+/* Desktop workshop content; the mobile workspace keeps its existing layout. */
+@media (min-width:768px){
+ .ws-board-scroll{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ .ws-workbench .ws-header{flex-shrink:0}.ws-search input:not(.platform-picker-trigger){width:clamp(180px,25vw,380px)}
+ .ws-order-tree{display:grid;gap:8px}.ws-order-group{border:1px solid var(--mj-border,#e2e8f0);border-radius:8px;background:#fff;min-width:0}
+ .ws-order-group>summary{padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;background:#f8fafc;border-radius:8px}
+ .ws-order-group>summary:before{content:'▸';color:#64748b}.ws-order-group[open]>summary:before{content:'▾'}
+ .ws-order-group>summary>div{flex:1;min-width:0}.ws-order-heading,.ws-order-meta{display:flex;align-items:center;gap:7px 16px;flex-wrap:wrap}
+ .ws-order-meta{font-size:12px;color:#64748b;margin-top:7px}.ws-order-group>summary>span{font-size:12px;white-space:nowrap}
+ .ws-badge{display:inline-block;padding:3px 6px;border-radius:4px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:normal}
+ .ws-danger{color:#dc2626!important}.ws-table-scroll{overflow:auto;min-width:0;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+ .ws-table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;text-align:left;white-space:nowrap}
+ .ws-table th{position:sticky;top:0;background:#f8fafc;z-index:10;font-weight:600;color:#475569}
+ .ws-table td,.ws-table th{padding:9px 10px;border-bottom:1px solid #e5edf6;vertical-align:middle}
+ .ws-table td{height:44px}.ws-table tbody tr:nth-child(even){background:#fafcff}.ws-table tbody tr:hover,.ws-table .ws-selected{background:#eff6ff}
+ .ws-table small,.ws-sheet-row small{display:block;margin-top:4px;font-size:12px;color:#64748b}
+ .ws-table td:first-child{min-width:140px;max-width:240px;white-space:normal}.ws-table td:nth-child(2){min-width:170px;white-space:normal}
+ .ws-table input:not(.platform-picker-trigger)[type=date]{width:142px!important;min-height:32px!important;padding:4px!important;font-size:12px}
+ .ws-table .ws-manual-date{color:#2563eb;border-color:#93c5fd}.ws-table .ws-date-warning{color:#dc2626;border-color:#fca5a5}
+ .ws-row-actions{display:flex;gap:6px;align-items:center}.ws-row-actions .pm-button{white-space:nowrap}
+ .ws-pagination{display:flex;gap:12px;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;padding-top:4px}
+ .ws-empty{padding:24px;text-align:center;color:#64748b}.ws-sheet-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #e2e8f0}.ws-sheet-row>div{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+ .ws-completed-filters,.ws-completed-filters label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.ws-completed-filters{flex-shrink:0}
+ .ws-task-table-scroll{container-type:inline-size}.ws-task-toggle{font-weight:600;text-align:left;white-space:normal}
+ .ws-table .ws-task-detail-cell{padding:0;min-width:0;max-width:none;white-space:normal;background:#fff}
+ .ws-task-process{position:sticky;left:0;width:100cqw;max-width:100%;min-width:0;box-sizing:border-box;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+ .ws-task-process-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 12px 0}.ws-task-process-heading span{font-size:12px;color:#64748b}
+ .ws-operation-detail{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px;border-top:1px solid #e2e8f0}
+ .ws-operation-detail dl{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 24px;margin:0;flex:1;min-width:0}.ws-operation-detail dt{font-size:12px;color:#64748b;margin-bottom:4px}.ws-operation-detail dd{margin:0;overflow-wrap:anywhere}
+ .ws-choice-set{border:0;padding:8px 0;margin:0}.ws-choice-set legend{font-size:13px;color:#64748b}.ws-assembly-line-row input:not(.platform-picker-trigger)[type=number]{width:100px}.ws-assembly-line-row input:not(.platform-picker-trigger):not([type=checkbox]){min-width:120px!important}.ws-form-body h3 small{font-size:12px;font-weight:normal;color:#64748b}
+ .ws-choice-set input:not(.platform-picker-trigger)[type=radio]{width:auto!important;min-height:0!important;padding:0;accent-color:#2563eb}
+}
+@media(min-width:768px) and (max-width:1100px){.ws-header .ws-search{order:2;flex-basis:100%}.ws-search input:not(.platform-picker-trigger){flex:1;width:auto}.ws-tabs{gap:6px}.ws-tabs .pm-button{font-size:12px}}

@@ -1,0 +1,20 @@
+.task-process-anchored {
+  position: fixed;
+  z-index: 320;
+  visibility: hidden;
+}
+
+.task-process-anchored[data-task-process-side] { visibility: visible; }
+.task-process-anchored[data-task-process-side="right"] { border-start-start-radius: 0; }
+.task-process-anchored[data-task-process-side="left"] { border-start-end-radius: 0; }
+.task-process-anchored[data-task-process-side="below"] { border-start-start-radius: 0; }
+.task-process-anchored[data-task-process-side="above"] { border-end-start-radius: 0; }
+
+.mind-node-position:has(> [data-task-process-active]) { z-index: 18; }
+.mind-node.kind-task[data-task-process-active] {
+  --task-card-outline-color: var(--task-primary);
+  --task-card-focus-outline: 2px solid var(--task-primary);
+  outline: var(--task-card-focus-outline);
+}
+.mind-node[data-task-process-active] > .mind-task-acceptance-popover { visibility: hidden; pointer-events: none; }
+.mind-node[data-task-process-active="summary"] { visibility: hidden; }

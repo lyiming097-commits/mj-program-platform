@@ -1,0 +1,81 @@
+
+  /* The dialog body is the scrolling ancestor for these sticky headers. */
+.pm-intake-review-dialog .pm-intake-table-scroll { overflow: visible; }
+.pm-intake-review-dialog .pm-intake-table-scroll table {
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+.pm-intake-review-dialog .pm-intake-table-scroll :is(th, td) { padding: 8px 10px; }
+.pm-intake-review-dialog .pm-intake-table-scroll th {
+    position: sticky;
+    /* Grid scrollers include their padding in the sticky offset. */
+    top: calc(-1 * var(--pm-intake-body-padding));
+    z-index: var(--mj-layer-sticky, 10);
+    background: var(--mj-surface-soft);
+  }
+.pm-intake-review-dialog .pm-intake-table-scroll th:first-child { width: 24%; }
+.pm-intake-review-dialog .pm-intake-table-scroll th:nth-child(2) { width: 20%; }
+.pm-intake-review-dialog .pm-intake-table-scroll th:nth-child(3) { width: 90px; }
+.pm-intake-review-dialog .pm-intake-table-scroll th:nth-child(4) { width: 110px; }
+.pm-intake-review-dialog .pm-intake-table-scroll th:nth-child(5) { width: auto; }
+.pm-intake-review-dialog .pm-intake-table-scroll :is(th, td):nth-child(3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+.pm-intake-review-dialog .pm-intake-table-scroll td small { margin-top: 2px; }
+.pm-intake-review-dialog .pm-intake-assignment h3 { margin-bottom: 4px; }
+.pm-intake-review-dialog .pm-intake-series-list {
+    --pm-intake-assignment-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(140px, 1fr) 96px;
+    overflow: visible;
+  }
+.pm-intake-review-dialog .pm-intake-assignment-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 8px;
+  }
+.pm-intake-review-dialog .pm-intake-assignment-heading .pm-intake-card-heading { margin: 0; }
+.pm-intake-review-dialog :is(.pm-intake-assignment-columns, .pm-intake-series-row) {
+    display: grid;
+    grid-template-columns: var(--pm-intake-assignment-columns);
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 10px;
+  }
+.pm-intake-review-dialog .pm-intake-assignment-columns {
+    border-bottom: 1px solid var(--mj-border);
+    border-radius: var(--mj-control-radius) var(--mj-control-radius) 0 0;
+    background: var(--mj-surface-soft);
+    color: var(--mj-muted);
+    font-size: 12px;
+  }
+.pm-intake-review-dialog .pm-intake-series-row { min-height: 44px; }
+.pm-intake-review-dialog .pm-intake-series-row:last-child {
+    border-radius: 0 0 var(--mj-control-radius) var(--mj-control-radius);
+  }
+.pm-intake-review-dialog :is(.pm-intake-series-details, .pm-intake-owner, .pm-intake-owner-result) { display: contents; }
+.pm-intake-review-dialog .pm-intake-series-row :is(strong, small) {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+.pm-intake-review-dialog .pm-intake-series-name { grid-area: 1 / 1; }
+.pm-intake-review-dialog .pm-intake-series-products { grid-area: 1 / 2; }
+.pm-intake-review-dialog .pm-intake-owner-name { grid-area: 1 / 3; }
+.pm-intake-review-dialog .pm-intake-auto { grid-area: 1 / 4; justify-self: start; }
+.pm-intake-review-dialog .pm-intake-missing { grid-column: 1 / -1; }
+.pm-intake-review-dialog .pm-intake-owner-inline { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.pm-intake-review-dialog .pm-intake-owner-inline > .pm-disabled-hint { flex: 1; min-width: 0; }
+.pm-intake-review-dialog .pm-intake-problem-summary {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--mj-border);
+    background: var(--mj-surface-soft);
+    color: var(--mj-warning);
+    font-size: 12px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }

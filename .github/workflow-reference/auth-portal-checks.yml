@@ -169,3 +169,19 @@ jobs:
         working-directory: apps/${{ matrix.app }}/frontend
       - run: npm run build
         working-directory: apps/${{ matrix.app }}/frontend
+        env:
+          VITE_DING_CLIENT_ID: ci-fixture-client
+          VITE_DING_CORP_ID: ci-fixture-corp
+          VITE_AUTH_DEV_LOGIN: "0"
+      - name: Install Auth browser verification dependencies
+        if: matrix.app == 'auth'
+        run: |
+          npm install --prefix .codex-artifacts --no-save --package-lock=false playwright@1.55.0
+          .codex-artifacts/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify built Auth login without query configuration
+        if: matrix.app == 'auth'
+        run: node --test apps/auth/frontend/tests/login-entry.browser.test.mjs
+        env:
+          AUTH_LOGIN_ENTRY_STATIC_DIR: ${{ github.workspace }}/apps/auth/frontend/dist
+          AUTH_LOGIN_EXPECTED_CORP_ID: ci-fixture-corp
+          AUTH_LOGIN_EXPECTED_CLIENT_ID: ci-fixture-client

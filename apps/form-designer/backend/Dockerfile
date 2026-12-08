@@ -1,10 +1,24 @@
-ARG PYTHON_IMAGE=python:3.11-slim
+ARG PYTHON_IMAGE=docker.m.daocloud.io/library/python:3.11-slim
 FROM ${PYTHON_IMAGE}
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PIP_NO_CACHE_DIR=1
 WORKDIR /app
-COPY apps/form-designer/backend/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-COPY packages/platform-backend /platform-backend
+
+ARG PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+ARG PIP_TRUSTED_HOST=mirrors.aliyun.com
+ENV PIP_INDEX_URL=${PIP_INDEX_URL}
+ENV PIP_TRUSTED_HOST=${PIP_TRUSTED_HOST}
+
+COPY apps/form-designer/backend/requirements.txt /tmp/requirements.txt
+RUN python -m pip install --upgrade pip && python -m pip install -r /tmp/requirements.txt
 COPY apps/form-designer/backend /app
-ENV PYTHONPATH=/platform-backend PYTHONUNBUFFERED=1
+COPY packages/platform-backend/platform_auth /app/platform_auth
+COPY docker/backend/sitecustomize.py /app/sitecustomize.py
+COPY docker/backend/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && mkdir -p /app/staticfiles
+
 EXPOSE 8000
-CMD ["python", "entrypoint.py"]
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["gunicorn", "mj_backend.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]

@@ -1,0 +1,288 @@
+{
+  "origin": "prototypes/迈杰仓库出入库管理系统(姚总)-融合版.html",
+  "prototypeCommit": "76e41644534b51c6a3285c5ff98c55fad0d7d266",
+  "companies": [
+    {
+      "code": "mj",
+      "name": "杭州迈杰教育科技有限公司",
+      "shortName": "迈杰教育",
+      "status": "启用"
+    },
+    {
+      "code": "baonuo",
+      "name": "杭州宝诺智能科技有限公司",
+      "shortName": "宝诺智能",
+      "status": "启用"
+    },
+    {
+      "code": "zhixue",
+      "name": "杭州智学未来科技有限公司",
+      "shortName": "智学未来",
+      "status": "启用"
+    },
+    {
+      "code": "youxue",
+      "name": "浙江优学时代教育装备有限公司",
+      "shortName": "优学时代",
+      "status": "启用"
+    },
+    {
+      "code": "dechang",
+      "name": "杭州德昌视讯科技有限公司",
+      "shortName": "德昌视讯",
+      "status": "启用"
+    },
+    {
+      "code": "defeng",
+      "name": "杭州德峰智能科技有限公司",
+      "shortName": "德峰智能",
+      "status": "启用"
+    }
+  ],
+  "warehouses": [
+    {
+      "companyCode": "mj",
+      "code": "WH-01",
+      "name": "原材料一库",
+      "warehouseType": "原材料库",
+      "locationDescription": "杭州工厂北区",
+      "capacity": "72",
+      "managerName": "李强",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "code": "WH-02",
+      "name": "半成品库",
+      "warehouseType": "半成品库",
+      "locationDescription": "杭州工厂中区",
+      "capacity": "58",
+      "managerName": "沈洁",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "code": "WH-03",
+      "name": "成品库",
+      "warehouseType": "成品库",
+      "locationDescription": "杭州工厂南区",
+      "capacity": "81",
+      "managerName": "陈楠",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "code": "WH-04",
+      "name": "不良品隔离区",
+      "warehouseType": "隔离库",
+      "locationDescription": "杭州工厂东区",
+      "capacity": "26",
+      "managerName": "周工",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "code": "WH-05",
+      "name": "待处理仓库",
+      "warehouseType": "待处理库",
+      "locationDescription": "杭州工厂东区",
+      "capacity": "18",
+      "managerName": "陈楠",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "code": "WH-06",
+      "name": "封存仓库",
+      "warehouseType": "封存库",
+      "locationDescription": "杭州工厂东区",
+      "capacity": "12",
+      "managerName": "周工",
+      "status": "在用"
+    }
+  ],
+  "locations": [
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-01",
+      "code": "A-02-06",
+      "zone": "A 区",
+      "category": "辅料常规位",
+      "carrier": "料架位",
+      "allocationStrategy": "高频补货",
+      "smartFeatures": "电子标签 / 条码",
+      "pickingRoute": "拣选路径 02",
+      "capacity": "70",
+      "occupied": "58",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-01",
+      "code": "A-03-02",
+      "zone": "A 区",
+      "category": "板材托盘位",
+      "carrier": "托盘位",
+      "allocationStrategy": "先进先出",
+      "smartFeatures": "RFID / 叉车指引",
+      "pickingRoute": "上架路径 01",
+      "capacity": "120",
+      "occupied": "92",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-01",
+      "code": "A-04-02",
+      "zone": "A 区",
+      "category": "板材托盘位",
+      "carrier": "托盘位",
+      "allocationStrategy": "安全库存优先",
+      "smartFeatures": "RFID / 叉车指引",
+      "pickingRoute": "上架路径 01",
+      "capacity": "100",
+      "occupied": "96",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-01",
+      "code": "A-05-01",
+      "zone": "A 区",
+      "category": "电子件防静电位",
+      "carrier": "周转箱位",
+      "allocationStrategy": "批次追溯",
+      "smartFeatures": "温湿度 / 条码",
+      "pickingRoute": "拣选路径 03",
+      "capacity": "88",
+      "occupied": "64",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-01",
+      "code": "A-05-04",
+      "zone": "A 区",
+      "category": "电子件防静电位",
+      "carrier": "周转箱位",
+      "allocationStrategy": "锁定优先复核",
+      "smartFeatures": "温湿度 / 条码",
+      "pickingRoute": "拣选路径 03",
+      "capacity": "72",
+      "occupied": "69",
+      "status": "预警"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-02",
+      "code": "B-01-06",
+      "zone": "B 区",
+      "category": "半成品暂存位",
+      "carrier": "地堆位",
+      "allocationStrategy": "按工单齐套",
+      "smartFeatures": "电子看板 / 条码",
+      "pickingRoute": "线边配送 01",
+      "capacity": "60",
+      "occupied": "42",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-02",
+      "code": "B-03-01",
+      "zone": "B 区",
+      "category": "半成品待检位",
+      "carrier": "料架位",
+      "allocationStrategy": "质检后释放",
+      "smartFeatures": "条码",
+      "pickingRoute": "质检路径 01",
+      "capacity": "45",
+      "occupied": "38",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-03",
+      "code": "C-01-02",
+      "zone": "C 区",
+      "category": "成品快出位",
+      "carrier": "托盘位",
+      "allocationStrategy": "高周转优先",
+      "smartFeatures": "RFID / AGV 可达",
+      "pickingRoute": "发货路径 01",
+      "capacity": "96",
+      "occupied": "52",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-03",
+      "code": "C-02-04",
+      "zone": "C 区",
+      "category": "成品常规位",
+      "carrier": "托盘位",
+      "allocationStrategy": "先进先出",
+      "smartFeatures": "RFID / AGV 可达",
+      "pickingRoute": "发货路径 02",
+      "capacity": "108",
+      "occupied": "81",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-03",
+      "code": "C-03-02",
+      "zone": "C 区",
+      "category": "成品安全库存位",
+      "carrier": "托盘位",
+      "allocationStrategy": "低库存预警",
+      "smartFeatures": "RFID / AGV 可达",
+      "pickingRoute": "发货路径 02",
+      "capacity": "84",
+      "occupied": "73",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-04",
+      "code": "D-01-01",
+      "zone": "D 区",
+      "category": "质量隔离位",
+      "carrier": "封闭料架",
+      "allocationStrategy": "禁止自动分配",
+      "smartFeatures": "权限锁 / 条码",
+      "pickingRoute": "质检隔离",
+      "capacity": "24",
+      "occupied": "8",
+      "status": "锁定"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-05",
+      "code": "E-01-01",
+      "zone": "E 区",
+      "category": "异常待处理位",
+      "carrier": "托盘位",
+      "allocationStrategy": "人工确认后释放",
+      "smartFeatures": "条码 / 任务提醒",
+      "pickingRoute": "异常处理",
+      "capacity": "36",
+      "occupied": "11",
+      "status": "在用"
+    },
+    {
+      "companyCode": "mj",
+      "warehouseCode": "WH-06",
+      "code": "F-01-01",
+      "zone": "F 区",
+      "category": "封存位",
+      "carrier": "封闭料架",
+      "allocationStrategy": "只读锁定",
+      "smartFeatures": "权限锁 / RFID",
+      "pickingRoute": "封存路径",
+      "capacity": "30",
+      "occupied": "6",
+      "status": "锁定"
+    }
+  ]
+}

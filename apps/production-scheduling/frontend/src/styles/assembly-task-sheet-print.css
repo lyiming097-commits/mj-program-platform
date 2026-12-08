@@ -1,0 +1,25 @@
+/* Standard business document; shared by its preview and the isolated print window. */
+.assembly-task-sheet { min-width: 900px; width: 100%; color: #000; background: #fff; font: 12px/1.5 SimSun, 'Songti SC', 'Noto Serif CJK SC', serif; }
+.assembly-task-sheet, .assembly-task-sheet * { box-sizing: border-box; }
+.assembly-task-sheet-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.assembly-task-sheet-table :is(td, th) { height: 40px; padding: 4px; border: 1px solid #000; vertical-align: middle; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; }
+.assembly-task-sheet-table th[scope='col'] { height: 40px; font-size: 14px; }
+.assembly-task-sheet-table .assembly-task-sheet-masthead { padding: 0; border: 0; }
+.assembly-task-sheet-masthead > div { display: grid; grid-template-columns: 23% 37% 40%; align-items: center; min-height: 38px; }
+.assembly-task-sheet-masthead img { width: 164px; max-width: 100%; height: auto; }
+.assembly-task-sheet-masthead h3 { margin: 0; color: #000; font: bold 20px/1.5 SimSun, 'Songti SC', 'Noto Serif CJK SC', serif; white-space: pre-wrap; }
+.assembly-task-sheet-masthead span { padding-left: 8px; text-align: right; font-weight: bold; }
+.assembly-task-sheet-table .assembly-task-sheet-meta td { height: 26px; padding: 2px; border: 0; text-align: left; }
+.assembly-task-sheet-choice { white-space: nowrap; }
+.assembly-task-sheet-table .assembly-task-sheet-content-title { height: 28px; }
+.assembly-task-sheet-table > tbody:not(.assembly-task-sheet-notes) td:is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(9), :nth-child(11)) { text-align: left; }
+.assembly-task-sheet-notes :is(th, td) { height: 66px; }
+.assembly-task-sheet-notes td { text-align: left; }
+@media print {
+  .assembly-task-sheet { min-width: 0; }
+  .assembly-task-sheet-header { break-inside: avoid; break-after: avoid; }
+  .assembly-task-sheet-table thead { display: table-header-group; break-inside: avoid; }
+  .assembly-task-sheet-table tbody { break-inside: auto; }
+  .assembly-task-sheet-table tr { break-inside: avoid; }
+  .assembly-task-sheet-notes { break-inside: avoid; }
+}

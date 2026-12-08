@@ -1,0 +1,36 @@
+/* Proposal-only image metrics. */
+.proposal-image-content .proposal-inline-image { max-width: 100%; }
+.proposal-image-content .proposal-image-button { display: inline-block; max-width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; vertical-align: text-bottom; }
+.proposal-image-content .proposal-image-button img { display: block; }
+.proposal-image-content .proposal-image-placeholder { width: 72px; height: 72px; border: 1px solid var(--mj-border); border-radius: 4px; background: var(--mj-surface-soft); color: var(--mj-muted); font-size: 12px; line-height: 18px; white-space: normal; cursor: pointer; }
+.proposal-image-content .proposal-image-placeholder:disabled { cursor: wait; }
+.proposal-image-content .proposal-image-button:focus-visible { outline: 2px solid var(--mj-primary); outline-offset: 2px; }
+body.proposal-image-preview-open { overflow: hidden; }
+.proposal-image-gallery { display: none; }
+.proposal-image-content, .proposal-image-gallery {
+    --proposal-thumbnail-size: 72px;
+    --proposal-thumbnail-radius: 4px;
+    --proposal-image-gap: 6px;
+    --proposal-image-card-width: 120px;
+    --proposal-image-caption-height: 24px;
+  }
+.proposal-image-content .proposal-inline-image { display: inline-block; max-width: 100%; margin: 0 var(--proposal-image-gap) 0 0; vertical-align: text-bottom; }
+.proposal-image-content .proposal-image-button, .proposal-image-gallery .proposal-image-button {
+    --mj-control-height: var(--proposal-thumbnail-size);
+    display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+    width: var(--proposal-thumbnail-size); height: var(--proposal-thumbnail-size); min-height: var(--proposal-thumbnail-size);
+    max-width: 100%; overflow: hidden; padding: 0; border: 1px solid var(--mj-border); border-radius: var(--proposal-thumbnail-radius);
+    background: var(--mj-surface-soft); cursor: zoom-in; vertical-align: text-bottom;
+  }
+.proposal-image-content .proposal-image-button img, .proposal-image-gallery .proposal-image-button img {
+    display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0;
+    object-fit: cover; object-position: center;
+  }
+.proposal-image-gallery { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.proposal-image-card { width: var(--proposal-image-card-width); min-width: 0; }
+.proposal-image-gallery .proposal-image-placeholder { padding: 4px; color: var(--mj-muted); font-size: 12px; font-weight: 400; line-height: 18px; cursor: pointer; }
+.proposal-image-gallery .proposal-image-placeholder:disabled { cursor: wait; }
+.proposal-image-caption { display: flex; align-items: center; gap: var(--proposal-image-gap); min-width: 0; margin-top: 4px; }
+.proposal-image-caption > span { min-width: 0; overflow: hidden; color: var(--mj-body); font-size: 12px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.proposal-image-caption .proposal-image-download { --mj-control-height: var(--proposal-image-caption-height); display: inline-flex; min-height: var(--proposal-image-caption-height); flex-shrink: 0; align-items: center; justify-content: center; border: 0; padding: 2px; background: transparent; color: var(--mj-primary); cursor: pointer; }
+.proposal-image-gallery button:focus-visible { outline: 2px solid var(--mj-primary); outline-offset: 2px; }

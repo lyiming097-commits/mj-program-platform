@@ -1,0 +1,96 @@
+@import './proposal-table.css';
+
+/* Proposal presentation follows feedback; scoped to proposal surfaces, desktop only. */
+.proposal-desktop { display: none; }
+/* Match feedback's delete control even when this App uses a 14px root. */
+.proposal-delete-button { gap: 6px; border-radius: 8px; padding: 6px 20px; font-size: 16px; font-weight: 400; line-height: 24px; }
+.proposal-delete-button:disabled { opacity: .6; cursor: not-allowed; }
+.proposal-delete-button > svg { width: 14px; height: 14px; flex-shrink: 0; }
+.proposal-desktop { display: flex; }
+.proposal-workspace { --mj-control-height: 32px; padding: 0 !important; gap: 0 !important; min-width: 0; }
+.proposal-navigation { flex-shrink: 0; background: white; border-bottom: 1px solid #e2e8f0; }
+.proposal-scopes { --mj-control-height: 32px; display: flex; gap: 8px; padding: 8px 16px; overflow-x: auto; }
+.proposal-scopes button { height: 32px; flex-shrink: 0; padding: 0 12px; border: 0; border-radius: 6px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.proposal-scopes button:hover { background: #e2e8f0; }
+.proposal-scopes button.active { background: #0f172a; color: white; }
+.proposal-stages { display: flex; flex-shrink: 0; gap: 6px; padding: 8px 16px; overflow-x: auto; border-top: 1px solid #f1f5f9; background: white; }
+.proposal-stages button { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; flex-shrink: 0; border: 1px solid #e2e8f0; border-radius: 6px; background: white; color: #475569; font-size: 14px; font-weight: 500; }
+.proposal-stages button:hover { border-color: #93c5fd; background: #eff6ff; }
+.proposal-stages button.active { border-color: #2563eb; background: #2563eb; color: white; }
+.proposal-stage-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b; font-size: 12px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; }
+.active > .proposal-stage-count { background: rgb(255 255 255 / 20%); color: white; }
+.proposal-panel-space { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; padding: 16px; background: #f8fafc; }
+.proposal-shell { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 8px; background: white; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+.proposal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; min-height: 49px; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; background: white; }
+.proposal-toolbar-title { margin: 0; color: #64748b; font-size: 12px; font-weight: 500; }
+.proposal-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.proposal-toolbar button { height: 32px; min-height: 32px; font-size: 13px; font-weight: 600; }
+.proposal-reset { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; background: #f59e0b !important; color: white !important; border: 1px solid #fbbf24 !important; border-radius: 6px; }
+.proposal-badge { display: inline-flex; align-items: center; height: 24px; max-width: 100%; padding: 0 8px; border: 1px solid #e2e8f0; border-radius: 6px; color: #475569; background: #f8fafc; white-space: nowrap; font-size: 12px; font-weight: 600; }
+.proposal-badge.pending { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+.proposal-badge.processing { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.proposal-badge.review { border-color: #ddd6fe; background: #f5f3ff; color: #6d28d9; }
+.proposal-badge.completed { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+.proposal-detail-header.proposal-detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-shrink: 0; padding: 20px 24px; border-bottom: 1px solid #f3f4f6; background: white; box-shadow: 0 4px 20px -8px rgb(0 0 0 / 5%); }
+.proposal-detail-header > button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-height: 36px; flex-shrink: 0; border: 1px solid #e2e8f0; border-radius: 8px; background: white; color: #475569; }
+.proposal-detail-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.proposal-detail-icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid #dbeafe80; border-radius: 50%; color: #2563eb; background: #eff6ff; }
+.proposal-detail-heading > div { min-width: 0; }
+.proposal-detail-header.proposal-detail-header h2 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #111827; font-size: 18px; font-weight: 700; line-height: 23px; }
+.proposal-detail-header.proposal-detail-header p { margin: 3px 0 0; font-size: 12px; color: #9ca3af; }
+.proposal-detail-body.proposal-detail-body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; background: #f8fafc; scrollbar-width: none; }
+.proposal-detail-body .proposal-card { padding: 20px; margin: 0 0 20px; border: 1px solid #e5e7eb; border-radius: 8px; background: white; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); min-width: 0; }
+.proposal-card:last-child { margin-bottom: 0; }
+.proposal-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 13px; font-weight: 600; color: #111827; }
+.proposal-card h3::before { content: ''; width: 4px; height: 14px; flex-shrink: 0; border-radius: 2px; background: #2563eb; }
+.proposal-fields, .proposal-card .field-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
+.proposal-fields > div, .proposal-card .read-fields > .field { min-width: 0; padding: 8px 0; border-bottom: 1px solid #f9fafb; gap: 2px; }
+.proposal-fields .full, .proposal-card .field.full { grid-column: 1 / -1; }
+.proposal-fields dt, .proposal-card .field label { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; color: #9ca3af; font-size: 12px; font-weight: 400; }
+.proposal-fields dd { margin: 0; }
+.proposal-fields dd, .proposal-card .read-fields .field p { color: #1f2937; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.proposal-fields .proposal-content, .proposal-fields .school-rich-text { font-size: 14px; font-weight: 500; color: #374151; line-height: 24px; }
+.proposal-card .emphasis { color: #2563eb !important; }
+.proposal-phase-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.proposal-phase-head h3 { margin-bottom: 8px; }
+.proposal-phase-head .proposal-badge { height: auto; min-height: 32px; font-size: 16px; line-height: 24px; padding: 4px 12px; }
+.proposal-phase-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.proposal-phase-actions button { min-height: 36px; font-size: 12px; font-weight: 600; }
+.proposal-phase-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid #f3f4f6; color: #6b7280; font-size: 12px; line-height: 20px; }
+.proposal-phase-note p { margin: 0; }
+.proposal-detail-body .proposal-records { padding: 0; overflow: hidden; }
+.proposal-records h3 { padding: 16px 20px; margin: 0; }
+.proposal-records table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.proposal-records td { padding: 16px 20px; border-top: 1px solid #f3f4f6; vertical-align: top; }
+.proposal-records td:first-child { width: 116px; padding: 16px 10px; background: #f8fafcb3; text-align: center; border-right: 1px solid #f3f4f6; color: #475569; font-size: 12px; font-weight: 600; }
+.proposal-records .proposal-record-meta { display: block; margin-bottom: 6px; color: #9ca3af; font-size: 12px; }
+.proposal-records .proposal-record-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #374151; font-size: 13px; line-height: 22px; }
+.proposal-related { padding: 0; overflow: hidden; }
+.proposal-related > .section-heading, .proposal-related > .school-section-toolbar { margin: 0; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+.proposal-inline-error { padding: 8px 12px; background: #fef2f2; border-bottom: 1px solid #fee2e2; color: #b91c1c; font-size: 12px; }
+.proposal-videos { flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.proposal-videos > div { overflow: hidden; border: 1px solid #e5e7eb; border-radius: 8px; background: #f8fafc; margin-bottom: 8px; }
+.proposal-videos video { display: block; width: 100%; max-height: 300px; background: #0f172a; }
+.proposal-videos p { padding: 8px 12px; color: #64748b; font-size: 12px; overflow-wrap: anywhere; }
+.proposal-navigation .tab-bar { border: 0; margin: 0; }
+.proposal-card .processing-actions { margin: 0; }
+.proposal-toolbar .prototype-button { display: inline-flex; align-items: center; gap: 6px; }
+.proposal-content .rich-content, .proposal-content .rich-content p { font-size: 14px; font-weight: 500; line-height: 24px; color: #374151; }
+.proposal-fields dd.emphasis { color: #2563eb; }
+.proposal-navigation .proposal-scopes button, .proposal-navigation .proposal-stages button { height: 32px; min-height: 32px; font-size: 14px; }
+.proposal-workspace .proposal-toolbar button { height: 32px; min-height: 32px; }
+.proposal-pager { --mj-control-height: 28px; position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; min-height: 45px; padding: 8px 16px; border-top: 1px solid #f3f4f6; background: white; }
+.proposal-pager-total { position: absolute; left: 16px; color: #6b7280; font-size: 12px; }
+.proposal-pager-total strong { color: #374151; font-weight: 500; }
+.proposal-pager nav { display: flex; align-items: center; gap: 4px; padding: 0 4px; border: 1px solid #f1f5f9; border-radius: 6px; background: #f8fafc; }
+.proposal-pager nav button { min-height: 28px; min-width: 28px; height: 28px; padding: 4px 8px; border: 0; border-radius: 4px; background: transparent; color: #475569; font-size: 12px; line-height: 20px; }
+.proposal-pager nav button:hover { background: white; color: #2563eb; }
+.proposal-pager nav button.active { background: white; color: #2563eb; font-weight: 500; box-shadow: 0 0 0 1px rgb(226 232 240 / 50%), 0 1px 2px rgb(0 0 0 / 5%); }
+.proposal-pager nav button:disabled { opacity: .4; cursor: not-allowed; }
+.proposal-pager nav > span { color: #94a3b8; }
+.proposal-related .proposal-pager { flex-wrap: wrap; gap: 8px; }
+.proposal-related .proposal-pager-total { position: static; margin-right: auto; }
+.app-main:has(> .proposal-workspace) { padding: 0; }
+
+.proposal-badge.returned{color:var(--mj-danger,#b91c1c);background:var(--mj-danger-soft,#fef2f2)}
+.proposal-return-reason{padding:10px 12px;border-radius:8px;background:var(--mj-surface-soft,#f8fafc);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}

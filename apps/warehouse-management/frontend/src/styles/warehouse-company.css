@@ -1,0 +1,51 @@
+.wm-sidebar-shell {
+  position: fixed;
+  top: var(--platform-shell-top-inset, 0px);
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  width: var(--mj-sidebar-width);
+  min-height: 0;
+  flex-direction: column;
+  background: var(--mj-surface);
+}
+
+.wm-sidebar-shell > .wm-sidebar-navigation {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.wm-company-switcher {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid var(--mj-border);
+  border-right: 1px solid var(--mj-border);
+  padding: 7px;
+}
+
+.wm-company-switcher label { color: var(--mj-body); font-size: 12px; }
+.wm-company-switcher select {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius);
+  background: var(--mj-surface);
+  padding: 0 7px;
+  text-overflow: ellipsis;
+}
+.wm-company-switcher select:disabled { cursor: not-allowed; color: var(--mj-muted); background: var(--mj-surface-soft); }
+.wm-company-switcher p { margin: 0; color: var(--mj-muted); font-size: 12px; line-height: 1.5; }
+.wm-company-switcher .wm-company-preference-status { color: var(--mj-primary); }
+.wm-company-switcher .wm-company-preference-error { color: var(--mj-danger); overflow-wrap: anywhere; }
+
+.wm-company-form-scope select { max-width:360px; min-width:220px; height:34px; border:1px solid var(--mj-border); border-radius:8px; padding:0 7px; background:var(--mj-surface); }
+.wm-company-form-scope p { color:var(--mj-text-muted); font-size:12px; }
+.wm-company-form-scope { padding-bottom:7px; margin-bottom:7px; border-bottom:1px solid var(--mj-border); }
+.wm-company-switcher select:focus, .wm-company-form-scope select:focus { border-color:var(--mj-focus-border); outline:0; box-shadow:var(--mj-focus-ring-compact); }

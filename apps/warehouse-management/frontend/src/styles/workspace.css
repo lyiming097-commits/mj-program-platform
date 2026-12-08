@@ -1,0 +1,29 @@
+@import "./workspace-shell.css";
+@import "./business.css";
+@import "./toast.css";
+@import "./pages.css";
+@import "./movements.css";
+@import "./other-movement.css";
+@import "./movement-records.css";
+@import "./inventory.css";
+@import "./settings.css";
+@import "./filter-controls.css";
+@import "./focus.css";
+
+.app-settings-subnav .app-settings-tab {
+  min-height: 32px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mj-body);
+}
+
+.app-settings-subnav .app-settings-tab:hover {
+  background: var(--mj-surface-soft);
+  color: var(--mj-text);
+}
+
+.app-settings-subnav .app-settings-tab.active {
+  border-color: var(--mj-text);
+  background: var(--mj-text);
+  color: #ffffff;
+}

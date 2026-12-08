@@ -1,0 +1,631 @@
+[
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_inventory.inventoryadjustmentline",
+    "table": "inventory_adjustment_lines",
+    "field": "unit_cost",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0011_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_inventory.inventoryledgerentry",
+    "table": "inventory_ledger_entries",
+    "field": "unit_cost",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0011_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_inventory.inventorylot",
+    "table": "inventory_lots",
+    "field": "unit_cost",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0011_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_inventory.initialstockimportrow",
+    "table": "initial_stock_import_rows",
+    "field": "unit_cost",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0012_inherited_cost_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.outsourcedfeedingline",
+    "table": "outsourced_feeding_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.outsourcedfeedingline",
+    "table": "outsourced_feeding_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.outsourcedorderline",
+    "table": "outsourced_order_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.outsourcedorderline",
+    "table": "outsourced_order_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.outsourcedorderline",
+    "table": "outsourced_order_lines",
+    "field": "source_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.outsourcedorderline",
+    "table": "outsourced_order_lines",
+    "field": "unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.productionfeedingline",
+    "table": "production_feeding_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.productionfeedingline",
+    "table": "production_feeding_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.productionoutputline",
+    "table": "production_output_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.productionoutputline",
+    "table": "production_output_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "price_tax_total",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "tax_inclusive_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.purchaseorderline",
+    "table": "purchase_order_lines",
+    "field": "unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.salesrequestline",
+    "table": "sales_request_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_source_documents.salesrequestline",
+    "table": "sales_request_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0020_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.inboundorderline",
+    "table": "inbound_order_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.inboundorderline",
+    "table": "inbound_order_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.inboundorderline",
+    "table": "inbound_order_lines",
+    "field": "source_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.inboundorderline",
+    "table": "inbound_order_lines",
+    "field": "source_price_tax_total",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.inboundorderline",
+    "table": "inbound_order_lines",
+    "field": "source_tax_inclusive_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.inboundorderline",
+    "table": "inbound_order_lines",
+    "field": "source_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.outboundorderline",
+    "table": "outbound_order_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.outboundorderline",
+    "table": "outbound_order_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.outboundorderline",
+    "table": "outbound_order_lines",
+    "field": "source_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.outboundorderline",
+    "table": "outbound_order_lines",
+    "field": "source_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.productionrequisitionline",
+    "table": "production_requisition_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.productionrequisitionline",
+    "table": "production_requisition_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.transferorderline",
+    "table": "transfer_order_lines",
+    "field": "planned_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.transferorderline",
+    "table": "transfer_order_lines",
+    "field": "planned_unit_price",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.transferorderline",
+    "table": "transfer_order_lines",
+    "field": "source_cost_amount",
+    "before": {
+      "digits": 20,
+      "places": 2
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 24,
+      "places": 6
+    }
+  },
+  {
+    "app": "warehouse-management",
+    "model": "warehouse_operations.transferorderline",
+    "table": "transfer_order_lines",
+    "field": "source_unit_cost",
+    "before": {
+      "digits": 20,
+      "places": 4
+    },
+    "migrations": [
+      "0021_procurement_money_precision_six"
+    ],
+    "after": {
+      "digits": 22,
+      "places": 6
+    }
+  }
+]

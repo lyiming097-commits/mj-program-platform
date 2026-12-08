@@ -1,0 +1,723 @@
+.wm-inventory-page {
+  min-width: 0;
+}
+
+/* Keep both header rows in one sticky box: filter rows may contain several
+   controls, and their offset must follow the label row's natural height. */
+.wm-inventory-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.wm-inventory-table.wm-product-style-table thead th {
+  position: static;
+  top: auto;
+}
+
+.wm-inventory-quantity-filter {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.wm-inventory-scope {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 12px;
+}
+
+.wm-inventory-scope-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--mj-card-gap, 7px);
+}
+
+.wm-inventory-scope-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wm-inventory-scope-title h2 {
+  margin: 0;
+  color: var(--mj-text);
+  font-size: 15px;
+}
+
+.wm-inventory-scope-picker {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--mj-body);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.wm-inventory-scope-picker select {
+  width: min(260px, 34vw);
+  min-width: 160px;
+  height: var(--mj-control-height);
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius);
+  background: #fff;
+  padding: 0 9px;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+.wm-inventory-scope-summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  color: var(--mj-muted);
+  font-size: 11px;
+}
+
+.wm-inventory-scope-summary strong {
+  color: var(--mj-body);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-warehouse-value-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  max-height: 134px;
+  gap: var(--mj-card-gap, 7px);
+  margin-top: 8px;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+
+.wm-warehouse-value-card {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-panel-radius, 8px);
+  background: #fff;
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.wm-warehouse-card-top,
+.wm-warehouse-card-meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wm-warehouse-card-top strong,
+.wm-warehouse-card-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wm-warehouse-card-top strong {
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+.wm-warehouse-card-top b {
+  flex: 0 0 auto;
+  color: var(--mj-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.wm-warehouse-card-meta {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mj-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wm-warehouse-value-card.active {
+  border-color: var(--mj-primary);
+  background: var(--mj-primary-soft);
+}
+
+.wm-inventory-query-summary {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: 45vh;
+  overflow: auto;
+  border-bottom: 1px solid var(--mj-border);
+  padding: 10px 12px;
+}
+
+.wm-inventory-query-summary .wm-inventory-advanced-head {
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.wm-inventory-query-summary .wm-inventory-ledger-controls,
+.wm-inventory-query-summary .wm-inventory-metrics {
+  margin-top: 7px;
+}
+
+.wm-inventory-scope-actions,
+.wm-inventory-ledger-controls,
+.wm-inventory-ledger-head-actions,
+.wm-inventory-advanced-head > div,
+.wm-inventory-aging-filters,
+.wm-inventory-aging-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-inventory-ledger-controls select,
+.wm-inventory-aging-filters input,
+.wm-inventory-aging-filters select {
+  height: var(--mj-control-height);
+  min-width: 0;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius);
+  background: #fff;
+  padding: 0 10px;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+.wm-inventory-metrics {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mj-card-gap, 7px);
+}
+
+.wm-inventory-metric {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 84px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-panel-radius, 8px);
+  background: #fff;
+  padding: 14px;
+}
+
+.wm-inventory-metric.clickable:hover {
+  border-color: #bfdbfe;
+  background: var(--mj-primary-soft);
+}
+
+.wm-inventory-metric-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #ecfdf5;
+  color: var(--mj-success);
+}
+
+.wm-inventory-metric-icon.blue {
+  background: var(--mj-primary-soft);
+  color: var(--mj-primary);
+}
+
+.wm-inventory-metric-icon.amber {
+  background: #fffbeb;
+  color: var(--mj-warning);
+}
+
+.wm-inventory-metric > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.wm-inventory-metric span,
+.wm-inventory-metric small {
+  color: var(--mj-muted);
+  font-size: 12px;
+}
+
+.wm-inventory-metric strong {
+  color: var(--mj-text);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.wm-inventory-metric strong small {
+  color: inherit;
+  font-size: 12px;
+}
+
+.wm-inventory-metric > .wm-link-button {
+  align-self: end;
+}
+
+.wm-inventory-ledger {
+  display: flex;
+  min-width: 0;
+  min-height: 320px;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wm-inventory-ledger-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--mj-border);
+  padding: 10px 12px;
+}
+
+.wm-inventory-ledger-heading {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.wm-inventory-ledger-head-actions {
+  min-width: 0;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.wm-inventory-scope-head h2,
+.wm-inventory-ledger-head h2 {
+  margin: 0;
+  color: var(--mj-text);
+  font-size: 15px;
+}
+
+.wm-inventory-advanced {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--mj-border);
+  background: var(--mj-surface-soft);
+  padding: 10px 12px;
+}
+
+.wm-inventory-advanced-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+.wm-inventory-advanced-head .wm-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wm-inventory-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.wm-inventory-filter-grid label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: var(--mj-body);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.wm-inventory-filter-grid label.wide {
+  grid-column: span 2;
+}
+
+.wm-inventory-filter-grid input,
+.wm-inventory-filter-grid select {
+  width: 100%;
+  height: var(--mj-control-height);
+  min-width: 0;
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius);
+  background: #fff;
+  padding: 0 9px;
+  color: var(--mj-text);
+  font-size: 13px;
+}
+
+.wm-inventory-quantity-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+}
+
+.wm-inventory-quantity-range > span {
+  color: var(--mj-muted);
+  font-size: 12px;
+}
+
+.wm-inventory-condition-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.wm-inventory-condition-summary > span {
+  color: var(--mj-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.wm-inventory-condition-summary b {
+  border: 1px solid #bfdbfe;
+  border-radius: 5px;
+  background: #eff6ff;
+  padding: 3px 7px;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.wm-inventory-condition-summary em {
+  color: var(--mj-muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.wm-inventory-result-summary {
+  margin: 3px 0 0;
+  color: var(--mj-muted);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) {
+  .wm-inventory-ledger-heading {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: var(--mj-card-gap, 7px);
+  }
+
+  .wm-inventory-result-summary {
+    margin: 0;
+  }
+}
+
+.wm-inventory-categories {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--mj-border);
+  padding: 8px 12px;
+}
+
+.wm-inventory-categories button,
+.wm-inventory-aging-modes button {
+  min-height: 30px;
+  border: 1px solid var(--mj-border);
+  border-radius: 6px;
+  background: #fff;
+  padding: 0 10px;
+  color: var(--mj-body);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.wm-inventory-categories button.active,
+.wm-inventory-aging-modes button.active {
+  border-color: var(--mj-text);
+  background: var(--mj-text);
+  color: #fff;
+}
+
+.wm-inventory-aging-mode-value {
+  margin-left: 6px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-inventory-ledger > .wm-table-scroll {
+  min-height: 0;
+  flex: 1;
+}
+
+.wm-inventory-table tbody tr.wm-inventory-risk-row td {
+  background: #fffbeb;
+}
+
+.wm-inventory-table td:first-child strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.wm-inventory-table td:first-child small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wm-inventory-table th:nth-child(n + 6):nth-child(-n + 11),
+.wm-inventory-table td:nth-child(n + 6):nth-child(-n + 11) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wm-inventory-aging-dialog {
+  display: flex;
+  width: min(1180px, calc(100vw - 48px));
+  max-height: min(860px, calc(100dvh - 48px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 22px 52px rgb(15 23 42 / 22%);
+}
+
+.wm-inventory-aging-dialog > header {
+  display: flex;
+  min-height: 68px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--mj-border);
+  padding: 12px 16px;
+}
+
+.wm-inventory-aging-dialog > header h2 {
+  margin: 0;
+  color: var(--mj-text);
+  font-size: 17px;
+}
+
+.wm-inventory-aging-dialog > header p {
+  margin: 3px 0 0;
+  color: var(--mj-muted);
+  font-size: 12px;
+}
+
+.wm-inventory-aging-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  background: var(--mj-workspace);
+  padding: 14px;
+}
+
+.wm-inventory-aging-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wm-inventory-aging-summary button {
+  display: grid;
+  gap: 6px;
+  min-height: 74px;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  color: var(--mj-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wm-inventory-aging-summary button.active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.wm-inventory-aging-summary strong {
+  color: var(--mj-text);
+  font-size: 18px;
+}
+
+.wm-inventory-aging-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px;
+}
+
+.wm-inventory-aging-filters input {
+  width: 210px;
+}
+
+.wm-inventory-aging-table {
+  min-width: 900px;
+  overflow: auto;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.wm-inventory-aging-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) 150px 120px 130px 90px 120px 120px 180px;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  border-bottom: 1px solid var(--mj-border);
+  padding: 8px 12px;
+  color: var(--mj-body);
+  font-size: 13px;
+}
+
+.wm-inventory-aging-row.header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  min-height: 40px;
+  background: var(--mj-surface-soft);
+  color: var(--mj-text);
+  font-weight: 750;
+}
+
+.wm-inventory-aging-row.header input,
+.wm-inventory-aging-row.header select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+.wm-inventory-aging-row.risk:not(.header) {
+  background: #fffbeb;
+}
+
+.wm-inventory-aging-row > span:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.wm-inventory-aging-row strong {
+  color: var(--mj-text);
+}
+
+.wm-inventory-aging-row small {
+  color: var(--mj-muted);
+  font-size: 12px;
+}
+
+.wm-inventory-aging-row .actions {
+  display: flex;
+  gap: 2px;
+}
+
+.wm-inventory-aging-row .wm-link-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.wm-inventory-aging-empty {
+  display: flex;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  color: var(--mj-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1199px) {
+  .wm-inventory-scope {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wm-inventory-scope-head {
+    align-items: flex-start;
+  }
+
+  .wm-inventory-scope-title {
+    flex-wrap: wrap;
+  }
+
+  .wm-inventory-ledger-head {
+    align-items: flex-start;
+  }
+
+  .wm-inventory-ledger-head-actions {
+    justify-content: flex-start;
+  }
+
+  .wm-inventory-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wm-inventory-filter-grid,
+  .wm-inventory-aging-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wm-inventory-ledger-controls {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .wm-inventory-scope-title,
+  .wm-inventory-scope-head,
+  .wm-inventory-ledger-head-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wm-inventory-scope-picker {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wm-inventory-scope-picker select {
+    width: 100%;
+    min-width: 0;
+    flex-basis: auto;
+  }
+
+  .wm-inventory-scope-actions,
+  .wm-inventory-ledger-head-actions {
+    justify-content: flex-start;
+  }
+}

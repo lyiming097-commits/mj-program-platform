@@ -1,0 +1,489 @@
+{
+  "source": "https://geo.datav.aliyun.com/areas_v3/bound/{provinceCode}_full.json",
+  "retrieved": "2026-10-26",
+  "regionRevision": "vant-area-data-2.2.0",
+  "sourceMaskSha256": "d392f651a48e6213c9bfc83f406711069de296c17f426cffc0ad1148078ee226",
+  "maskSha256": "0531d90fd98a6736b99aad58df061daf3092ddb15010d0663a1bf402ac067d1a",
+  "clipEngine": "Shapely/GEOS",
+  "islandCleanup": {
+    "rule": "mainland-and-principal-island-of-island-only-city",
+    "removedPolygons": 128,
+    "islandCities": [
+      {
+        "provinceCode": "330000",
+        "cityCode": "330900",
+        "polygonIndex": 44
+      }
+    ]
+  },
+  "coverageRule": "fixed-province-outline-with-adjacent-city-gap-partition",
+  "provinces": [
+    {
+      "code": "110000",
+      "features": 1,
+      "missing": []
+    },
+    {
+      "code": "120000",
+      "features": 1,
+      "missing": []
+    },
+    {
+      "code": "130000",
+      "features": 11,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.08465638668924742,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 2.842170943040401e-14
+      }
+    },
+    {
+      "code": "140000",
+      "features": 11,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.041892783943553204,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "150000",
+      "features": 12,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.3486437698591399,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "210000",
+      "features": 14,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.05484554967716894,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 5.329070518200751e-15
+      }
+    },
+    {
+      "code": "220000",
+      "features": 9,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.07439152841952809,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "230000",
+      "features": 13,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.1219219198529474,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "310000",
+      "features": 1,
+      "missing": []
+    },
+    {
+      "code": "320000",
+      "features": 13,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.052943803968269365,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 1.7763568394002505e-15
+      }
+    },
+    {
+      "code": "330000",
+      "features": 11,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.03546355298172635,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "340000",
+      "features": 16,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.04807411311256984,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "350000",
+      "features": 9,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.0457951647038048,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 1.2434497875801753e-14
+      }
+    },
+    {
+      "code": "360000",
+      "features": 11,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.05250963380740812,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 1.2434497875801753e-14
+      }
+    },
+    {
+      "code": "370000",
+      "features": 16,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.05581458471051793,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "410000",
+      "features": 18,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.05191555646461823,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "420000",
+      "features": 14,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.06435219391636768,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 3.552713678800501e-15
+      }
+    },
+    {
+      "code": "430000",
+      "features": 14,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.058570098212966784,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "440000",
+      "features": 21,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.06250468345829566,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "450000",
+      "features": 14,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.05971562799940713,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "460000",
+      "features": 4,
+      "missing": [
+        {
+          "code": "460300",
+          "name": "三沙市"
+        }
+      ],
+      "coverage": {
+        "filledGapArea": 0.0144481607332817,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 2.220446049250313e-15
+      }
+    },
+    {
+      "code": "500000",
+      "features": 1,
+      "missing": []
+    },
+    {
+      "code": "510000",
+      "features": 21,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.1064990118037812,
+        "removedOverlapArea": 1.6992985284705384e-07,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "520000",
+      "features": 9,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.06724158883730331,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 7.105427357601002e-15
+      }
+    },
+    {
+      "code": "530000",
+      "features": 16,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.1005592643670936,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 3.552713678800501e-14
+      }
+    },
+    {
+      "code": "540000",
+      "features": 7,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.14043995830186562,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 2.842170943040401e-14
+      }
+    },
+    {
+      "code": "610000",
+      "features": 10,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.07932344265096307,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "620000",
+      "features": 14,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.12919032213022116,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "630000",
+      "features": 8,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.10934640863335791,
+        "removedOverlapArea": 1.0429310492581922e-05,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "640000",
+      "features": 5,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.026966699201453264,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "650000",
+      "features": 15,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.43884318921087395,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 1.1368683772161603e-13
+      }
+    },
+    {
+      "code": "710000",
+      "features": 0,
+      "missing": [
+        {
+          "code": "710100",
+          "name": "台北市"
+        },
+        {
+          "code": "710200",
+          "name": "高雄市"
+        },
+        {
+          "code": "710300",
+          "name": "台南市"
+        },
+        {
+          "code": "710400",
+          "name": "台中市"
+        },
+        {
+          "code": "710500",
+          "name": "金门县"
+        },
+        {
+          "code": "710600",
+          "name": "南投县"
+        },
+        {
+          "code": "710700",
+          "name": "基隆市"
+        },
+        {
+          "code": "710800",
+          "name": "新竹市"
+        },
+        {
+          "code": "710900",
+          "name": "嘉义市"
+        },
+        {
+          "code": "711100",
+          "name": "新北市"
+        },
+        {
+          "code": "711200",
+          "name": "宜兰县"
+        },
+        {
+          "code": "711300",
+          "name": "新竹县"
+        },
+        {
+          "code": "711400",
+          "name": "桃园市"
+        },
+        {
+          "code": "711500",
+          "name": "苗栗县"
+        },
+        {
+          "code": "711700",
+          "name": "彰化县"
+        },
+        {
+          "code": "711900",
+          "name": "嘉义县"
+        },
+        {
+          "code": "712100",
+          "name": "云林县"
+        },
+        {
+          "code": "712400",
+          "name": "屏东县"
+        },
+        {
+          "code": "712500",
+          "name": "台东县"
+        },
+        {
+          "code": "712600",
+          "name": "花莲县"
+        },
+        {
+          "code": "712700",
+          "name": "澎湖县"
+        },
+        {
+          "code": "712800",
+          "name": "连江县"
+        }
+      ]
+    },
+    {
+      "code": "810000",
+      "features": 3,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.005865313726791726,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 0.0
+      }
+    },
+    {
+      "code": "820000",
+      "features": 2,
+      "missing": [],
+      "coverage": {
+        "filledGapArea": 0.0003814000163568721,
+        "removedOverlapArea": 0.0,
+        "gapArea": 0.0,
+        "outsideArea": 0.0,
+        "overlapArea": 4.336808689942018e-19
+      }
+    }
+  ]
+}

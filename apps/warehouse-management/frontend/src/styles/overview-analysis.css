@@ -1,0 +1,48 @@
+.wm-overview-analysis {
+  display: flex;
+  min-width: 0;
+  min-height: 560px;
+  flex: 0 0 clamp(560px, 85vh, 840px);
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wm-overview-analysis-header {
+  min-height: 0;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 7px 12px;
+}
+
+.wm-overview-analysis-header p {
+  min-width: 0;
+  flex: 1 1 260px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wm-overview-analysis :deep(.wm-inventory-aging-body) {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 7px;
+  gap: 7px;
+  background: var(--mj-surface);
+}
+
+.wm-overview-analysis :deep(.wm-inventory-aging-toolbar),
+.wm-overview-analysis :deep(.wm-pagination) {
+  flex: 0 0 auto;
+}
+
+.wm-overview-analysis :deep(.wm-inventory-aging-table) {
+  /* Keep absolutely positioned accessibility text inside the table scroller. */
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow: auto;
+}

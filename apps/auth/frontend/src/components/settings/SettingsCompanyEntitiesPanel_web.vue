@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
   Building2,
   CreditCard,
@@ -30,11 +30,16 @@ const initialUrl = new URL(window.location.href);
 const fields = [
   { key: "companyName", label: "公司名称", icon: Building2, maxLength: 255 },
   { key: "taxNumber", label: "税号", icon: Hash, maxLength: 64, monospace: true },
-  { key: "bankName", label: "开户银行", icon: Landmark, maxLength: 255 },
-  { key: "bankAccount", label: "账号", icon: CreditCard, maxLength: 64, monospace: true },
   { key: "address", label: "地址", icon: MapPin, maxLength: 512, multiline: true, fullWidth: true },
   { key: "phone", label: "电话", icon: Phone, maxLength: 64 },
 ];
+const bankFields = [
+  { key: "bankAccount", label: "账户", icon: CreditCard, maxLength: 64, required: true },
+  { key: "bankName", label: "开户行", icon: Landmark, maxLength: 255, required: true },
+  { key: "bankCode", label: "行号", icon: Hash, maxLength: 64, required: false },
+];
+let bankRowKey = 0;
+const supportsBankAccounts = ref(false);
 
 const items = ref([]);
 const loading = ref(false);
@@ -69,7 +74,7 @@ const drawerTitle = computed(() => {
 });
 const formChanged = computed(() => {
   if (!editForm.value || !originalForm.value) return false;
-  return fields.some(({ key }) => String(editForm.value[key] || "") !== String(originalForm.value[key] || ""));
+  return JSON.stringify(formPayload(editForm.value)) !== JSON.stringify(formPayload(originalForm.value));
 });
 const filteredItems = computed(() => items.value.filter((item) => matchesDirectorySearchKeyword(
   keyword.value,
@@ -80,13 +85,58 @@ const filteredItems = computed(() => items.value.filter((item) => matchesDirecto
     pinyinInitials: item.pinyinInitials,
   },
 )));
+const companyGroups = computed(() => filteredItems.value.map((item, index) => {
+  const accounts = accountsFromItem(item);
+  return { item, sequence: index + 1, accounts: accounts.length ? accounts : [{}] };
+}));
+const displayedAccounts = computed(() => isEditing.value ? editForm.value.bankAccounts : accountsFromItem(selectedItem.value));
+
+function emptyBankAccount() {
+  return { _key: ++bankRowKey, bankAccount: "", bankName: "", bankCode: "" };
+}
+
+function accountsFromItem(item) {
+  if (Array.isArray(item?.bankAccounts)) return item.bankAccounts;
+  return item?.bankName || item?.bankAccount
+    ? [{ bankName: item.bankName || "", bankAccount: item.bankAccount || "", bankCode: item.bankCode || "" }]
+    : [];
+}
+
+function formPayload(form) {
+  return {
+    ...Object.fromEntries(fields.map(({ key }) => [key, String(form[key] || "").trim()])),
+    bankAccounts: form.bankAccounts.map((account) => Object.fromEntries(
+      bankFields.map(({ key }) => [key, String(account[key] || "").trim()]),
+    )),
+  };
+}
 
 function emptyForm() {
-  return Object.fromEntries(fields.map(({ key }) => [key, ""]));
+  return { ...Object.fromEntries(fields.map(({ key }) => [key, ""])), bankAccounts: [emptyBankAccount()] };
 }
 
 function formFromItem(item) {
-  return Object.fromEntries(fields.map(({ key }) => [key, String(item?.[key] || "")]));
+  return {
+    ...Object.fromEntries(fields.map(({ key }) => [key, String(item?.[key] || "")])),
+    bankAccounts: accountsFromItem(item).map((account) => ({ ...emptyBankAccount(), ...account })),
+  };
+}
+
+async function addBankAccount() {
+  if (busy.value || !editForm.value || editForm.value.bankAccounts.length >= 100) return;
+  editForm.value.bankAccounts.push(emptyBankAccount());
+  fieldErrors.value = {};
+  await nextTick();
+  document.getElementById(`company-bank-${editForm.value.bankAccounts.length - 1}-bankAccount`)?.focus();
+}
+
+async function removeBankAccount(index) {
+  if (busy.value || !editForm.value) return;
+  editForm.value.bankAccounts.splice(index, 1);
+  fieldErrors.value = {};
+  await nextTick();
+  const nextIndex = Math.min(index, editForm.value.bankAccounts.length - 1);
+  document.getElementById(nextIndex < 0 ? "company-bank-add" : `company-bank-${nextIndex}-bankAccount`)?.focus();
 }
 
 async function loadItems() {
@@ -99,6 +149,7 @@ async function loadItems() {
       throw new Error("我司主体返回不完整，请重新加载");
     }
     items.value = data.items;
+    supportsBankAccounts.value = data.capabilities?.bankAccounts === true;
   } catch (error) {
     loadError.value = error instanceof Error ? error.message : "我司主体加载失败";
   } finally {
@@ -158,7 +209,7 @@ function startCreate() {
 function startEdit() {
   if (!selectedItem.value || busy.value) return;
   editForm.value = formFromItem(selectedItem.value);
-  originalForm.value = { ...editForm.value };
+  originalForm.value = formPayload(editForm.value);
   fieldErrors.value = {};
   drawerError.value = "";
   deleteConfirmOpen.value = false;
@@ -212,15 +263,36 @@ function validateForm() {
     const value = String(editForm.value?.[field.key] || "").trim();
     if (!value) errors[field.key] = `请填写${field.label}`;
   });
+  if (!editForm.value.bankAccounts.length) errors.bankAccounts = "请至少添加一个银行账户";
+  const seen = new Set();
+  editForm.value.bankAccounts.forEach((account, index) => {
+    bankFields.forEach((field) => {
+      if (field.required && !String(account[field.key] || "").trim()) {
+        errors[`bank-${index}-${field.key}`] = `请填写${field.label}`;
+      }
+    });
+    const number = String(account.bankAccount || "").replace(/\s+/g, "").toLowerCase();
+    if (number && seen.has(number)) errors[`bank-${index}-bankAccount`] = "账户重复";
+    if (number) seen.add(number);
+  });
   fieldErrors.value = errors;
   return Object.keys(errors).length === 0;
 }
 
 async function saveItem() {
-  if (!editForm.value || saving.value || !validateForm()) return;
+  if (!editForm.value || busy.value) return;
+  if (!supportsBankAccounts.value) {
+    drawerError.value = "银行子表单尚未上线，当前可预览编辑；正式发布后才能保存。";
+    return;
+  }
+  if (!validateForm()) {
+    await nextTick();
+    (document.querySelector('[aria-invalid="true"]') || document.getElementById("company-bank-add"))?.focus();
+    return;
+  }
   saving.value = true;
   drawerError.value = "";
-  const payload = Object.fromEntries(fields.map(({ key }) => [key, String(editForm.value[key] || "").trim()]));
+  const payload = formPayload(editForm.value);
   try {
     const data = isCreating.value
       ? await apiPost("/api/directory/company-entities", payload)
@@ -418,36 +490,50 @@ onBeforeUnmount(() => {
     >
       <table class="company-entity-table w-full select-none border-separate border-spacing-0 text-sm">
         <caption class="sr-only">我司主体资料</caption>
-        <colgroup><col /><col /><col /><col /><col /><col /></colgroup>
+        <colgroup>
+          <col class="w-[56px]" /><col class="w-[240px]" /><col class="w-[190px]" /><col class="w-[320px]" /><col class="w-[145px]" />
+        </colgroup>
+        <colgroup>
+          <col class="w-[200px]" /><col class="w-[140px]" /><col class="w-[260px]" />
+        </colgroup>
         <thead class="sticky top-0 z-10 bg-slate-50 text-slate-700">
           <tr>
-            <th scope="col" class="border-b border-r border-slate-200 px-3 py-3 text-center font-semibold">公司名称</th>
-            <th scope="col" class="border-b border-r border-slate-200 px-3 py-3 text-center font-semibold">税号</th>
-            <th scope="col" class="border-b border-r border-slate-200 px-3 py-3 text-center font-semibold">开户银行</th>
-            <th scope="col" class="border-b border-r border-slate-200 px-3 py-3 text-center font-semibold">账号</th>
-            <th scope="col" class="border-b border-r border-slate-200 px-3 py-3 text-center font-semibold">地址</th>
-            <th scope="col" class="border-b border-slate-200 px-3 py-3 text-center font-semibold">电话</th>
+            <th v-for="label in ['序号', '公司名称', '税号', '地址', '电话']" :key="label" scope="col" rowspan="2" class="border-b border-r border-slate-200 px-3 py-2 text-center align-middle font-semibold">{{ label }}</th>
+            <th scope="colgroup" colspan="3" class="border-b border-slate-200 px-3 py-2 text-center font-semibold">银行账户</th>
+          </tr>
+          <tr>
+            <th v-for="label in ['账户', '行号', '开户行']" :key="label" scope="col" class="border-b border-r border-slate-200 px-3 py-2 text-center font-semibold last:border-r-0">{{ label }}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody
+          v-for="group in companyGroups"
+          :key="group.item.id"
+          class="company-entity-group"
+          :class="group.sequence % 2 ? 'bg-white' : 'bg-slate-50/50'"
+          :data-company-id="group.item.id"
+        >
           <tr
-            v-for="item in filteredItems"
-            :key="item.id"
-            class="cursor-pointer odd:bg-white even:bg-slate-50/50 hover:bg-blue-50/60 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
+            v-for="(account, bankIndex) in group.accounts"
+            :key="bankIndex"
+            class="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
             tabindex="0"
-            :aria-label="`查看我司主体：${item.companyName}`"
-            @click="openRow(item)"
-            @keydown="handleRowKeydown($event, item)"
+            :aria-label="`查看我司主体：${group.item.companyName}，银行账户 ${bankIndex + 1}`"
+            @click="openRow(group.item)"
+            @keydown="handleRowKeydown($event, group.item)"
           >
-            <td class="border-b border-r border-slate-100 px-3 py-3 text-slate-800" :title="item.companyName">{{ item.companyName }}</td>
-            <td class="border-b border-r border-slate-100 px-3 py-3 font-mono text-slate-700" :title="item.taxNumber">{{ item.taxNumber }}</td>
-            <td class="border-b border-r border-slate-100 px-3 py-3 text-slate-700" :title="item.bankName">{{ item.bankName }}</td>
-            <td class="border-b border-r border-slate-100 px-3 py-3 font-mono text-slate-700">{{ item.bankAccount }}</td>
-            <td class="border-b border-r border-slate-100 px-3 py-3 leading-5 text-slate-700" :title="item.address">{{ item.address }}</td>
-            <td class="border-b border-slate-100 px-3 py-3 text-center text-slate-700">{{ item.phone }}</td>
+            <td v-if="bankIndex === 0" :rowspan="group.accounts.length" class="border-b border-r border-slate-200 px-3 py-3 text-center tabular-nums text-slate-500">{{ group.sequence }}</td>
+            <td v-if="bankIndex === 0" :rowspan="group.accounts.length" class="border-b border-r border-slate-200 px-3 py-3 text-slate-800" :title="group.item.companyName">{{ group.item.companyName }}</td>
+            <td v-if="bankIndex === 0" :rowspan="group.accounts.length" class="border-b border-r border-slate-200 px-3 py-3 font-mono text-slate-700">{{ group.item.taxNumber }}</td>
+            <td v-if="bankIndex === 0" :rowspan="group.accounts.length" class="border-b border-r border-slate-200 px-3 py-3 leading-5 text-slate-700" :title="group.item.address">{{ group.item.address }}</td>
+            <td v-if="bankIndex === 0" :rowspan="group.accounts.length" class="border-b border-r border-slate-200 px-3 py-3 text-center text-slate-700">{{ group.item.phone }}</td>
+            <td class="border-b border-r border-slate-200 px-3 py-3 font-mono text-slate-700">{{ account.bankAccount || '—' }}</td>
+            <td class="border-b border-r border-slate-200 px-3 py-3 font-mono text-slate-700">{{ account.bankCode || '—' }}</td>
+            <td class="border-b border-slate-200 px-3 py-3 text-slate-700">{{ account.bankName || '—' }}</td>
           </tr>
-          <tr v-if="!filteredItems.length">
-            <td colspan="6" class="px-4 py-16 text-center text-sm text-slate-400">
+        </tbody>
+        <tbody v-if="!filteredItems.length">
+          <tr>
+            <td colspan="8" class="px-4 py-16 text-center text-sm text-slate-400">
               {{ items.length && keyword.trim() ? "没有匹配的我司主体" : "暂无我司主体" }}
             </td>
           </tr>
@@ -543,12 +629,71 @@ onBeforeUnmount(() => {
           </div>
         </form>
       </section>
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm" data-ai-section="auth.company-entity.banks" aria-labelledby="auth-company-banks-title">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div class="h-3.5 w-1 rounded-sm bg-blue-600" aria-hidden="true" />
+            <h3 id="auth-company-banks-title" class="text-[13px] font-semibold text-slate-900">银行账户</h3>
+            <span class="text-xs tabular-nums text-slate-400">{{ displayedAccounts.length }} 个</span>
+          </div>
+          <button v-if="isEditing" id="company-bank-add" type="button" class="inline-flex h-8 items-center gap-1 rounded-md border border-slate-200 px-2 text-xs font-medium text-blue-600 hover:bg-blue-50 disabled:opacity-50" :disabled="busy || editForm.bankAccounts.length >= 100" @click="addBankAccount">
+            <Plus class="h-3.5 w-3.5" aria-hidden="true" />新增银行账户
+          </button>
+        </div>
+        <p class="mb-3 text-xs leading-5 text-slate-500">第一行账户用于合同、订单默认取数；行号可选填。</p>
+        <p v-if="isEditing && !supportsBankAccounts" class="mb-3 rounded-md bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-800" role="status">银行子表单尚未上线，当前可预览编辑，正式发布后可保存。</p>
+        <div class="overflow-x-auto rounded-md border border-slate-200" role="region" aria-label="银行账户子表单" tabindex="0" @keydown="handleTableKeydown">
+          <table class="company-bank-table w-full border-separate border-spacing-0 text-sm">
+            <caption class="sr-only">银行账户明细</caption>
+            <thead class="bg-slate-50">
+              <tr>
+                <th v-for="field in bankFields" :key="field.key" scope="col" class="border-b border-r border-slate-200 px-2 py-2 text-left text-xs font-medium text-slate-500">
+                  <span class="inline-flex items-center gap-1"><component :is="field.icon" class="h-3.5 w-3.5" aria-hidden="true" />{{ field.label }}<span v-if="isEditing && field.required" class="text-red-500" aria-hidden="true">*</span></span>
+                </th>
+                <th v-if="isEditing" scope="col" class="w-9 border-b border-slate-200"><span class="sr-only">操作</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(account, index) in displayedAccounts" :key="account._key ?? index">
+                <td v-for="field in bankFields" :key="field.key" class="border-r border-slate-200 p-2 align-top">
+                  <template v-if="isEditing">
+                    <label :for="`company-bank-${index}-${field.key}`" class="sr-only">银行账户 {{ index + 1 }} {{ field.label }}</label>
+                    <input
+                      :id="`company-bank-${index}-${field.key}`"
+                      v-model="account[field.key]"
+                      :required="field.required"
+                      :maxlength="field.maxLength"
+                      type="text"
+                      class="h-8 w-full min-w-0 rounded-md border px-2 text-sm text-slate-800 outline-none focus:ring-2"
+                      :class="[
+                        field.key === 'bankName' ? '' : 'font-mono tabular-nums',
+                        fieldErrors[`bank-${index}-${field.key}`] ? 'border-red-400 focus:ring-red-100' : 'border-slate-200 focus:border-blue-400 focus:ring-blue-100',
+                      ]"
+                      :aria-invalid="Boolean(fieldErrors[`bank-${index}-${field.key}`])"
+                      :aria-describedby="fieldErrors[`bank-${index}-${field.key}`] ? `company-bank-${index}-${field.key}-error` : undefined"
+                      @input="fieldErrors[`bank-${index}-${field.key}`] = ''"
+                      @keydown.enter.prevent="saveItem"
+                    />
+                    <p v-if="fieldErrors[`bank-${index}-${field.key}`]" :id="`company-bank-${index}-${field.key}-error`" class="mt-1 text-xs text-red-600" role="alert">{{ fieldErrors[`bank-${index}-${field.key}`] }}</p>
+                  </template>
+                  <p v-else class="break-words text-sm leading-6 text-slate-800" :class="field.key === 'bankName' ? '' : 'font-mono tabular-nums'">{{ account[field.key] || '—' }}</p>
+                </td>
+                <td v-if="isEditing" class="p-1 align-top">
+                  <button type="button" class="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" :aria-label="`移除银行账户 ${index + 1}`" @click="removeBankAccount(index)"><Trash2 class="h-3.5 w-3.5" aria-hidden="true" /></button>
+                </td>
+              </tr>
+              <tr v-if="!displayedAccounts.length"><td :colspan="isEditing ? 4 : 3" class="px-3 py-6 text-center text-sm text-slate-400">暂无银行账户</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-if="fieldErrors.bankAccounts" class="mt-2 text-xs text-red-600" role="alert">{{ fieldErrors.bankAccounts }}</p>
+      </section>
     </div>
 
     <div v-if="drawerError" class="shrink-0 border-t border-red-100 bg-red-50 px-5 py-2 text-center text-xs font-medium text-red-600" role="alert">{{ drawerError }}</div>
     <footer class="flex shrink-0 flex-wrap items-center justify-center gap-3 border-t border-slate-100 bg-white px-6 py-4">
       <template v-if="isEditing">
-        <button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-blue-600 px-8 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none" :disabled="saving" data-ai-action="auth.company-entity.save" @click="saveItem">
+        <button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-blue-600 px-8 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none" :disabled="saving || !supportsBankAccounts" data-ai-action="auth.company-entity.save" @click="saveItem">
           <Loader2 v-if="saving" class="h-4 w-4 animate-spin" aria-hidden="true" />
           <Save v-else class="h-4 w-4" aria-hidden="true" />
           {{ saving ? "保存中..." : "保存" }}
@@ -593,13 +738,14 @@ onBeforeUnmount(() => {
 }
 
 .company-entity-table {
-  min-width: 1410px;
+  min-width: 1550px;
 }
 
-.company-entity-table col:nth-child(1) { width: 240px; }
-.company-entity-table col:nth-child(2) { width: 190px; }
-.company-entity-table col:nth-child(3) { width: 270px; }
-.company-entity-table col:nth-child(4) { width: 180px; }
-.company-entity-table col:nth-child(5) { width: 380px; }
-.company-entity-table col:nth-child(6) { width: 150px; }
+.company-entity-group:hover,
+.company-entity-group:focus-within { background: #eff6ff; }
+.company-bank-table { min-width: 380px; table-layout: fixed; }
+.company-bank-table th:nth-child(1) { width: 32%; }
+.company-bank-table th:nth-child(2) { width: 36%; }
+.company-bank-table td:last-child { border-right: 0; }
+.company-bank-table tr:not(:last-child) td { border-bottom: 1px solid #e2e8f0; }
 </style>

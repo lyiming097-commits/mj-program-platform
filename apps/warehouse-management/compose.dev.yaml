@@ -1,0 +1,130 @@
+# Development-only overrides for warehouse-management.
+#
+# Generate the minimal Auth + Portal + warehouse runtime first:
+#   python3 apps/warehouse-management/scripts/prepare_dev_runtime.py
+#
+# This file is intentionally kept inside the App. It does not replace the
+# manifest-owned production service definitions.
+# Override DEV_DJANGO_ALLOWED_HOSTS if the host LAN address changes; retain
+# localhost and 127.0.0.1 for local access and container health checks.
+# LAN clients automatically use the first FULL_ACCESS_USER_IDS administrator.
+# Set DEV_AUTH_AUTO_LOGIN_LAN=0 to disable automatic login from LAN addresses.
+
+x-warehouse-dev-frontend: &warehouse-dev-frontend
+  image: ${DEV_FRONTEND_NODE_IMAGE:-docker.m.daocloud.io/library/node:22-bookworm-slim}
+  command:
+    - sh
+    - -c
+    - >-
+      lock_hash="$$(sha256sum package-lock.json | cut -d ' ' -f 1)";
+      installed_hash="$$(cat node_modules/.mj-package-lock.sha256 2>/dev/null || true)";
+      if [ ! -x node_modules/.bin/vite ] || [ "$$lock_hash" != "$$installed_hash" ]; then
+        npm ci && printf '%s' "$$lock_hash" > node_modules/.mj-package-lock.sha256;
+      fi;
+      exec npm run dev -- --host 0.0.0.0 --port 80 --strictPort
+  environment:
+    NODE_ENV: development
+    NPM_CONFIG_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    VITE_HMR: "1"
+    CHOKIDAR_USEPOLLING: ${DEV_FILE_WATCH_USE_POLLING:-1}
+    CHOKIDAR_INTERVAL: ${DEV_FILE_WATCH_INTERVAL:-200}
+  healthcheck:
+    disable: true
+
+services:
+  gateway:
+    restart: "no"
+    ports: !override
+      - "0.0.0.0:${DEV_GATEWAY_HTTP_PORT:-18081}:80"
+    volumes: !override
+      - ./apps/warehouse-management/.runtime/nginx.conf:/etc/nginx/nginx.conf:ro
+
+  auth-backend:
+    restart: "no"
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: "${DEV_DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,192.168.16.134}"
+      AUTH_DEV_LOGIN_ENABLED: "1"
+      AUTH_DEV_LOGIN_ALLOW_LAN: "${DEV_AUTH_AUTO_LOGIN_LAN:-1}"
+      RUN_SYNC_INTERNAL_SERVICES: "1"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/live', timeout=3).read()
+
+  portal-backend:
+    restart: "no"
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: "${DEV_DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,192.168.16.134}"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./apps/portal/backend:/app
+      - ./packages/platform-backend/platform_auth:/app/platform_auth
+
+  auth-frontend:
+    restart: "no"
+
+  portal-frontend:
+    <<: *warehouse-dev-frontend
+    restart: "no"
+    build: !reset null
+    working_dir: /workspace
+    volumes:
+      - ./apps/portal/frontend:/workspace
+      - ./packages/platform-ui:/platform-ui
+      - dev_portal_frontend_node_modules:/workspace/node_modules
+
+  warehouse-management-backend:
+    restart: "no"
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: "${DEV_DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,192.168.16.134},warehouse-management-backend"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./apps/warehouse-management/backend:/app
+      - ./packages/platform-backend/platform_auth:/app/platform_auth
+
+  warehouse-management-frontend:
+    <<: *warehouse-dev-frontend
+    restart: "no"
+    build: !reset null
+    working_dir: /workspace
+    volumes:
+      - ./apps/warehouse-management/frontend:/workspace
+      - ./packages/platform-ui:/platform-ui
+      - dev_warehouse_management_frontend_node_modules:/workspace/node_modules
+
+  warehouse-management-procurement-worker:
+    restart: "no"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./apps/warehouse-management/backend:/app
+      - ./packages/platform-backend/platform_auth:/app/platform_auth
+
+  auth-postgres:
+    restart: "no"
+
+  auth-sync-worker:
+    restart: "no"
+
+  auth-sync-scheduler:
+    restart: "no"
+
+  portal-postgres:
+    restart: "no"
+
+  warehouse-management-postgres:
+    restart: "no"
+
+  redis:
+    restart: "no"
+
+volumes:
+  dev_portal_frontend_node_modules:
+  dev_warehouse_management_frontend_node_modules:

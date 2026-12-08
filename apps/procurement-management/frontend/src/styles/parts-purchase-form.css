@@ -1,0 +1,95 @@
+/* Desktop parts registration uses the same density and grouping as intake approval. */
+.pm-dialog.pm-parts-purchase-dialog.pm-dialog-wide { width: 1200px; }
+.pm-parts-purchase-dialog .pm-dialog-header > div { min-width: 0; }
+.pm-parts-purchase-dialog .pm-dialog-header p { overflow-wrap: anywhere; }
+.pm-parts-purchase-dialog .pm-dialog-body { background: var(--mj-workspace); }
+.pm-parts-form { display: grid; gap: 12px; min-width: 0; }
+.pm-parts-card {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--mj-border) 78%, var(--mj-body));
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+.pm-parts-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.pm-parts-heading h3 { margin: 0; color: var(--mj-text); font-size: 14px; line-height: 20px; }
+.pm-parts-heading > span { color: var(--mj-muted); font-size: 12px; line-height: 18px; text-align: right; overflow-wrap: anywhere; }
+.pm-parts-overview { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.pm-parts-overview > div { min-width: 0; }
+.pm-parts-overview dt { color: var(--mj-muted); font-size: 12px; line-height: 18px; }
+.pm-parts-overview dd { margin: 3px 0 0; color: var(--mj-text); line-height: 20px; overflow-wrap: anywhere; }
+.pm-parts-overview small { display: block; color: var(--mj-muted); font-size: 12px; }
+.pm-parts-materials-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-bottom: 8px; }
+.pm-parts-materials-header .pm-parts-heading { flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 8px; margin: 0; }
+.pm-parts-materials-header .pm-parts-heading h3 { white-space: nowrap; }
+.pm-parts-materials-header .pm-parts-heading > span { text-align: left; }
+.pm-parts-inventory { margin-left: auto; font-size: 12px; }
+.pm-parts-inventory > span { overflow-wrap: anywhere; }
+.pm-parts-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
+.pm-parts-toolbar .pm-order-mode.is-compact { flex: 0 0 auto; flex-wrap: nowrap; padding: 0; white-space: nowrap; }
+.pm-parts-toolbar .pm-order-mode select { height: var(--mj-control-height); padding: 5px 8px; border-color: var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface); color: var(--mj-body); font: inherit; }
+.pm-parts-selection { flex: 1 1 auto; color: var(--mj-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pm-parts-batch-date { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mj-space-2, 8px); margin-left: auto; }
+.pm-parts-batch-date > .pm-field { display: flex; flex-direction: row; align-items: center; gap: var(--mj-space-2, 8px); margin: 0; }
+.pm-parts-batch-date > .pm-field > span { white-space: nowrap; }
+.pm-parts-batch-date input[type=date] { width: auto; }
+.pm-parts-batch-summary { display: block; color: var(--mj-text); line-height: 20px; }
+.pm-parts-materials :is(.pm-parts-inventory, .pm-parts-toolbar) .pm-button { min-height: var(--mj-control-height); }
+.pm-parts-purchase-dialog .pm-parts-checkbox { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; width: auto; margin: 0; color: var(--mj-text); font-size: 13px; cursor: pointer; }
+.pm-parts-purchase-dialog .pm-parts-checkbox input, .pm-parts-table input[type=checkbox] { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--mj-primary); }
+.pm-parts-checkbox > .pm-disabled-hint { display: inline-flex; align-items: center; }
+.pm-parts-table { max-height: 360px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); }
+.pm-parts-table .pm-table { table-layout: fixed; }
+.pm-parts-table .pm-table :is(th, td) { padding: 8px; }
+.pm-parts-table .pm-table td { vertical-align: top; white-space: normal; }
+.pm-parts-table .pm-table :is(th, td):first-child { text-align: center; }
+.pm-parts-cell { display: grid; gap: 6px; min-width: 0; }
+.pm-parts-cell > .pm-link { justify-self: start; text-align: left; }
+.pm-parts-cell small { margin: 0; color: var(--mj-muted); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+.pm-parts-purchase-dialog .pm-parts-table input:is([type=number], [type=date]) { width: 100%; min-width: 0; height: var(--mj-control-height); padding: 6px 8px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface); color: var(--mj-text); font: inherit; }
+.pm-parts-table input[readonly], .pm-parts-table input:disabled { color: var(--mj-muted); background: var(--mj-surface-soft); }
+.pm-parts-cell output { font-variant-numeric: tabular-nums; }
+.pm-parts-order-status { color: var(--mj-muted); font-size: 12px; }
+.pm-parts-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pm-parts-table:has(.pm-parts-supplier-group) { container-type: inline-size; }
+.pm-parts-supplier-group { position: sticky; left: 0; width: calc(100cqw - 16px); min-width: 0; text-align: left; }
+.pm-parts-supplier-heading, .pm-parts-supplier-actions, .pm-parts-supplier-contract-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pm-parts-supplier-heading { justify-content: space-between; }
+.pm-parts-table .pm-parts-supplier-group button { position: static; left: auto; max-width: none; flex-shrink: 0; }
+.pm-parts-table .pm-parts-supplier-toggle { min-width: 0; padding: 6px 0; }
+.pm-parts-supplier-toggle strong { overflow-wrap: anywhere; }
+.pm-parts-table .pm-parts-supplier-toggle > span { flex-shrink: 0; font-size: 12px; }
+.pm-parts-supplier-actions { margin-left: auto; font-size: 12px; }
+.pm-parts-table .pm-parts-supplier-actions .pm-button { min-height: var(--mj-control-height); padding: 5px 10px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); color: var(--mj-body); background: var(--mj-surface); }
+.pm-parts-table .pm-parts-supplier-actions .pm-primary { color: white; border-color: var(--mj-primary); background: var(--mj-primary); }
+.pm-parts-table .pm-parts-supplier-actions .pm-primary:enabled:hover { background: var(--mj-primary-hover); }
+.pm-parts-table .pm-parts-supplier-group .pm-link { min-height: 32px; padding: 0; color: var(--mj-primary); }
+.pm-parts-supplier-contracts, .pm-parts-supplier-arrivals { display: grid; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.pm-parts-supplier-contracts > li { padding-top: 6px; border-top: 1px solid var(--mj-border); }
+.pm-parts-supplier-contract-heading { font-size: 12px; }
+.pm-parts-supplier-contract-number { min-width: 0; overflow-wrap: anywhere; }
+.pm-parts-supplier-contract-heading > .pm-link:first-of-type { margin-left: auto; }
+.pm-parts-supplier-arrivals > li { display: grid; grid-template-columns: minmax(140px, 2fr) repeat(3, minmax(85px, 1fr)) auto; align-items: center; gap: 8px; padding: 6px 0; font-size: 12px; }
+.pm-parts-supplier-arrivals small { display: block; color: var(--mj-muted); overflow-wrap: anywhere; }
+.pm-parts-purchase-dialog .pm-parts-registration-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 10px 16px; margin-bottom: 12px; }
+.pm-parts-registration-grid > .pm-field { margin: 0; }
+.pm-parts-arrival { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: var(--mj-control-height); margin: 0; }
+.pm-parts-arrival > div { display: inline-flex; align-items: center; gap: 8px; }
+.pm-parts-arrival dt { color: var(--mj-muted); font-size: 12px; }
+.pm-parts-arrival dd { margin: 0; }
+.pm-parts-purchase-dialog .pm-parts-note, .pm-parts-attachments { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 4px 12px; margin: 0 0 10px; }
+.pm-parts-note > span, .pm-parts-attachments > span { padding-top: 8px; color: var(--mj-muted); font-size: 12px; }
+.pm-parts-note textarea { min-height: 64px; }
+.pm-parts-attachments > div { min-width: 0; }
+.pm-parts-file-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pm-parts-file-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.pm-parts-file-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pm-parts-file-list li span { min-width: 0; overflow-wrap: anywhere; }
+.pm-parts-file-list .pm-link { flex-shrink: 0; }
+.pm-parts-form .pm-parts-help { margin: 8px 0 0; color: var(--mj-muted); font-size: 12px; line-height: 18px; }
+.pm-parts-card > .pm-parts-help:first-child { margin: 0; }
+.pm-parts-history summary { width: fit-content; color: var(--mj-muted); cursor: pointer; }
+.pm-parts-history ol { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pm-parts-history li { min-width: 0; padding-top: 10px; border-top: 1px solid var(--mj-border); }
+.pm-parts-record-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.pm-parts-record-note { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }

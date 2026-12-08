@@ -1,0 +1,4 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+@source "../../../../packages/platform-ui/src";
+@source "/platform-ui/src";

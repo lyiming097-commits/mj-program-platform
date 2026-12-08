@@ -1,0 +1,192 @@
+/* Keep the prototype palette; replace its green accents with blue on desktop. */
+.pm-task-drawer-body .pm-info-section.pm-order-progress-summary {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 12px 8px;
+    border-color: #dce3ef;
+    background: #fbfdff;
+  }
+.pm-task-drawer-body .pm-order-progress-summary > .pm-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    color: #66727f;
+    font-size: 12px;
+  }
+.pm-task-drawer-body .pm-order-progress-summary > .pm-section-heading h3 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  }
+.pm-execution-timeline {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #b9c6d4 #edf2f7;
+    overscroll-behavior-x: contain;
+  }
+.pm-execution-timeline::-webkit-scrollbar { height: 8px; }
+.pm-execution-timeline::-webkit-scrollbar-track { background: #edf2f7; border-radius: 999px; }
+.pm-execution-timeline::-webkit-scrollbar-thumb { background: #b9c6d4; border-radius: 999px; }
+.pm-task-drawer-body .pm-execution-timeline .pm-axis-schedule-row, .pm-timeline-nodes {
+    position: static;
+    display: grid;
+    /* Fill wide panels while preserving the minimum track width for scrolling. */
+    grid-template-columns: repeat(var(--pm-axis-count), minmax(var(--pm-axis-node-width), 1fr));
+    gap: var(--pm-axis-node-gap);
+    min-width: var(--pm-axis-min-width);
+    overflow: visible;
+  }
+.pm-execution-timeline .pm-axis-schedule-row { padding: 0 0 2px; pointer-events: auto; }
+.pm-task-drawer-body .pm-execution-timeline .pm-axis-schedule-row > span {
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+    gap: 3px;
+    padding: 0 4px;
+    color: #6a7886;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+.pm-task-drawer-body .pm-execution-timeline .pm-axis-schedule-row small { font-size: 10px; line-height: 1.2; }
+.pm-task-drawer-body .pm-execution-timeline .pm-axis-schedule-row strong {
+    width: fit-content;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #dfedff;
+    color: #044caa;
+    font-size: 11px;
+    line-height: 1.1;
+    font-weight: 900;
+  }
+.pm-task-drawer-body .pm-execution-timeline .pm-axis-schedule-row .urgent strong {
+    background: #ffe7e5;
+    color: #b42318;
+  }
+/* Reserve space for two-line status badges above the aligned node dots. */
+.pm-timeline-nodes { padding-top: 42px; }
+.pm-timeline-node {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 8px;
+    min-width: 76px;
+    /* Keep the status badge inside the node's hit area without moving its contents. */
+    margin-top: -26px;
+    padding: 30px 4px 6px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: center;
+    cursor: pointer;
+  }
+/* Node order stays explicit when disabled hints wrap each button. */
+.pm-timeline-node.has-next::before {
+    content: "";
+    position: absolute;
+    top: 39px;
+    left: calc(50% + 12px);
+    width: calc(100% - 24px);
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb 0 var(--pm-node-progress), #dce4df var(--pm-node-progress) 100%);
+  }
+.pm-timeline-node:focus-visible {
+    outline: 2px solid var(--mj-primary);
+    outline-offset: 2px;
+  }
+.pm-timeline-status {
+    position: absolute;
+    top: 26px;
+    left: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    min-height: 22px;
+    padding: 2px 6px;
+    transform: translate(-50%, -100%);
+    border: 1px solid #d8e2ec;
+    border-radius: 999px;
+    background: #f2f6fa;
+    color: #617080;
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 900;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+.pm-timeline-node:is(.processing, .reviewing) .pm-timeline-status {
+    border-color: #b8cdf0;
+    background: #e7effc;
+    color: #204b92;
+  }
+.pm-timeline-node.passed .pm-timeline-status {
+    border-color: #aac3eb;
+    background: #e0ebfb;
+    color: #1b428b;
+  }
+.pm-timeline-dot {
+    position: relative;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #b9c9c1;
+    border-radius: 999px;
+    background: conic-gradient(#2563eb 0 var(--pm-node-progress), #fff var(--pm-node-progress) 100%);
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+.pm-timeline-node:is(.processing, .reviewing) .pm-timeline-dot { border-color: #82aaf1; }
+.pm-timeline-node.passed .pm-timeline-dot { border-color: #2563eb; background: #2563eb; }
+.pm-timeline-label {
+    position: relative;
+    z-index: 1;
+    color: #60707f;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+.pm-timeline-node.waiting .pm-timeline-label { color: #8a98a8; }
+.pm-timeline-node:is(.processing, .reviewing) .pm-timeline-label { color: #214f9b; }
+.pm-timeline-node.passed .pm-timeline-label { color: #1b428b; }
+.pm-timeline-node.active .pm-timeline-label { color: var(--mj-primary-hover); }
+.pm-timeline-node.active .pm-timeline-label::after {
+    content: "";
+    position: absolute;
+    inset: -3px -8px;
+    z-index: -1;
+    border: 1px solid var(--mj-primary);
+    border-radius: 5px;
+    background: var(--mj-primary-soft);
+    pointer-events: none;
+  }
+.pm-timeline-timing {
+    width: fit-content;
+    max-width: 100%;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #edf2f7;
+    color: #5f6f7f;
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 800;
+  }
+.pm-timeline-timing.ok { background: #def0ff; color: #214f9b; }
+.pm-timeline-timing.urgent { background: #fee4df; color: #b42318; }
+.pm-timeline-timing.running { background: #fff3d6; color: #9a5b00; }

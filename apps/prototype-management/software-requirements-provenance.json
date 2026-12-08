@@ -1,0 +1,545 @@
+{
+  "description": "Copied from the development-management working tree, then adapted within prototype-management. No source runtime imports or business data copied.",
+  "backendSourcesAtCopy": [
+    {
+      "source": "apps/dev-management/backend/dev_management_api/software_defects/models.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/software_defects/models.py",
+      "sha256": "d7069a52daace5108ef160f09984d0e147e82f28c018114facb83715d689e6ec"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/software_defects/serializers.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/software_defects/serializers.py",
+      "sha256": "b7b18bd39ca0c944b852abbcf1fcc6b41281eeddc055b42090fc72ad7901f053"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/software_defects/services.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/software_defects/services.py",
+      "sha256": "7a5f2d00efd3856085c10709a71ba6584050ce3a813c717c5e1cbc8ba5d6983e"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/software_defects/views.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/software_defects/views.py",
+      "sha256": "52ae33bba1291f18479dd8fb819e93ec497e07164bea02156e06e06add1e4444"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/software_defects/urls.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/software_defects/urls.py",
+      "sha256": "072d197c5a5c2fff575a2406067cbea5536e0bdcb546813863163aa547fc9142"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/models.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/models.py",
+      "sha256": "5c681bf322d68bbebf519cb42db8f6ec7872430a932ca6ae921bd4995263a0e6"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/serializers.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/serializers.py",
+      "sha256": "b23f8d3b322117b5396a92b210ac28076323e3e6ec771bd48c9a53c5237c78c3"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/custom_product_service.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/custom_product_service.py",
+      "sha256": "86ff7b86766375483e94703fe2ee53336afd0b6c393ee44183f026bad8c607c0"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/custom_views.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/custom_views.py",
+      "sha256": "92953e4a4a9292186c16e2fe094d351d55f7e575107890cf3fad459e5c047370"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/custom_urls.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/custom_urls.py",
+      "sha256": "dc93c694fe962a0762d8b9a6bc97e0646f5268056e980712885d3b3b06ea66b1"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/comment_serializers.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/comment_serializers.py",
+      "sha256": "9954aef3eef1533111266b50de8926350debf06204892281c7b958c7ecbcfc24"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/comment_services.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/comment_services.py",
+      "sha256": "0b783b2db912b646948ebf5946452cf72a899777a94fbbbc062f9ee9a81e938b"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/comment_views.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/comment_views.py",
+      "sha256": "98686a67c8dc8ab986f1166ebfa120d41ee60e97b03ce3cd814fc1e8b955947e"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/catalogs/comment_urls.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/catalogs/comment_urls.py",
+      "sha256": "a3a253b9b74f965b87feb1b67277b29390bb835e26fa426d63a18c66d0446a41"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/models.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/models.py",
+      "sha256": "19a67a8a7a395808a688ee6a80807a4c0825ad49287d1e8e7b3db47d17a5f198"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/serializers.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/serializers.py",
+      "sha256": "46b12a711802bf140106efe088da9473dcbc53b8375c6034c81a41171601b060"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/services.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/services.py",
+      "sha256": "e28b261638232e51022abfb1f58c066f8cd6fc5d39144ecea11f32e28cf44e26"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/storage.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/storage.py",
+      "sha256": "eb1a249463845aa491ef3bba6cef9e0551b3795e30dce65b8cc4f2ea086d42a6"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/rate_limit.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/rate_limit.py",
+      "sha256": "fb7e6c2bd49c941ec0ed42067afc61def7cc5ad5b5aafd2311d96affa814bcd3"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/views.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/views.py",
+      "sha256": "6045997b1c77acb860da8200b1ed169b39d259861af1d193b9cf44e7377b554e"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/attachments/urls.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/attachments/urls.py",
+      "sha256": "44655d730a0b23a7fbdd04c505a6e9a98414333d0d70a6f001d84641169352ca"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/shared/audit.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/shared/audit.py",
+      "sha256": "9adebc901983637176bc17ce2d22e9f15f0506d859d27a785066a87ec9e694a1"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/shared/audit_snapshots.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/shared/audit_snapshots.py",
+      "sha256": "ecad763e7320661f06f1d09596627955586fa3dd11d225f3d8441de3bc6636df"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/shared/authentication.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/shared/authentication.py",
+      "sha256": "952d6b98187667d387153817e37c1183dcfd08ef0b0a44e81f13d00f275f167f"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/shared/pagination.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/shared/pagination.py",
+      "sha256": "33f4289cb48539cd55c701c450b481acf0da304645fb4ccc26e22f4b5f7a5a6e"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/shared/exceptions.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/shared/exceptions.py",
+      "sha256": "37b3938c078c9411707abac79cae9cc5d7507a936f9265b19ac98863bee21c68"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/shared/services.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/shared/services.py",
+      "sha256": "f719a33b9c9b95677ba8073977c91c0157a7b2178ed51cf19f9462cee62f4a17"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/audit/models.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/audit/models.py",
+      "sha256": "00ee47414f9ee42c3448135aac0f2f136a0d4dfc31b178b27e0f9f0fd5603ef6"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/audit/presentation.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/audit/presentation.py",
+      "sha256": "8ac3ac76e48b421b5bdc14c88fa2a3cf10f67ab54641d39b2bee3f791b9c09cd"
+    },
+    {
+      "source": "apps/dev-management/backend/dev_management_api/requirements/development_periods.py",
+      "target": "apps/prototype-management/backend/prototype_management_api/software_requirements/requirements/development_periods.py",
+      "sha256": "ff14379386b65756dbcc6494db9e839b1e2fcbc6f452255936bbd53f7cfed43d"
+    }
+  ],
+  "frontendVerificationAt": "2026-10-10T05:09:07.469544+00:00",
+  "frontendSourcesAtVerification": [
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectsBoard.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectsBoard.vue",
+      "sourceSha256AtVerification": "e7012f1380ad233686e1a020f9891bd38ba94c931bd7ad5acf359ba741c500c5"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/api/dev-management.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/api/dev-management.js",
+      "sourceSha256AtVerification": "6cda7b86a9b423e16f7f62df55155a5313a9e7229c9de746560e73726fb9b740"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/useDevManagementDirectories.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/useDevManagementDirectories.js",
+      "sourceSha256AtVerification": "312519769bfe030703fca9b11ef26bff660dfc654f8a7d97d9dce4ba316e6b98"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/useDevManagementReferenceData.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/useDevManagementReferenceData.js",
+      "sourceSha256AtVerification": "351e553d9e31d0beebf1776cafa4918fb7d093c2a346acf3e82fda2dcbaa3213"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/DevManagementDetailDrawer.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/DevManagementDetailDrawer.vue",
+      "sourceSha256AtVerification": "db2dc14abc7af9e5246dd9a2140339fbad32a7cd7eaef711809486e5d842242d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/DevManagementLayerTransition.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/DevManagementLayerTransition.vue",
+      "sourceSha256AtVerification": "2be8d9fd25904d23a9a44191e080280d8173d4b77a5501c1a9e4f89eb023f547"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/attachment-upload.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/attachment-upload.js",
+      "sourceSha256AtVerification": "1ca284d965b4e0e4d01865c4a92c0cfab55e27e2841b80b3acf5d2e087417a61"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/attachment-upload-queue.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/attachment-upload-queue.js",
+      "sourceSha256AtVerification": "d19bd704db52cc2632c6930d6fbafbfa823d0fd04c6566049ea951cf7b1d58e7"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/ProductAttachmentLink.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductAttachmentLink.vue",
+      "sourceSha256AtVerification": "d009a0acc4243d49e6ddb3488f5d8e294c4c7c83f5855e149f4d9b7c7f89f514"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/ProductAttachmentPicker.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductAttachmentPicker.vue",
+      "sourceSha256AtVerification": "00d8ae49eab1c6edde6c9a0d10acc4cec2282d0557dddc0f2a0d73edf223fefd"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/useAttachmentUploadQueue.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/useAttachmentUploadQueue.js",
+      "sourceSha256AtVerification": "66ef75550cc8c4ce49164e860fdcc87dfe7c5de7ad8082d818777a5ff05b1f81"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/ProductCatalogCardSummary.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductCatalogCardSummary.vue",
+      "sourceSha256AtVerification": "c5927c02676a157e95e889fb1751a20600858587a307f7dd2130f0d1e70bf900"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/custom-product-level.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/custom-product-level.js",
+      "sourceSha256AtVerification": "8547656784db58fb2eae7b0f66c1eb3830b4ad7852b664a8a79430849ff2487d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/custom-product-tree-type.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/custom-product-tree-type.js",
+      "sourceSha256AtVerification": "272a5a4d34f6780262f94a7b65fecba997de2b635049a7fa78a9b4907706663e"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/ProductFilterSelect.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductFilterSelect.vue",
+      "sourceSha256AtVerification": "d918c9ee03ea9d247f5a45ab37f34fedd223552273e88fd59964e5d8d0f0e5d8"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/RequirementDirectProcessDialog.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/RequirementDirectProcessDialog.vue",
+      "sourceSha256AtVerification": "3ff61a89fc04197eac592acf645594f795f37f2a974a15793f0721cb387bbf81"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectProductDirectoryFilter.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectProductDirectoryFilter.vue",
+      "sourceSha256AtVerification": "d3f3689d26d2164492d6b2da6c1db45b7c8e2bda4e76c00b4fa2e0894aa9760d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectMindMapLoadingPlaceholder.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectMindMapLoadingPlaceholder.vue",
+      "sourceSha256AtVerification": "38edc5087f607bd711756238058cfebfecd67fdc80dbcf4609f0f88bb29bb04a"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-lane-drag.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-lane-drag.js",
+      "sourceSha256AtVerification": "bb194ce311e836300635afdb2123dbae3edb30cdb48df9a7e052ce63a8f130ca"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/software-defect-lane-folding.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/software-defect-lane-folding.js",
+      "sourceSha256AtVerification": "88e810a92bfd668ca25c3bc5721518617307de8d981491b5fa8070a83dae886d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-bulk-update.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-bulk-update.js",
+      "sourceSha256AtVerification": "2a0c572b0a5836b29d9c962a7fd1805abb8ae360d05890b649ff84ef90c1d51c"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-pending-transition.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-pending-transition.js",
+      "sourceSha256AtVerification": "deb3a1172218ca541b559c468d1b4172760293e938f8eddab690cdabdec9af81"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-card-content.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-card-content.js",
+      "sourceSha256AtVerification": "9b37e6beb3ebf0ddd7ab6c8627746b5853d07b97871e60c52cbb706267a3dfdd"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-development-period.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-development-period.js",
+      "sourceSha256AtVerification": "f118153907fc25b57b4c1e87838550f607edc4b1b39e66a0f66c77385aba9fa3"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-stage.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-stage.js",
+      "sourceSha256AtVerification": "f3cf8b611896ee5e6e781e2622cf5f0e4f0a1fbf6acab3bf9715bc7814153a54"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectCustomTreesWorkspace.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectCustomTreesWorkspace.vue",
+      "sourceSha256AtVerification": "4d0ba15abcac204aef96cef3510dd61c94fb5265f8b9ac1f183d9feb0f880bd7"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectBatchToolbar.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectBatchToolbar.vue",
+      "sourceSha256AtVerification": "9731e190dfe812c5da87889916049367bd265795baa25e0bbf33ed4d68e87958"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectPartitionView.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectPartitionView.vue",
+      "sourceSha256AtVerification": "79575a3333c6d372d4099e1a454d93b5e6e9874a4011f303e7943efd88f53805"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectScopeRequirementsDialog.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectScopeRequirementsDialog.vue",
+      "sourceSha256AtVerification": "4d204e30fa50e3cf1271d3ccf12531e9feb320ed95eb58eea0dd31ebbeb8a21a"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/software-defect-partition.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/software-defect-partition.js",
+      "sourceSha256AtVerification": "b959c8da32090e99f0a5b73afc7a6697069806d3f4e52cec8a454a7e3d020579"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/software-defect-navigation.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/software-defect-navigation.js",
+      "sourceSha256AtVerification": "12bf0342132801b9f8ab187d07301e6edab4586808ad7189c6b363ba0b125a53"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-product-preview.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-product-preview.js",
+      "sourceSha256AtVerification": "81a1236ea990f37059468fcdf1bdacad317ca3aee89f519aa05337501321f25b"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-creator-display.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-creator-display.js",
+      "sourceSha256AtVerification": "628b3fe57c907f9f3fca29ea604ef1d6706f32a4d9c39139fa911171b7a63db8"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/software-defect-product-tree.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/software-defect-product-tree.js",
+      "sourceSha256AtVerification": "7f13d6c36e4813ffd22623533159828f58f7451deeaef3a2e6939646b7bd8ae7"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/software-defect-series-lanes.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/software-defect-series-lanes.js",
+      "sourceSha256AtVerification": "03dd6d799e27a7dd1b29ac9e29e54464636e6149b2d43574fe8f231f8c913b00"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-product-directory-filter.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-product-directory-filter.js",
+      "sourceSha256AtVerification": "981ae9129e2f586d7a5e38bf6f6cb9e96954642c9533d0164a8ee56ea13cfe51"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/UnsavedChangesDialog.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/UnsavedChangesDialog.vue",
+      "sourceSha256AtVerification": "ba6bf6fd459be1e5f7b616f1583f199b068a309d3952048bc24f8866d0e1abac"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/product-catalog-selection.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/product-catalog-selection.js",
+      "sourceSha256AtVerification": "81eec7052a7c51ef5f1b5b3b0ca981acc6515beac4dcad2e9af7de35b7846062"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/useDevManagementNotifications.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/useDevManagementNotifications.js",
+      "sourceSha256AtVerification": "41487233aa6b08179a3c5df924f10c0f75be54c837b6e517b65805829fade68d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/dialog-draft-state.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/dialog-draft-state.js",
+      "sourceSha256AtVerification": "b2546a0455258068a07be209663a035cba7e358ca795303ed46ab9bfd622f2dd"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/useRequirementPagePolling.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/useRequirementPagePolling.js",
+      "sourceSha256AtVerification": "729df3586f9ecc07226cec3b1a58a02b86a5dd5be41f6f5e6843331c88e7faa0"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/product-comments.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/product-comments.js",
+      "sourceSha256AtVerification": "b72cd5ae6eefd93f70a5cb12121ed31c0df24685dae6890cb861d0cb0e4234ce"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/config.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/config.js",
+      "sourceSha256AtVerification": "4ae6e726f963caae354f9caa9c6ac7b86f5abd2ec0f3b088e07ca7bd4b56bc3d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/ProductAttachmentPreview.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductAttachmentPreview.vue",
+      "sourceSha256AtVerification": "3fc67cf1737b3e46732a8f85959ee349e37a7e6266f8650506eb25ca2fbb114d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/attachment-preview.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/attachment-preview.js",
+      "sourceSha256AtVerification": "7e2c412ca6168d49997441b62ec5816dd759d27ab57d31bf74c9d941d6482f73"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/product-catalog-card-fit.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/product-catalog-card-fit.js",
+      "sourceSha256AtVerification": "7560e199b7979a55f56ca0e31e5e7151c97de8634302ab57d87f2d5850205e96"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/requirement-mind-map-expansion.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/requirement-mind-map-expansion.js",
+      "sourceSha256AtVerification": "c4f1f221a7227ae99884a2e6f48be9f4dde271372e97d07ef425f0622bcfef80"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/CustomProductFormDialog.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/CustomProductFormDialog.vue",
+      "sourceSha256AtVerification": "c12bfb3716b16fd5ef7a566adfb7609adf9c3bae1b26a48d7c7fe6e2b7b4be0a"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/CustomProductTreeDialog.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/CustomProductTreeDialog.vue",
+      "sourceSha256AtVerification": "0a919140bcf61b6911eb7fff4ea978e03b1b05a5cc496365b412325962e8817d"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/custom-product-node-order.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/custom-product-node-order.js",
+      "sourceSha256AtVerification": "a84ccae48b92ca467faedc3db861ff8d24c8dca213ce3e471f2a8fc4a339e6fd"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/custom-product-form.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/custom-product-form.js",
+      "sourceSha256AtVerification": "2fcf5a33c5db1cc186b39fd61ea3635c93db90a17055132af37c8169dae297ef"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/software-defect-mind-map-context.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/software-defect-mind-map-context.js",
+      "sourceSha256AtVerification": "a2127ce741327d8812bc27f7a1de8a97389c9202a3894fd11f70d00d03e1db2c"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectMindMapCanvas.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectMindMapCanvas.vue",
+      "sourceSha256AtVerification": "5331b95548895027047b7718196f10090fd71f89a98d9031fb54104d82722ac6"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectPartitionNode.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectPartitionNode.vue",
+      "sourceSha256AtVerification": "3955000f696d3f626f58fc92e2bf1027d761f3bd071a9d76eef1c76d7bec51f3"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/DevManagementLoadingState.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/DevManagementLoadingState.vue",
+      "sourceSha256AtVerification": "b5454d8715a39038d95fae72f68a1b2b0d857c3e4bd15dfe11fa937e4a3d6621"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/tree-order.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/tree-order.js",
+      "sourceSha256AtVerification": "f8441e6ec9a44c8d778feef996230f9da857a9dce7b39e8398775acf05ff96d9"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/ProductCommentPopover.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductCommentPopover.vue",
+      "sourceSha256AtVerification": "8fdbdd4a1fbe737a80e97bbc80767686f40db66663f28ddaf38a714797afd176"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectMindMapCard.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectMindMapCard.vue",
+      "sourceSha256AtVerification": "34ad52acc55aeafe025ebb07f9a911ce61c6bb25574cc53493b34265044472fb"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectMindMapStats.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectMindMapStats.vue",
+      "sourceSha256AtVerification": "9d0858dd490e04640535622cf5c8c38e7e2a2f1a9bc357683b785f5816174b11"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/useProductCommentCounts.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/useProductCommentCounts.js",
+      "sourceSha256AtVerification": "79412eb6f6b7f880f8526eaaccf78ae7a98ab45f49cbdd4e6760e77d565c6508"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-mind-map-layout.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-mind-map-layout.js",
+      "sourceSha256AtVerification": "8240ed8d8cef9c4942bceb46efb13cc8da37917fc503dd09bb53423398f950cf"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/canvas-viewport.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/canvas-viewport.js",
+      "sourceSha256AtVerification": "19d502b8a35fd39c83a86ef07b55612384749afb2325fd32b6eabc1406513086"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/requirement-mind-map-zoom.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/requirement-mind-map-zoom.js",
+      "sourceSha256AtVerification": "f9daa026acdfcd8d7db3e368de6deb964289821a32d8fa0fa0b2d7138b70c8b8"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectPartitionEntry.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectPartitionEntry.vue",
+      "sourceSha256AtVerification": "0b4d4a5f5e9bad53b0cd1cbfd48c1a8124051dfcba12349314fe89d7e3d826f0"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/data/product-comment-drafts.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/data/product-comment-drafts.js",
+      "sourceSha256AtVerification": "2cf7a3f94354977bfad9b8aa7eabe782b912a776a668ebb89a48e30533e74721"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/product-comment-position.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/product-comment-position.js",
+      "sourceSha256AtVerification": "bab4e03295fd849d4ef3ca46f64a1b958abbba01abb9c6db69196ac2a1b4a0f3"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/SoftwareDefectMindMapCardFooter.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/SoftwareDefectMindMapCardFooter.vue",
+      "sourceSha256AtVerification": "8c348f5b112e1bf6b12ddcbca9952f50d80c87079f498c8a48529e33e5386090"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-mind-map-card-fit.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-mind-map-card-fit.js",
+      "sourceSha256AtVerification": "3bc68c73a8efefc7b42ff3a9c8327bfd16a91f005aa189405bc3f585f8d83075"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/product-development/requirement-mind-map-stats.js",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/product-development/requirement-mind-map-stats.js",
+      "sourceSha256AtVerification": "5ffca93aa1e7ee152f00ee91bac68d42ffb331a4bb66d86e6c7fe9f17d5a9178"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/GeneralSettingsBoard.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/SoftwareDirectoryManager.vue",
+      "sourceSha256AtVerification": "59a9c99b516dfbc4b44ecdbd618c2eed9da03dc713098b3599b125c064814a60",
+      "copiedPortion": "Software catalog tree maintenance only"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/DevManagementToast.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/Toast.vue",
+      "sourceSha256AtVerification": "4d3b1652bfe992d4fd2a8cc15aa2b1b4aef2ad19e8e4d65f3b2ee9a699a68a0e"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/components/AttachmentUploadPanel.vue",
+      "target": "apps/prototype-management/frontend/src/software-requirements/components/AttachmentUploadPanel.vue",
+      "sourceSha256AtVerification": "b5e2593ffa5ac940c4fad28b8f96213ff0976cc37c45fda3328b25ea1363208f"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/styles.css",
+      "target": "apps/prototype-management/frontend/src/software-requirements/styles.css",
+      "sourceSha256AtVerification": "0d566a636d064d37dc32898184ac5ac5d6cc3008ed1bed6c208e6d3095389b2a",
+      "copiedPortion": "Domain styles and motion only; global host styles excluded"
+    },
+    {
+      "source": "apps/dev-management/frontend/src/api/progress-upload.js",
+      "target": "apps/prototype-management/frontend/src/api/progress-upload.js",
+      "sourceSha256AtVerification": "791f72298ee8a87f68a58d81cb2a4eeb554dd9a2a13c133eaf3d00646c86a3ad"
+    }
+  ],
+  "adaptations": [
+    "Independent APIs, model labels, tables and media storage",
+    "Target view/edit/admin permissions and Auth directory adapter",
+    "Remove project conversion/linking and hardware/task/version/archive runtime dependencies",
+    "Host navigation, identity and draft guards; shared PlatformDetailDrawer",
+    "Software-only catalogs and locally scoped styles/notifications",
+    "Desktop System Settings / General reuses the copied software directory manager. Software requirements directory shortcut goes to the same route. Mobile permissions entry unchanged; no new backend API or model."
+  ],
+  "settingsPageFrameSource": {
+    "source": "apps/dev-management/frontend/src/components/GeneralSettingsBoard.vue",
+    "target": "apps/prototype-management/frontend/src/software-requirements/GeneralSettingsWorkspace.vue",
+    "sourceSha256AtCopy": "59a9c99b516dfbc4b44ecdbd618c2eed9da03dc713098b3599b125c064814a60",
+    "copiedPortion": "General page header/content frame and scoped layout styles; existing software-only directory manager reused",
+    "copiedAt": "2026-10-10T06:00:44.600051+00:00"
+  }
+}

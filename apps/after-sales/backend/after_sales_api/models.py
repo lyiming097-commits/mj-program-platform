@@ -813,8 +813,12 @@ class PrivateAttachment(models.Model):
     TARGET_RESOURCE = "resource"
     TARGET_CASE = "case"
     TARGET_PROVIDER_APPLICATION = "provider_application"
+    TARGET_PRESALES_TASK = "presales_task"
+    TARGET_PRESALES_REVIEW = "presales_review"
     TARGET_MIDSALES_PROOF = "midsales_proof"
     TARGET_CHOICES = [
+        (TARGET_PRESALES_TASK, "售前任务存档"),
+        (TARGET_PRESALES_REVIEW, "售前任务修改意见"),
         (TARGET_TICKET, "服务工单"),
         (TARGET_FEEDBACK, "现场反馈"),
         (TARGET_PROJECT_NODE, "项目节点"),
@@ -873,3 +877,6 @@ class PrivateAttachment(models.Model):
 # Approval models live separately so their append-only history stays isolated
 # from the core project schema.
 from .approval_models import PresalesApprovalRevision, PresalesApprovalStep  # noqa: E402,F401
+
+# Separate from the legacy node-round schedule index.
+from .presales_task_models import PresalesTask, PresalesWorkLog, PresalesTaskReview  # noqa: E402,F401

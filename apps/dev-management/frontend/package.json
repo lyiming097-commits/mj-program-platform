@@ -1,0 +1,26 @@
+{
+  "name": "mj-dev-management-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "test": "node --test build/manual-chunks.test.js src/api/*.test.js src/components/*.test.js src/components/product-development/*.test.js src/data/*.test.js"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.27.0",
+    "@vue-flow/core": "^1.48.2",
+    "dompurify": "^3.2.6",
+    "mammoth": "^1.10.0",
+    "papaparse": "5.7.0",
+    "read-excel-file": "9.3.10",
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.12",
+    "@vitejs/plugin-vue": "5.2.4",
+    "tailwindcss": "4.1.12",
+    "vite": "^6.4.3"
+  }
+}

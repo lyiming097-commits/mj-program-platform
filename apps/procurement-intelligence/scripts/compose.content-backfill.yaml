@@ -1,0 +1,10 @@
+services:
+  procurement-intelligence-backend:
+    image: ${PROCUREMENT_CONTENT_IMAGE:?set to the running backend image ID}
+    mem_limit: ${PROCUREMENT_CONTENT_MEMORY_LIMIT:-4g}
+    memswap_limit: ${PROCUREMENT_CONTENT_MEMORY_LIMIT:-4g}
+    init: true
+    healthcheck:
+      disable: true
+    environment:
+      RUN_MIGRATIONS: "0"

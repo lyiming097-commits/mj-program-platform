@@ -1,0 +1,232 @@
+/* The migrated DOM retains business structure. This file owns its platform look. */
+.module-workspace {
+  padding: 0;
+  gap: 12px;
+}
+.module-page-heading { margin: 0; gap: 12px; }
+.module-page-heading h1 { margin: 0 0 4px; font-size: 18px; line-height: 1.5; font-weight: 650; }
+.module-page-heading p { color: var(--mj-muted); font-size: 12px; line-height: 1.6; }
+.module-context-tools { gap: 8px; }
+.module-context-tools select, .module-search input {
+  min-height: var(--mj-control-height);
+  border: 1px solid var(--mj-border);
+  border-radius: var(--mj-control-radius);
+  color: var(--mj-body);
+  background: var(--mj-surface);
+}
+.module-search { margin: 0; color: var(--mj-muted); }
+.module-host { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.procurement-modules {
+  --ink: var(--mj-text);
+  --text: var(--mj-text);
+  --muted: var(--mj-muted);
+  --line: var(--mj-border);
+  --surface: var(--mj-surface);
+  --page: var(--mj-workspace);
+  --brand: var(--mj-primary);
+  --brand-dark: var(--mj-primary-hover);
+  --brand-soft: var(--mj-primary-soft);
+  --green: var(--mj-success);
+  --green-soft: color-mix(in srgb, var(--mj-success) 8%, white);
+  --amber: var(--mj-warning);
+  --amber-soft: color-mix(in srgb, var(--mj-warning) 8%, white);
+  --red: var(--mj-danger);
+  --danger: var(--mj-danger);
+  --red-soft: color-mix(in srgb, var(--mj-danger) 6%, white);
+  --blue: var(--mj-primary);
+  --blue-soft: var(--mj-primary-soft);
+  --shadow: none;
+  min-width: 0;
+  color: var(--mj-text);
+  background: transparent;
+  font: 13px/1.55 var(--mj-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+.procurement-modules * { box-sizing: border-box; }
+.procurement-modules :is(h2,h3,h4,p) { margin-top: 0; }
+.procurement-modules :is(h2,h3,h4) { font-size: 14px; line-height: 1.5; font-weight: 650; }
+.procurement-modules strong { font-weight: 600; }
+.procurement-modules :is(small,.muted,.sr-muted,.field-hint,.sr-eyebrow) { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules button, .procurement-modules :is(input,select,textarea) { font: inherit; }
+.procurement-modules button {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  color: var(--mj-body);
+  background: var(--mj-surface);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+.procurement-modules button:hover:not(:disabled) { border-color: var(--mj-primary); color: var(--mj-primary); background: var(--mj-primary-soft); }
+.procurement-modules button.primary { min-height: 36px; border-color: var(--mj-primary); color: white; background: var(--mj-primary); }
+.procurement-modules button.primary:hover:not(:disabled) { color: white; border-color: var(--mj-primary-hover); background: var(--mj-primary-hover); }
+.procurement-modules button.danger { color: var(--mj-danger); border-color: color-mix(in srgb, var(--mj-danger) 25%, white); background: var(--red-soft); }
+.procurement-modules button:disabled { opacity: .45; cursor: not-allowed; }
+.procurement-modules :is(button,input,select,textarea,[tabindex]):focus-visible { outline: 2px solid var(--mj-primary); outline-offset: 2px; }
+.procurement-modules :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea) {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--mj-border);
+  border-radius: 8px;
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  font-size: 13px;
+  line-height: 20px;
+}
+.procurement-modules input::placeholder, .procurement-modules textarea::placeholder { color: var(--mj-muted); }
+.procurement-modules :is(input,select,textarea):disabled { background: var(--mj-surface-soft); color: var(--mj-muted); cursor: not-allowed; }
+.procurement-modules :is(input[type=checkbox],input[type=radio]) { accent-color: var(--mj-primary); }
+.procurement-modules :is(a,.pl-link,.sr-link,.sa-link) { color: var(--mj-primary); }
+.procurement-modules :is(.pl-link,.sr-link,.sa-link) { min-height: 28px; padding: 2px 4px; border: 0; background: transparent; }
+.procurement-modules :is(.pl-delete,.sr-pending) { color: var(--mj-danger); }
+.procurement-modules :is(.sr-money,.sc-money) { font-weight: 600; }
+
+/* Tabs and directories share the platform's compact selection vocabulary. */
+.procurement-modules :is(.sc-tabs,.task-tabs,.sr-tabs,.ops-pill-tabs,.sc-switch,.sc-queues,.sa-tabs,.fm-tabs,.pp-tabs,.payment-tabs) { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; border: 0; background: transparent; }
+.procurement-modules :is(.sc-tabs,.task-tabs,.sr-tabs,.ops-pill-tabs,.sc-switch,.sc-queues,.sa-tabs,.fm-tabs,.pp-tabs,.payment-tabs) > button {
+  min-height: 32px; padding: 5px 12px; border: 1px solid var(--mj-border); border-radius: 8px;
+  color: var(--mj-body); background: var(--mj-surface); font-size: 13px; font-weight: 500; box-shadow: none;
+}
+.procurement-modules :is(.sc-tabs,.task-tabs,.sr-tabs,.ops-pill-tabs,.sa-tabs,.fm-tabs,.pp-tabs,.payment-tabs) > button.active {
+  border-color: var(--mj-text); color: white; background: var(--mj-text);
+}
+.procurement-modules :is(.sc-switch,.sc-queues) > button.active, .procurement-modules .sr-chip.active { border-color: var(--mj-primary); color: var(--mj-primary); background: var(--mj-primary-soft); }
+.procurement-modules :is(.settings-nav-button,.supplier-result-card,.pl-series-item) {
+  border: 1px solid transparent; border-radius: 8px; color: var(--mj-body); background: var(--mj-surface); box-shadow: none;
+}
+.procurement-modules :is(.settings-nav-button,.supplier-result-card,.pl-series-item).active {
+  border-color: color-mix(in srgb, var(--mj-primary) 28%, white); color: var(--mj-primary); background: var(--mj-primary-soft); box-shadow: none;
+}
+.procurement-modules :is(.settings-nav-button,.supplier-result-card,.pl-series-item):hover:not(:disabled) { background: var(--mj-surface-soft); }
+.procurement-modules :is(.supplier-result-card,.settings-nav-button) { padding: 10px; text-align: left; }
+.procurement-modules :is(.settings-side,.sr-supplier-sidebar) { padding: 12px; }
+.procurement-modules :is(.settings-side-title,.sr-sidebar-head,.pl-current) { padding: 0 0 12px; border-bottom: 1px solid var(--mj-border); }
+.procurement-modules :is(.settings-nav-list,.supplier-result-list) { padding: 8px 0; }
+.procurement-modules :is(.settings-directory-toggle,.sr-sidebar-toggle) { width: 30px; min-height: 30px; padding: 4px; }
+.procurement-modules :is(.pl-owner-name,.sr-settlement-tag,.task-user-chip) {
+  padding: 3px 7px; border: 1px solid var(--mj-border); border-radius: 6px; color: var(--mj-body); background: var(--mj-surface-soft); font-size: 12px;
+}
+
+/* Panels stay flat; emphasis is reserved for actual business state. */
+.procurement-modules :is(.supplier-relation-card,.sr-panel,.settings-side,.settings-main,.settings-config-card,.task-card,.ops-card,.pl-layout,.pp-card,.fm-card,.sa-card,.payment-card) {
+  border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface); box-shadow: none;
+}
+.procurement-modules :is(.settings-main,.task-card,.sr-panel,.supplier-relation-card,.ops-card) { padding: 12px; }
+.procurement-modules :is(.sc-workspace,.settings-board-v2,.sr-workspace,.task-board,.workshop-schedule-board) { min-width: 0; padding: 0; background: transparent; }
+.procurement-modules :is(.settings-hero,.sri-toolbar,.sc-heading,.task-head) {
+  padding: 0 0 12px; margin-bottom: 12px; border: 0; border-bottom: 1px solid var(--mj-border); border-radius: 0; background: transparent; color: var(--mj-body);
+}
+.procurement-modules .settings-hero :is(h2,h3) { display: none; }
+.procurement-modules :is(.settings-hero p,.sri-toolbar small,.sc-heading p) { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules .settings-hero p { margin: 0; }
+.procurement-modules .settings-summary-pills { gap: 6px; }
+.procurement-modules .sc-heading > div > strong { display: none; }
+.procurement-modules :is(.sc-heading > span,.sr-current-meta,.settings-side-heading .muted) { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules :is(.sc-heading p,.sc-heading > span) { margin: 0; }
+.procurement-modules :is(.sc-heading strong,.supplier-relation-current-head h2) { color: var(--mj-text); font-size: 16px; font-weight: 650; }
+.procurement-modules :is(.sc-content,.sr-tab-content) { padding-top: 12px; }
+.procurement-modules :is(.sc-metrics,.pp-summary,.sr-metrics,.task-summary-grid) { gap: 12px; margin-bottom: 12px; }
+.procurement-modules :is(.sc-metrics article,.pp-summary article,.sr-metric,.task-summary-pill) {
+  min-height: 84px; padding: 12px; border: 1px solid var(--mj-border); border-radius: 8px;
+  color: var(--mj-muted); background: var(--mj-surface); box-shadow: none; font-size: 12px; font-weight: 400;
+}
+.procurement-modules :is(.sc-metrics article,.pp-summary article,.sr-metric,.task-summary-pill) strong { color: var(--mj-text); font-size: 24px; line-height: 1.3; font-weight: 650; }
+.procurement-modules :is(.sc-metrics article,.pp-summary article,.sr-metric) small { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules .sr-metric.attention strong, .procurement-modules .task-summary-pill.urgent strong { color: var(--mj-warning); }
+.procurement-modules .task-summary-pill.done strong { color: var(--mj-success); }
+.procurement-modules :is(.sc-toolbar,.fm-toolbar,.task-controls,.pl-filters,.sa-tabs-toolbar) { gap: 8px; margin: 0 0 12px; padding: 0; }
+.procurement-modules .sc-queues { margin: 12px 0; }
+.procurement-modules .pl-stats { padding: 12px 0; color: var(--mj-muted); font-size: 12px; }
+.procurement-modules .pl-stats :is(strong,b) { color: var(--mj-text); font-size: 20px; }
+.procurement-modules .pl-source { padding: 10px 12px; border: 1px solid var(--mj-border); border-radius: 8px; color: var(--mj-muted); background: var(--mj-surface-soft); font-size: 12px; }
+.procurement-modules .pl-series { padding: 8px; border-right: 1px solid var(--mj-border); background: var(--mj-surface-soft); }
+.procurement-modules .pl-series-item { padding: 8px 10px; font-size: 12px; }
+.procurement-modules .pl-series-row { border-bottom: 1px solid var(--mj-border); }
+.procurement-modules .pl-current { padding: 12px; }
+.procurement-modules .pl-filters { padding: 12px; }
+.procurement-modules .pl-heading [data-pl-save] { display: none; }
+.procurement-modules .settings-config-card { border-left-width: 1px; }
+.procurement-modules :is(.settings-stage-row,.settings-rate-item,.settings-toggle-row) { padding: 10px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface-soft); }
+.procurement-modules :is(.settings-chip,.tag,.status-pill,.pp-badge,.task-tag,.pl-lifecycle,.workshop-type-badge) {
+  padding: 3px 7px; border: 1px solid var(--mj-border); border-radius: 5px; color: var(--mj-body); background: var(--mj-surface-soft); font-size: 12px; font-weight: 500;
+}
+.procurement-modules :is(.tag,.status-pill,.pp-badge,.task-tag):is(.progress,.running,.received,.open,.pool,.shipping) { color: var(--mj-primary); background: var(--mj-primary-soft); border-color: color-mix(in srgb,var(--mj-primary) 20%,white); }
+.procurement-modules :is(.tag,.status-pill,.pp-badge,.task-tag):is(.ok,.paid,.done,.success,.pass,.completed,.verified) { color: var(--mj-success); background: var(--green-soft); border-color: color-mix(in srgb,var(--mj-success) 20%,white); }
+.procurement-modules :is(.tag,.status-pill,.pp-badge,.task-tag):is(.warn,.urgent,.warning,.overdue,.partial) { color: var(--mj-warning); background: var(--amber-soft); border-color: color-mix(in srgb,var(--mj-warning) 20%,white); }
+.procurement-modules :is(.tag,.status-pill,.pp-badge,.task-tag):is(.error,.fail,.danger,.returned) { color: var(--mj-danger); background: var(--red-soft); border-color: color-mix(in srgb,var(--mj-danger) 20%,white); }
+
+/* Every wide table scrolls within its own area, with the platform row density. */
+.procurement-modules :is(.table-wrap,.pp-table-scroll,.fm-table-wrap,.supplier-relation-table-wrap,.task-table-wrap,.pl-table-wrap,.sri-preview-wrap,.ops-table-wrap) {
+  min-width: 0; max-width: 100%; overflow: auto; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface);
+  scrollbar-width: thin; scrollbar-color: var(--mj-border) transparent;
+}
+.procurement-modules table { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--mj-body); background: var(--mj-surface); font-size: 13px; }
+.procurement-modules table :is(th,td) { height: 42px; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--mj-table-border); background: var(--mj-surface); text-align: left; vertical-align: middle; font-size: 13px; line-height: 1.5; }
+.procurement-modules table th { color: var(--mj-muted); background: var(--mj-surface-soft); font-weight: 600; white-space: nowrap; }
+.procurement-modules table tbody tr:nth-child(even) > td { background: color-mix(in srgb,var(--mj-surface-soft) 50%,white); }
+.procurement-modules table tbody tr:hover > td { background: var(--mj-primary-soft); }
+.procurement-modules table td :is(strong,b) { color: var(--mj-text); font-size: 13px; font-weight: 600; }
+.procurement-modules table td small { display: block; margin-top: 3px; font-size: 12px; }
+.procurement-modules table td button { min-height: 28px; font-size: 12px; }
+.procurement-modules table :is(.sc-actions,.ops-action-row,.task-action-row) { gap: 6px; }
+.procurement-modules :is(.pp-empty,.fm-empty,.sa-empty,.settings-empty,.empty,.empty-state) { padding: 28px 16px; color: var(--mj-muted); text-align: center; font-size: 13px; }
+.procurement-modules .settings-empty { padding: 12px; border: 1px dashed var(--mj-border); border-radius: 8px; background: var(--mj-surface-soft); text-align: left; }
+.procurement-modules :is(.sr-finance-progress progress,progress) { accent-color: var(--mj-primary); }
+.procurement-modules :is(.sr-progress-row,.supplier-finance-group) { border-bottom: 1px solid var(--mj-border); }
+.procurement-modules :is(.supplier-finance-chip,.sr-product-chips span) { padding: 6px 8px; border: 1px solid var(--mj-border); border-radius: 6px; color: var(--mj-body); background: var(--mj-surface-soft); font-size: 12px; }
+.procurement-modules .workshop-order-tree > summary { padding: 10px 12px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface-soft); }
+.procurement-modules :is(.workshop-order-sequence,.workshop-task-sequence) { color: var(--mj-muted); background: var(--mj-workspace); border-radius: 5px; font-weight: 600; }
+.procurement-modules :is(.ops-process,.sheet-axis-step,.workshop-axis-step) { border: 1px solid var(--mj-border); border-radius: 6px; background: var(--mj-surface); }
+.procurement-modules :is(.ops-process,.sheet-axis-step,.workshop-axis-step).done { color: var(--mj-success); background: var(--green-soft); }
+.procurement-modules :is(.payment-card-head,.payment-card-toolbar) { border-bottom: 1px solid var(--mj-border); }
+.procurement-modules :is(.payment-board-note,.payment-card-title p,.payment-card-meta,.payment-field > label) { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules .payment-board-note { margin: 12px 0; }
+.procurement-modules .payment-summary-pill { padding: 10px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface-soft); }
+.procurement-modules .payment-summary-pill span { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules .payment-pick-result { padding: 4px 8px; min-height: 28px; font-size: 12px; }
+
+/* Shared drawer chrome; the source supplies business sections and fields only. */
+.module-layer-content { background: var(--mj-workspace); }
+.module-layer-content .pm-drawer-header { display: flex; align-items: center; gap: 10px; }
+.module-drawer-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--mj-primary); background: var(--mj-primary-soft); }
+.module-layer-content .pm-drawer-header h2 { flex: 1; font-size: 17px; }
+.module-record-body { padding: 12px; background: var(--mj-workspace); }
+.module-record-body :is(.modal,.pp-dialog,.pt-dialog,.task-action-modal,.workshop-sub-modal) { width: 100%; max-width: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.module-record-body :is(.pt-dialog-head,.workshop-sub-modal-head) { display: none; }
+.module-record-body :is(.modal-body,.pp-dialog-body,.pt-dialog-body,.task-action-body,.workshop-sub-modal-body) { padding: 0; overflow: visible; }
+.module-record-body :is(.section,.detail-section,.pp-section,.pt-section,.fm-section,.sa-section,.task-modal-section,.task-action-section) {
+  padding: 12px; margin-bottom: 12px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface); box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
+}
+.module-record-body :is(h3,.section-title,.pp-section-title,.detail-section-title) { margin-bottom: 12px; padding-left: 8px; border-left: 3px solid var(--mj-primary); color: var(--mj-text); font-size: 14px; font-weight: 650; }
+.module-record-body form { padding: 12px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface); }
+.module-record-body form form { padding: 0; border: 0; }
+.module-record-body :is(.field,.sc-label,.fm-field,.sa-form label,.pp-field) { color: var(--mj-muted); font-size: 12px; font-weight: 400; }
+.module-record-body :is(.pp-facts,.fm-facts,.sa-facts,.task-modal-info) { gap: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface); }
+.module-record-body :is(.pp-facts,.fm-facts,.sa-facts) strong { color: var(--mj-text); font-size: 15px; }
+.module-record-body :is(.modal-actions,.pp-dialog-foot,.pt-form-footer,.as-footer,.task-action-footer,.detail-actions) { position: sticky; bottom: -12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px -12px -12px; padding: 12px; border-top: 1px solid var(--mj-border); background: var(--mj-surface); z-index: 10; }
+.module-record-body :is(.pp-error,.fm-error,[role=alert]) { padding: 8px 10px; border: 1px solid color-mix(in srgb,var(--mj-danger) 25%,white); border-radius: 6px; color: var(--mj-danger); background: var(--red-soft); }
+.module-record-body :is(.sc-alert,.pp-note,.sa-note,.field-hint) { padding: 8px 10px; border-radius: 6px; color: var(--mj-muted); background: var(--mj-surface-soft); font-size: 12px; }
+.module-record-body :is(.sc-alert,.pp-note) { border: 1px solid var(--mj-border); }
+.procurement-modules .as-card { padding: 12px; margin-bottom: 12px; border: 1px solid var(--mj-border); border-radius: 8px; background: var(--mj-surface); }
+.procurement-modules :is(.as-card-head,.as-document-row) { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--mj-border); }
+.procurement-modules :is(.as-card-head p,.as-help,.as-document-meta,.as-empty) { color: var(--mj-muted); font-size: 12px; }
+.procurement-modules .as-badge { padding: 3px 7px; border-radius: 5px; color: var(--mj-primary); background: var(--mj-primary-soft); font-size: 12px; }
+.procurement-modules :is(.pt-table-wrap,.as-table-wrap) { max-width: 100%; overflow: auto; }
+.procurement-module-print { display: none; }
+@media print {
+  body:has(> .procurement-module-print) > :not(.procurement-module-print) { display: none !important; }
+  .procurement-module-print { display: block; padding: 12mm; color: #000; font: 12px/1.5 sans-serif; }
+  .procurement-module-print table { width: 100%; border-collapse: collapse; }
+  .procurement-module-print :is(th,td) { border: 1px solid #64748b; padding: 8px; }
+}
+
+@media (max-width:1050px) {
+  .procurement-modules :is(.supplier-relation-layout,.settings-board-v2) { grid-template-columns: minmax(0,1fr); }
+  .procurement-modules .pl-layout { grid-template-columns: 180px minmax(0,1fr); }
+  .procurement-modules .sc-toolbar { flex-wrap: wrap; }
+}

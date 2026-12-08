@@ -6,6 +6,24 @@ import secrets
 from django.db import models
 
 
+class CountryDirectory(models.Model):
+    """Published platform country directory; APIs never fall back to a seed file."""
+    revision = models.CharField(max_length=64, primary_key=True)
+    source = models.CharField(max_length=128)
+    source_fingerprint = models.CharField(max_length=64)
+    country_count = models.PositiveIntegerField()
+    items = models.JSONField(default=list)
+    is_current = models.BooleanField(default=False)
+    imported_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "platform_country_directories"
+        constraints = [
+            models.UniqueConstraint(fields=["is_current"], condition=models.Q(is_current=True),
+                                    name="one_current_country_directory"),
+        ]
+
+
 class AdministrativeRegionDirectory(models.Model):
     revision = models.CharField(max_length=64, primary_key=True)
     source = models.CharField(max_length=128)
@@ -51,6 +69,7 @@ class PlatformCompanyEntity(models.Model):
     tax_number = models.CharField(max_length=64, unique=True)
     bank_name = models.CharField(max_length=255)
     bank_account = models.CharField(max_length=64)
+    bank_accounts = models.JSONField(default=list, db_default=[], blank=True)
     address = models.CharField(max_length=512)
     phone = models.CharField(max_length=64)
     revision = models.PositiveBigIntegerField(default=1)
@@ -515,7 +534,9 @@ class PlatformNotification(models.Model):
     LEVEL_ORDINARY = "ordinary"
     LEVEL_CONFIRM = "confirm"
     LEVEL_ACCEPT = "accept"
-    LEVEL_CHOICES = [(LEVEL_ORDINARY, "普通通知"), (LEVEL_CONFIRM, "确认"), (LEVEL_ACCEPT, "确认并接受")]
+    LEVEL_CC = "cc"
+    # Keep the legacy choice for historical acknowledgement records only.
+    LEVEL_CHOICES = [(LEVEL_ORDINARY, "普通通知"), (LEVEL_CONFIRM, "确认（历史）"), (LEVEL_ACCEPT, "确认并接受通知"), (LEVEL_CC, "抄送通知")]
     STATUS_DRAFT = "draft"
     STATUS_PUBLISHED = "published"
     STATUS_WITHDRAWN = "withdrawn"
@@ -554,6 +575,7 @@ class NotificationRecipient(models.Model):
     user_id = models.CharField(max_length=64)
     name = models.CharField(max_length=255, blank=True, default="")
     department_names = models.JSONField(default=list, blank=True)
+    level = models.CharField(max_length=12, choices=PlatformNotification.LEVEL_CHOICES, default=PlatformNotification.LEVEL_ORDINARY, db_default=PlatformNotification.LEVEL_ORDINARY)
     read_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

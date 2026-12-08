@@ -1,0 +1,150 @@
+[
+  {
+    "kind": "ledger",
+    "key": "10000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "code": "REPLACE_LEDGER_CODE",
+      "subjectId": "REPLACE_WITH_AUTH_SUBJECT_ID"
+    }
+  },
+  {
+    "kind": "supplier",
+    "key": "10000000-0000-4000-8000-000000000002",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "code": "SUP-EXAMPLE",
+      "name": "示例供应商（仅格式示例）"
+    }
+  },
+  {
+    "kind": "supplierProfile",
+    "key": "10000000-0000-4000-8000-000000000003",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "ledgerId": "10000000-0000-4000-8000-000000000001",
+      "supplierId": "10000000-0000-4000-8000-000000000002"
+    }
+  },
+  {
+    "kind": "series",
+    "key": "10000000-0000-4000-8000-000000000004",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "code": "SERIES-EXAMPLE",
+      "name": "示例产品系列"
+    }
+  },
+  {
+    "kind": "product",
+    "key": "10000000-0000-4000-8000-000000000005",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "name": "示例产品",
+      "seriesId": "10000000-0000-4000-8000-000000000004"
+    }
+  },
+  {
+    "kind": "item",
+    "key": "10000000-0000-4000-8000-000000000006",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "code": "FG-EXAMPLE",
+      "name": "物品格式示例",
+      "unit": "件",
+      "kind": "finished",
+      "defaultSupply": "make",
+      "seriesId": "10000000-0000-4000-8000-000000000004",
+      "catalogProductId": "10000000-0000-4000-8000-000000000005"
+    }
+  },
+  {
+    "kind": "item",
+    "key": "10000000-0000-4000-8000-000000000007",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "code": "MAT-EXAMPLE",
+      "name": "物品格式示例",
+      "unit": "件",
+      "kind": "material",
+      "defaultSupply": "buy",
+      "seriesId": "10000000-0000-4000-8000-000000000004",
+      "catalogProductId": null
+    }
+  },
+  {
+    "kind": "bom",
+    "key": "10000000-0000-4000-8000-000000000008",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000008",
+      "productItemId": "10000000-0000-4000-8000-000000000006",
+      "code": "BOM-EXAMPLE",
+      "name": "BOM 格式示例",
+      "baseOutputQuantity": "1",
+      "lines": [
+        {
+          "lineNo": 1,
+          "parentLineNo": null,
+          "itemId": "10000000-0000-4000-8000-000000000007",
+          "quantity": "2.5",
+          "sourceType": "buy"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "inventory",
+    "key": "inventory:10a3da25ab70e0b77a758e8407b0f6788dcf0f96d3902aab451219b6b028bcbc",
+    "revision": 1,
+    "payload": {
+      "ledgerId": "10000000-0000-4000-8000-000000000001",
+      "itemId": "10000000-0000-4000-8000-000000000007",
+      "sourceApp": "warehouse-management",
+      "warehouseExternalId": "REPLACE_WAREHOUSE_ID",
+      "warehouseName": "仓库名称快照",
+      "qualifiedOnHand": "10",
+      "reservedQuantity": "2",
+      "pendingInspectionQuantity": "3",
+      "asOf": "2026-10-23T00:00:00Z"
+    }
+  },
+  {
+    "kind": "sales",
+    "key": "10000000-0000-4000-8000-000000000009",
+    "revision": 1,
+    "payload": {
+      "id": "10000000-0000-4000-8000-000000000009",
+      "ledgerId": "10000000-0000-4000-8000-000000000001",
+      "sourceApp": "sales",
+      "externalDocumentId": "REPLACE_EXTERNAL_SALES_ID",
+      "number": "SO-EXAMPLE",
+      "title": "销售来源格式示例",
+      "requesterUserId": "REPLACE_WITH_AUTH_EMPLOYEE_ID",
+      "salesUserId": "REPLACE_WITH_AUTH_EMPLOYEE_ID",
+      "customerName": "客户快照",
+      "documentDate": "2026-10-23",
+      "requestedDueDate": "2026-12-31",
+      "lines": [
+        {
+          "itemId": "10000000-0000-4000-8000-000000000006",
+          "itemName": "产品格式示例",
+          "unit": "件",
+          "quantity": "5",
+          "isCustom": true,
+          "customRequirements": {
+            "尺寸": "按图纸",
+            "包装": "单独包装"
+          }
+        }
+      ]
+    }
+  }
+]

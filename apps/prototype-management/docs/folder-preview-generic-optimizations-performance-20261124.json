@@ -1,0 +1,255 @@
+{
+  "sample": {
+    "name": "迈杰智慧教室融合管理平台2.0(1)",
+    "files": 395,
+    "bytes": 42216774,
+    "entry": "双击打开.html",
+    "landing": "home.html?v=465#/home"
+  },
+  "environment": "Server headless Chromium 1440x960; isolated API, real read-only resource bytes; shared CPU; no production writes",
+  "baseline": [
+    {
+      "first_ms": 15599,
+      "reopen_ms": 5972,
+      "raw_bytes": 20144095,
+      "transfer_bytes": 13964713,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 10766.7,
+      "warm_document_prepare_ms": 1210.8,
+      "pack_ms": 274.3,
+      "warm_pack_ms": 265.7,
+      "callback_request_messages": 911,
+      "warm_callback_request_messages": 609,
+      "menu": null
+    },
+    {
+      "first_ms": 16619,
+      "reopen_ms": 5995,
+      "raw_bytes": 20144095,
+      "transfer_bytes": 13964713,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 10917.2,
+      "warm_document_prepare_ms": 1270.4,
+      "pack_ms": 767.9,
+      "warm_pack_ms": 296.5,
+      "callback_request_messages": 912,
+      "warm_callback_request_messages": 609,
+      "menu": null
+    },
+    {
+      "first_ms": 15985,
+      "reopen_ms": 6144,
+      "raw_bytes": 20144095,
+      "transfer_bytes": 13964713,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 10772.1,
+      "warm_document_prepare_ms": 1366.6,
+      "pack_ms": 268.1,
+      "warm_pack_ms": 316.2,
+      "callback_request_messages": 911,
+      "warm_callback_request_messages": 609,
+      "menu": null
+    }
+  ],
+  "optimized": [
+    {
+      "first_ms": 11608,
+      "reopen_ms": 5613,
+      "raw_bytes": 14716687,
+      "transfer_bytes": 8537135,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 5602.8,
+      "warm_document_prepare_ms": 353.6,
+      "pack_ms": 432.0,
+      "warm_pack_ms": 53.6,
+      "callback_request_messages": 28,
+      "warm_callback_request_messages": 5,
+      "menu": [
+        {
+          "classroomMs": 3082,
+          "homeMs": 2644
+        },
+        {
+          "classroomMs": 3081,
+          "homeMs": 2169
+        },
+        {
+          "classroomMs": 2943,
+          "homeMs": 1399
+        }
+      ]
+    },
+    {
+      "first_ms": 10160,
+      "reopen_ms": 5524,
+      "raw_bytes": 14716687,
+      "transfer_bytes": 8537135,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 4688.8,
+      "warm_document_prepare_ms": 298.3,
+      "pack_ms": 406.4,
+      "warm_pack_ms": 35.8,
+      "callback_request_messages": 30,
+      "warm_callback_request_messages": 5,
+      "menu": [
+        {
+          "classroomMs": 3346,
+          "homeMs": 2233
+        },
+        {
+          "classroomMs": 2406,
+          "homeMs": 1512
+        },
+        {
+          "classroomMs": 2255,
+          "homeMs": 2521
+        }
+      ]
+    },
+    {
+      "first_ms": 10999,
+      "reopen_ms": 6156,
+      "raw_bytes": 14716687,
+      "transfer_bytes": 8537135,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 5341.5,
+      "warm_document_prepare_ms": 410.3,
+      "pack_ms": 452.6,
+      "warm_pack_ms": 41.1,
+      "callback_request_messages": 28,
+      "warm_callback_request_messages": 5,
+      "menu": [
+        {
+          "classroomMs": 4583,
+          "homeMs": 2134,
+          "scanCount": 15
+        },
+        {
+          "classroomMs": 3037,
+          "homeMs": 2798,
+          "scanCount": 23
+        },
+        {
+          "classroomMs": 2342,
+          "homeMs": 2669,
+          "scanCount": 31
+        }
+      ]
+    }
+  ],
+  "medians": {
+    "baseline": {
+      "first_ms": 15985,
+      "reopen_ms": 5995,
+      "raw_bytes": 20144095,
+      "transfer_bytes": 13964713,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 10772.1,
+      "warm_document_prepare_ms": 1270.4,
+      "pack_ms": 274.3,
+      "warm_pack_ms": 296.5,
+      "callback_request_messages": 911,
+      "warm_callback_request_messages": 609
+    },
+    "optimized": {
+      "first_ms": 10999,
+      "reopen_ms": 5613,
+      "raw_bytes": 14716687,
+      "transfer_bytes": 8537135,
+      "reopen_raw_bytes": 0,
+      "document_prepare_ms": 5341.5,
+      "warm_document_prepare_ms": 353.6,
+      "pack_ms": 432.0,
+      "warm_pack_ms": 41.1,
+      "callback_request_messages": 28,
+      "warm_callback_request_messages": 5
+    }
+  },
+  "improvement_percent": {
+    "first_ms": 31.2,
+    "reopen_ms": 6.4,
+    "transfer_bytes": 38.9,
+    "document_prepare_ms": 50.4,
+    "warm_document_prepare_ms": 72.2
+  },
+  "menu_baseline": [
+    {
+      "classroomMs": 2599,
+      "homeMs": 532
+    },
+    {
+      "classroomMs": 1915,
+      "homeMs": 1048
+    },
+    {
+      "classroomMs": 2433,
+      "homeMs": 528
+    }
+  ],
+  "menu_baseline_medians": {
+    "classroomMs": 2433,
+    "homeMs": 532
+  },
+  "menu_optimized_medians": {
+    "classroomMs": 3037,
+    "homeMs": 2233
+  },
+  "contemporary_baseline_check": {
+    "first_ms": 16913,
+    "reopen_ms": 6147,
+    "raw_bytes": 20144095,
+    "transfer_bytes": 13964713,
+    "reopen_raw_bytes": 0,
+    "document_prepare_ms": 11161.5,
+    "warm_document_prepare_ms": 1282.1,
+    "pack_ms": 277.2,
+    "warm_pack_ms": 302.6,
+    "callback_request_messages": 911,
+    "warm_callback_request_messages": 609,
+    "menu": [
+      {
+        "classroomMs": 2733,
+        "homeMs": 1171,
+        "scanCount": 0
+      },
+      {
+        "classroomMs": 2034,
+        "homeMs": 1320,
+        "scanCount": 0
+      },
+      {
+        "classroomMs": 2206,
+        "homeMs": 544,
+        "scanCount": 0
+      }
+    ]
+  },
+  "script_microbenchmark": [
+    {
+      "round": 1,
+      "scripts": 203,
+      "changed": 20,
+      "transformMs": 4152
+    },
+    {
+      "round": 2,
+      "scripts": 203,
+      "changed": 20,
+      "transformMs": 2986
+    },
+    {
+      "round": 3,
+      "scripts": 203,
+      "changed": 20,
+      "transformMs": 3453
+    }
+  ],
+  "limits": [
+    "First-load target about 30% reached in this run.",
+    "Warm-open target 20% not reached.",
+    "Menu switching regressed; do not claim navigation speedup.",
+    "Document preparation includes reads, compilation and cache waits; not pure CPU.",
+    "Standalone script benchmark uses Node, not the Chromium worker; not directly comparable to earlier browser timings.",
+    "Callback request counts exclude top-level RPC/progress messages; each callback has one response."
+  ]
+}

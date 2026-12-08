@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { backdropDismiss as vBackdropDismiss } from "@platform-ui/backdrop-dismiss.js"
+import { PlatformUnsavedChangesDialog } from '@platform-ui'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
   AlignLeft, ArrowLeft, ArrowRight, BadgeCheck, Building2, CalendarDays,
@@ -16,15 +17,22 @@ import EmployeePortal from './EmployeePortal.vue'
 import FileUploadField from './FileUploadField.vue'
 import ApprovalSubmitPreview from './ApprovalSubmitPreview.vue'
 import DrawerResizeHandle from './DrawerResizeHandle.vue'
+import FormDesignerLayout from './FormDesignerLayout.vue'
+import PersonnelPicker from './PersonnelPicker.vue'
+import DepartmentPicker from './DepartmentPicker.vue'
+import { departmentLabel, isDepartmentValue } from './department-value'
+import WorkflowAssigneePicker from './WorkflowAssigneePicker.vue'
 import type { PortalCategory } from './portal-applications'
-import type { ApprovalPortalView } from './types'
-import type { AddableWorkflowNodeType, ApprovalButtonConfig, ApprovalWorkspaceTarget, AssigneeMode, AuthUser, ConditionOperator, FieldPermissionLevel, FieldType, FormField, FormSchema, PagePermissions, PageSettings, WorkflowBranch, WorkflowFieldPermission, WorkflowNode, WorkflowNodeType, WorkflowRunResult, WorkflowRunTask, WorkflowSchema } from './types'
+import type { ApprovalPortalView, ApprovalRecordScope } from './types'
+import type { AddableWorkflowNodeType, ApprovalButtonConfig, ApprovalWorkspaceTarget, AssigneeMode, AuthUser, ConditionOperator, FieldPermissionLevel, FieldType, FormField, FormSchema, FormValue, FormValues, PagePermissions, PageSettings, WorkflowBranch, WorkflowFieldPermission, WorkflowNode, WorkflowNodeType, WorkflowRunResult, WorkflowRunTask, WorkflowSchema } from './types'
 import './workflow-runtime.css'
 import './auth.css'
 import { scopedStorage, setStorageUser } from './storage'
 import { initializeSession, disposeSession, loginUrl } from './session'
+import { isPortalEmbedded } from './portal-entry'
 defineProps<{ managementItems: { id: string; label: string }[] }>()
-const emit = defineEmits<{ 'user-change': [AuthUser]; 'page-change': [string]; 'management-page': [string]; 'portal-view-change': [view: ApprovalPortalView]; 'portal-category-change': [category: PortalCategory]; 'editor-change': [state: { form: boolean; workflow: boolean } | null] }>()
+const embeddedInPortal = isPortalEmbedded()
+const emit = defineEmits<{ 'user-change': [AuthUser]; 'page-change': [string]; 'management-page': [string]; 'portal-view-change': [view: ApprovalPortalView]; 'portal-category-change': [category: PortalCategory]; 'editor-change': [state: { form: boolean; workflow: boolean; busy: boolean } | null] }>()
 
 type PaletteItem = { type: FieldType; label: string; icon: typeof AlignLeft }
 const paletteGroups: { title: string; items: PaletteItem[] }[] = [
@@ -105,6 +113,13 @@ function emptyForm(id: string, name: string): FormSchema {
     pageSettings: defaultPageSettings(), permissions: defaultPagePermissions(),
   }
 }
+function emptyApprovalWorkflow(id: string, name: string, formId: string, category: string): WorkflowSchema {
+  return { id, name, category, nodes: [
+    { id: 'start', type: 'start', name: '发起', formId },
+    { id: 'approval', type: 'approval', name: '审批人', assigneeMode: 'specified', assignees: [] },
+    { id: 'end', type: 'end', name: '结束' },
+  ] }
+}
 
 function defaultApprovalButtons(): ApprovalButtonConfig[] {
   return [
@@ -149,7 +164,8 @@ const selectedWorkflowBranchId = ref<string | null>(null)
 const workflowInspectorOpen = ref(false)
 const panelSearch = ref('')
 const activeTopTab = ref('工作台')
-const editorTarget = ref<{ formId?: string; workflowId?: string } | null>(null)
+const formPanelWidths = ref<{ left: number; right: number } | null>(null)
+const editorTarget = ref<{ formId?: string; workflowId?: string; unlinkedForm?: boolean } | null>(null)
 const newApproval = ref(false)
 const editorPage = ref('流程设计')
 const editorDirty = computed(() => saveMessage.value === '有未保存的更改' || workflowSavedMessage.value === '有未保存的更改')
@@ -160,7 +176,8 @@ watch([activeTopTab, () => workflow.value.id], () => {
 const pageSettingsTab = ref<'base' | 'permissions'>('base')
 const dragActive = ref(false)
 const previewOpen = ref(false)
-const previewAnswers = ref<Record<string, string | string[]>>({})
+const previewAnswers = ref<FormValues>({})
+const previewErrors = ref<Record<string, string>>({})
 const previewUploading = ref<string[]>([])
 function previewUploadBusy(fieldId: string, value: boolean) {
   previewUploading.value = [...previewUploading.value.filter(id => id !== fieldId), ...(value ? [fieldId] : [])]
@@ -377,7 +394,7 @@ function branchSummary(branch: WorkflowBranch) {
   const field = workflowForm.value.fields.find((item) => item.id === branch.fieldId)
   const operator = branch.operator ? operatorNames[branch.operator] : '等于'
   if (branch.operator === 'empty' || branch.operator === 'not_empty') return `${field?.label ?? '表单字段'} ${operator}`
-  return `${field?.label ?? '表单字段'} ${operator} ${branch.value || '未设置'}`
+  return `${field?.label ?? '表单字段'} ${operator} ${isDepartmentValue(branch.value) ? departmentLabel(branch.value) : branch.value || '未设置'}`
 }
 function assigneeSummary(node: WorkflowNode) {
   const mode = node.assigneeMode ?? 'specified'
@@ -520,6 +537,10 @@ function setAssigneeAt(node: WorkflowNode, index: number, person: string) {
   node.assignees[index] = person
   workflowChanged()
   return true
+}
+function setNodeAssignees(node: WorkflowNode, people: string[]) {
+  node.assignees = [...new Set(people)]
+  workflowChanged()
 }
 function setAssigneeAtFromInput(node: WorkflowNode, index: number, event: Event) {
   const input = event.target as HTMLInputElement
@@ -707,6 +728,7 @@ async function saveWorkflowNow(showSuccess = true): Promise<boolean> {
     if (revision === workflowRevision) Object.assign(workflow.value, saved)
     else workflow.value.updatedAt = saved.updatedAt
     upsertWorkflowList(persisted)
+    if (editorTarget.value?.workflowId === persisted.id) editorTarget.value.unlinkedForm = false
     scopedStorage.setItem('selected-workflow-id', workflow.value.id)
     scopedStorage.removeItem(`workflow-draft-${workflow.value.id}`)
     if (revision === workflowRevision) workflowMigrationsPending.delete(workflow.value.id)
@@ -870,7 +892,7 @@ function removeOption(index: number) {
   changed()
 }
 function fieldDefaultValue(field: FormField): string | null {
-  const value = field.defaultValue
+  const value = field.type === 'department' ? departmentLabel(field.defaultValue) : field.defaultValue
   return value === undefined || value === null || value === '' ? null : String(value)
 }
 function fieldInitialValue(field: FormField): string | null {
@@ -878,8 +900,14 @@ function fieldInitialValue(field: FormField): string | null {
   return field.type === 'number' && value !== null && !Number.isFinite(Number(value)) ? null : value
 }
 function openPreview() {
+  previewErrors.value = {}
   previewAnswers.value = Object.fromEntries(form.value.fields.map((field) => {
+    if (field.type === 'department') return [field.id, field.defaultValue ?? '']
     const initialValue = fieldInitialValue(field)
+    if (field.type === 'dateRange') {
+      const dates = initialValue?.match(/\d{4}-\d{2}-\d{2}/g) ?? []
+      return [field.id, [dates[0] ?? '', dates[1] ?? '']]
+    }
     if (field.type === 'checkbox' || field.type === 'multiSelect' || field.type === 'image' || field.type === 'attachment') {
       return [field.id, initialValue ? initialValue.split(',').map((value) => value.trim()).filter(Boolean) : []]
     }
@@ -895,14 +923,49 @@ function closePreview() {
 watch(previewWorkflowId, () => {
   for (const field of form.value.fields) if (['image', 'attachment'].includes(field.type)) previewAnswers.value[field.id] = []
 })
-function answerHasValue(value: string | string[] | undefined): boolean {
-  return Array.isArray(value) ? value.length > 0 : !!value?.trim()
+function answerHasValue(value: FormValue | undefined): boolean {
+  if (isDepartmentValue(value)) return true
+  if (Array.isArray(value)) return value.some(item => item.trim().length > 0)
+  return typeof value === 'number' ? Number.isFinite(value) : Boolean(value?.trim())
+}
+function previewRangeValue(fieldId: string, index: number): string {
+  const value = previewAnswers.value[fieldId]
+  return Array.isArray(value) ? value[index] ?? '' : ''
+}
+function updatePreviewRange(fieldId: string, index: number, event: Event) {
+  const range = [previewRangeValue(fieldId, 0), previewRangeValue(fieldId, 1)]
+  range[index] = (event.target as HTMLInputElement).value
+  previewAnswers.value[fieldId] = range
+}
+function previewRatingMax(field: FormField): number {
+  const max = field.max ?? 5
+  return Number.isInteger(max) && max > 0 ? max : 5
 }
 function submitPreview() {
   if (isSubmittingWorkflow.value || previewUploading.value.length) return
-  const missing = form.value.fields.filter((field) => field.required && field.type !== 'description' && !answerHasValue(previewAnswers.value[field.id]))
-  if (missing.length) {
-    setToast(`请填写：${missing.map((field) => field.label).join('、')}`)
+  const errors: Record<string, string> = {}
+  for (const field of form.value.fields) {
+    if (field.type === 'description') continue
+    const value = previewAnswers.value[field.id]
+    const hasValue = answerHasValue(value)
+    if (field.required && !hasValue) errors[field.id] = `请填写“${field.label}”`
+    if (field.type === 'dateRange' && (field.required || hasValue)) {
+      const start = previewRangeValue(field.id, 0), end = previewRangeValue(field.id, 1)
+      if (!start || !end) errors[field.id] = `请选择完整的“${field.label}”`
+      else if (start > end) errors[field.id] = `“${field.label}”的结束日期不能早于开始日期`
+    }
+    if (field.type === 'rating' && hasValue && (!Number.isInteger(Number(value)) || Number(value) < 1 || Number(value) > previewRatingMax(field))) {
+      errors[field.id] = `“${field.label}”请选择 1 至 ${previewRatingMax(field)} 分`
+    }
+  }
+  previewErrors.value = errors
+  const firstInvalidId = Object.keys(errors)[0]
+  if (firstInvalidId) {
+    void nextTick(() => {
+      const target = document.getElementById(`preview-field-${firstInvalidId}`)
+      target?.scrollIntoView({ block: 'nearest' })
+      target?.querySelector<HTMLElement>('input, textarea, select, button')?.focus()
+    })
     return
   }
   const selectedWorkflow = publishedWorkflowsForForm.value.find((item) => item.id === previewWorkflowId.value)
@@ -1014,21 +1077,47 @@ async function loadAdminWorkspace() {
     selectedWorkflowNodeId.value = workflow.value.nodes.find((node) => node.type === 'approval')?.id ?? null
   }
 }
-async function signOut() {
-  if (activeTopTab.value === '工作台' && employeePortal.value?.confirmLeaveWorkspace() === false) return
-  if (workspaceReturnConfirmOpen.value || workspaceReturning.value) return
-  if (currentUser.value?.role === 'admin' && (isSaving.value || isSavingWorkflow.value)) {
-    setToast('正在保存，请稍后退出')
+const platformLeaveConfirmOpen = ref(false)
+const platformLeaving = ref(false)
+let pendingPlatformAction: (() => void | Promise<void>) | null = null
+async function requestPlatformAction(action: () => void | Promise<void>) {
+  if (platformLeaving.value || platformLeaveConfirmOpen.value || workspaceReturnConfirmOpen.value || workspaceReturning.value) return
+  if (isSaving.value || isSavingWorkflow.value || isPublishingWorkflow.value || isSubmittingWorkflow.value) {
+    setToast('正在保存或提交，请稍后离开')
     return
   }
+  if ((await employeePortal.value?.confirmLeaveWorkspace()) === false) return
+  pendingPlatformAction = action
   if (currentUser.value?.role === 'admin'
-    && (saveMessage.value === '有未保存的更改' || workflowSavedMessage.value === '有未保存的更改')
-    && !window.confirm('表单或流程有未保存的更改，确定退出并放弃吗？')) return
-  try { await logoutApi(); window.location.assign(loginUrl()) } catch { setToast('退出失败，请重试') }
+    && (saveMessage.value === '有未保存的更改' || workflowSavedMessage.value === '有未保存的更改')) {
+    platformLeaveConfirmOpen.value = true
+    return
+  }
+  void performPlatformAction()
+}
+function cancelPlatformAction() {
+  platformLeaveConfirmOpen.value = false
+  pendingPlatformAction = null
+}
+async function performPlatformAction() {
+  const action = pendingPlatformAction
+  pendingPlatformAction = null
+  platformLeaveConfirmOpen.value = false
+  if (!action) return
+  platformLeaving.value = true
+  try { await action() }
+  catch (error) {
+    platformLeaving.value = false
+    setToast(error instanceof Error ? error.message : '操作失败，请重试')
+  }
+}
+function signOut() {
+  requestPlatformAction(async () => { await logoutApi(); window.location.assign(loginUrl()) })
 }
 function confirmBeforeUnload(event: BeforeUnloadEvent) {
-  if (currentUser.value?.role !== 'admin'
-    || (saveMessage.value !== '有未保存的更改' && workflowSavedMessage.value !== '有未保存的更改')) return
+  if (platformLeaving.value) return
+  if (!employeePortal.value?.hasPendingChanges() && (currentUser.value?.role !== 'admin'
+    || (saveMessage.value !== '有未保存的更改' && workflowSavedMessage.value !== '有未保存的更改'))) return
   event.preventDefault()
   event.returnValue = ''
 }
@@ -1041,9 +1130,10 @@ async function resetHome() {
   await nextTick()
   return employeePortal.value?.resetHome() ?? false
 }
-function resumeApprovalEditor() {
+async function resumeApprovalEditor() {
   if (!editorTarget.value || workspaceReturnConfirmOpen.value || workspaceReturning.value) return
-  if (employeePortal.value?.confirmLeaveWorkspace() === false) return
+  if (isSaving.value || isSavingWorkflow.value || isPublishingWorkflow.value || isSubmittingWorkflow.value) return
+  if ((await employeePortal.value?.confirmLeaveWorkspace()) === false) return
   activeTopTab.value = editorPage.value
 }
 const workspaceReturnConfirmOpen = ref(false)
@@ -1058,7 +1148,7 @@ async function returnToWorkspace() {
     return
   }
   if (editorDirty.value) {
-    if (activeTopTab.value === '工作台') resumeApprovalEditor()
+    if (activeTopTab.value === '工作台') await resumeApprovalEditor()
     if (activeTopTab.value === '工作台') return
     workspaceReturnError.value = ''
     workspaceReturnConfirmOpen.value = true
@@ -1134,31 +1224,33 @@ function onWorkspaceWorkflowChanged(updated: WorkflowSchema) {
 async function configureWorkspace(target: ApprovalWorkspaceTarget) {
   if (currentUser.value?.role !== 'admin' || (!currentUser.value.canManagePermissions && !currentUser.value.managedCategories?.length)) return
   if (isSaving.value || isSavingWorkflow.value || isPublishingWorkflow.value || workspaceReturnConfirmOpen.value || workspaceReturning.value) return
-  if (employeePortal.value?.confirmLeaveWorkspace() === false) return
+  if ((await employeePortal.value?.confirmLeaveWorkspace()) === false) return
   const request = ++workspaceConfigurationRequest
   try {
     const sameTarget = !target.newCategory && editorTarget.value &&
-      target.workflowId === editorTarget.value.workflowId && target.formId === editorTarget.value.formId
+      (target.workflowId === editorTarget.value.workflowId || (!target.workflowId && editorTarget.value.unlinkedForm)) && target.formId === editorTarget.value.formId
     if (!sameTarget && editorDirty.value && !window.confirm('当前编辑有未保存的更改，确定放弃并打开另一份审批吗？')) return
     const id = target.newCategory ? crypto.randomUUID().replaceAll('-', '') : ''
-    const [targetForm, targetWorkflow] = sameTarget ? [null, null] : target.newCategory ? [
+    let [targetForm, targetWorkflow] = sameTarget ? [null, null] : target.newCategory ? [
       emptyForm('form-' + id, '未命名审批'),
-      { id: 'flow-' + id, name: '未命名审批', category: target.newCategory, nodes: [
-        { id: 'start', type: 'start', name: '发起', formId: 'form-' + id },
-        { id: 'approval', type: 'approval', name: '审批人', assigneeMode: 'specified', assignees: [] },
-        { id: 'end', type: 'end', name: '结束' },
-      ] } satisfies WorkflowSchema,
+      emptyApprovalWorkflow('flow-' + id, '未命名审批', 'form-' + id, target.newCategory),
     ] : await Promise.all([
       target.formId ? loadForm(target.formId) : Promise.resolve(null),
       target.workflowId ? loadWorkflow(target.workflowId) : Promise.resolve(null),
     ])
     if (request !== workspaceConfigurationRequest) return
+    const unlinkedForm = Boolean(targetForm && !target.workflowId && !target.newCategory && target.page !== '数据管理')
+    if (unlinkedForm && targetForm) {
+      // Existing form-only drafts keep their form ID and records. Prepare a
+      // workflow locally; only an explicit save persists its configuration.
+      targetWorkflow = emptyApprovalWorkflow('flow-' + crypto.randomUUID().replaceAll('-', ''), targetForm.name, targetForm.id, '常用流程')
+    }
     if (!sameTarget) {
       if (editorTarget.value && editorDirty.value) {
         scopedStorage.removeItem(`form-draft-${form.value.id}`)
         scopedStorage.removeItem(`workflow-draft-${workflow.value.id}`)
       }
-      editorTarget.value = target.page === '数据管理' ? null : { formId: targetForm?.id, workflowId: targetWorkflow?.id }
+      editorTarget.value = target.page === '数据管理' ? null : { formId: targetForm?.id, workflowId: targetWorkflow?.id, unlinkedForm }
       newApproval.value = Boolean(target.newCategory)
 
       saveMessage.value = newApproval.value ? '尚未保存' : '已保存'
@@ -1179,11 +1271,11 @@ async function configureWorkspace(target: ApprovalWorkspaceTarget) {
     }
     if (targetWorkflow) {
       workflow.value = normalizeWorkflowConfig(targetWorkflow)
-      if (!newApproval.value) {
+      if (!newApproval.value && !unlinkedForm) {
         workflowSavedMessage.value = workflowMigrationsPending.has(workflow.value.id) ? '有未保存的更改' : '已保存'
         scopedStorage.setItem('selected-workflow-id', workflow.value.id)
         upsertWorkflowList(workflow.value)
-      }
+      } else if (unlinkedForm) workflowSavedMessage.value = '尚未保存'
       selectedWorkflowNodeId.value = workflow.value.nodes.find(node => node.type === 'approval')?.id ?? null
       selectedWorkflowBranchId.value = null
     }
@@ -1199,8 +1291,8 @@ async function configureWorkspace(target: ApprovalWorkspaceTarget) {
     }
   } catch (cause) { if (request === workspaceConfigurationRequest) employeePortal.value?.showWorkspaceError(cause instanceof Error ? cause.message : '配置页面读取失败，请重试') }
 }
-function navigatePlatformPage(page: string) {
-  if (activeTopTab.value === '工作台' && page !== '工作台' && employeePortal.value?.confirmLeaveWorkspace() === false) return false
+async function navigatePlatformPage(page: string) {
+  if (activeTopTab.value === '工作台' && page !== '工作台' && (await employeePortal.value?.confirmLeaveWorkspace()) === false) return false
   if (page === 'permissions') return false
   if (workspaceReturnConfirmOpen.value || workspaceReturning.value) return false
   if (editorTarget.value && page !== '工作台') {
@@ -1223,19 +1315,32 @@ function dismissWorkflowSettings(event: KeyboardEvent) {
 function selectAppCategory(category: PortalCategory) { void employeePortal.value?.selectAppCategory(category, true) }
 async function openApprovalCenter() {
   if (workspaceReturnConfirmOpen.value || workspaceReturning.value) return
+  if (isSaving.value || isSavingWorkflow.value || isPublishingWorkflow.value || isSubmittingWorkflow.value) return
   ++workspaceConfigurationRequest
   activeTopTab.value = '工作台'
   await nextTick()
-  if (!employeePortal.value?.openApprovalCenter()) return
+  if (!await employeePortal.value?.openApprovalCenter()) return
   await nextTick()
   await employeePortal.value?.refreshWorkspace()
 }
-defineExpose({ navigatePlatformPage, signOut, resetHome, returnToWorkspace, resumeApprovalEditor, selectAppCategory, openApprovalCenter })
+async function openApprovalRecords(scope: ApprovalRecordScope) {
+  if (workspaceReturnConfirmOpen.value || workspaceReturning.value || platformLeaveConfirmOpen.value || platformLeaving.value) return false
+  if (isSaving.value || isSavingWorkflow.value || isPublishingWorkflow.value || isSubmittingWorkflow.value) return false
+  ++workspaceConfigurationRequest
+  activeTopTab.value = '工作台'
+  await nextTick()
+  return await employeePortal.value?.openPortalRecords(scope) ?? false
+}
+defineExpose({ navigatePlatformPage, requestPlatformAction, signOut, resetHome, returnToWorkspace, resumeApprovalEditor, selectAppCategory, openApprovalCenter, openApprovalRecords })
 watch(activeTopTab, value => {
   if (editorTarget.value && value !== '工作台') editorPage.value = value
   emit('page-change', value)
 })
-watch(editorTarget, target => emit('editor-change', target ? { form: Boolean(target.formId), workflow: Boolean(target.workflowId) } : null))
+watch(() => [editorTarget.value, isSaving.value, isSavingWorkflow.value, isPublishingWorkflow.value, isSubmittingWorkflow.value, workspaceReturning.value], () => {
+  const target = editorTarget.value
+  emit('editor-change', target ? { form: Boolean(target.formId), workflow: Boolean(target.workflowId),
+    busy: isSaving.value || isSavingWorkflow.value || isPublishingWorkflow.value || isSubmittingWorkflow.value || workspaceReturning.value } : null)
+})
 onMounted(async () => {
   window.addEventListener('keydown', dismissWorkflowSettings)
   window.addEventListener('beforeunload', confirmBeforeUnload)
@@ -1247,7 +1352,10 @@ onMounted(async () => {
     emit('user-change', currentUser.value)
     directoryUsers.value = await listUserDirectory()
     people.value = directoryUsers.value.map(user => user.username)
-    if (currentUser.value.role === 'admin') await loadAdminWorkspace()
+    // Portal opens a launch workspace; configureWorkspace loads the chosen form
+    // and workflow on demand. Background default-editor loading can also overwrite
+    // a form the user has just opened while its earlier requests are pending.
+    if (currentUser.value.role === 'admin' && !embeddedInPortal) await loadAdminWorkspace()
   } catch (error) {
     loginError.value = error instanceof Error ? error.message : '统一登录校验失败'
   }
@@ -1263,14 +1371,16 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main v-if="!currentUser" class="auth-screen">
-    <section class="auth-panel"><h1>表单设计</h1><p role="status">{{ loginError || '正在验证统一登录…' }}</p><a v-if="loginError" :href="loginUrl()">前往统一身份中心</a></section>
+  <PlatformUnsavedChangesDialog :open="platformLeaveConfirmOpen" @cancel="cancelPlatformAction" @confirm="performPlatformAction" />
+  <main v-if="!currentUser" class="auth-screen" :class="{ 'approval-opening': embeddedInPortal && !loginError }">
+    <p v-if="embeddedInPortal && !loginError" role="status">正在打开审批中心…</p>
+    <section v-else class="auth-panel"><h1>{{ embeddedInPortal ? '审批中心' : '表单设计' }}</h1><p role="status">{{ loginError || '正在验证统一登录…' }}</p><a v-if="loginError" :href="loginUrl()">前往统一身份中心</a></section>
   </main>
   <KeepAlive>
     <EmployeePortal v-if="currentUser && (currentUser.role !== 'admin' || activeTopTab === '工作台')" ref="employeePortal" :user="currentUser" :management-items="managementItems" @logout="signOut" @navigate="page => emit('management-page', page)" @configure="configureWorkspace" @workflow-changed="onWorkspaceWorkflowChanged" @view-change="value => emit('portal-view-change', value)" @category-change="value => emit('portal-category-change', value)" />
   </KeepAlive>
   <div v-if="currentUser?.role === 'admin' && activeTopTab !== '工作台'" class="app-shell">
-    <div :class="['designer-layout', { 'form-design-mode': activeTopTab === '表单设计', 'workflow-mode': activeTopTab === '流程设计', 'data-management-mode': activeTopTab === '数据管理' }]">
+    <FormDesignerLayout v-model="formPanelWidths" :resizable="activeTopTab === '表单设计'" :class="['designer-layout', { 'form-design-mode': activeTopTab === '表单设计', 'workflow-mode': activeTopTab === '流程设计', 'data-management-mode': activeTopTab === '数据管理' }]">
       <aside class="component-panel">
         <div class="panel-heading">
           <div>
@@ -1328,7 +1438,7 @@ onUnmounted(() => {
               </div>
               <div class="page-setting-block">
                 <div class="page-setting-label"><strong>设置咨询人员</strong><span>为填写人提供页面咨询联系人</span></div>
-                <div class="page-setting-control consultant-control"><div class="consultant-check-list"><label v-for="person in people" :key="person" class="person-option"><input type="checkbox" :checked="form.pageSettings.consultants.includes(person)" @change="togglePagePerson(form.pageSettings.consultants, person)" /><span class="person-avatar">{{ personLabel(person).slice(0, 1) }}</span>{{ personLabel(person) }}</label></div><label class="checkbox-option"><input v-model="form.pageSettings.showAdminWhenNoConsultant" type="checkbox" @change="changed" />咨询人员为空时默认显示应用管理员</label></div>
+                <div class="page-setting-control consultant-control"><PersonnelPicker v-model="form.pageSettings.consultants" :users="directoryUsers" label="选择咨询人员" @update:model-value="changed"><div class="consultant-check-list"><label v-for="person in people" :key="person" class="person-option"><input type="checkbox" :checked="form.pageSettings.consultants.includes(person)" @change="togglePagePerson(form.pageSettings.consultants, person)" /><span class="person-avatar">{{ personLabel(person).slice(0, 1) }}</span>{{ personLabel(person) }}</label></div></PersonnelPicker><label class="checkbox-option"><input v-model="form.pageSettings.showAdminWhenNoConsultant" type="checkbox" @change="changed" />咨询人员为空时默认显示应用管理员</label></div>
               </div>
               <div class="page-setting-block">
                 <div class="page-setting-label"><strong>页面提交后跳转的页面</strong><span>选择提交成功后打开的位置</span></div>
@@ -1348,7 +1458,7 @@ onUnmounted(() => {
               <div class="permission-card">
                 <div class="permission-card-heading"><div><strong>页面访问范围</strong><span>设置哪些成员可以打开此页面</span></div><span class="permission-state">{{ form.permissions.accessMode === 'all' ? '所有成员' : `${form.permissions.members.length} 位成员` }}</span></div>
                 <div class="permission-choice-list"><label class="radio-option"><input v-model="form.permissions.accessMode" type="radio" value="all" @change="changed" />所有应用成员可访问</label><label class="radio-option"><input v-model="form.permissions.accessMode" type="radio" value="members" @change="changed" />仅指定成员可访问</label></div>
-                <div v-if="form.permissions.accessMode === 'members'" class="permission-members"><label v-for="person in people" :key="person" class="person-option"><input type="checkbox" :checked="form.permissions.members.includes(person)" @change="togglePagePerson(form.permissions.members, person)" /><span class="person-avatar">{{ personLabel(person).slice(0, 1) }}</span>{{ personLabel(person) }}</label></div>
+                <PersonnelPicker v-if="form.permissions.accessMode === 'members'" v-model="form.permissions.members" :users="directoryUsers" label="选择访问成员" @update:model-value="changed"><div class="permission-members"><label v-for="person in people" :key="person" class="person-option"><input type="checkbox" :checked="form.permissions.members.includes(person)" @change="togglePagePerson(form.permissions.members, person)" /><span class="person-avatar">{{ personLabel(person).slice(0, 1) }}</span>{{ personLabel(person) }}</label></div></PersonnelPicker>
               </div>
               <div class="permission-card">
                 <div class="permission-card-heading"><div><strong>页面操作权限</strong><span>设置访问者能够执行的操作</span></div></div>
@@ -1365,11 +1475,11 @@ onUnmounted(() => {
           <div class="editor-statusbar"><span><span class="status-dot green"></span> 页面设置</span><span>{{ pageSettingsTab === 'base' ? '基础设置' : '权限设置' }}</span><span class="statusbar-spacer"></span><span>{{ saveMessage }}</span></div>
         </template>
         <template v-else-if="activeTopTab === '数据管理'">
-          <DataManagement :form="form" :initial-view="workspaceDataView" />
+          <DataManagement :directory="directoryUsers" :form="form" :initial-view="workspaceDataView" />
         </template>
         <template v-else-if="activeTopTab === '流程设计'">
-          <div class="workflow-viewport" @click.self="nodePicker = null">
-            <div class="workflow-canvas" @click.self="nodePicker = null; workflowInspectorOpen = false">
+          <div class="workflow-viewport" v-backdrop-dismiss="() => { nodePicker = null }">
+            <div class="workflow-canvas" v-backdrop-dismiss="() => { nodePicker = null; workflowInspectorOpen = false }">
               <button class="workflow-start" :class="{ selected: selectedWorkflowNodeId === 'start' }" @click="selectWorkflowNode(workflow.nodes[0])"><UserRound :size="16" fill="currentColor" /> 发起 <ChevronRight :size="14" /></button>
               <WorkflowNodeSequence :nodes="workflow.nodes.slice(1, -1)" :editor="workflowCanvasEditor" />
               <button class="workflow-end" :class="{ selected: selectedWorkflowNodeId === 'end' }" @click="selectWorkflowNode(workflow.nodes[workflow.nodes.length - 1])"><Check :size="15" /> 结束</button>
@@ -1384,7 +1494,7 @@ onUnmounted(() => {
         </div>
 
         <div :class="['canvas-viewport', { 'drag-active': dragActive }]" @dragenter.prevent="dragActive = true" @dragleave="leaveCanvas" @dragover.prevent @drop="dropOnCanvas($event)">
-          <div class="canvas-page" style="--zoom: 1" @click.self="selectedId = null">
+          <div class="canvas-page" style="--zoom: 1" v-backdrop-dismiss="() => { selectedId = null }">
             <div class="canvas-page-head">
               <div class="form-tag"><span class="tag-dot"></span> 表单</div>
               <div class="canvas-header-actions"><button type="button" class="form-header-edit-button" @click.stop="editFormHeader"><Settings2 :size="14" />编辑名称</button><button class="canvas-menu" aria-label="表单操作" @click="exportJson"><MoreHorizontal :size="17" /></button></div>
@@ -1416,17 +1526,19 @@ onUnmounted(() => {
         </template>
       </main>
 
-      <aside v-show="activeTopTab !== '流程设计' || workflowInspectorOpen" class="inspector-panel" @keydown.esc="workflowInspectorOpen = false">
+      <aside v-show="activeTopTab !== '流程设计' || workflowInspectorOpen" class="inspector-panel"
+        :class="{ 'member-node-inspector': activeTopTab === '流程设计' && ['approval', 'executor', 'cc'].includes(selectedWorkflowNode?.type || '') }"
+        @keydown.esc="workflowInspectorOpen = false">
         <DrawerResizeHandle v-if="activeTopTab === '流程设计' && workflowInspectorOpen" inline label="调整节点设置宽度" />
         <template v-if="activeTopTab === '流程设计'">
-          <div class="workflow-inspector-heading"><div class="workflow-inspector-icon"><component :is="selectedWorkflowBranch ? GitFork : selectedWorkflowNode ? nodeIcons[selectedWorkflowNode.type] : GitFork" :size="17" /></div><div class="workflow-inspector-title"><strong>{{ selectedWorkflowBranch?.name || selectedWorkflowNode?.name || '工作流设置' }}</strong><span>{{ selectedWorkflowBranch ? '条件出口' : selectedWorkflowNode ? nodeTypeNames[selectedWorkflowNode.type] : '流程属性' }}</span></div><button class="icon-button" aria-label="关闭节点设置" @click="workflowInspectorOpen = false"><X :size="18" /></button></div>
+          <div class="workflow-inspector-heading"><div class="workflow-inspector-icon"><component :is="selectedWorkflowBranch ? GitFork : selectedWorkflowNode ? nodeIcons[selectedWorkflowNode.type] : GitFork" :size="17" /></div><div class="workflow-inspector-title"><strong>{{ selectedWorkflowBranch?.name || selectedWorkflowNode?.name || '工作流设置' }}</strong><span :class="{ 'is-duplicate': !selectedWorkflowBranch && selectedWorkflowNode?.name === nodeTypeNames[selectedWorkflowNode?.type || 'start'] }">{{ selectedWorkflowBranch ? '条件出口' : selectedWorkflowNode ? nodeTypeNames[selectedWorkflowNode.type] : '流程属性' }}</span></div><button class="icon-button" aria-label="关闭节点设置" @click="workflowInspectorOpen = false"><X :size="18" /></button></div>
           <div v-if="selectedWorkflowBranch && selectedWorkflowNode?.type === 'condition'" class="inspector-content workflow-inspector-content">
             <div class="setting-section"><label class="setting-label">出口名称 <span class="required-mark">*</span></label><input v-model="selectedWorkflowBranch.name" class="setting-input" placeholder="例如：高金额申请" @input="workflowChanged" /></div>
             <div class="toggle-row"><div><strong>设为默认出口</strong><span>其他条件不满足时进入此分支</span></div><button :class="['switch', { on: selectedWorkflowBranch.isDefault }]" role="switch" :aria-checked="selectedWorkflowBranch.isDefault" aria-label="设为默认出口" @click="!selectedWorkflowBranch.isDefault && setDefaultBranch(selectedWorkflowNode, selectedWorkflowBranch)"><i></i></button></div>
             <template v-if="!selectedWorkflowBranch.isDefault">
               <div class="setting-section"><label class="setting-label">判断字段 <span class="required-mark">*</span></label><select v-model="selectedWorkflowBranch.fieldId" class="setting-input" @change="workflowChanged"><option value="" disabled>选择表单字段</option><option v-for="field in conditionFields" :key="field.id" :value="field.id">{{ field.label }}</option></select></div>
               <div class="setting-section"><label class="setting-label">判断规则</label><select v-model="selectedWorkflowBranch.operator" class="setting-input" @change="workflowChanged"><option v-for="(label, operator) in operatorNames" :key="operator" :value="operator">{{ label }}</option></select></div>
-              <div v-if="selectedWorkflowBranch.operator !== 'empty' && selectedWorkflowBranch.operator !== 'not_empty'" class="setting-section"><label class="setting-label">比较值</label><input v-model="selectedWorkflowBranch.value" class="setting-input" placeholder="输入条件值" @input="workflowChanged" /></div>
+              <div v-if="selectedWorkflowBranch.operator !== 'empty' && selectedWorkflowBranch.operator !== 'not_empty'" class="setting-section"><label class="setting-label">比较值</label><PersonnelPicker v-if="conditionFields.find(field => field.id === selectedWorkflowBranch!.fieldId)?.type === 'member'" :model-value="String(selectedWorkflowBranch.value ?? '')" :users="directoryUsers" label="比较成员" @update:model-value="selectedWorkflowBranch.value = $event; workflowChanged()"><input v-model="selectedWorkflowBranch.value" class="setting-input" placeholder="输入条件值" @input="workflowChanged" /></PersonnelPicker><DepartmentPicker v-else-if="conditionFields.find(field => field.id === selectedWorkflowBranch!.fieldId)?.type === 'department'" :model-value="selectedWorkflowBranch.value" label="比较部门" @update:model-value="selectedWorkflowBranch.value = $event; workflowChanged()" /><input v-else v-model="selectedWorkflowBranch.value" class="setting-input" placeholder="输入条件值" @input="workflowChanged" /></div>
               <div class="condition-summary-box"><GitFork :size="14" /><span>{{ branchSummary(selectedWorkflowBranch) }}</span></div>
             </template>
             <button class="danger-action" @click="deleteConditionBranch(selectedWorkflowNode, selectedWorkflowBranch)"><Trash2 :size="14" /> 删除此出口</button>
@@ -1463,13 +1575,18 @@ onUnmounted(() => {
               <button :class="{ active: approvalTab === 'fields' }" @click="approvalTab = 'fields'">设置字段权限</button>
               <button :class="{ active: approvalTab === 'advanced' }" @click="approvalTab = 'advanced'">高级设置</button>
             </div>
-            <div class="inspector-content approval-config-content">
+            <div class="inspector-content approval-config-content" :class="{ 'node-assignee-settings': approvalTab === 'assignees' }">
               <template v-if="approvalTab === 'assignees'">
                 <h3 class="approval-section-title">审批人设置</h3>
-                <div class="setting-section"><label class="setting-label">节点名称</label><input v-model="selectedWorkflowNode.name" class="setting-input" @input="workflowChanged" /></div>
-                <div class="setting-section"><label class="setting-label">审批人来源 <span class="required-mark">*</span></label><select class="setting-input" :value="selectedWorkflowNode.assigneeMode ?? 'specified'" @change="setNodeAssigneeMode(selectedWorkflowNode, ($event.target as HTMLSelectElement).value as 'specified' | 'direct_manager')"><option value="direct_manager">直属主管</option><option value="specified">指定成员</option></select></div>
-                <div v-if="selectedWorkflowNode.assigneeMode === 'specified'" class="setting-section"><label class="setting-label">依次审批成员 <span class="required-mark">*</span></label><div class="sequential-assignee-list"><div v-for="(person, index) in selectedWorkflowNode.assignees" :key="`${selectedWorkflowNode.id}-assignee-${index}`" class="sequential-assignee-row"><span class="sequential-assignee-order">{{ index + 1 }}</span><select class="setting-input" :value="person" @change="setAssigneeAtFromInput(selectedWorkflowNode, index, $event)"><option v-for="candidate in people" :key="candidate" :value="candidate">{{ personLabel(candidate) }}</option></select><button class="icon-button small-icon" aria-label="移除审批人" title="移除审批人" @click="removeAssignee(selectedWorkflowNode, index)"><X :size="14" /></button></div><datalist :id="`approval-people-${selectedWorkflowNode.id}`"><option v-for="candidate in people" :key="candidate" :value="candidate" /></datalist><button class="add-option" :disabled="(selectedWorkflowNode.assignees?.length ?? 0) >= people.length" @click="addAssignee(selectedWorkflowNode)"><Plus :size="14" /> 添加审批人</button></div><span class="setting-caption">可输入关键词搜索或展开候选成员，按列表顺序依次审批</span></div>
-                <div v-else class="condition-summary-box"><Users :size="14" /><span>由“{{ workflow.category || '常用流程' }}”分类设置的主管审批；多人时按配置顺序依次处理。管理员可在“发起审批 → 更多”中选中流程，点击“新增”后的“设置主管”。</span></div>
+                <div class="node-basic-fields">
+                  <div class="setting-section"><label class="setting-label" for="approval-node-name">节点名称</label><input id="approval-node-name" v-model="selectedWorkflowNode.name" class="setting-input" aria-label="节点名称" @input="workflowChanged" /></div>
+                  <div class="setting-section"><label class="setting-label" for="approval-node-source">审批人来源 <span class="required-mark">*</span></label><select id="approval-node-source" class="setting-input" aria-label="审批人来源" :value="selectedWorkflowNode.assigneeMode ?? 'specified'" @change="setNodeAssigneeMode(selectedWorkflowNode, ($event.target as HTMLSelectElement).value as 'specified' | 'direct_manager')"><option value="direct_manager">直属主管</option><option value="specified">指定成员</option></select></div>
+                </div>
+                <div v-if="selectedWorkflowNode.assigneeMode === 'specified'" class="setting-section mobile-assignee-picker"><label class="setting-label">依次审批成员 <span class="required-mark">*</span></label><div class="sequential-assignee-list"><div v-for="(person, index) in selectedWorkflowNode.assignees" :key="`${selectedWorkflowNode.id}-assignee-${index}`" class="sequential-assignee-row"><span class="sequential-assignee-order">{{ index + 1 }}</span><select class="setting-input" :value="person" @change="setAssigneeAtFromInput(selectedWorkflowNode, index, $event)"><option v-for="candidate in people" :key="candidate" :value="candidate">{{ personLabel(candidate) }}</option></select><button class="icon-button small-icon" aria-label="移除审批人" title="移除审批人" @click="removeAssignee(selectedWorkflowNode, index)"><X :size="14" /></button></div><datalist :id="`approval-people-${selectedWorkflowNode.id}`"><option v-for="candidate in people" :key="candidate" :value="candidate" /></datalist><button class="add-option" :disabled="(selectedWorkflowNode.assignees?.length ?? 0) >= people.length" @click="addAssignee(selectedWorkflowNode)"><Plus :size="14" /> 添加审批人</button></div><span class="setting-caption">可输入关键词搜索或展开候选成员，按列表顺序依次审批</span></div>
+                <div v-else class="condition-summary-box"><Users :size="14" /><span>由发起人所属部门的主管审批，人员来自平台组织架构；多个部门或多位主管时去重后依次审批，排除发起人本人。未配置有效主管时无法发起，请联系管理员完善部门主管。</span></div>
+                <WorkflowAssigneePicker v-if="selectedWorkflowNode.assigneeMode === 'specified'" :key="selectedWorkflowNode.id"
+                  :model-value="selectedWorkflowNode.assignees || []" :users="directoryUsers" role-label="审批人" sequential
+                  @update:model-value="setNodeAssignees(selectedWorkflowNode, $event)" />
               </template>
               <template v-else-if="approvalTab === 'buttons'">
                 <h3 class="approval-section-title">操作按钮</h3>
@@ -1495,7 +1612,7 @@ onUnmounted(() => {
                 <div class="setting-section"><label class="setting-label">多人审批方式</label><select v-model="selectedWorkflowNode.approvalMode" class="setting-input" @change="workflowChanged"><option value="sequential">依次审批</option><option value="all">会签：所有人通过</option><option value="any">或签：一人通过</option></select><span class="setting-caption">选择此节点有多个审批人时的处理方式</span></div>
                 <div class="inspector-tip"><Settings2 :size="15" /><span>这些设置只影响当前审批节点。</span></div>
               </template>
-              <button v-if="approvalTab === 'assignees'" class="danger-action" @click="removeWorkflowNode(selectedWorkflowNode.id)"><Trash2 :size="14" /> 删除审批节点</button>
+              <div v-if="approvalTab === 'assignees'" class="node-config-actions"><button class="danger-action" @click="removeWorkflowNode(selectedWorkflowNode.id)"><Trash2 :size="14" /> 删除审批节点</button></div>
             </div>
           </div>
           <div v-else-if="selectedWorkflowNode?.type === 'executor' || selectedWorkflowNode?.type === 'cc'" class="approval-config-panel">
@@ -1503,9 +1620,10 @@ onUnmounted(() => {
               <button type="button" :class="{ active: memberSettingsTab === 'assignees' }" :aria-pressed="memberSettingsTab === 'assignees'" @click="memberSettingsTab = 'assignees'">{{ memberNodeRole }}</button>
               <button type="button" :class="{ active: memberSettingsTab === 'fields' }" :aria-pressed="memberSettingsTab === 'fields'" @click="memberSettingsTab = 'fields'">设置字段权限</button>
             </div>
-            <div class="inspector-content approval-config-content workflow-inspector-content">
+            <div class="inspector-content approval-config-content workflow-inspector-content" :class="{ 'node-assignee-settings': memberSettingsTab === 'assignees' }">
               <template v-if="memberSettingsTab === 'assignees'">
                 <h3 class="approval-section-title">{{ memberNodeRole }}设置</h3>
+                <div class="node-basic-fields">
                 <label class="setting-section">
                   <span class="setting-label">节点名称 <span class="required-mark">*</span></span>
                   <input v-model="selectedWorkflowNode.name" class="setting-input" aria-label="节点名称" @input="workflowChanged" />
@@ -1518,7 +1636,8 @@ onUnmounted(() => {
                     <option value="specified">指定成员</option>
                   </select>
                 </label>
-                <div v-if="(selectedWorkflowNode.assigneeMode ?? 'specified') === 'specified'" class="setting-section">
+                </div>
+                <div v-if="(selectedWorkflowNode.assigneeMode ?? 'specified') === 'specified'" class="setting-section mobile-assignee-picker">
                   <label class="setting-label">{{ memberNodeIsCopy ? '抄送成员' : '依次执行成员' }} <span class="required-mark">*</span></label>
                   <div class="sequential-assignee-list">
                     <div v-for="(person, index) in selectedWorkflowNode.assignees" :key="`${selectedWorkflowNode.id}-assignee-${index}`" class="sequential-assignee-row">
@@ -1533,11 +1652,14 @@ onUnmounted(() => {
                   <span class="setting-caption">{{ memberNodeIsCopy ? '从候选人员中选择抄送成员。' : '可输入关键词搜索或展开候选成员，按列表顺序依次执行。' }}</span>
                 </div>
                 <div v-else class="condition-summary-box"><Users :size="14" /><span>成员任务交给本部门主管，主管任务交给总经理；部门未设置主管时直接交给总经理。</span></div>
+                <WorkflowAssigneePicker v-if="(selectedWorkflowNode.assigneeMode ?? 'specified') === 'specified'" :key="selectedWorkflowNode.id"
+                  :model-value="selectedWorkflowNode.assignees || []" :users="directoryUsers" :role-label="memberNodeRole" :sequential="!memberNodeIsCopy"
+                  @update:model-value="setNodeAssignees(selectedWorkflowNode, $event)" />
                 <div class="inspector-tip">
                   <BadgeCheck :size="15" />
                   <span>{{ memberNodeIsCopy ? '流程到达此节点时，所选成员可在「抄送我的」查看申请。' : '按成员列表顺序依次执行，所有执行人完成后进入下一节点。' }}</span>
                 </div>
-                <button type="button" class="danger-action" @click="removeWorkflowNode(selectedWorkflowNode.id)"><Trash2 :size="14" /> 删除节点</button>
+                <div class="node-config-actions"><button type="button" class="danger-action" @click="removeWorkflowNode(selectedWorkflowNode.id)"><Trash2 :size="14" /> 删除节点</button></div>
               </template>
               <template v-else>
                 <h3 class="approval-section-title">{{ memberNodeRole }}字段权限</h3>
@@ -1575,8 +1697,20 @@ onUnmounted(() => {
             <div class="setting-section"><label class="setting-label">字段宽度</label><div class="segmented-control"><button :class="{ active: selectedField.width === 'half' }" @click="selectedField.width = 'half'; onFieldChange()"><span class="width-symbol half-width"></span>半行</button><button :class="{ active: selectedField.width === 'full' }" @click="selectedField.width = 'full'; onFieldChange()"><span class="width-symbol full-width"></span>整行</button></div></div>
             <div class="setting-divider"></div>
             <div class="toggle-row"><div><strong>必填</strong><span>提交前必须填写此字段</span></div><button :class="['switch', { on: selectedField.required }]" role="switch" :aria-checked="selectedField.required" aria-label="必填" @click="selectedField.required = !selectedField.required; onFieldChange()"><i></i></button></div>
+            <PersonnelPicker v-if="selectedField.type === 'member'" :model-value="String(selectedField.defaultValue ?? '')" :users="directoryUsers" label="默认成员" show-label @update:model-value="selectedField.defaultValue = $event; onFieldChange()">
+            <div class="toggle-row"><div><strong>默认值</strong><span>为填写人预设初始内容</span></div><button :class="['switch', { on: !!selectedField.defaultValue }]" role="switch" :aria-checked="!!selectedField.defaultValue" aria-label="默认值" @click="selectedField.defaultValue = selectedField.defaultValue ? '' : '默认内容'; onFieldChange()"><i></i></button></div>
+            <div v-if="selectedField.defaultValue !== undefined" class="setting-section default-value-section"><input v-model="selectedField.defaultValue" type="text" class="setting-input" placeholder="输入默认值" @input="onFieldChange" /></div>
+            </PersonnelPicker>
+            <DepartmentPicker v-else-if="selectedField.type === 'department'" :model-value="selectedField.defaultValue" label="默认部门" input-id="default-department" show-label @update:model-value="selectedField.defaultValue = $event; onFieldChange()">
+              <template #default="{ value, update }">
+                <div class="toggle-row"><div><strong>默认值</strong><span>为填写人预设初始内容</span></div><button :class="['switch', { on: !!selectedField.defaultValue }]" role="switch" :aria-checked="!!selectedField.defaultValue" aria-label="默认值" @click="update(selectedField.defaultValue ? '' : '默认内容')"><i></i></button></div>
+                <div v-if="selectedField.defaultValue !== undefined" class="setting-section default-value-section"><input :value="value" type="text" class="setting-input" placeholder="输入默认值" @input="update(($event.target as HTMLInputElement).value)" /></div>
+              </template>
+            </DepartmentPicker>
+            <template v-else>
             <div class="toggle-row"><div><strong>默认值</strong><span>为填写人预设初始内容</span></div><button :class="['switch', { on: !!selectedField.defaultValue }]" role="switch" :aria-checked="!!selectedField.defaultValue" aria-label="默认值" @click="selectedField.defaultValue = selectedField.defaultValue ? '' : selectedField.type === 'number' ? '0' : '默认内容'; onFieldChange()"><i></i></button></div>
             <div v-if="selectedField.defaultValue !== undefined && selectedField.type !== 'description'" class="setting-section default-value-section"><input v-model="selectedField.defaultValue" :type="selectedField.type === 'number' ? 'number' : 'text'" class="setting-input" placeholder="输入默认值" @input="onFieldChange" /></div>
+            </template>
             <button class="danger-action" @click="removeField(selectedField.id)"><Trash2 :size="14" /> 删除字段</button>
           </div>
         </template>
@@ -1590,7 +1724,7 @@ onUnmounted(() => {
         </template>
         </template>
       </aside>
-    </div>
+    </FormDesignerLayout>
 
     <div v-if="workspaceReturnConfirmOpen" class="modal-backdrop" v-backdrop-dismiss="closeWorkspaceReturn" @keydown.esc.stop="closeWorkspaceReturn">
       <section class="workflow-create-dialog" role="alertdialog" aria-modal="true" aria-label="是否放弃修改" @click.stop>
@@ -1607,26 +1741,38 @@ onUnmounted(() => {
             <div class="preview-form-title">{{ form.name }}</div>
             <label v-if="publishedWorkflowsForForm.length > 1" class="run-workflow-picker"><span>发起流程</span><select v-model="previewWorkflowId" class="setting-input" :disabled="Boolean(previewUploading.length) || isSubmittingWorkflow"><option v-for="item in publishedWorkflowsForForm" :key="item.id" :value="item.id">{{ item.name }}</option></select></label>
             <div class="preview-form-grid">
-              <div v-for="field in form.fields" :key="field.id" :class="['live-field', field.width]">
+              <div v-for="field in form.fields" :id="`preview-field-${field.id}`" :key="field.id" :class="['live-field', field.width]" @input="delete previewErrors[field.id]" @change="delete previewErrors[field.id]">
                 <label>{{ field.label }} <span v-if="field.required" class="required-mark">*</span></label>
                 <div v-if="field.type === 'description'" class="live-description">{{ previewValue(field) }}</div>
-                <textarea v-else-if="field.type === 'textarea'" v-model="previewAnswers[field.id]" :placeholder="field.placeholder" rows="3"></textarea>
+                <textarea v-else-if="field.type === 'textarea'" v-model="previewAnswers[field.id] as string" :placeholder="field.placeholder" rows="3"></textarea>
                 <div v-else-if="field.type === 'radio' || field.type === 'checkbox'" class="live-options">
                   <label v-for="option in field.options" :key="option"><input v-model="previewAnswers[field.id]" :type="field.type === 'radio' ? 'radio' : 'checkbox'" :name="field.id" :value="option" /> {{ option }}</label>
                 </div>
-                <div v-else-if="field.type === 'rating'" class="rating-preview"><Star v-for="n in 5" :key="n" :size="19" /></div>
+                <div v-else-if="field.type === 'rating'" class="rating-preview preview-rating" role="radiogroup" :aria-label="field.label" :aria-required="field.required" :aria-invalid="Boolean(previewErrors[field.id])" :aria-describedby="previewErrors[field.id] ? `preview-error-${field.id}` : undefined">
+                  <label v-for="n in previewRatingMax(field)" :key="n" class="preview-rating-option" :class="{ 'is-filled': Number(previewAnswers[field.id]) >= n }">
+                    <input v-model="previewAnswers[field.id]" type="radio" :name="`preview-rating-${field.id}`" :value="n" :aria-label="`${n} 分`" :disabled="isSubmittingWorkflow" />
+                    <Star :size="19" :fill="Number(previewAnswers[field.id]) >= n ? 'currentColor' : 'none'" aria-hidden="true" />
+                  </label>
+                  <button v-if="answerHasValue(previewAnswers[field.id])" type="button" class="icon-button small-icon" :aria-label="`清除${field.label}`" :disabled="isSubmittingWorkflow" @click="previewAnswers[field.id] = ''; delete previewErrors[field.id]"><X :size="15" /></button>
+                </div>
                 <FileUploadField v-else-if="field.type === 'image' || field.type === 'attachment'" :key="previewWorkflowId + field.id" :model-value="previewAnswers[field.id]" :field-id="field.id" :label="field.label" :image="field.type === 'image'" :workflow-id="previewWorkflowId" :preview-local="!previewWorkflowId" :disabled="isSubmittingWorkflow" @update:model-value="previewAnswers[field.id] = $event" @busy="previewUploadBusy(field.id, $event)" />
-                <div v-else-if="field.type === 'dateRange'" class="live-date-range"><input type="date" /><span>至</span><input type="date" /></div>
+                <div v-else-if="field.type === 'dateRange'" class="live-date-range" role="group" :aria-label="field.label">
+                  <input :value="previewRangeValue(field.id, 0)" type="date" :max="previewRangeValue(field.id, 1) || undefined" :aria-label="field.label + '开始日期'" :aria-required="field.required" :aria-invalid="Boolean(previewErrors[field.id])" :aria-describedby="previewErrors[field.id] ? `preview-error-${field.id}` : undefined" :disabled="isSubmittingWorkflow" @input="updatePreviewRange(field.id, 0, $event)" />
+                  <span>至</span>
+                  <input :value="previewRangeValue(field.id, 1)" type="date" :min="previewRangeValue(field.id, 0) || undefined" :aria-label="field.label + '结束日期'" :aria-required="field.required" :aria-invalid="Boolean(previewErrors[field.id])" :aria-describedby="previewErrors[field.id] ? `preview-error-${field.id}` : undefined" :disabled="isSubmittingWorkflow" @input="updatePreviewRange(field.id, 1, $event)" />
+                </div>
                 <div v-else-if="field.type === 'select' || field.type === 'multiSelect'" class="live-select">
                   <select v-model="previewAnswers[field.id]" :multiple="field.type === 'multiSelect'"><option v-if="field.type === 'select'" value="" disabled>{{ field.placeholder || '请选择' }}</option><option v-for="option in field.options" :key="option" :value="option">{{ option }}</option></select>
                   <ChevronDown :size="15" />
                 </div>
-                <div v-else-if="field.type === 'member' || field.type === 'department'" class="live-select"><input v-model="previewAnswers[field.id]" :placeholder="field.placeholder" /><Users :size="15" /></div>
+                <PersonnelPicker v-else-if="field.type === 'member'" :model-value="String(previewAnswers[field.id] ?? '')" :users="directoryUsers" :label="field.label" :required="field.required" :disabled="isSubmittingWorkflow" @update:model-value="previewAnswers[field.id] = $event"><div class="live-select"><input v-model="previewAnswers[field.id]" :placeholder="field.placeholder" /><Users :size="15" /></div></PersonnelPicker>
+                <DepartmentPicker v-else-if="field.type === 'department'" :model-value="previewAnswers[field.id]" :label="field.label" :required="field.required" :disabled="isSubmittingWorkflow" :invalid="Boolean(previewErrors[field.id])" @update:model-value="previewAnswers[field.id] = $event"><template #default="{ value, update }"><div class="live-select"><input :value="value" :placeholder="field.placeholder" @input="update(($event.target as HTMLInputElement).value)" /><Users :size="15" /></div></template></DepartmentPicker>
                 <div v-else>
                   <div class="live-input-wrap">
-                    <input v-model="previewAnswers[field.id]" :type="field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'" :step="field.type === 'number' ? 'any' : undefined" :placeholder="field.placeholder" />
+                    <input v-model="previewAnswers[field.id]" :type="field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'" :step="field.type === 'number' ? 'any' : undefined" :placeholder="field.placeholder" :aria-label="field.label" :aria-required="field.required" :aria-invalid="Boolean(previewErrors[field.id])" :aria-describedby="previewErrors[field.id] ? `preview-error-${field.id}` : undefined" />
                   </div>
                 </div>
+                <p v-if="previewErrors[field.id]" :id="`preview-error-${field.id}`" class="preview-field-error" role="alert">{{ previewErrors[field.id] }}</p>
               </div>
             </div>
             <button class="submit-button" :disabled="isSubmittingWorkflow || Boolean(previewUploading.length)" @click="submitPreview">{{ previewUploading.length ? '文件上传中…' : '提交' }}</button>
@@ -1645,11 +1791,19 @@ onUnmounted(() => {
         <footer><button class="save-button" @click="workflowRunResult = null">完成</button></footer>
       </section>
     </div>
-    <Transition name="toast"><div v-if="toast" class="toast-message"><Check :size="16" />{{ toast }}</div></Transition>
   </div>
+  <Transition name="toast"><div v-if="toast" class="toast-message" role="status"><Check :size="16" />{{ toast }}</div></Transition>
 </template>
 
 <style>
+.preview-rating { --preview-rating-target: 30px; height: auto; min-height: 34px; flex-wrap: wrap; }
+.preview-rating-option { position: relative; display: grid; place-items: center; width: var(--preview-rating-target); height: var(--preview-rating-target); }
+.preview-rating-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.preview-rating-option.is-filled { color: var(--blue); }
+.preview-rating-option input:focus-visible + svg { outline: 2px solid var(--blue); outline-offset: 3px; }
+.preview-rating-option:has(input:disabled) { opacity: .42; }
+.preview-field-error { margin: 7px 0 0; color: var(--red); font-size: inherit; }
 .editor-toolbar{grid-template-columns:minmax(0,1fr) auto}
 .toolbar-right{grid-column:2}
+@media (min-width: 961px) { .mobile-assignee-picker { display: none; } }
 </style>

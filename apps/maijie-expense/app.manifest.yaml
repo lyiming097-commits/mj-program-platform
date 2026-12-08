@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "maijie-expense",
+  "name": "迈杰报销",
+  "description": "费用报销、审批与报表管理",
+  "icon": "ReceiptText",
+  "status": "active",
+  "order": 60,
+  "portal": {
+    "visible": true,
+    "path": "/maijie-expense/release-20261202-catalog-markers/"
+  },
+  "auth": {
+    "internalService": {
+      "name": "maijie-expense-backend",
+      "service": "maijie-expense-backend"
+    }
+  },
+  "gatewayNetworks": [
+    "maijie_expense_edge_net"
+  ],
+  "routes": [
+    {
+      "path": "/api/maijie-expense/",
+      "target": "maijie-expense-backend",
+      "port": 8000,
+      "clientMaxBodySize": "0"
+    },
+    {
+      "path": "/maijie-expense",
+      "exact": true,
+      "target": "maijie-expense-frontend"
+    },
+    {
+      "path": "/maijie-expense/",
+      "target": "maijie-expense-frontend"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "django-secret",
+      "file": "django.secret",
+      "generateBytes": 48,
+      "mounts": [
+        {
+          "service": "maijie-expense-backend",
+          "env": "DJANGO_SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "id": "database-password",
+      "file": "database-password.secret",
+      "generateBytes": 32,
+      "mounts": [
+        {
+          "service": "maijie-expense-backend",
+          "env": "DB_PASSWORD"
+        },
+        {
+          "service": "maijie-expense-postgres",
+          "env": "POSTGRES_PASSWORD"
+        }
+      ]
+    }
+  ],
+  "compose": {
+    "services": {
+      "maijie-expense-backend": {
+        "x-platform-template": "backend",
+        "image": "mj_program/maijie-expense-backend:${APP_VERSION:-local}",
+        "container_name": "mj_maijie_expense_backend",
+        "depends_on": {
+          "maijie-expense-postgres": {
+            "condition": "service_healthy"
+          },
+          "redis": {
+            "condition": "service_started"
+          }
+        },
+        "networks": [
+          "maijie_expense_edge_net",
+          "mj_services",
+          "maijie_expense_db_net"
+        ],
+        "volumes": [
+          "maijie_expense_media_files:/app/media"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/maijie-expense/backend/Dockerfile",
+          "args": {
+            "APT_MIRROR": "${APT_MIRROR:-mirrors.aliyun.com}",
+            "PYTHON_IMAGE": "${PYTHON_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}",
+            "PIP_INDEX_URL": "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}",
+            "PIP_TRUSTED_HOST": "${PIP_TRUSTED_HOST:-mirrors.aliyun.com}"
+          }
+        },
+        "environment": {
+          "DB_HOST": "maijie-expense-postgres",
+          "DB_NAME": "maijie_expense_db",
+          "DB_USER": "maijie_expense_user",
+          "MEDIA_ROOT": "/app/media",
+          "RUN_MIGRATIONS": "1",
+          "RUN_SYNCDB": "0",
+          "COLLECT_STATIC": "0"
+        },
+        "healthcheck": {
+          "test": "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3).read()\""
+        }
+      },
+      "maijie-expense-frontend": {
+        "x-platform-template": "frontend",
+        "image": "mj_program/maijie-expense-frontend:${APP_VERSION:-local}",
+        "container_name": "mj_maijie_expense_frontend",
+        "networks": [
+          "maijie_expense_edge_net"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "apps/maijie-expense/frontend/Dockerfile",
+          "args": {
+            "NODE_IMAGE": "${NODE_IMAGE:-docker.m.daocloud.io/library/node:22-alpine}",
+            "NGINX_IMAGE": "${NGINX_IMAGE:-docker.m.daocloud.io/library/nginx:1.27-alpine}",
+            "NPM_REGISTRY": "${NPM_REGISTRY:-https://registry.npmmirror.com}",
+            "VITE_API_BASE_URL": "${VITE_API_BASE_URL:-}"
+          }
+        },
+        "environment": {
+          "WEB_SERVICE_NAME": "maijie-expense-frontend"
+        }
+      },
+      "maijie-expense-postgres": {
+        "x-platform-template": "postgres",
+        "container_name": "mj_maijie_expense_postgres",
+        "environment": {
+          "POSTGRES_USER": "maijie_expense_user",
+          "POSTGRES_DB": "maijie_expense_db"
+        },
+        "volumes": [
+          "maijie_expense_postgres_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "maijie_expense_db_net"
+        ]
+      }
+    },
+    "networks": {
+      "maijie_expense_edge_net": {
+        "name": "mj_program_maijie_expense_edge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.36.0/24",
+              "gateway": "198.19.36.1"
+            }
+          ]
+        }
+      },
+      "maijie_expense_db_net": {
+        "name": "mj_program_maijie_expense_db",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "198.19.37.0/24",
+              "gateway": "198.19.37.1"
+            }
+          ]
+        },
+        "internal": true
+      }
+    },
+    "volumes": {
+      "maijie_expense_postgres_data": {},
+      "maijie_expense_media_files": {}
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.as-accounting { color:var(--as-text); min-width:0; font-size:13px; --accounting-gap:16px; }
+.as-project-accounting { padding:var(--accounting-gap); }
+.as-accounting-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:var(--accounting-gap); }
+.as-accounting h1 { margin:0; font-size:24px; }.as-accounting h2 { margin:0; font-size:16px; }.as-accounting h3 { margin:0; font-size:14px; }
+.as-accounting-head p,.as-accounting-note { margin:8px 0; color:var(--as-muted); line-height:1.6; }
+.as-accounting-actions,.as-accounting-form,.as-accounting-filters { display:flex; align-items:end; flex-wrap:wrap; gap:12px; }
+.as-accounting label { display:grid; gap:8px; min-width:150px; }.as-accounting input,.as-accounting textarea { width:100%; min-width:0; box-sizing:border-box; border:1px solid var(--as-border); border-radius:8px; padding:8px 10px; font:inherit; background:var(--as-panel); color:var(--as-text); }.as-accounting input:disabled { background:var(--as-soft); }
+.as-accounting textarea { min-height:100px; }.as-accounting-section { margin-top:var(--accounting-gap); padding:var(--accounting-gap); }
+.as-accounting-table { max-width:100%; overflow:auto; scrollbar-width:thin; border:1px solid var(--as-border); border-radius:8px; }
+.as-accounting table { width:100%; border-collapse:collapse; font-size:13px; }.as-accounting th,.as-accounting td { padding:12px; border-bottom:1px solid var(--as-border); text-align:left; line-height:1.5; min-width:100px; font-variant-numeric:tabular-nums; }
+.as-accounting thead th { color:var(--as-muted); background:var(--as-soft); font-weight:500; white-space:nowrap; }.as-accounting tbody th { min-width:220px; font-weight:500; }.as-accounting tbody tr:nth-child(even){background:var(--as-soft);}.as-accounting tbody tr:hover{background:var(--as-primary-soft,#eff6ff);}.as-accounting td:has(.platform-search-select){min-width:180px;}
+.as-accounting-error { color:var(--as-danger,#dc2626); }.as-accounting-history { margin-top:16px; line-height:1.8; }.as-accounting-history li { margin:8px 0; overflow-wrap:anywhere; }.as-accounting-history summary { cursor:pointer; }
+.as-money-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0; }.as-money-metrics > div { padding:18px; border:1px solid var(--as-border); border-radius:8px; background:var(--as-panel); }.as-money-metrics dt { color:var(--as-muted); }.as-money-metrics dd { margin:10px 0 0; font-size:26px; font-variant-numeric:tabular-nums; font-weight:600; }.as-money-metrics small { margin-left:8px; font-size:12px; font-weight:400; color:var(--as-muted); }
+@media (min-width:841px) and (max-width:1180px){.as-money-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}}

@@ -1,0 +1,50 @@
+[
+  {
+    "ledgerId": "00000000-0000-4000-8000-000000000001",
+    "companyId": "17",
+    "kind": "material",
+    "externalId": "30",
+    "targetId": "00000000-0000-4000-8000-000000000002",
+    "unit": "件"
+  },
+  {
+    "ledgerId": "00000000-0000-4000-8000-000000000001",
+    "companyId": "17",
+    "kind": "purchase_line",
+    "externalId": "purchase:17:40",
+    "targetId": "00000000-0000-4000-8000-000000000003",
+    "unit": "件"
+  },
+  {
+    "ledgerId": "00000000-0000-4000-8000-000000000001",
+    "companyId": "17",
+    "kind": "production_line",
+    "externalId": "production:17:41",
+    "targetId": "00000000-0000-4000-8000-000000000004",
+    "unit": "件"
+  },
+  {
+    "ledgerId": "00000000-0000-4000-8000-000000000001",
+    "companyId": "17",
+    "kind": "assembly_product",
+    "externalId": "production:17:42",
+    "targetId": "00000000-0000-4000-8000-000000000005",
+    "unit": "件"
+  },
+  {
+    "ledgerId": "00000000-0000-4000-8000-000000000001",
+    "companyId": "17",
+    "kind": "finished_product",
+    "externalId": "issue:17:43",
+    "targetId": "00000000-0000-4000-8000-000000000005",
+    "unit": "件"
+  },
+  {
+    "ledgerId": "00000000-0000-4000-8000-000000000001",
+    "companyId": "17",
+    "kind": "return_line",
+    "externalId": "return:17:44",
+    "targetId": "00000000-0000-4000-8000-000000000006",
+    "unit": "件"
+  }
+]

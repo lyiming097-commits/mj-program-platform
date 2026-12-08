@@ -1,0 +1,222 @@
+:root {
+  --mj-filter-border: #d8e2ee;
+  --mj-filter-surface: #f8fafc;
+  --mj-filter-hover-border: #93c5fd;
+  --mj-filter-selected-surface: #eff6ff;
+  --mj-filter-selected-text: #2563eb;
+  --mj-focus-border: #60a5fa;
+  --mj-filter-focus-ring: 0 0 0 2px rgb(96 165 250 / 16%);
+  --mj-filter-radius: 6px;
+}
+/* Pages own layout; PlatformPickerFrame owns control decoration. */
+.pm-filter-control { display: inline-flex; width: 100%; min-width: 0; max-width: 100%; vertical-align: middle; }
+.pm-filter-inline, .pm-filter-date-range { position: relative; display: flex; width: 100%; min-width: 0; align-items: center; gap: 6px; }
+.pm-filter-date-range > .platform-date-picker { flex: 1 1 0; min-width: 0; }
+.pm-filter-date-range > span { flex: 0 0 auto; color: var(--mj-muted); font-size: 12px; }
+.pm-filter-clear { position: absolute; right: 3px; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; color: var(--mj-muted); cursor: pointer; }
+.pm-filter-clear:hover:not(:disabled) { background: var(--mj-filter-selected-surface); color: var(--mj-filter-selected-text); }
+.pm-filter-inline input[type="month"]::-webkit-datetime-edit { min-width: 0; max-width: calc(100% - 22px); overflow: hidden; padding: 0; }
+.pm-filter-inline input[type="month"]::-webkit-calendar-picker-indicator { flex-shrink: 0; margin: 0 0 0 6px; }
+.pm-filter-checkbox { display: inline-flex; min-height: 30px; align-items: center; gap: 6px; color: var(--mj-body); cursor: pointer; font-size: 12px; white-space: nowrap; }
+.pm-filter-checkbox input { accent-color: var(--mj-primary); }
+.pm-toolbar > .pm-filter-control { flex: 0 1 180px; }
+.pm-toolbar > .pm-filter-control:has(.pm-filter-inline) { flex: 1 1 220px; max-width: 360px; }
+.pm-plan-organization > .pm-filter-control { width: 140px; }
+.pm-column-popover { border-color: var(--mj-filter-border); border-radius: 8px; box-shadow: 0 14px 34px rgb(15 23 42 / 18%); }
+.pm-column-popover > .pm-filter-control { margin-block: 8px; }
+.pm-column-popover > button:hover, .pm-column-popover > button:focus-visible, .pm-multivalue-list label:hover, .pm-multivalue-all:hover { background: var(--mj-filter-selected-surface); color: var(--mj-filter-selected-text); }
+.pm-settlement-toolbar > .pm-filter-control { flex: 0 1 180px; }
+.pm-settlement-toolbar > .pm-filter-control:has(.pm-filter-inline) { flex: 1 1 260px; max-width: 360px; }
+.ws-search > .pm-filter-control { width: clamp(180px, 25vw, 380px); }
+.ws-completed-filters > label { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.ws-completed-filters > label > .pm-filter-control { width: 160px; }
+.pm-reminder-filters label > .pm-filter-control { flex: 1; width: auto; min-width: 0; }
+.ledger-maintenance-search, .process-material-search { border: 0; background: transparent; padding: 0; }
+.ledger-maintenance-search > .pm-filter-control, .process-material-search > .pm-filter-control { width: 100%; }
+.pm-bom-task-picker > .pm-filter-control { flex: 1; min-width: 0; }
+.pm-rule-row:has(> .pm-field) { align-items: flex-start; }
+.pm-rule-row > .pm-filter-control, .pm-rule-row > .pm-field { flex: 1 1 150px; width: auto; min-width: 0; }
+@media (max-width: 767px) {
+  /* Scope touch sizing to filters, including their teleported panels. */
+  .pm-filter-scope, .pm-filter-menu { --mj-filter-height: 44px; --mj-filter-compact-height: 44px; --picker-tail-width: 44px; }
+  .pm-filter-menu.platform-date-picker-menu button { min-height: 44px; }
+  .pm-filter-menu .platform-picker-option, .pm-filter-menu .platform-picker-actions button { min-height: 44px; }
+  .pm-filter-scope :is(.pm-filter-clear,.platform-picker-clear) { width: 38px; height: 38px; right: 2px; }
+  .pm-range-filter-panel.pm-filter-scope button { min-height: 44px; }
+  .pm-toolbar > .pm-filter-control, .pm-settlement-toolbar > .pm-filter-control { flex: 1 1 160px; }
+  .pm-toolbar > .pm-filter-control:has(.pm-filter-inline) { max-width: none; }
+  .pm-filter-checkbox { min-height: 44px; }
+  .pm-reminder-filters label > .pm-filter-control { width: 100%; }
+}
+
+/* The migrated module runtime is DOM based, so its result filters use the same token contract. */
+.procurement-modules :is(.search, .fm-search, .pl-filters input[type="search"], .sr-sidebar-filters input[type="search"], .sr-record-filters input[type="search"]) {
+  min-height: 28px;
+  border: 1px solid var(--mj-filter-border);
+  border-radius: var(--mj-filter-radius);
+  background: var(--mj-filter-surface);
+  color: #334155;
+  font-size: 12px;
+}
+.procurement-modules :is(.search, .fm-search, .pl-filters input[type="search"], .sr-sidebar-filters input[type="search"], .sr-record-filters input[type="search"]):focus {
+  border-color: var(--mj-focus-border);
+  box-shadow: var(--mj-filter-focus-ring);
+  outline: 0;
+}
+.procurement-modules :is(.filter-select, .pl-filters select, .sr-sidebar-filters select, .sr-record-filters select, .shipment-range-select, .supplier-relation-date-controls input) {
+  min-height: 28px;
+  border: 1px solid var(--mj-filter-border);
+  border-radius: var(--mj-filter-radius);
+  background: var(--mj-filter-surface);
+  color: #334155;
+  font-size: 12px;
+}
+.procurement-modules :is(.filter-select, .pl-filters select, .sr-sidebar-filters select, .sr-record-filters select, .shipment-range-select, .supplier-relation-date-controls input):focus {
+  border-color: var(--mj-focus-border);
+  box-shadow: var(--mj-filter-focus-ring);
+  outline: 0;
+}
+
+/* Migrated module filters remain native controls for their DOM runtime, but
+   use the same compact filter contract as Vue workspaces. Business form
+   fields keep their existing control sizing. */
+.procurement-modules :is(
+  .sc-toolbar input,
+  .sc-toolbar select,
+  .pp-toolbar input,
+  .pp-toolbar select,
+  .fm-toolbar input,
+  .fm-toolbar select,
+  .task-controls input,
+  .task-controls select,
+  .pl-filters input,
+  .pl-filters select,
+  .supplier-relation-control > input[type="search"],
+  .sr-sidebar-filters select,
+  .sr-record-filters input,
+  .sr-record-filters select,
+  .supplier-relation-date-controls input,
+  .table-head-search,
+  .finance-column-search,
+  .shipment-range-select,
+  .dd-search input,
+  .dd-pop-search input,
+  .sv-search input
+) {
+  height: 28px !important;
+  min-height: 28px !important;
+  box-sizing: border-box;
+  border: 1px solid var(--mj-filter-border) !important;
+  border-radius: var(--mj-filter-radius) !important;
+  background: var(--mj-filter-surface) !important;
+  color: #334155;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  padding: 0 8px !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.procurement-modules .pp-buyer-picker input { padding-right: 34px !important; }
+
+.procurement-modules :is(.search, .shipment-search, .sv-toolbar select, .pp-filters input, .pp-filters select) {
+  height: 28px !important;
+  min-height: 28px !important;
+  box-sizing: border-box;
+  border: 1px solid var(--mj-filter-border) !important;
+  border-radius: var(--mj-filter-radius) !important;
+  background: var(--mj-filter-surface) !important;
+  color: #334155;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  padding: 0 8px !important;
+}
+
+.procurement-modules :is(.search, .shipment-search, .sv-toolbar select, .pp-filters input, .pp-filters select):focus {
+  border-color: var(--mj-focus-border) !important;
+  box-shadow: var(--mj-filter-focus-ring);
+  outline: 0;
+}
+
+.procurement-modules :is(
+  .sc-toolbar input,
+  .sc-toolbar select,
+  .pp-toolbar input,
+  .pp-toolbar select,
+  .fm-toolbar input,
+  .fm-toolbar select,
+  .task-controls input,
+  .task-controls select,
+  .pl-filters input,
+  .pl-filters select,
+  .supplier-relation-control > input[type="search"],
+  .sr-sidebar-filters select,
+  .sr-record-filters input,
+  .sr-record-filters select,
+  .supplier-relation-date-controls input,
+  .table-head-search,
+  .finance-column-search,
+  .shipment-range-select,
+  .dd-search input,
+  .dd-pop-search input,
+  .sv-search input
+):hover:not(:disabled),
+.procurement-modules :is(
+  .sc-toolbar input,
+  .sc-toolbar select,
+  .pp-toolbar input,
+  .pp-toolbar select,
+  .fm-toolbar input,
+  .fm-toolbar select,
+  .task-controls input,
+  .task-controls select,
+  .pl-filters input,
+  .pl-filters select,
+  .supplier-relation-control > input[type="search"],
+  .sr-sidebar-filters select,
+  .sr-record-filters input,
+  .sr-record-filters select,
+  .supplier-relation-date-controls input,
+  .table-head-search,
+  .finance-column-search,
+  .shipment-range-select,
+  .dd-search input,
+  .dd-pop-search input,
+  .sv-search input
+):focus {
+  border-color: var(--mj-filter-hover-border) !important;
+  background: #fff !important;
+}
+
+.procurement-modules :is(
+  .sc-toolbar input,
+  .sc-toolbar select,
+  .pp-toolbar input,
+  .pp-toolbar select,
+  .fm-toolbar input,
+  .fm-toolbar select,
+  .task-controls input,
+  .task-controls select,
+  .pl-filters input,
+  .pl-filters select,
+  .supplier-relation-control > input[type="search"],
+  .sr-sidebar-filters select,
+  .sr-record-filters input,
+  .sr-record-filters select,
+  .supplier-relation-date-controls input,
+  .table-head-search,
+  .finance-column-search,
+  .shipment-range-select,
+  .dd-search input,
+  .dd-pop-search input,
+  .sv-search input
+):focus {
+  border-color: var(--mj-focus-border) !important;
+  box-shadow: var(--mj-filter-focus-ring);
+  outline: 0;
+}
+
+@media (max-width: 640px) {
+  .pm-filter-date-range { width: 100%; }
+  .pm-toolbar .pm-filter-inline,
+  .pm-toolbar .pm-filter-date-range { flex-basis: 100%; max-width: none; }
+}

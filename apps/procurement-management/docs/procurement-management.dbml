@@ -1,0 +1,3167 @@
+// 迈杰采购订单管理 V2.3 后端数据库设计推断
+// 日期：2026-10-26；范围：原型完整业务设计基线（含待实现字段），不是迁移脚本。
+// 本轮实际物理结构见 procurement-tasks-implemented.dbml；本文按表标注实施状态。
+// 依据：根目录 迈杰采购订单管理系统-V2.3.html（含 Base64 内嵌业务页面）。
+// 配套说明：database-model.md；以原型为主，当前前端命令和验收记录为辅。
+// 外部 Auth/销售/仓储数据仅存外部 ID 及快照，无跨 App 数据库外键。
+// CHECK 为 DBML 新解析器语法，请使用支持 checks 的 DBML/dbdiagram 编辑器。
+
+Project procurement_management {
+  database_type: 'PostgreSQL'
+  Note: '''
+根据 V2.3 原型推断的逻辑关系与 PostgreSQL 设计。
+采购任务管理后端已实现字段子集，逐表状态见注释；未落地模块保持拟建。
+精确物理列、外键、约束与新增实施表见 procurement-tasks-implemented.dbml。
+金额默认人民币，合同数量与含税单价四位、结算金额两位，时间戳 timestamptz。
+仓储协同累计回执、退货数量及库存事实采用 numeric(22,6)；物理字段以实施模型为准。
+来源发布、幂等下推、回执收件箱及仓储反向读取的新增表见 procurement-tasks-implemented.dbml。
+核心业务同账套组合外键约束；跨账套调拨显式区分调出和调入账套。
+聚合额度、版本签名、资源排期、部分唯一索引和状态迁移须按 database-model.md 实现。
+  '''
+}
+
+Enum demand_kind {
+  sales [note: '销售任务来源快照']
+  internal [note: '内部需求']
+  stock [note: '独立备库需求']
+  purchase [note: '来源池采购需求']
+}
+
+Enum demand_status {
+  draft [note: '草稿']
+  submitted [note: '已提交']
+  returned [note: '退回修改']
+  accepted [note: '已纳入任务']
+  cancelled [note: '已撤销']
+}
+
+Enum task_status {
+  pending_review [note: '待接单审批']
+  returned [note: '退回修改']
+  pending_receive [note: '审批通过待接收']
+  running [note: '已接收执行中']
+  paused [note: '暂停']
+  archived [note: '已归档']
+  cancelled [note: '已撤销']
+}
+
+Enum review_status {
+  pending [note: '待审批']
+  approved [note: '通过']
+  returned [note: '退回']
+  invalidated [note: '来源或合同版本变更失效']
+}
+
+Enum supply_kind {
+  buy [note: '外购']
+  make [note: '内产']
+  outsource [note: '委外']
+}
+
+Enum item_kind {
+  finished [note: '成品']
+  semi_finished [note: '半成品']
+  material [note: '物料']
+}
+
+Enum disposition_kind {
+  reserve [note: '库存占用']
+  transfer [note: '跨账套调拨']
+  purchase [note: '制作采购合同']
+  production [note: '下发生产任务']
+  outsource [note: '制作委外合同']
+  hold [note: '暂缓处理']
+  exception [note: '异常待确认']
+}
+
+Enum purchase_kind {
+  purchase [note: '采购合同/订单']
+  outsource [note: '委外加工合同/订单']
+}
+
+Enum purchase_purpose {
+  task [note: '任务采购']
+  stock [note: '滚动备库']
+  independent [note: '独立采购']
+}
+
+Enum purchase_status {
+  draft [note: '草稿']
+  pending [note: '待审批']
+  returned [note: '退回']
+  approved [note: '已审批']
+  ordered [note: '已下单']
+  cancelled [note: '已取消']
+  merged [note: '已合并，历史保留，不参与执行与结算统计']
+}
+
+Enum node_status {
+  pending [note: '未开始']
+  running [note: '进行中']
+  paused [note: '暂停']
+  blocked [note: '异常或前置条件未满足']
+  completed [note: '已完成']
+}
+
+Enum return_status {
+  requested [note: '已申请待退回']
+  shipped [note: '已寄出或交接']
+  processing [note: '处理中']
+  completed [note: '处理完成']
+  cancelled [note: '已撤销']
+}
+
+Enum return_transport {
+  carrier [note: '物流寄回']
+  supplier_pickup [note: '供应商取回']
+  self_delivery [note: '自行送回']
+}
+
+Enum return_resolution {
+  refund [note: '退货退款']
+  resend [note: '补发']
+  exchange [note: '换货']
+  repair [note: '维修']
+  discount_accept [note: '折价接收']
+}
+
+Enum warehouse_kind {
+  purchase_receipt [note: '采购入库']
+  production_issue [note: '生产领料出库']
+  production_receipt [note: '生产完工入库']
+  finished_issue [note: '成品出库/客户发货']
+}
+
+Enum warehouse_feedback_status {
+  pending [note: '待处理']
+  accepted [note: '已接收']
+  partial [note: '部分完成']
+  completed [note: '完成']
+  rejected [note: '仓库退回']
+}
+
+Enum quality_result {
+  pending [note: '待验']
+  pass [note: '合格']
+  partial [note: '部分合格']
+  fail [note: '异常']
+  recheck [note: '待复验']
+}
+
+Enum invoice_status {
+  draft [note: '资料待补齐']
+  pending [note: '待财务核验']
+  verified [note: '财务核验通过']
+  rejected [note: '退回']
+  void [note: '作废']
+}
+
+Enum payment_kind {
+  goods [note: '货款']
+  expense [note: '采购辅助费用']
+  non_order [note: '非采购事项付款']
+}
+
+Enum payment_status {
+  pool [note: '待财务核对']
+  running [note: '财务已受理待付款']
+  partial [note: '部分付款']
+  done [note: '已付清']
+  withdrawn [note: '申请人撤回']
+  returned [note: '财务退回']
+  cancelled [note: '已取消']
+}
+
+Enum payment_scenario {
+  prepay [note: '预付款']
+  payable [note: '应付款']
+  staged [note: '先付定金再付尾款']
+}
+
+Enum agreement_metric {
+  quantity [note: '累计采购数量']
+  amount [note: '累计采购金额']
+}
+
+Enum benefit_method {
+  refund [note: '退款到账']
+  credit [note: '货款抵扣']
+  rebate [note: '返利到账']
+}
+
+// ===== 基础资料 =====
+
+// 公司账套
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table ledgers {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code varchar(64) [not null, unique]
+  name varchar(255) [not null]
+  short_name varchar(100)
+  company_entity_id varchar(128) [note: 'Auth 公司主体外部 ID，无跨库外键。']
+  entity_type varchar(100)
+  owner_user_id varchar(64)
+  handler_user_id varchar(64)
+  current_period char(7) [note: '原型显示的年月，如 2026-09；不推导总账关账功能。']
+  enabled boolean [not null, default: true]
+  include_in_consolidation boolean [not null, default: true]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  Note: '公司账套。依据外层 accountSets。全部账套只是只读查询范围，不生成 all 账套记录。'
+}
+
+// 供应商及服务商身份
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table suppliers {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  external_supplier_id varchar(128)
+  code varchar(64) [unique]
+  name varchar(255) [not null]
+  tax_number varchar(80)
+  contact_name varchar(100)
+  contact_phone varchar(100)
+  fax varchar(100)
+  address text
+  note text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    name
+  }
+
+  Note: '供应商及服务商身份。归一化原型中的供应商名称、联系方式和合同供方信息；实际开票方与收款方可不同，必须分别快照。名称不作为唯一身份。'
+}
+
+// 供应商在各账套的合作与默认结算约定
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table supplier_ledger_profiles {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  supplier_id uuid [not null]
+  cooperation_status varchar(64) [not null, note: '合作中/待开发/暂停合作/已停用，可配置选项。']
+  settlement_text text
+  account_period_text varchar(255)
+  payment_method varchar(100)
+  bank_name varchar(255)
+  bank_account varchar(160)
+  payee_name varchar(255)
+  note text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, supplier_id) [unique]
+  }
+
+  Note: '供应商在各账套的合作与默认结算约定。默认值只在创建新单时取快照；后续改默认约定不得改写历史合同、申请或流水。'
+}
+
+// 产品系列与默认采购分工
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table product_series {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code varchar(64) [not null, unique]
+  name varchar(255) [not null]
+  category varchar(100)
+  default_purchaser_user_id varchar(64)
+  default_purchaser_name varchar(100)
+  match_terms jsonb [note: '原型 productLibrary.matchRules 的名称匹配词；不作为正式物料主键。']
+  enabled boolean [not null, default: true]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  Note: '产品系列与默认采购分工。依据原型产品采购分工库；实际任务分工需快照并由接单审批确认。'
+}
+
+// 产品库中的产品名称及系列
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table catalog_products {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  series_id uuid
+  name varchar(255) [not null]
+  lifecycle varchar(64)
+  previous_owner_user_id varchar(64)
+  previous_owner_name varchar(100)
+  enabled boolean [not null, default: true]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  Note: '产品库中的产品名称及系列。产品可有多个规格编码，具体型号/品牌/单位在 items；不把一个系列或显示名称当成一个库存物品。'
+}
+
+// 按编码和计量单位识别的产品/半成品/物料
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table items {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  catalog_product_id uuid
+  external_item_id varchar(128)
+  code varchar(128) [not null]
+  name varchar(255) [not null]
+  model varchar(500)
+  specification text
+  brand varchar(100)
+  unit varchar(32) [not null]
+  kind item_kind [not null]
+  default_supply supply_kind [not null]
+  origin varchar(32) [not null, default: 'catalog', note: 'catalog 档案同步；procurement_manual 采购手填辅料自建，不向产品档案反写。']
+  enabled boolean [not null, default: true]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (code, unit) [unique]
+  }
+
+  Note: '按编码和计量单位识别的产品/半成品/物料。编码+单位唯一属于推断，待确认是否存在账套不同编码体系。单据行保留名称、型号、单位快照，不因主资料变动改变历史。'
+}
+
+Table material_sync_states {
+  source varchar(32) [pk, not null]
+  checkpoint timestamptz
+  last_full_at timestamptz
+  last_success_at timestamptz
+  last_error text [not null]
+  mode varchar(16) [not null]
+  window_since timestamptz
+  window_until timestamptz
+  cursor text [not null]
+  counts jsonb [not null]
+  lease_owner varchar(32) [not null]
+  lease_until timestamptz
+  Note: '已实现；迁移 0001–0014'
+}
+
+Table material_sync_bindings {
+  source_material_id bigint [pk, not null]
+  item_id uuid [unique]
+  observed_revision timestamptz [not null]
+  applied_revision timestamptz
+  source_snapshot jsonb [not null]
+  status varchar(16) [not null]
+  error_code varchar(64) [not null]
+  error_message text [not null]
+  synced_at timestamptz
+  Note: '已实现；迁移 0001–0014'
+}
+
+TableGroup "基础资料" {
+  ledgers
+  suppliers
+  supplier_ledger_profiles
+  product_series
+  catalog_products
+  items
+  material_sync_states
+  material_sync_bindings
+}
+
+// ===== BOM与物料分流 =====
+
+// 产品档案 BOM 为外部只读主数据；采购数据库仅保存任务拆料来源快照。
+Table bom_runs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  run_no integer [not null]
+  source_signature varchar(128) [not null]
+  product_quantity numeric(20,4) [not null]
+  missing_bom boolean [not null, default: false]
+  source_product_archive_id bigint
+  source_product_code varchar(128) [not null, default: '']
+  source_bom_revision varchar(128) [not null, default: '']
+  bom_source_snapshot jsonb [not null, default: '{}']
+  source_cache_status varchar(16) [not null, default: 'fresh']
+  confirmed_at timestamptz
+  confirmation_note text [not null, default: '']
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id, run_no) [unique]
+  }
+
+  checks {
+    `run_no > 0`
+    `product_quantity > 0`
+  }
+
+  Note: '产品档案 BOM 的任务拆料快照。保存产品档案产品 ID、kingdeeCode、revision、规范化 BOM 树和缓存状态；产品档案不可用时过期缓存只能预览，不能确认。'
+}
+
+Table bom_run_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  run_id uuid [not null]
+  parent_line_id uuid
+  source_node_id varchar(128) [not null, default: '']
+  source_level_path varchar(255) [not null, default: '']
+  source_snapshot jsonb [not null, default: '{}']
+  line_no integer [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  source_type varchar(16) [not null]
+  available_own_quantity numeric(20,4) [not null, default: 0]
+  available_other_quantity numeric(20,4) [not null, default: 0]
+  pending_inspection_quantity numeric(20,4) [not null, default: 0]
+  shortage_quantity numeric(20,4) [not null]
+  suggested_action varchar(16) [not null]
+  stock_snapshot jsonb [not null, default: '[]']
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (run_id, line_no) [unique]
+    (ledger_id, run_id, id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+    `available_own_quantity >= 0 AND available_other_quantity >= 0 AND pending_inspection_quantity >= 0 AND shortage_quantity >= 0`
+  }
+
+  Note: '拆料物料需求和产品档案来源节点快照。物料通过 materialCode+unit 匹配采购 Item，历史行不依赖已删除的本地 BOM 表。'
+}
+
+Table material_dispositions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  bom_run_line_id uuid [not null]
+  action disposition_kind [not null]
+  quantity numeric(20,4) [not null]
+  extra_stock_quantity numeric(20,4) [not null, default: 0]
+  target_ledger_id uuid
+  note text
+  confirmed_at timestamptz
+  confirmed_by_user_id varchar(64)
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, bom_run_line_id, action) [unique]
+  }
+
+  checks {
+    `quantity >= 0 AND extra_stock_quantity >= 0`
+    `action <> 'transfer' OR (target_ledger_id IS NOT NULL AND target_ledger_id <> ledger_id)`
+  }
+
+  Note: '拆料后的处理决定与额外备库。支持库存占用、调拨、采购、生产、委外、暂缓和异常；同源同处理方式复用未提交草稿。'
+}
+
+TableGroup "BOM与物料分流" {
+  bom_runs
+  bom_run_lines
+  material_dispositions
+}
+
+// ===== 需求与采购任务 =====
+
+
+// 需求来源单据
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table demand_documents {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  kind demand_kind [not null]
+  execution_mode varchar(32) [not null, default: 'product_flow', note: '服务端按行汇总：product_flow 产品需求；direct_purchase 辅料直接采购；mixed 混合需求。']
+  title varchar(255) [not null]
+  status demand_status [not null]
+  source_app varchar(100) [note: '销售等来源 App 标识，尚未确定正式系统时允许为空。']
+  external_document_id varchar(160)
+  external_document_no varchar(160)
+  external_revision varchar(128)
+  source_snapshot jsonb [note: '外部原始字段与版本快照；不作为采购可编辑的销售数据库。']
+  document_date date [not null]
+  department_id varchar(64)
+  department_name varchar(100)
+  requester_user_id varchar(64) [not null]
+  requester_name varchar(100)
+  sales_user_id varchar(64)
+  business_user_id varchar(64)
+  customer_external_id varchar(128)
+  customer_name varchar(255)
+  demand_type varchar(100)
+  detail_mode varchar(16) [not null, note: 'remark 或 table。']
+  detail_template_key varchar(64)
+  material_type varchar(100)
+  intended_supplier varchar(255)
+  requested_buyer_user_id varchar(64)
+  detail_remark text
+  handler_user_id varchar(64)
+  requested_due_date date
+  note text
+  change_note text
+  stock_origin varchar(32) [note: '仅备库：manual/inventory/task_extra；不可按姓名猜测来源。']
+  stock_source_role varchar(32) [note: '采购主动、商务主动等原型来源快照，不作为真实授权。']
+  duplicate_stock_confirmed boolean [not null, default: false]
+  duplicate_check_snapshot jsonb
+  cancel_reason text
+  cancelled_at timestamptz
+  cancelled_by_user_id varchar(64)
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, source_app, external_document_id) [unique]
+    (ledger_id, status, requested_due_date)
+  }
+
+  checks {
+    `detail_mode IN ('remark','table')`
+  }
+
+  Note: '需求来源单据。销售、内部、备库、采购需求共用来源单据头，允许备注需求暂未结构化；销售来源当前通过显式快照导入；正式 API 联调后续进行，不能直接修改外部销售单。'
+}
+
+// 需求产品/物料明细
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table demand_submissions {
+  id uuid [pk, not null, note: '客户端 UUID；事务内加锁，防止网络重试重复创建需求及辅料。']
+  signature varchar(64) [not null, note: '有效用户及完整结构化请求的签名。']
+  document_id uuid [not null, unique, ref: > demand_documents.id]
+}
+
+Table demand_lines {
+  execution_mode varchar(32) [not null, default: 'product_flow', note: '本行 product_flow 产品执行 / direct_purchase 直接采购；历史按原表头回填。']
+  entry_source varchar(16) [not null, default: 'catalog', note: 'catalog 档案 / manual 手填辅料；手填行固定直接采购。']
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  document_id uuid [not null]
+  line_no integer [not null]
+  external_line_id varchar(160)
+  item_id uuid
+  item_code varchar(128)
+  item_name varchar(255) [not null]
+  brand varchar(100)
+  model varchar(500)
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  unit_price numeric(20,4)
+  line_amount numeric(20,2) [note: '按数量乘含税单价一次舍入；无价格时允许为空。']
+  requested_due_date date
+  preferred_supplier_id uuid
+  supplier_contact_snapshot text
+  supply supply_kind
+  item_category item_kind
+  is_custom boolean [not null, default: false]
+  custom_requirements jsonb
+  note text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, document_id, line_no) [unique]
+    (ledger_id, document_id, id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+    `unit_price IS NULL OR unit_price >= 0`
+    `line_amount IS NULL OR line_amount >= 0`
+  }
+
+  Note: '需求产品/物料明细。支持备注模式后补结构化明细；备库类别与供给方式按行保存，避免混合物品被压成单一类别。'
+}
+
+// 采购执行任务
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table procurement_tasks {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  title varchar(255) [not null]
+  status task_status [not null]
+  execution_mode varchar(32) [not null, default: 'product_flow', note: '按任务行汇总 product_flow / direct_purchase / mixed；任何明细接收后整张来源不可更正。']
+  owner_user_id varchar(64)
+  handler_user_id varchar(64)
+  owner_name varchar(100)
+  technical_user_id varchar(64)
+  required_delivery_date date
+  confirmed_delivery_date date
+  expected_delivery_date date
+  delayed_shipping_date date
+  delay_approval varchar(16) [note: 'unconfirmed/yes/no；原型延期同意。']
+  delay_note text
+  note text
+  received_at timestamptz
+  received_by_user_id varchar(64)
+  expense_confirmed_at timestamptz
+  expense_confirmed_by_user_id varchar(64)
+  expense_reopened_at timestamptz
+  expense_reopen_reason text
+  no_external_confirmed_at timestamptz
+  no_external_confirmed_by_user_id varchar(64)
+  no_external_note text
+  archived_at timestamptz
+  archived_by_user_id varchar(64)
+  archive_note text
+  archive_manifest jsonb [note: '归档时不可变的检查清单、来源版本和资料清单快照。']
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, owner_user_id, status)
+  }
+
+  Note: '采购执行任务。与采购合同/订单不同的聚合根。任务状态只表达接单及关闭状态；可同时有多个执行/财务节点，不用单个当前阶段替代全部子流程。'
+}
+
+// 采购任务与来源单据关联
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table task_sources {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  document_id uuid [not null]
+  accepted_source_revision varchar(128)
+  source_signature varchar(128) [not null]
+  linked_at timestamptz [not null, default: `now()`]
+  linked_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id, document_id) [unique]
+  }
+
+  Note: '采购任务与来源单据关联。用关联表保留来源；是否允许跨来源合并/拆任务属于待确认推断，不在本轮增加合并功能。任何来源关键内容变化使原接单审批失效。'
+}
+
+// 任务产品及可选拆分子项
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table task_products {
+  execution_mode varchar(32) [not null, default: 'product_flow', note: '本行 product_flow / direct_purchase；从来源冻结复制，不按当前档案类别重新推断。']
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  line_no integer [not null]
+  item_id uuid
+  item_code varchar(128)
+  item_name varchar(255) [not null]
+  model varchar(500)
+  brand varchar(100)
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  series_id uuid
+  series_name_snapshot varchar(255)
+  product_category varchar(64) [note: '原型自制/外购/外协等产品类别快照。']
+  is_custom boolean [not null, default: false]
+  custom_requirements jsonb [note: '尺寸、颜色、功能、包装、标识及附件需求。']
+  required_date date
+  delivery_note text
+  order_note text
+  other_note text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id, line_no) [unique]
+    (ledger_id, task_id, id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+  }
+
+  Note: '任务产品明细。产品拆单功能已移除，BOM 拆料继续按产品办理。'
+}
+
+// 任务产品的来源数量分配
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table task_product_sources {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  document_id uuid [not null]
+  demand_line_id uuid [not null]
+  quantity numeric(20,4) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_product_id, demand_line_id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+  }
+
+  Note: '任务产品的来源数量分配。明确产品来自哪一来源行；来源单须在 task_sources。总分配量不能超过来源数量，事务内检查，避免用名称关联。一个任务产品可按来源拆成多行。'
+}
+
+// 接单审批轮次与来源签名
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table intake_reviews {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  round_no integer [not null]
+  status review_status [not null]
+  source_signature varchar(128) [not null]
+  source_versions jsonb [not null]
+  assignment_snapshot jsonb [not null, note: '本轮逐产品、系列与采购负责人的不可变审批快照。']
+  submitted_by_user_id varchar(64) [not null]
+  submitted_at timestamptz [not null]
+  reviewer_user_id varchar(64)
+  reviewed_at timestamptz
+  reason text
+  invalidated_at timestamptz
+  invalidation_reason text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_id, round_no) [unique]
+  }
+
+  checks {
+    `round_no > 0`
+  }
+
+  Note: '接单审批轮次与来源签名。退回不覆盖历史；重新提交形成新轮次；接收前核对审批签名及逐产品分工完整性，同系列分工一致。'
+}
+
+// 任务逐产品采购分工
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table task_assignments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  purchaser_user_id varchar(64) [not null]
+  purchaser_name varchar(100)
+  series_id uuid
+  assigned_at timestamptz [not null]
+  assigned_by_user_id varchar(64) [not null]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_product_id) [unique]
+    (ledger_id, purchaser_user_id)
+  }
+
+  Note: '任务逐产品采购分工。保存真实 userId 及显示快照；同一任务同系列默认一致，最终权限仍由服务端独立校验。'
+}
+
+// 产品技术评估及图纸/BOM 交付
+// 实施状态：待实现（本轮不落地此表）。
+Table technical_assessments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  assessor_user_id varchar(64)
+  status node_status [not null]
+  drawing_status varchar(32)
+  drawing_priority varchar(32)
+  drawing_required_date date
+  drawing_expected_date date
+  bom_expected_date date
+  customer_communication varchar(32)
+  delivery_forecast varchar(32)
+  conclusion text
+  current_situation text
+  overdue_note text
+  completed_at timestamptz
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_product_id) [unique]
+  }
+
+  Note: '产品技术评估及图纸/BOM 交付。来自进度表技术字段；不凭“定制”或物料名称虚构完成状态，结论与实际输出分开保存。'
+}
+
+// 产品执行节点的计划与办理记录
+// 实施状态：待实现（本轮不落地此表）。
+Table task_node_records {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  node_key varchar(64) [not null, note: '采购、钣金、喷塑、木工、电子、装配、投料、质检、出库等原型节点。']
+  status node_status [not null]
+  owner_user_id varchar(64)
+  handler_user_id varchar(64)
+  required_date date
+  expected_date date
+  actual_date date
+  external_document_no varchar(160)
+  process_name varchar(100)
+  note text
+  extra_note text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, task_product_id, node_key) [unique]
+  }
+
+  Note: '产品执行节点的计划与办理记录。承载计划日期、节点备注和人工办理事实；采购、仓库、生产已有关联单据的数量及状态应从对应记录计算，不重复手改。'
+}
+
+TableGroup "需求与采购任务" {
+  demand_documents
+  demand_lines
+  procurement_tasks
+  task_sources
+  task_products
+  task_product_sources
+  intake_reviews
+  task_assignments
+  technical_assessments
+  task_node_records
+}
+
+// ===== 采购执行与退货 =====
+
+// 采购或委外合同/订单聚合
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table purchase_orders {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  kind purchase_kind [not null]
+  purpose purchase_purpose [not null]
+  supplier_id uuid
+  supplier_name varchar(255) [note: '草稿可空；提交时保存供方快照。']
+  status purchase_status [not null]
+  buyer_user_id varchar(64) [note: '草稿可空；提交时校验真实采购岗位。']
+  buyer_name varchar(100)
+  approver_user_id varchar(64)
+  contract_date date
+  ordered_at timestamptz
+  ordered_by_user_id varchar(64)
+  buyer_company_name varchar(255) [note: '由账套引用的 Auth 主体快照确定。']
+  delivery_address text
+  buyer_contact varchar(100)
+  payment_terms text
+  transport_terms text
+  quality_terms text
+  invoice_terms text
+  remark_price_freight text
+  remark_product_requirements text
+  remark_confidentiality text
+  buyer_signing_profile jsonb [note: '银行、账号、税号、经办及批准快照。']
+  supplier_signing_profile jsonb [note: '银行、账号、税号、传真、电话、经办快照。']
+  total_amount numeric(20,2) [not null, default: 0]
+  current_generated_version integer
+  cancel_reason text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, supplier_id, status)
+    (ledger_id, buyer_user_id, status)
+  }
+
+  checks {
+    `total_amount >= 0`
+  }
+
+  Note: '采购或委外合同/订单聚合。本设计将同一供应商、同一账套、同一合同编号的多物料归为一单；原型逐物料合同也可用一条明细表达。委外不复制整套采购表，保留独立类型及不直接下推仓库的规则。'
+}
+
+// 采购合同物料明细
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table purchase_order_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  line_no integer [not null]
+  item_id uuid
+  item_code varchar(128)
+  item_name varchar(255) [not null]
+  model varchar(500)
+  brand varchar(100)
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  unit_price numeric(20,4) [not null]
+  tax_rate numeric(7,4)
+  line_amount numeric(20,2) [not null]
+  required_arrival_date date
+  expected_arrival_date date
+  item_note text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, order_id, line_no) [unique]
+    (ledger_id, order_id, id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+    `unit_price >= 0 AND line_amount >= 0`
+    `tax_rate IS NULL OR (tax_rate >= 0 AND tax_rate <= 100)`
+  }
+
+  Note: '采购合同物料明细。金额为 round(quantity * unit_price, 2)，单价和数量保留四位；实际到货/入库/异常数量只读自仓库回执。税率存百分数，不能将 13 与 0.13 混用。'
+}
+
+// 采购数量分配到任务产品和分流来源
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table purchase_allocations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  order_line_id uuid [not null]
+  task_id uuid [not null]
+  task_product_id uuid [not null]
+  disposition_id uuid
+  quantity numeric(20,4) [not null]
+  allocation_kind varchar(16) [not null, note: 'task 或 extra_stock；同批先满足任务，超出部分才计备库。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, order_line_id, task_product_id, allocation_kind) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+    `allocation_kind IN ('task','extra_stock')`
+  }
+
+  Note: '采购数量分配到任务产品和分流来源。采购与任务多对多；独立采购可无分配行。分配量合计不超过采购量，来源任务必须已接收；在提交事务内防止同一拆料重复采购。'
+}
+
+// 生成的不可变合同版本
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table purchase_contract_versions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  version_no integer [not null]
+  content_signature varchar(128) [not null]
+  header_snapshot jsonb [not null]
+  lines_snapshot jsonb [not null]
+  total_amount numeric(20,2) [not null]
+  template_snapshot jsonb
+  pdf_attachment_id uuid
+  generated_at timestamptz [not null]
+  generated_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, order_id, version_no) [unique]
+  }
+
+  checks {
+    `version_no > 0 AND total_amount >= 0`
+  }
+
+  Note: '生成的不可变合同版本。JSON 仅用于不可变文件快照；可编辑的物料/数量仍在规范化明细中。修改合同即失去旧生成签名，必须重新生成和审批，下单/付款绑定确定版本。'
+}
+
+// 采购合同审批轮次
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table purchase_reviews {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  contract_version integer [not null]
+  round_no integer [not null]
+  status review_status [not null]
+  submitted_by_user_id varchar(64) [not null]
+  submitted_at timestamptz [not null]
+  approver_user_id varchar(64) [not null]
+  reviewed_at timestamptz
+  reason text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, order_id, round_no) [unique]
+  }
+
+  checks {
+    `round_no > 0`
+  }
+
+  Note: '采购合同审批轮次。仅具备管理岗位的指定审批人可审批，允许与采购人或提交人为同一员工；退回重提保留历史。只有本次生成版本通过审批才允许指定采购人确认下单。'
+}
+
+// 逐采购明细到货跟进历史
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table arrival_followups {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  order_id uuid [not null]
+  order_line_id uuid [not null]
+  expected_arrival_date date
+  next_followup_date date
+  delay_reason text
+  note text
+  followed_at timestamptz [not null]
+  followed_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, order_line_id, followed_at)
+  }
+
+  Note: '逐采购明细到货跟进历史。预计日期可留空；发生延期必须填原因；不能覆盖原定交期，不能由采购手工改写仓库数量。'
+}
+
+// 采购退货申请与物流
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table return_requests {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  order_id uuid [not null]
+  order_line_id uuid [not null]
+  warehouse_feedback_id uuid [not null]
+  quantity numeric(20,4) [not null]
+  reason varchar(255) [not null]
+  issue_description text [not null]
+  source_snapshot jsonb [not null, note: '申请时仓库版本、异常数、供应商及物料快照。']
+  status return_status [not null]
+  transport return_transport
+  carrier varchar(160)
+  tracking_number varchar(160)
+  handover_contact varchar(100)
+  handover_phone varchar(100)
+  return_address text
+  freight_amount numeric(20,2)
+  freight_bearer varchar(64)
+  logistics_note text
+  shipped_at timestamptz
+  cancel_reason text
+  cancelled_at timestamptz
+  cancelled_by_user_id varchar(64)
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, order_line_id, status)
+  }
+
+  checks {
+    `quantity > 0`
+    `freight_amount IS NULL OR freight_amount >= 0`
+  }
+
+  Note: '采购退货申请与物流。可申请上限=max(0,min(已到货数量,异常数量)-未撤销申请数量)；已完成申请继续占用原额度，只有撤销释放。并发申请需锁同一来源行，撤销释放占用，已寄出不可撤销。退货处理完成不等于退款到账或应付已扣减。'
+}
+
+// 退货处理过程与关闭记录
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table return_resolutions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  return_id uuid [not null]
+  method return_resolution [not null]
+  quantity numeric(20,4)
+  expected_refund_amount numeric(20,2)
+  note text [not null]
+  closed boolean [not null, default: false]
+  warehouse_feedback_id uuid
+  recorded_at timestamptz [not null]
+  recorded_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, return_id, recorded_at)
+  }
+
+  checks {
+    `quantity IS NULL OR quantity > 0`
+    `expected_refund_amount IS NULL OR expected_refund_amount >= 0`
+  }
+
+  Note: '退货处理过程与关闭记录。可先保存处理中；补发/换货/维修完成须取得相应仓库合格回执再关闭，财务扣减和退款分别另存。'
+}
+
+TableGroup "采购执行与退货" {
+  purchase_orders
+  purchase_order_lines
+  purchase_allocations
+  purchase_contract_versions
+  purchase_reviews
+  arrival_followups
+  return_requests
+  return_resolutions
+}
+
+// ===== 库存与备库 =====
+
+// 仓储权威库存的采购侧快照
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table inventory_snapshots {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  item_id uuid [not null]
+  source_app varchar(100) [not null]
+  warehouse_external_id varchar(128) [not null]
+  warehouse_name varchar(255)
+  source_revision varchar(128) [not null]
+  qualified_on_hand numeric(20,4) [not null]
+  reserved_quantity numeric(20,4) [not null, default: 0]
+  pending_inspection_quantity numeric(20,4) [not null, default: 0]
+  as_of timestamptz [not null]
+  received_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, source_app, warehouse_external_id, item_id, source_revision) [unique]
+    (ledger_id, item_id, as_of)
+  }
+
+  checks {
+    `qualified_on_hand >= 0 AND reserved_quantity >= 0 AND pending_inspection_quantity >= 0`
+  }
+
+  Note: '仓储权威库存的采购侧快照。推断 qualified_on_hand 已排除待检；可用=合格在库-占用，不能再扣一次待检。外部真实口径待接口确认，原始字段需转换后入此快照。历史快照不能相加。'
+}
+
+// 任务库存占用计划及外部确认
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table inventory_reservations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  disposition_id uuid [not null]
+  inventory_snapshot_id uuid [not null]
+  quantity numeric(20,4) [not null]
+  status varchar(32) [not null, note: 'planned/confirmed/released。']
+  external_reservation_id varchar(160)
+  confirmed_at timestamptz
+  released_at timestamptz
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, disposition_id, inventory_snapshot_id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+  }
+
+  Note: '任务库存占用计划及外部确认。占用必须由仓储确认；外部快照已含的确认占用不得在可用库存中再次扣减，本地未确认计划应单独展示。'
+}
+
+// 跨账套调拨计划
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table inventory_transfer_requests {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  disposition_id uuid [not null]
+  source_snapshot_id uuid [not null]
+  target_ledger_id uuid [not null]
+  item_id uuid [not null]
+  quantity numeric(20,4) [not null]
+  status varchar(32) [not null, note: 'planned/confirmed/completed/cancelled。']
+  external_transfer_id varchar(160)
+  note text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+    `target_ledger_id <> ledger_id`
+  }
+
+  Note: '跨账套调拨计划。ledger_id 为调出账套；分流和需求属于调入账套，因此使用显式不同账套组合外键。只是协同计划，不在采购库直接改两方库存。'
+}
+
+// 各账套物品库存预警参数
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table inventory_policies {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  item_id uuid [not null]
+  safety_quantity numeric(20,4) [not null, default: 0]
+  target_quantity numeric(20,4)
+  replenishment_days integer [not null]
+  daily_consumption numeric(20,4) [not null, default: 0]
+  default_supply supply_kind [not null]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, item_id) [unique]
+  }
+
+  checks {
+    `safety_quantity >= 0 AND daily_consumption >= 0`
+    `target_quantity IS NULL OR target_quantity >= safety_quantity`
+    `replenishment_days >= 0`
+  }
+
+  Note: '各账套物品库存预警参数。采购在途、生产待入库、周期预计库存、建议备库数从有效单据和日期计算，不另建手工汇总数。独立备库申请使用 demand_documents(kind=stock)。'
+}
+
+TableGroup "库存与备库" {
+  inventory_snapshots
+  inventory_reservations
+  inventory_transfer_requests
+  inventory_policies
+}
+
+// ===== 车间排单与生产（0006–0007 已实现） =====
+
+Table production_orders {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  disposition_id uuid [not null]
+  task_id uuid [not null]
+  workshop_id varchar(128)
+  status varchar(32) [not null]
+  required_date date
+  target_date_snapshot jsonb [not null]
+  progress_snapshot jsonb [not null]
+  external_revision bigint
+  progress_authority varchar(16) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (disposition_id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0007、0026'
+}
+
+Table production_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  item_id uuid
+  item_code varchar(128) [not null]
+  item_name varchar(255) [not null]
+  model varchar(500) [not null]
+  brand varchar(100) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  order_id uuid [not null]
+  line_no integer [not null]
+  completed_quantity numeric(20,4) [not null]
+  qualified_quantity numeric(20,4) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (order_id, line_no) [unique]
+  }
+  checks {
+    `"quantity" > '0'`
+    `("completed_quantity" >= '0' AND "qualified_quantity" >= '0')`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table workshops {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  code varchar(16) [not null]
+  name varchar(100) [not null]
+  staff integer [not null]
+  daily_hours numeric(20,4) [not null]
+  continuation_days numeric(20,4) [not null]
+  short_process_name varchar(100) [not null]
+  min_percent numeric(20,4) [not null]
+  max_percent numeric(20,4) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, code) [unique]
+  }
+  checks {
+    `("continuation_days" >= '0' AND "daily_hours" > '0' AND "daily_hours" <= '24' AND "min_percent" >= '100' AND "staff" > 0 AND "max_percent" > ("min_percent"))`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table workshop_resources {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_id uuid [not null]
+  name varchar(100) [not null]
+  kind varchar(16) [not null]
+  staff integer [not null]
+  hourly_capacity numeric(20,4) [not null]
+  enabled boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (workshop_id, name) [unique]
+  }
+  checks {
+    `("hourly_capacity" > '0' AND "staff" > 0)`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table workshop_operations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_id uuid [not null]
+  position integer [not null]
+  name varchar(100) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (workshop_id, position) [unique]
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table workshop_tasks {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_id uuid [not null]
+  procurement_task_id uuid [not null]
+  production_line_id uuid
+  assembly_line_id uuid
+  predecessor_id uuid
+  item_name varchar(255) [not null]
+  item_code varchar(128) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  operations jsonb [not null]
+  status varchar(24) [not null]
+  sequence integer [not null]
+  required_date date
+  issued_at timestamptz [not null]
+  cycle integer [not null]
+  rework_start integer [not null]
+  operation_totals jsonb [not null]
+  completed_quantity numeric(20,4) [not null]
+  handed_quantity numeric(20,4) [not null]
+  plan_details jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (production_line_id, workshop_id) [unique]
+    (assembly_line_id) [unique]
+  }
+  checks {
+    `(("assembly_line_id" IS NULL AND "production_line_id" IS NOT NULL) OR ("assembly_line_id" IS NOT NULL AND "production_line_id" IS NULL))`
+    `("completed_quantity" >= '0' AND "completed_quantity" <= ("quantity") AND "handed_quantity" >= '0' AND "handed_quantity" <= ("completed_quantity") AND "quantity" > '0')`
+  }
+  Note: '已实现；迁移 0001–0050'
+}
+
+Table production_allocations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  workshop_task_id uuid [not null]
+  task_product_id uuid [not null]
+  quantity numeric(20,4) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (workshop_task_id, task_product_id) [unique]
+  }
+  checks {
+    `"quantity" > '0'`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table workshop_schedules {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  resource_id uuid [not null]
+  starts_at timestamptz [not null]
+  ends_at timestamptz [not null]
+  occupied_until timestamptz [not null]
+  quantity numeric(20,4) [not null]
+  load_percent numeric(20,4) [not null]
+  status varchar(16) [not null]
+  capacity_snapshot jsonb [not null]
+  release_reason varchar(255) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("ends_at" > ("starts_at") AND "load_percent" > '0' AND "load_percent" <= '100' AND "occupied_until" >= ("ends_at") AND "quantity" > '0')`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table resource_faults {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  resource_id uuid [not null]
+  starts_at timestamptz [not null]
+  estimated_recovery timestamptz [not null]
+  recovered_at timestamptz
+  reason varchar(2000) [not null]
+  strategy varchar(16) [not null]
+  adjustments jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `"estimated_recovery" > ("starts_at")`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table production_reports {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  cycle integer [not null]
+  operation_index integer [not null]
+  operation_name varchar(100) [not null]
+  quantity numeric(20,4) [not null]
+  worker_user_id varchar(64) [not null]
+  worker_name varchar(255) [not null]
+  wage_mode varchar(16) [not null]
+  hours numeric(20,4) [not null]
+  rate numeric(20,4) [not null]
+  wage_amount numeric(20,2) [not null]
+  note varchar(2000) [not null]
+  occurred_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  checks {
+    `("hours" >= '0' AND "quantity" > '0' AND "rate" >= '0' AND "wage_amount" >= '0')`
+  }
+  Note: '已实现；迁移 0001–0050；PostgreSQL 触发器禁止修改或删除业务历史'
+}
+
+Table production_handoffs {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  cycle integer [not null]
+  decision varchar(16) [not null]
+  quantity numeric(20,4) [not null]
+  recipient_user_id varchar(64) [not null]
+  recipient_name varchar(255) [not null]
+  rework_from integer [not null]
+  note varchar(2000) [not null]
+  occurred_at timestamptz
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, cycle) [unique]
+  }
+  Note: '已实现；迁移 0001–0050；PostgreSQL 触发器禁止修改或删除业务历史'
+}
+
+Table workshop_commands {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(64) [not null]
+  result jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, operation_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0007；PostgreSQL 触发器禁止修改或删除业务历史'
+}
+
+Table warehouse_collaborations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  kind varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  status varchar(32) [not null]
+  receipt_id uuid
+  source_snapshot jsonb [not null]
+  company_id varchar(64) [not null]
+  sync_error text [not null]
+  warehouse_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_id, kind) [unique]
+  }
+  checks {
+    `"quantity" > '0'`
+  }
+  Note: '已实现；迁移 0001–0050'
+}
+
+Table assembly_targets {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_product_id uuid [not null]
+  split_key varchar(128) [not null]
+  name varchar(255) [not null]
+  item_code varchar(128) [not null]
+  model varchar(500) [not null]
+  unit varchar(32) [not null]
+  required_quantity numeric(20,4) [not null]
+  completed_before_first_issue numeric(20,4) [not null]
+  source_snapshot jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (task_product_id, split_key) [unique]
+  }
+  checks {
+    `("completed_before_first_issue" >= '0' AND "required_quantity" > '0')`
+  }
+  Note: '已实现；迁移 0001–0007'
+}
+
+Table assembly_sheets {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  number varchar(100) [not null]
+  status varchar(16) [not null]
+  document_date date [not null]
+  task_type varchar(16) [not null]
+  purposes jsonb [not null]
+  contract_name varchar(255) [not null]
+  order_number varchar(100) [not null]
+  group_id uuid [not null]
+  leader_user_id varchar(64) [not null]
+  leader_name varchar(255) [not null]
+  compiler_user_id varchar(64) [not null]
+  compiler_name varchar(255) [not null]
+  issued_at timestamptz
+  issued_by_user_id varchar(64) [not null]
+  recipient_snapshot jsonb [not null]
+  notes text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+  Note: '已实现；迁移 0001–0050'
+}
+
+Table assembly_sheet_lines {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  sheet_id uuid [not null]
+  target_id uuid [not null]
+  quantity numeric(20,4) [not null]
+  due_date date [not null]
+  specification_snapshot jsonb [not null]
+  arrival_date date
+  production_number varchar(100) [not null]
+  remark varchar(2000) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (sheet_id, target_id) [unique]
+  }
+  checks {
+    `"quantity" > '0'`
+  }
+  Note: '已实现；迁移 0001–0050'
+}
+
+TableGroup "车间排单与生产" {
+  assembly_sheet_lines
+  assembly_sheets
+  assembly_targets
+  production_allocations
+  production_handoffs
+  production_lines
+  production_orders
+  production_reports
+  resource_faults
+  warehouse_collaborations
+  workshop_commands
+  workshop_operations
+  workshop_resources
+  workshop_schedules
+  workshop_tasks
+  workshops
+}
+
+// ===== 仓库协同 =====
+
+// 采购侧下推仓库的协同单
+// 实施状态：待实现（本轮不落地此表）。
+Table warehouse_requests {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  kind warehouse_kind [not null]
+  source_app varchar(100) [not null]
+  source_key varchar(255) [not null]
+  source_version varchar(128) [not null]
+  warehouse_external_document_id varchar(160)
+  warehouse_external_document_no varchar(160)
+  status warehouse_feedback_status [not null]
+  payload_snapshot jsonb [not null]
+  pushed_at timestamptz [not null]
+  pushed_by_user_id varchar(64) [not null]
+  note text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, kind, source_key, source_version) [unique]
+  }
+
+  Note: '采购侧下推仓库的协同单。同一来源版本重复下推应幂等；不含通用集成平台、自动轮询或新增接口承诺。委外合同按原型不直接下推采购入库。'
+}
+
+// 仓库协同明细及本地来源
+// 实施状态：待实现（本轮不落地此表）。
+Table warehouse_request_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  line_no integer [not null]
+  purchase_order_id uuid
+  purchase_order_line_id uuid
+  production_order_id uuid
+  production_line_id uuid
+  task_id uuid
+  task_product_id uuid
+  item_id uuid
+  item_code varchar(128)
+  item_name varchar(255) [not null]
+  unit varchar(32) [not null]
+  quantity numeric(20,4) [not null]
+  required_date date
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, request_id, line_no) [unique]
+    (ledger_id, request_id, id) [unique]
+  }
+
+  checks {
+    `quantity > 0`
+    `num_nonnulls(purchase_order_line_id, production_line_id, task_product_id) = 1`
+    `(purchase_order_id IS NULL) = (purchase_order_line_id IS NULL)`
+    `(production_order_id IS NULL) = (production_line_id IS NULL)`
+    `(task_id IS NULL) = (task_product_id IS NULL)`
+  }
+
+  Note: '仓库协同明细及本地来源。三种来源三选一：采购行、生产行、独立成品发货产品。请求类型与来源须匹配；同一请求禁止混入其他账套。'
+}
+
+// 仓库明细版本回执快照
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table warehouse_feedbacks {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  request_line_id uuid [not null]
+  source_app varchar(100) [not null]
+  external_receipt_id varchar(160) [not null]
+  version_no bigint [not null]
+  payload_signature varchar(128) [not null]
+  status warehouse_feedback_status [not null]
+  quality quality_result [not null]
+  received_quantity numeric(20,4) [not null]
+  stored_quantity numeric(20,4) [not null]
+  abnormal_quantity numeric(20,4) [not null]
+  pending_inspection_quantity numeric(20,4) [not null, default: 0]
+  expected_arrival_date date
+  actual_arrival_date date
+  warehouse_document_no varchar(160)
+  handler_user_id varchar(64)
+  handler_name varchar(100)
+  movements_snapshot jsonb [note: '外部领料/完工/出库流水快照；不在本地重复生成库存流水。']
+  note text
+  reported_at timestamptz [not null]
+  received_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, request_line_id, version_no) [unique]
+    (ledger_id, source_app, external_receipt_id, request_line_id, version_no) [unique]
+  }
+
+  checks {
+    `version_no > 0`
+    `received_quantity >= 0 AND stored_quantity >= 0 AND abnormal_quantity >= 0 AND pending_inspection_quantity >= 0`
+    `stored_quantity + abnormal_quantity + pending_inspection_quantity <= received_quantity`
+  }
+
+  Note: '仓库明细版本回执快照。数量为同一来源行的累计快照，只选最新有效版本，严禁跨版本求和；同版本同签名为重放，无害返回；同版本异内容拒绝，旧版本不覆盖最新。'
+}
+
+TableGroup "仓库协同" {
+  warehouse_requests
+  warehouse_request_lines
+  warehouse_feedbacks
+}
+
+// ===== 采购结算 =====
+
+// 采购单结算约定及到期口径
+// 实施状态：已实现（迁移 0008–0009）。
+Table settlement_policies {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  purchase_order_id uuid [not null]
+  prepay_percent numeric(7,2) [not null, default: 0]
+  retention_percent numeric(7,2) [not null, default: 0]
+  retention_release_date date
+  maturity_basis varchar(16) [not null, note: 'accepted 合格入库或 contract 合同约定。']
+  contract_due_date date
+  settlement_text text
+  monthly_days integer
+  note text [not null]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, purchase_order_id) [unique]
+  }
+
+  checks {
+    `prepay_percent >= 0 AND retention_percent >= 0 AND prepay_percent + retention_percent <= 100`
+    `maturity_basis IN ('accepted','contract')`
+    `maturity_basis <> 'contract' OR contract_due_date IS NOT NULL`
+    `monthly_days IS NULL OR monthly_days BETWEEN 1 AND 365`
+  }
+
+  Note: '采购单结算约定及到期口径。来自原型 scPolicy；按合同付款的到期日须财务确认。应付净额、已到期、占用、已付、应收退款均从事实计算，不单独编辑余额。'
+}
+
+// 采购辅助费用池
+// 实施状态：已实现（迁移 0008–0009）。
+Table purchase_expenses {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  category varchar(100) [not null]
+  service_supplier_id uuid
+  issuer_name varchar(255) [not null]
+  payee_supplier_id uuid
+  payee_name varchar(255) [not null]
+  amount numeric(20,2) [not null]
+  registered_date date [not null]
+  status varchar(32) [not null, note: 'registered/void；分摊进度从明细计算。']
+  bank_name varchar(255)
+  bank_account varchar(160)
+  settlement_text text
+  monthly_days integer
+  payment_method varchar(100)
+  invoice_later boolean [not null, default: false]
+  invoice_later_reason text
+  invoice_due_date date
+  invoice_owner_user_id varchar(64)
+  invoice_later_approved_at timestamptz
+  invoice_later_approved_by_user_id varchar(64)
+  note text
+  voided_at timestamptz
+  voided_by_user_id varchar(64)
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+
+  checks {
+    `amount > 0`
+    `monthly_days IS NULL OR monthly_days BETWEEN 1 AND 365`
+  }
+
+  Note: '采购辅助费用池。服务商/开票方与实际收款人分开。允许尚未分摊；关联发票/付款后限制修改金额、收款方和已占用分摊；先付后票审批失效规则在服务端。'
+}
+
+// 一笔辅费分摊到采购单/任务
+// 实施状态：已实现（迁移 0008–0009）。
+Table expense_allocations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  expense_id uuid [not null]
+  purchase_order_id uuid
+  task_id uuid
+  amount numeric(20,2) [not null]
+  allocated_at timestamptz [not null]
+  allocated_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, expense_id, id) [unique]
+    (ledger_id, purchase_order_id)
+  }
+
+  checks {
+    `amount > 0`
+    `num_nonnulls(purchase_order_id, task_id) = 1`
+  }
+
+  Note: '一笔辅费分摊到采购单/任务。同一费用可多次分摊，累计不得超过费用金额；目标采购单/任务二选一，不能用一个无外键 rowKey 混装。'
+}
+
+// 进项发票库
+// 实施状态：已实现（迁移 0008–0009）。
+Table input_invoices {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  invoice_number varchar(100) [not null]
+  invoice_code varchar(100)
+  issuer_supplier_id uuid
+  issuer_name varchar(255) [not null]
+  issuer_tax_number varchar(80)
+  invoice_type varchar(100) [not null]
+  invoice_date date [not null]
+  purpose varchar(16) [not null, note: 'goods/expense/mixed，反映实际采购内容。']
+  total_amount numeric(20,2) [not null]
+  tax_rate numeric(7,4)
+  base_amount numeric(20,2)
+  tax_amount numeric(20,2)
+  status invoice_status [not null]
+  entry_mode varchar(16) [not null, note: 'manual/upload；不承诺 OCR。']
+  note text
+  voided_at timestamptz
+  voided_by_user_id varchar(64)
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, invoice_number)
+    (ledger_id, issuer_supplier_id, status)
+  }
+
+  checks {
+    `total_amount > 0`
+    `tax_rate IS NULL OR tax_rate BETWEEN 0 AND 100`
+    `base_amount IS NULL OR base_amount >= 0`
+    `tax_amount IS NULL OR tax_amount >= 0`
+    `base_amount IS NULL OR tax_amount IS NULL OR base_amount + tax_amount = total_amount`
+  }
+
+  Note: '进项发票库。原型按账套+号码防重且作废后可重录；需要 PostgreSQL 部分唯一索引 WHERE status <> void（见建模说明），不能用包含状态的普通唯一键替代。发票不等于付款凭证。'
+}
+
+// 发票归属采购内容/辅费金额
+// 实施状态：已实现（迁移 0008–0009）。
+Table invoice_allocations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  invoice_id uuid [not null]
+  purchase_order_id uuid
+  purchase_order_line_id uuid
+  contract_version integer [note: '采购单归属的已审批合同版本；历史整单导入可为空，新建分摊应绑定。']
+  expense_id uuid
+  amount numeric(20,2) [not null]
+  matched_at timestamptz [not null]
+  matched_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, invoice_id, id) [unique]
+    (ledger_id, purchase_order_id)
+    (ledger_id, expense_id)
+  }
+
+  checks {
+    `amount > 0`
+    `(purchase_order_id IS NOT NULL AND expense_id IS NULL) OR (purchase_order_id IS NULL AND purchase_order_line_id IS NULL AND expense_id IS NOT NULL)`
+  }
+
+  Note: '发票归属采购内容/辅费金额。一票可匹配多单/多内容，采购也可分次收票；行级匹配可选，整单和行级额度需共同核算，禁止双计。开票方、账套、原件与可用金额均须核对。'
+}
+
+// 发票财务核验历史
+// 实施状态：已实现（迁移 0008–0009）。
+Table invoice_reviews {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  invoice_id uuid [not null]
+  result invoice_status [not null]
+  reason text
+  reviewed_at timestamptz [not null]
+  reviewed_by_user_id varchar(64) [not null]
+  invoice_snapshot jsonb [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+  }
+
+  checks {
+    `result IN ('verified','rejected')`
+    `result <> 'rejected' OR (reason IS NOT NULL AND length(trim(reason)) > 0)`
+  }
+
+  Note: '发票财务核验历史。核验原件和当前关联内容；退回、重提、补票不覆盖核验历史，影响申请证据状态但不重复生成财务付款。'
+}
+
+// 独立款项付款草稿；提交前不进入财务待办，也不占用采购额度
+// 实施状态：已实现（迁移 0011）。
+Table payment_drafts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  supplier_id varchar(128)
+  supplier_name varchar(255) [not null]
+  payee_name varchar(255) [not null]
+  bank_name varchar(255)
+  bank_account varchar(160) [not null]
+  amount numeric(20,2) [not null]
+  status varchar(16) [not null, note: 'draft/submitted/cancelled。']
+  expected_payment_date date [not null]
+  payment_method varchar(100) [not null]
+  settlement_text text
+  monthly_days integer
+  requester_user_id varchar(64) [not null]
+  note text
+  invoice_required_later boolean [not null, default: false]
+  invoice_due_date date
+  invoice_owner_user_id varchar(64)
+  lines_snapshot jsonb [not null]
+  submitted_request_id uuid
+  cancelled_at timestamptz
+  cancelled_by_user_id varchar(64)
+  cancel_reason text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, requester_user_id, status)
+  }
+
+  checks {
+    `amount > 0`
+    `NOT invoice_required_later OR (invoice_due_date IS NOT NULL AND invoice_owner_user_id IS NOT NULL AND length(trim(invoice_owner_user_id)) > 0)`
+  }
+
+  Note: '独立款项草稿。草稿保存不生成付款申请，显式提交时以快照创建 non_order 申请并保留来源关联；已提交或取消后不可继续编辑。'
+}
+
+// 一次提交的货款及辅费付款申请批次
+// 实施状态：已实现（迁移 0008–0009）。
+Table payment_batches {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  submitted_at timestamptz [not null]
+  submitted_by_user_id varchar(64) [not null]
+  note text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+  }
+
+  Note: '一次提交的货款及辅费付款申请批次。批次只组织申请，不代表一笔银行交易，也不限制一个批次包含多个收款人；每个子申请仍必须独立确定收款方和账户。'
+}
+
+// 付款申请及财务处理状态
+// 实施状态：已实现（迁移 0008–0009）。
+Table payment_requests {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  batch_id uuid
+  resubmission_of_id uuid
+  kind payment_kind [not null]
+  scenario payment_scenario
+  installment varchar(16) [note: 'deposit/balance，适用于分期。']
+  supplier_id uuid
+  supplier_name varchar(255) [not null]
+  payee_name varchar(255) [not null]
+  bank_name varchar(255)
+  bank_account varchar(160) [not null]
+  amount numeric(20,2) [not null]
+  status payment_status [not null]
+  requested_date date [not null]
+  expected_payment_date date [not null]
+  payment_method varchar(100) [not null]
+  settlement_text text
+  monthly_days integer
+  requester_user_id varchar(64) [not null]
+  note text [not null]
+  invoice_required_later boolean [not null, default: false]
+  invoice_due_date date
+  invoice_owner_user_id varchar(64)
+  accepted_at timestamptz
+  accepted_by_user_id varchar(64)
+  returned_at timestamptz
+  return_reason text
+  withdrawn_at timestamptz
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, requester_user_id, status)
+  }
+
+  checks {
+    `amount > 0`
+    `monthly_days IS NULL OR monthly_days BETWEEN 1 AND 365`
+    `NOT invoice_required_later OR (invoice_due_date IS NOT NULL AND invoice_owner_user_id IS NOT NULL)`
+    `resubmission_of_id IS NULL OR resubmission_of_id <> id`
+  }
+
+  Note: '付款申请及财务处理状态。原型 scTransition：申请人仅在财务受理前且未付款可撤回；有实际付款不能退回抹除。已退回/撤回申请重提创建新申请并保留关联。收款信息是申请时快照。'
+}
+
+// 付款申请逐单/逐辅费金额及合同版本
+// 实施状态：已实现（迁移 0008–0009）。
+Table payment_request_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  line_no integer [not null]
+  purchase_order_id uuid
+  contract_version integer
+  expense_id uuid
+  expense_allocation_id uuid
+  non_order_subject varchar(255)
+  amount numeric(20,2) [not null]
+  source_snapshot jsonb
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, request_id, line_no) [unique]
+    (ledger_id, request_id, id) [unique]
+  }
+
+  checks {
+    `amount > 0`
+    `num_nonnulls(purchase_order_id, expense_id, non_order_subject) = 1`
+    `expense_allocation_id IS NULL OR expense_id IS NOT NULL`
+    `contract_version IS NULL OR purchase_order_id IS NOT NULL`
+  }
+
+  Note: '付款申请逐单/逐辅费金额及合同版本。货款、辅费、非采购事项三选一；同申请不得混币种/账套/收款方。逐单金额合计等于申请金额，货款版本必须仍通过审批，受理和实际付款都重算当前可付额度。'
+}
+
+// 付款申请使用的发票归属金额
+// 实施状态：已实现（迁移 0008–0009）。
+Table payment_invoice_usages {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  request_line_id uuid [not null]
+  invoice_id uuid [not null]
+  invoice_allocation_id uuid [not null]
+  amount numeric(20,2) [not null]
+  provided_at timestamptz [not null]
+  provided_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, request_line_id, invoice_allocation_id) [unique]
+  }
+
+  checks {
+    `amount > 0`
+  }
+
+  Note: '付款申请使用的发票归属金额。发票证据在申请层占用一次，不因拆成多笔银行流水重复占用；累计有效证据占用不得超过该发票对目标内容的归属额度。退回/撤回应释放未支付部分，已支付部分证据继续保留。'
+}
+
+// 实际银行付款流水及更正链
+// 实施状态：已实现（迁移 0008–0009）。
+Table payment_transactions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  request_id uuid [not null]
+  amount numeric(20,2) [not null]
+  payment_date date [not null]
+  payment_method varchar(100) [not null]
+  bank_voucher varchar(160) [not null]
+  payee_name varchar(255) [not null]
+  bank_name varchar(255)
+  bank_account varchar(160) [not null]
+  note text
+  registered_at timestamptz [not null]
+  registered_by_user_id varchar(64) [not null]
+  is_void boolean [not null, default: false]
+  replaces_transaction_id uuid
+  corrected_at timestamptz
+  correction_reason text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, request_id, id) [unique]
+    (ledger_id, bank_voucher)
+  }
+
+  checks {
+    `amount > 0`
+    `replaces_transaction_id IS NULL OR replaces_transaction_id <> id`
+  }
+
+  Note: '实际银行付款流水及更正链。一申请多笔实际支付，允许部分付款；更正作废旧流水并新增替代记录，不能直接覆盖旧凭证。有效 bank_voucher 在账套内部分唯一；作废记录及证据保留。'
+}
+
+// 实际付款的逐申请明细分摊
+// 实施状态：已实现（迁移 0008–0009）。
+Table payment_transaction_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  request_id uuid [not null]
+  transaction_id uuid [not null]
+  request_line_id uuid [not null]
+  amount numeric(20,2) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, transaction_id, request_line_id) [unique]
+  }
+
+  checks {
+    `amount > 0`
+  }
+
+  Note: '实际付款的逐申请明细分摊。同一流水和申请行必须属于同一申请。各行合计等于该流水金额，扣除先前有效付款后再分配，比例尾差按分落到末行，不用平均金额推测历史多单分摊。'
+}
+
+// 财务确认的应付扣减
+// 实施状态：已实现（迁移 0008–0009）。
+Table payable_adjustments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  purchase_order_id uuid [not null]
+  kind varchar(32) [not null, note: 'return_deduction/price_discount/agreement_credit。']
+  return_id uuid
+  agreement_receipt_id uuid
+  amount numeric(20,2) [not null]
+  reference varchar(160) [not null]
+  reason text [not null]
+  red_invoice_due_date date
+  red_invoice_reference varchar(160)
+  red_invoice_recorded_by_user_id varchar(64)
+  confirmed_at timestamptz [not null]
+  confirmed_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, reference) [unique]
+  }
+
+  checks {
+    `amount > 0`
+    `(kind = 'return_deduction' AND return_id IS NOT NULL AND agreement_receipt_id IS NULL) OR (kind = 'agreement_credit' AND agreement_receipt_id IS NOT NULL AND return_id IS NULL) OR (kind = 'price_discount' AND return_id IS NULL AND agreement_receipt_id IS NULL)`
+  }
+
+  Note: '财务确认的应付扣减。退货扣减必须引用有效退货退款依据；货款抵扣引用已兑现合作约定的抵扣凭据且金额一致。相同依据不可重复扣减，累计不能超过采购金额。'
+}
+
+// 采购应收退款实际到账
+// 实施状态：已实现（迁移 0008–0009）。
+Table supplier_refunds {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  purchase_order_id uuid [not null]
+  amount numeric(20,2) [not null]
+  received_date date [not null]
+  bank_reference varchar(160) [not null]
+  received_at timestamptz [not null]
+  received_by_user_id varchar(64) [not null]
+  note text
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, bank_reference) [unique]
+  }
+
+  checks {
+    `amount > 0`
+  }
+
+  Note: '采购应收退款实际到账。实际到账与退货处理结果分离；到账不能超过按有效付款与净应付算出的应收退款余额；供应商合作约定的退款单独计入 agreement_receipts，禁止双计。'
+}
+
+TableGroup "采购结算" {
+  settlement_policies
+  purchase_expenses
+  expense_allocations
+  input_invoices
+  invoice_allocations
+  invoice_reviews
+  payment_drafts
+  payment_batches
+  payment_requests
+  payment_request_lines
+  payment_invoice_usages
+  payment_transactions
+  payment_transaction_lines
+  payable_adjustments
+  supplier_refunds
+}
+
+// ===== 供应商往来 =====
+
+// 供应商返还/返利合作约定
+// 实施状态：待实现（本轮不落地此表）。
+Table supplier_agreements {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  supplier_id uuid [not null]
+  title varchar(255) [not null]
+  kind varchar(64) [not null, note: '打样费返还/模具费返还/采购返利/其他返还优惠。']
+  metric agreement_metric [not null]
+  item_id uuid
+  item_name_filter varchar(255)
+  item_code_filter varchar(128)
+  model_filter varchar(500)
+  unit varchar(32)
+  threshold numeric(20,4) [not null]
+  benefit_amount numeric(20,2) [not null]
+  promised_method varchar(64) [not null]
+  start_date date [not null]
+  end_date date
+  owner_user_id varchar(64) [not null]
+  reference text
+  note text
+  requested_at timestamptz
+  requested_by_user_id varchar(64)
+  closed_at timestamptz
+  closed_by_user_id varchar(64)
+  close_reason text
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, supplier_id)
+  }
+
+  checks {
+    `threshold > 0 AND benefit_amount > 0`
+    `end_date IS NULL OR end_date >= start_date`
+    `metric <> 'quantity' OR (item_name_filter IS NOT NULL AND unit IS NOT NULL)`
+  }
+
+  Note: '供应商返还/返利合作约定。按有效期内已审批/下单采购累计，数量口径按名称/编码/型号和单位匹配；金额口径可覆盖该供应商全部物料。达标、进度和剩余额从单据与兑现记录计算；申请/兑现/关闭后锁定约定内容。'
+}
+
+// 供应商合作约定兑现记录
+// 实施状态：待实现（本轮不落地此表）。
+Table agreement_receipts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  agreement_id uuid [not null]
+  method benefit_method [not null]
+  amount numeric(20,2) [not null]
+  received_date date [not null]
+  reference varchar(160) [not null]
+  note text
+  recorded_at timestamptz [not null]
+  recorded_by_user_id varchar(64) [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, reference) [unique]
+  }
+
+  checks {
+    `amount > 0`
+  }
+
+  Note: '供应商合作约定兑现记录。累计不能超过约定返还金额；退款/返利是真实到账，credit 是可抵扣凭据，引用到应付扣减后不能重复使用。供应商往来账是这些事实的查询汇总，不另建可手改余额表。'
+}
+
+// 实施状态：以下历史导入模型已实现，迁移 0058；实际字段与物理 DBML 一致。
+Table supplier_import_batches {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  file_name varchar(255) [not null]
+  file_digest varchar(64) [not null]
+  statistics jsonb [not null]
+  undone_at timestamptz
+  undone_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0058'
+}
+
+Table supplier_import_profiles {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  supplier_id uuid
+  name varchar(150) [not null]
+  name_key varchar(150) [not null]
+  contact varchar(2000) [not null]
+  phone varchar(2000) [not null]
+  buyer varchar(2000) [not null]
+  settlement varchar(2000) [not null]
+  account_period varchar(2000) [not null]
+  payment_method varchar(2000) [not null]
+  note text [not null]
+  active boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, name_key) [unique]
+  }
+  Note: '已实现；迁移 0001–0058'
+}
+
+Table supplier_import_records {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  profile_id uuid [not null]
+  batch_id uuid [not null]
+  source_line integer [not null]
+  kind varchar(32) [not null]
+  record_date date [not null]
+  number varchar(2000) [not null]
+  number_key varchar(2000) [not null]
+  content text [not null]
+  amount numeric(20,2)
+  status varchar(2000) [not null]
+  buyer varchar(2000) [not null]
+  note text [not null]
+  active boolean [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0058；PostgreSQL 条件唯一索引：supplier_import_record_unique'
+}
+
+Table supplier_import_profile_changes {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  batch_id uuid [not null]
+  profile_id uuid [not null]
+  before jsonb
+  after jsonb [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (batch_id, profile_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0058'
+}
+
+TableGroup "供应商往来" {
+  supplier_import_batches
+  supplier_import_profiles
+  supplier_import_records
+  supplier_import_profile_changes
+  supplier_agreements
+  agreement_receipts
+}
+
+// ===== 任务与应用配置 =====
+
+// 任务系统中的采购节点催办
+// 实施状态：已实现，迁移 0019；附件使用物理 AttachmentLink 的对象类型关联。
+Table reminder_tasks {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  number varchar(100) [not null]
+  task_id uuid
+  purchase_order_id uuid
+  node_key varchar(64) [not null]
+  sender_user_id varchar(64) [not null]
+  sender_name varchar(255) [not null]
+  recipient_user_id varchar(64) [not null]
+  recipient_name varchar(255) [not null]
+  content text [not null]
+  due_date date [note: '可空；不得晚于关联单据交期。']
+  status varchar(16) [not null, note: 'open/done。']
+  created_at timestamptz [not null]
+  completed_at timestamptz
+  completed_by_name varchar(255)
+  completed_by_user_id varchar(64)
+  completion_note text
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, number) [unique]
+    (ledger_id, recipient_user_id, status)
+    (ledger_id, sender_user_id, status)
+  }
+
+  checks {
+    `num_nonnulls(task_id, purchase_order_id) = 1`
+  }
+
+  Note: '任务系统中的采购节点催办。原型已有发起、分配、办结及附件；不是外部任务 App 的数据库，也不在本稿推导消息发送集成。'
+}
+
+// 催办创建和办结共用命令幂等键；重放返回当前已授权详情。
+Table reminder_commands {
+  id uuid [pk, not null]
+  ledger_id uuid [not null]
+  operation_id uuid [not null]
+  signature varchar(64) [not null]
+  reminder_id uuid [not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, operation_id) [unique]
+  }
+}
+
+// 采购业务文件元数据
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table attachments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  storage_key varchar(512) [not null, unique]
+  original_name varchar(255) [not null]
+  mime_type varchar(160) [not null]
+  byte_size bigint [not null]
+  content_hash varchar(128)
+  uploaded_by_user_id varchar(64) [not null]
+  uploaded_at timestamptz [not null]
+
+  indexes {
+    (ledger_id, id) [unique]
+  }
+
+  checks {
+    `byte_size >= 0`
+  }
+
+  Note: '采购业务文件元数据。为原型已有附件、合同 PDF、发票原件和付款凭证推断的持久化元数据；不存 Base64/blob URL，内容在文件存储。此稿不实际实现上传。'
+}
+
+// 文件与明确业务对象的关联
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table attachment_links {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  attachment_id uuid [not null]
+  demand_document_id uuid
+  task_id uuid
+  purchase_order_id uuid
+  contract_version_id uuid
+  return_id uuid
+  production_order_id uuid
+  invoice_id uuid
+  expense_id uuid
+  payment_request_id uuid
+  payment_transaction_id uuid
+  reminder_task_id uuid
+  purpose varchar(64) [not null, note: '原件、签章、合同 PDF、问题照片、付款凭证等用途。']
+  linked_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (ledger_id, id) [unique]
+  }
+
+  checks {
+    `num_nonnulls(demand_document_id, task_id, purchase_order_id, contract_version_id, return_id, production_order_id, invoice_id, expense_id, payment_request_id, payment_transaction_id, reminder_task_id) = 1`
+  }
+
+  Note: '文件与明确业务对象的关联。目标十一选一且同账套，使用真实外键，避免用任意 type/id 造成附件越权。一个文件可关联多个业务对象，但读取仍校验对象权限。'
+}
+
+// 采购业务操作与身份审计
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table business_actions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  ledger_id uuid [not null]
+  object_type varchar(64) [not null]
+  object_id uuid [not null]
+  action varchar(100) [not null]
+  effective_user_id varchar(64) [not null]
+  actor_user_id varchar(64) [not null]
+  is_proxy boolean [not null, default: false]
+  reason text
+  before_snapshot jsonb
+  after_snapshot jsonb
+  occurred_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (ledger_id, id) [unique]
+    (ledger_id, object_type, object_id, occurred_at)
+  }
+
+  Note: '采购业务操作与身份审计。仅审计日志使用多态对象地址，不承担核心业务外键。保存实际生效身份与代理操作者，不写 Cookie/token；日志不替代审批、分摊、流水等结构化事实表。'
+}
+
+// 原型预设及个人自定义进度视图
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table progress_views {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  view_key varchar(100) [not null]
+  name varchar(160) [not null]
+  owner_user_id varchar(64) [note: 'NULL 为应用预设；个人视图绑定稳定 userId，不绑定一次登录 sessionId。']
+  is_preset boolean [not null, default: false]
+  columns_config jsonb [not null, note: '显隐、顺序、宽度、冻结、字段键。']
+  filter_config jsonb
+  group_config jsonb
+  sort_config jsonb
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (owner_user_id, view_key) [unique]
+  }
+
+  checks {
+    `is_preset = (owner_user_id IS NULL)`
+  }
+
+  Note: '原型预设及个人自定义进度视图。66 个字段的定义及 20 个预设来自原型；业务数据从关联表投影。预设 view_key 需要 NULL owner 的部分唯一索引，不添加未在原型出现的团队共享视图。'
+}
+
+// 用户工作区偏好及消息已读
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table user_workspace_preferences {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  user_id varchar(64) [not null, unique]
+  active_view_id uuid
+  last_ledger_id uuid
+  layout_config jsonb
+  read_message_keys jsonb [note: '只有本地消息列表已读用途；不推导消息推送服务。']
+  updated_at timestamptz [not null, default: `now()`]
+
+  Note: '用户工作区偏好及消息已读。正式后端偏好按用户持久化；原型模拟角色和会话态不进入授权数据库，全部账套视图不生成库存或财务数据。'
+}
+
+// 原型设置中的业务选项
+// 实施状态：待实现（本轮不落地此表）。
+Table procurement_options {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  category varchar(64) [not null, note: 'demand_type/order_type/expense_category/payment_method/payment_terms/invoice_type/arrival_status/inspection_result/warehouse_label/supplier_status 等。']
+  value varchar(160) [not null]
+  label varchar(160) [not null]
+  sort_order integer [not null, default: 0]
+  enabled boolean [not null, default: true]
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null, default: `now()`]
+  row_version bigint [not null, default: 1, note: '乐观锁；每次成功更新递增。']
+
+  indexes {
+    (category, value) [unique]
+  }
+
+  Note: '原型设置中的业务选项。这些是原型可配置显示选项；员工/部门/公司主体取 Auth，不把选项表当成组织目录；核心审批状态不由任意字典值驱动。'
+}
+
+// 原型流程日期规则和明细模板配置
+// 实施状态：待实现（本轮不落地此表）。
+// 采购设置统一为公共范围，物理字段与约束详见 procurement-tasks-implemented.dbml。
+
+Table procurement_global_settings {
+  id uuid [pk, not null]
+  key varchar(16) [not null, unique, default: 'global', note: '数据库检查限制为 global，保证单例。']
+  schema_version integer [not null, default: 2]
+  data jsonb [not null, note: '采购唯一公共配置；所有账套读取同一份字典、模板、匹配规则及业务默认值。']
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null]
+  row_version bigint [not null, default: 1]
+}
+
+Table procurement_node_plans {
+  id uuid [pk, not null]
+  ledger_id uuid [not null]
+  object_type varchar(32) [not null]
+  object_id uuid [not null]
+  node_key varchar(32) [not null]
+  cycle_key varchar(100) [not null, default: 'initial']
+  started_at timestamptz [not null]
+  standard_days integer [not null, note: '自然日，允许 0。']
+  due_date date [not null]
+  completed_at timestamptz
+  rules_snapshot jsonb [not null, note: '进入节点时的公共设置版本、标准天数、是否人工指定期限；历史不随设置重算。']
+  created_by_user_id varchar(64) [not null]
+  created_at timestamptz [not null]
+  updated_by_user_id varchar(64)
+  updated_at timestamptz [not null]
+  row_version bigint [not null, default: 1]
+  indexes {
+    (object_type, object_id, node_key, cycle_key) [unique]
+    (ledger_id, due_date)
+  }
+}
+
+// 现有应用管理员授权规则（已实现）
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table app_permission_rules {
+  id bigint [pk, increment]
+  permission varchar(16) [not null, note: '现有值仅 admin。']
+  scope_type varchar(16) [not null, note: 'department/departmentSub/employee/excludedEmployee。']
+  target_id varchar(64) [not null]
+  target_name varchar(255) [not null, default: '']
+  sort_order integer [not null, default: 0]
+  created_by varchar(64) [not null, default: '']
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    (permission, scope_type, target_id) [unique, name: 'uniq_app_perm_rule']
+    (permission, scope_type) [name: 'idx_app_perm_scope']
+  }
+
+  Note: '现有应用管理员授权规则（已实现）。对应当前 Django AppPermissionRule；排除优先，组织来自 Auth，不能把应用管理员直接视为全部采购岗位。'
+}
+
+// 现有应用配置版本（已实现）
+// 实施状态：本轮已落地字段子集；以 procurement-tasks-implemented.dbml 为准。
+Table app_configuration_revisions {
+  id bigint [pk, increment]
+  key varchar(64) [not null, unique]
+  revision bigint [not null, default: 1]
+  updated_at timestamptz [not null]
+
+  Note: '现有应用配置版本（已实现）。对应当前 Django AppConfigurationRevision。权限写入继续校验配置 revision 与 Auth orgRevision。'
+}
+
+TableGroup "任务与应用配置" {
+  reminder_tasks
+  attachments
+  attachment_links
+  business_actions
+  progress_views
+  user_workspace_preferences
+  procurement_options
+  procurement_global_settings
+  procurement_node_plans
+  app_permission_rules
+  app_configuration_revisions
+}
+
+// ===== 外键；未声明级联删除，历史业务默认限制删除 =====
+
+Ref: supplier_ledger_profiles.ledger_id > ledgers.id
+Ref: demand_documents.ledger_id > ledgers.id
+Ref: demand_lines.ledger_id > ledgers.id
+Ref: procurement_tasks.ledger_id > ledgers.id
+Ref: task_sources.ledger_id > ledgers.id
+Ref: task_products.ledger_id > ledgers.id
+Ref: task_product_sources.ledger_id > ledgers.id
+Ref: intake_reviews.ledger_id > ledgers.id
+Ref: task_assignments.ledger_id > ledgers.id
+Ref: technical_assessments.ledger_id > ledgers.id
+Ref: task_node_records.ledger_id > ledgers.id
+Ref: bom_runs.ledger_id > ledgers.id
+Ref: bom_run_lines.ledger_id > ledgers.id
+Ref: material_dispositions.ledger_id > ledgers.id
+Ref: purchase_orders.ledger_id > ledgers.id
+Ref: purchase_order_lines.ledger_id > ledgers.id
+Ref: purchase_allocations.ledger_id > ledgers.id
+Ref: purchase_contract_versions.ledger_id > ledgers.id
+Ref: purchase_reviews.ledger_id > ledgers.id
+Ref: arrival_followups.ledger_id > ledgers.id
+Ref: return_requests.ledger_id > ledgers.id
+Ref: return_resolutions.ledger_id > ledgers.id
+Ref: inventory_snapshots.ledger_id > ledgers.id
+Ref: inventory_reservations.ledger_id > ledgers.id
+Ref: inventory_transfer_requests.ledger_id > ledgers.id
+Ref: inventory_policies.ledger_id > ledgers.id
+Ref: warehouse_requests.ledger_id > ledgers.id
+Ref: warehouse_request_lines.ledger_id > ledgers.id
+Ref: warehouse_feedbacks.ledger_id > ledgers.id
+Ref: settlement_policies.ledger_id > ledgers.id
+Ref: payment_drafts.ledger_id > ledgers.id
+Ref: payment_drafts.(ledger_id, submitted_request_id) > payment_requests.(ledger_id, id)
+Ref: purchase_expenses.ledger_id > ledgers.id
+Ref: expense_allocations.ledger_id > ledgers.id
+Ref: input_invoices.ledger_id > ledgers.id
+Ref: invoice_allocations.ledger_id > ledgers.id
+Ref: invoice_reviews.ledger_id > ledgers.id
+Ref: payment_batches.ledger_id > ledgers.id
+Ref: payment_requests.ledger_id > ledgers.id
+Ref: payment_request_lines.ledger_id > ledgers.id
+Ref: payment_invoice_usages.ledger_id > ledgers.id
+Ref: payment_transactions.ledger_id > ledgers.id
+Ref: payment_transaction_lines.ledger_id > ledgers.id
+Ref: payable_adjustments.ledger_id > ledgers.id
+Ref: supplier_refunds.ledger_id > ledgers.id
+Ref: supplier_agreements.ledger_id > ledgers.id
+Ref: agreement_receipts.ledger_id > ledgers.id
+Ref: reminder_tasks.ledger_id > ledgers.id
+Ref: attachments.ledger_id > ledgers.id
+Ref: attachment_links.ledger_id > ledgers.id
+Ref: business_actions.ledger_id > ledgers.id
+Ref: supplier_ledger_profiles.supplier_id > suppliers.id
+Ref: catalog_products.series_id > product_series.id
+Ref: items.catalog_product_id > catalog_products.id
+Ref: demand_lines.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: demand_lines.item_id > items.id
+Ref: demand_lines.preferred_supplier_id > suppliers.id
+Ref: task_sources.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_sources.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: task_products.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_products.item_id > items.id
+Ref: task_products.series_id > product_series.id
+Ref: task_product_sources.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_product_sources.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: intake_reviews.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_assignments.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: task_assignments.series_id > product_series.id
+Ref: technical_assessments.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: task_node_records.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: bom_runs.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: bom_run_lines.(ledger_id, run_id) > bom_runs.(ledger_id, id)
+Ref: bom_run_lines.item_id > items.id
+Ref: material_dispositions.(ledger_id, bom_run_line_id) > bom_run_lines.(ledger_id, id)
+Ref: material_dispositions.target_ledger_id > ledgers.id
+Ref: purchase_orders.supplier_id > suppliers.id
+Ref: purchase_order_lines.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_order_lines.item_id > items.id
+Ref: purchase_allocations.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: purchase_allocations.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: purchase_contract_versions.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_contract_versions.(ledger_id, pdf_attachment_id) > attachments.(ledger_id, id)
+Ref: purchase_reviews.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: arrival_followups.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: return_requests.(ledger_id, order_id) > purchase_orders.(ledger_id, id)
+Ref: return_requests.(ledger_id, warehouse_feedback_id) > warehouse_feedbacks.(ledger_id, id)
+Ref: return_resolutions.(ledger_id, return_id) > return_requests.(ledger_id, id)
+Ref: return_resolutions.(ledger_id, warehouse_feedback_id) > warehouse_feedbacks.(ledger_id, id)
+Ref: inventory_snapshots.item_id > items.id
+Ref: inventory_reservations.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: inventory_reservations.(ledger_id, inventory_snapshot_id) > inventory_snapshots.(ledger_id, id)
+Ref: inventory_transfer_requests.target_ledger_id > ledgers.id
+Ref: inventory_transfer_requests.item_id > items.id
+Ref: inventory_policies.item_id > items.id
+Ref: warehouse_request_lines.(ledger_id, request_id) > warehouse_requests.(ledger_id, id)
+Ref: warehouse_request_lines.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: warehouse_request_lines.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: warehouse_request_lines.item_id > items.id
+Ref: warehouse_feedbacks.(ledger_id, request_id) > warehouse_requests.(ledger_id, id)
+Ref: settlement_policies.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: purchase_expenses.service_supplier_id > suppliers.id
+Ref: purchase_expenses.payee_supplier_id > suppliers.id
+Ref: expense_allocations.(ledger_id, expense_id) > purchase_expenses.(ledger_id, id)
+Ref: expense_allocations.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: expense_allocations.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: input_invoices.issuer_supplier_id > suppliers.id
+Ref: invoice_allocations.(ledger_id, invoice_id) > input_invoices.(ledger_id, id)
+Ref: invoice_allocations.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: invoice_allocations.(ledger_id, purchase_order_id, contract_version) > purchase_contract_versions.(ledger_id, order_id, version_no)
+Ref: invoice_allocations.(ledger_id, expense_id) > purchase_expenses.(ledger_id, id)
+Ref: invoice_reviews.(ledger_id, invoice_id) > input_invoices.(ledger_id, id)
+Ref: payment_requests.(ledger_id, batch_id) > payment_batches.(ledger_id, id)
+Ref: payment_requests.(ledger_id, resubmission_of_id) > payment_requests.(ledger_id, id)
+Ref: payment_requests.supplier_id > suppliers.id
+Ref: payment_request_lines.(ledger_id, request_id) > payment_requests.(ledger_id, id)
+Ref: payment_request_lines.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: payment_request_lines.(ledger_id, expense_id) > purchase_expenses.(ledger_id, id)
+Ref: payment_invoice_usages.(ledger_id, request_id) > payment_requests.(ledger_id, id)
+Ref: payment_invoice_usages.(ledger_id, invoice_id) > input_invoices.(ledger_id, id)
+Ref: payment_transactions.(ledger_id, request_id) > payment_requests.(ledger_id, id)
+Ref: payment_transactions.(ledger_id, replaces_transaction_id) > payment_transactions.(ledger_id, id)
+Ref: payment_transaction_lines.(ledger_id, request_id) > payment_requests.(ledger_id, id)
+Ref: payable_adjustments.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: payable_adjustments.(ledger_id, return_id) > return_requests.(ledger_id, id)
+Ref: payable_adjustments.(ledger_id, agreement_receipt_id) > agreement_receipts.(ledger_id, id)
+Ref: supplier_refunds.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: supplier_agreements.supplier_id > suppliers.id
+Ref: supplier_agreements.item_id > items.id
+Ref: agreement_receipts.(ledger_id, agreement_id) > supplier_agreements.(ledger_id, id)
+Ref: reminder_tasks.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: reminder_tasks.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: attachment_links.(ledger_id, attachment_id) > attachments.(ledger_id, id)
+Ref: attachment_links.(ledger_id, demand_document_id) > demand_documents.(ledger_id, id)
+Ref: attachment_links.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: attachment_links.(ledger_id, purchase_order_id) > purchase_orders.(ledger_id, id)
+Ref: attachment_links.(ledger_id, contract_version_id) > purchase_contract_versions.(ledger_id, id)
+Ref: attachment_links.(ledger_id, return_id) > return_requests.(ledger_id, id)
+Ref: attachment_links.(ledger_id, invoice_id) > input_invoices.(ledger_id, id)
+Ref: attachment_links.(ledger_id, expense_id) > purchase_expenses.(ledger_id, id)
+Ref: attachment_links.(ledger_id, payment_request_id) > payment_requests.(ledger_id, id)
+Ref: attachment_links.(ledger_id, payment_transaction_id) > payment_transactions.(ledger_id, id)
+Ref: attachment_links.(ledger_id, reminder_task_id) > reminder_tasks.(ledger_id, id)
+Ref: user_workspace_preferences.active_view_id > progress_views.id
+Ref: user_workspace_preferences.last_ledger_id > ledgers.id
+Ref: task_product_sources.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: task_product_sources.(ledger_id, task_id, document_id) > task_sources.(ledger_id, task_id, document_id)
+Ref: task_product_sources.(ledger_id, document_id, demand_line_id) > demand_lines.(ledger_id, document_id, id)
+Ref: task_assignments.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: bom_run_lines.(ledger_id, run_id, parent_line_id) > bom_run_lines.(ledger_id, run_id, id)
+Ref: purchase_allocations.(ledger_id, order_id, order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: arrival_followups.(ledger_id, order_id, order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: return_requests.(ledger_id, order_id, order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: purchase_allocations.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: purchase_reviews.(ledger_id, order_id, contract_version) > purchase_contract_versions.(ledger_id, order_id, version_no)
+Ref: purchase_orders.(ledger_id, id, current_generated_version) > purchase_contract_versions.(ledger_id, order_id, version_no)
+Ref: inventory_transfer_requests.(ledger_id, source_snapshot_id) > inventory_snapshots.(ledger_id, id)
+Ref: inventory_transfer_requests.(target_ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: warehouse_request_lines.(ledger_id, purchase_order_id, purchase_order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: warehouse_request_lines.(ledger_id, task_id, task_product_id) > task_products.(ledger_id, task_id, id)
+Ref: warehouse_feedbacks.(ledger_id, request_id, request_line_id) > warehouse_request_lines.(ledger_id, request_id, id)
+Ref: invoice_allocations.(ledger_id, purchase_order_id, purchase_order_line_id) > purchase_order_lines.(ledger_id, order_id, id)
+Ref: payment_request_lines.(ledger_id, purchase_order_id, contract_version) > purchase_contract_versions.(ledger_id, order_id, version_no)
+Ref: payment_request_lines.(ledger_id, expense_id, expense_allocation_id) > expense_allocations.(ledger_id, expense_id, id)
+Ref: payment_invoice_usages.(ledger_id, request_id, request_line_id) > payment_request_lines.(ledger_id, request_id, id)
+Ref: payment_invoice_usages.(ledger_id, invoice_id, invoice_allocation_id) > invoice_allocations.(ledger_id, invoice_id, id)
+Ref: payment_transaction_lines.(ledger_id, request_id, transaction_id) > payment_transactions.(ledger_id, request_id, id)
+Ref: payment_transaction_lines.(ledger_id, request_id, request_line_id) > payment_request_lines.(ledger_id, request_id, id)
+
+// 实施状态：本轮新增实施表。
+Table business_role_rules {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  role varchar(16) [not null]
+  scope_type varchar(16) [not null]
+  target_id varchar(64) [not null]
+  target_name varchar(255) [not null]
+  sort_order integer [not null]
+  indexes {
+    (role, scope_type, target_id) [unique]
+  }
+  Note: '已实现；迁移 0001–0003'
+}
+
+// 实施状态：本轮新增实施表。
+Table imported_snapshots {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  kind varchar(32) [not null]
+  source_key varchar(255) [not null]
+  source_revision bigint [not null]
+  content_signature varchar(128) [not null]
+  payload jsonb [not null]
+  indexes {
+    (kind, source_key, source_revision) [unique]
+  }
+  Note: '已实现；迁移 0001–0003；PostgreSQL 触发器保护不可变内容，允许更新元数据'
+}
+
+// 实施状态：本轮新增实施表。
+Table source_change_requests {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  task_id uuid [not null]
+  source_signature varchar(128) [not null]
+  reason text [not null]
+  origin varchar(16) [not null]
+  status varchar(16) [not null]
+  response_note text [not null]
+  indexes {
+    (ledger_id, id) [unique]
+  }
+  Note: '已实现；迁移 0001–0003'
+}
+Ref: source_change_requests.ledger_id > ledgers.id
+Ref: source_change_requests.task_id > procurement_tasks.id
+Ref: source_change_requests.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+
+// 实施状态：本轮新增实施表。
+Table stock_confirmations {
+  id uuid [pk, not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  updated_at timestamptz [not null]
+  updated_by_user_id varchar(64) [not null]
+  row_version bigint [not null]
+  ledger_id uuid [not null]
+  policy_id uuid [not null]
+  source_signature varchar(128) [not null]
+  document_id uuid [not null]
+  indexes {
+    (ledger_id, id) [unique]
+    (policy_id, source_signature) [unique]
+  }
+  Note: '已实现；迁移 0001–0003'
+}
+Ref: stock_confirmations.ledger_id > ledgers.id
+Ref: stock_confirmations.policy_id > inventory_policies.id
+Ref: stock_confirmations.document_id > demand_documents.id
+Ref: stock_confirmations.(ledger_id, policy_id) > inventory_policies.(ledger_id, id)
+Ref: stock_confirmations.(ledger_id, document_id) > demand_documents.(ledger_id, id)
+Ref: production_orders.ledger_id > ledgers.id
+Ref: production_orders.disposition_id > material_dispositions.id
+Ref: production_orders.task_id > procurement_tasks.id
+Ref: production_lines.ledger_id > ledgers.id
+Ref: production_lines.item_id > items.id
+Ref: production_lines.order_id > production_orders.id
+Ref: workshops.ledger_id > ledgers.id
+Ref: workshop_resources.ledger_id > ledgers.id
+Ref: workshop_resources.workshop_id > workshops.id
+Ref: workshop_operations.ledger_id > ledgers.id
+Ref: workshop_operations.workshop_id > workshops.id
+Ref: workshop_tasks.ledger_id > ledgers.id
+Ref: workshop_tasks.workshop_id > workshops.id
+Ref: workshop_tasks.procurement_task_id > procurement_tasks.id
+Ref: workshop_tasks.production_line_id > production_lines.id
+Ref: workshop_tasks.assembly_line_id > assembly_sheet_lines.id
+Ref: workshop_tasks.predecessor_id > workshop_tasks.id
+Ref: production_allocations.ledger_id > ledgers.id
+Ref: production_allocations.workshop_task_id > workshop_tasks.id
+Ref: production_allocations.task_product_id > task_products.id
+Ref: workshop_schedules.ledger_id > ledgers.id
+Ref: workshop_schedules.task_id > workshop_tasks.id
+Ref: workshop_schedules.resource_id > workshop_resources.id
+Ref: resource_faults.ledger_id > ledgers.id
+Ref: resource_faults.resource_id > workshop_resources.id
+Ref: production_reports.ledger_id > ledgers.id
+Ref: production_reports.task_id > workshop_tasks.id
+Ref: production_handoffs.ledger_id > ledgers.id
+Ref: production_handoffs.task_id > workshop_tasks.id
+Ref: workshop_commands.ledger_id > ledgers.id
+Ref: warehouse_collaborations.ledger_id > ledgers.id
+Ref: warehouse_collaborations.task_id > workshop_tasks.id
+Ref: warehouse_collaborations.receipt_id > warehouse_feedbacks.id
+Ref: assembly_targets.ledger_id > ledgers.id
+Ref: assembly_targets.task_product_id > task_products.id
+Ref: assembly_sheets.ledger_id > ledgers.id
+Ref: assembly_sheets.task_id > procurement_tasks.id
+Ref: assembly_sheets.group_id > workshop_resources.id
+Ref: assembly_sheet_lines.ledger_id > ledgers.id
+Ref: assembly_sheet_lines.sheet_id > assembly_sheets.id
+Ref: assembly_sheet_lines.target_id > assembly_targets.id
+Ref: production_orders.(ledger_id, disposition_id) > material_dispositions.(ledger_id, id)
+Ref: production_orders.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: production_lines.(ledger_id, order_id) > production_orders.(ledger_id, id)
+Ref: workshop_resources.(ledger_id, workshop_id) > workshops.(ledger_id, id)
+Ref: workshop_operations.(ledger_id, workshop_id) > workshops.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, workshop_id) > workshops.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, procurement_task_id) > procurement_tasks.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, production_line_id) > production_lines.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, assembly_line_id) > assembly_sheet_lines.(ledger_id, id)
+Ref: workshop_tasks.(ledger_id, predecessor_id) > workshop_tasks.(ledger_id, id)
+Ref: production_allocations.(ledger_id, workshop_task_id) > workshop_tasks.(ledger_id, id)
+Ref: production_allocations.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: workshop_schedules.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: workshop_schedules.(ledger_id, resource_id) > workshop_resources.(ledger_id, id)
+Ref: resource_faults.(ledger_id, resource_id) > workshop_resources.(ledger_id, id)
+Ref: production_reports.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: production_handoffs.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: warehouse_collaborations.(ledger_id, task_id) > workshop_tasks.(ledger_id, id)
+Ref: warehouse_collaborations.(ledger_id, receipt_id) > warehouse_feedbacks.(ledger_id, id)
+Ref: assembly_targets.(ledger_id, task_product_id) > task_products.(ledger_id, id)
+Ref: assembly_sheets.(ledger_id, task_id) > procurement_tasks.(ledger_id, id)
+Ref: assembly_sheets.(ledger_id, group_id) > workshop_resources.(ledger_id, id)
+Ref: assembly_sheet_lines.(ledger_id, sheet_id) > assembly_sheets.(ledger_id, id)
+Ref: assembly_sheet_lines.(ledger_id, target_id) > assembly_targets.(ledger_id, id)
+
+Ref: material_sync_bindings.item_id > items.id
+
+Ref: reminder_commands.ledger_id > ledgers.id
+Ref: reminder_commands.(ledger_id, reminder_id) > reminder_tasks.(ledger_id, id)
+
+Ref: procurement_node_plans.ledger_id > ledgers.id
+
+// 合单实体已实现；准确物理字段和约束另见 procurement-tasks-implemented.dbml。
+Table purchase_merge_commands {
+  id uuid [pk, not null]
+  ledger_id uuid [not null, ref: > ledgers.id]
+  operation_id uuid [not null]
+  signature varchar(128) [not null]
+  result jsonb [not null]
+  created_at timestamptz [not null]
+  created_by_user_id varchar(64) [not null]
+  indexes { (ledger_id, operation_id) [unique] }
+}
+Table purchase_merge_sources {
+  id uuid [pk, not null]
+  ledger_id uuid [not null, ref: > ledgers.id]
+  command_id uuid [not null, ref: > purchase_merge_commands.id]
+  source_id uuid [unique, not null, ref: > purchase_orders.id]
+  target_id uuid [not null, ref: > purchase_orders.id]
+  snapshot jsonb [not null, note: '合并前原单表头、明细、分配及历史快照，不可变']
+  Note: '同账套合并来源；source 与 target 不同；历史任务关联另存，通过任务权限独立控制旧单访问。'
+}
+
+// 供应商历史导入引用
+Ref: supplier_import_batches.ledger_id > ledgers.id
+Ref: supplier_import_profiles.ledger_id > ledgers.id
+Ref: supplier_import_profiles.supplier_id > suppliers.id
+Ref: supplier_import_records.ledger_id > ledgers.id
+Ref: supplier_import_records.profile_id > supplier_import_profiles.id
+Ref: supplier_import_records.batch_id > supplier_import_batches.id
+Ref: supplier_import_profile_changes.ledger_id > ledgers.id
+Ref: supplier_import_profile_changes.batch_id > supplier_import_batches.id
+Ref: supplier_import_profile_changes.profile_id > supplier_import_profiles.id

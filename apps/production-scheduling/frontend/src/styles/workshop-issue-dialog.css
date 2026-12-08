@@ -1,0 +1,85 @@
+/* Production issue follows intake approval; other commands and mobile keep their layout. */
+@media (min-width: 768px) {
+  .pm-dialog.pm-dialog-wide.ws-issue-dialog { width: 980px; border-radius: var(--mj-dialog-radius); }
+  .ws-issue-dialog .pm-dialog-header { flex-shrink: 0; padding: 14px 16px; }
+  .ws-issue-dialog .pm-dialog-header > div { min-width: 0; }
+  .ws-issue-dialog .pm-dialog-header p { overflow-wrap: anywhere; }
+  .ws-issue-dialog .pm-dialog-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+  .ws-issue-count { border-radius: 6px; padding: 3px 8px; background: var(--mj-primary-soft); color: var(--mj-primary); font-size: 12px; line-height: 18px; }
+  .ws-issue-header-help { color: var(--mj-muted); font-size: 12px; }
+  .ws-issue-dialog .ws-command-form { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+  .ws-issue-dialog .ws-command-form > .pm-disabled-region { display: flex; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .ws-issue-dialog .ws-form-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: var(--mj-workspace);
+  }
+  .ws-issue-dialog .ws-form-body > section {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--mj-border) 78%, var(--mj-body));
+    border-radius: var(--mj-control-radius);
+    background: var(--mj-surface);
+  }
+  .ws-issue-dialog :is(.ws-issue-section-heading, .ws-feeding-heading) { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+  .ws-issue-dialog :is(.ws-issue-section-heading, .ws-feeding-heading) h3 { margin: 0; padding-left: 8px; border-left: 3px solid var(--mj-primary); color: var(--mj-text); font-size: 14px; line-height: 20px; }
+  .ws-issue-dialog :is(.ws-issue-section-heading, .ws-feeding-heading) > span { color: var(--mj-muted); font-size: 12px; line-height: 18px; }
+  .ws-issue-dialog :is(.ws-issue-help, .ws-feeding-fields > p) { margin: 0 0 8px; color: var(--mj-muted); font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
+  .ws-issue-dialog .ws-feeding-fields > p:last-child { margin-bottom: 0; }
+
+  .ws-issue-dialog .ws-issue-routes .ws-route-line { --ws-route-columns: 30px minmax(150px, 1fr) minmax(140px, .6fr) 156px; margin: 0; padding: 8px 0 0; border: 0; }
+  .ws-issue-dialog .ws-route-line + .ws-route-line { margin-top: 10px; border-top: 1px solid var(--mj-border); }
+  .ws-issue-dialog .ws-route-line .ws-route-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+  .ws-issue-dialog .ws-route-heading strong { min-width: 0; color: var(--mj-text); font-size: 14px; overflow-wrap: anywhere; }
+  .ws-issue-dialog .ws-route-heading .pm-link { font-size: 12px; }
+  .ws-issue-dialog .ws-route-columns { display: grid; grid-template-columns: var(--ws-route-columns); gap: 10px; padding: 6px 8px; background: var(--mj-surface-soft); color: var(--mj-muted); font-size: 12px; line-height: 20px; }
+  .ws-issue-dialog .ws-issue-routes .ws-route-step { display: grid; grid-template-columns: var(--ws-route-columns); align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 6px 8px; border-bottom: 1px solid var(--mj-border); }
+  .ws-issue-dialog .ws-route-step > span { color: var(--mj-muted); text-align: center; font-size: 12px; }
+  .ws-issue-dialog .ws-route-step > small { min-width: 0; color: var(--mj-muted); font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
+  .ws-issue-dialog .ws-route-line .ws-route-step-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .ws-issue-dialog .ws-route-step-actions .pm-button { min-width: 48px; padding: 0 8px; }
+  .ws-issue-dialog .ws-route-line > .pm-button { margin-top: 8px; }
+  .ws-issue-dialog .ws-form-body .pm-button { min-height: var(--mj-control-height); border-radius: var(--mj-control-radius); }
+  .ws-issue-dialog .ws-form-body :is(select, input:not([type='checkbox'])) { min-width: 0; max-width: 100%; min-height: var(--mj-control-height); padding: 6px 8px; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface); color: var(--mj-text); font: inherit; font-size: 13px; }
+  .ws-issue-dialog .ws-route-step select { width: 100%; }
+  .ws-issue-dialog .ws-route-line .pm-inline-warning { margin: 6px 0; font-size: 13px; overflow-wrap: anywhere; }
+
+  .ws-issue-dialog .ws-feeding-fields .ws-table-scroll { max-width: 100%; min-width: 0; overflow: auto; overscroll-behavior-x: contain; border: 1px solid var(--mj-table-border); border-radius: var(--mj-control-radius); scrollbar-width: none; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table-scroll::-webkit-scrollbar { display: none; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table { width: 100%; min-width: 860px; table-layout: fixed; border-collapse: collapse; margin: 0; text-align: left; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table :is(th, td) { min-width: 0; max-width: none; height: auto; padding: 8px; border-bottom: 1px solid var(--mj-table-border); color: var(--mj-body); font-size: 13px; line-height: 20px; vertical-align: middle; white-space: normal; overflow-wrap: anywhere; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table th { position: static; background: var(--mj-surface-soft); font-weight: 600; }
+  .ws-issue-dialog .ws-feeding-select-column { width: 48px; }
+  .ws-issue-dialog .ws-feeding-quantity-column { width: 72px; }
+  .ws-issue-dialog .ws-feeding-workshop-column { width: 192px; }
+  .ws-issue-dialog .ws-feeding-total-column { width: 158px; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table :is(th, td):first-child { text-align: center; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table tbody tr:nth-child(even) { background: var(--mj-surface-soft); }
+  .ws-issue-dialog .ws-feeding-fields .ws-table tbody tr:hover { background: var(--mj-primary-soft); }
+  .ws-issue-dialog .ws-feeding-fields .ws-table tbody tr:last-child td { border-bottom: 0; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table td :is(strong, small) { display: block; min-width: 0; margin: 0; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table strong { color: var(--mj-text); font-weight: 600; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table small { color: var(--mj-muted); font-size: 12px; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table .ws-feeding-quantity { text-align: right; font-variant-numeric: tabular-nums; }
+  .ws-issue-dialog .ws-feeding-fields .ws-table th:nth-child(n+3):nth-child(-n+5) { text-align: right; }
+  .ws-issue-dialog .ws-feeding-fields select { width: 100%; }
+  .ws-issue-dialog .ws-feeding-fields .ws-feeding-total { display: flex; align-items: center; gap: 6px; }
+  .ws-issue-dialog .ws-feeding-fields .ws-feeding-total input[type='number'] { flex: 1; width: 0; font-variant-numeric: tabular-nums; }
+  .ws-issue-dialog .ws-feeding-fields input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--mj-primary); }
+  .ws-issue-dialog .ws-form-error { flex: 0 0 auto; max-height: 96px; margin: 0; padding: 8px 16px; overflow: auto; border-top: 1px solid var(--mj-border); color: var(--mj-danger); font-size: 13px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ws-issue-dialog .ws-command-form .pm-dialog-footer { flex-shrink: 0; gap: 8px; padding: 10px 16px; background: var(--mj-surface); }
+}
+
+@media (min-width: 768px) and (max-width: 850px) {
+  .ws-issue-dialog .ws-issue-routes .ws-route-line { --ws-route-columns: 26px minmax(100px, 1fr) minmax(110px, .6fr) 156px; }
+}

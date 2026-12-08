@@ -1,0 +1,641 @@
+[
+  {
+    "key": "demandType",
+    "label": "需求类型",
+    "type": "select",
+    "group": "订单信息",
+    "options": [
+      "产品需求",
+      "辅料直接采购",
+      "混合需求"
+    ],
+    "width": 140
+  },
+  {
+    "key": "executionLabel",
+    "label": "办理类型",
+    "type": "select",
+    "group": "订单信息",
+    "options": [
+      "产品执行",
+      "直接采购"
+    ],
+    "width": 120
+  },
+  {
+    "key": "orderDate",
+    "label": "订单日期",
+    "type": "date",
+    "group": "订单信息",
+    "options": [],
+    "width": 116
+  },
+  {
+    "key": "customer",
+    "label": "客户名称",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 208
+  },
+  {
+    "key": "business",
+    "label": "经办商务",
+    "type": "person",
+    "group": "订单信息",
+    "options": [],
+    "width": 112
+  },
+  {
+    "key": "sales",
+    "label": "业务员",
+    "type": "person",
+    "group": "订单信息",
+    "options": [],
+    "width": 112
+  },
+  {
+    "key": "docNo",
+    "label": "单据编号",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "code",
+    "label": "金蝶编码",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 144
+  },
+  {
+    "key": "product",
+    "label": "产品名称",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 190
+  },
+  {
+    "key": "model",
+    "label": "规格型号",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 150
+  },
+  {
+    "key": "quantity",
+    "label": "订单数量",
+    "type": "number",
+    "group": "订单信息",
+    "options": [],
+    "width": 106
+  },
+  {
+    "key": "delayedShip",
+    "label": "延期发货时间",
+    "type": "date",
+    "group": "订单信息",
+    "options": [],
+    "width": 144
+  },
+  {
+    "key": "orderNote",
+    "label": "订单备注",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 240
+  },
+  {
+    "key": "due",
+    "label": "客户要求交货日期",
+    "type": "date",
+    "group": "订单信息",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "buyer",
+    "label": "采购负责人",
+    "type": "person",
+    "group": "采购跟进",
+    "options": [],
+    "width": 124
+  },
+  {
+    "key": "unit",
+    "label": "单位",
+    "type": "text",
+    "group": "订单信息",
+    "options": [],
+    "width": 80
+  },
+  {
+    "key": "production",
+    "label": "生产总况",
+    "type": "select",
+    "group": "采购跟进",
+    "options": [
+      "待接单审批",
+      "已退回修改",
+      "待订单修改",
+      "待接收",
+      "未开始",
+      "进行中",
+      "暂停",
+      "已完成",
+      "已取消"
+    ],
+    "width": 132
+  },
+  {
+    "key": "expectedDelivery",
+    "label": "交货预计完成日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "warning",
+    "label": "延期预警-采购专用",
+    "type": "select",
+    "group": "采购跟进",
+    "options": [
+      "正常",
+      "临近交期",
+      "已逾期",
+      "延期已同意"
+    ],
+    "width": 172
+  },
+  {
+    "key": "woodRequired",
+    "label": "要求木工完成日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "steelArrival",
+    "label": "钢管到料日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 144
+  },
+  {
+    "key": "sheetRequired",
+    "label": "要求钣金完成日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "sheetPurchaseNote",
+    "label": "采购备注钣金",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "sheetTask",
+    "label": "钣金任务单",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "sprayComplete",
+    "label": "喷塑完成日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 144
+  },
+  {
+    "key": "woodTask",
+    "label": "木工任务单",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "woodPurchaseNote",
+    "label": "采购备注木工",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "woodArrival",
+    "label": "木板材料到料日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "electronicPurchaseNote",
+    "label": "采购备注电子",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "electronicTask",
+    "label": "电子任务单",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "electronicArrival",
+    "label": "电子外购到料日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "electronicRequired",
+    "label": "要求电子完成日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "assemblyTask",
+    "label": "装配任务单",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "assemblyArrival",
+    "label": "装配外购到料日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "assemblyRequired",
+    "label": "要求装配完成日期",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 160
+  },
+  {
+    "key": "assemblyPurchaseNote",
+    "label": "采购备注装配",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "drawing",
+    "label": "图纸完成情况",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "未开始",
+      "绘制中",
+      "待确认",
+      "已完成"
+    ],
+    "width": 140
+  },
+  {
+    "key": "forecast",
+    "label": "交期状态预判",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "正常交付",
+      "存在风险",
+      "预计延期",
+      "已延期"
+    ],
+    "width": 144
+  },
+  {
+    "key": "sheetProgress",
+    "label": "钣金进度",
+    "type": "select",
+    "group": "钣金填写",
+    "options": [
+      "未开始",
+      "待到料",
+      "进行中",
+      "暂停",
+      "已完成"
+    ],
+    "width": 144
+  },
+  {
+    "key": "sheetExpected",
+    "label": "钣金预完日",
+    "type": "date",
+    "group": "钣金填写",
+    "options": [],
+    "width": 144
+  },
+  {
+    "key": "sheetNote",
+    "label": "钣金备注",
+    "type": "text",
+    "group": "钣金填写",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "woodExpected",
+    "label": "木工预估完成日期",
+    "type": "date",
+    "group": "木工填写",
+    "options": [],
+    "width": 172
+  },
+  {
+    "key": "technical",
+    "label": "技术对接人",
+    "type": "person",
+    "group": "技术与交付",
+    "options": [],
+    "width": 120
+  },
+  {
+    "key": "delayApproved",
+    "label": "延期同意是否",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "未确认",
+      "是",
+      "否"
+    ],
+    "width": 144
+  },
+  {
+    "key": "custom",
+    "label": "是否定制",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "是",
+      "否"
+    ],
+    "width": 106
+  },
+  {
+    "key": "category",
+    "label": "产品类别",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "自制",
+      "外购",
+      "外协"
+    ],
+    "width": 120
+  },
+  {
+    "key": "communication",
+    "label": "客沟通确认情况",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "未沟通",
+      "待确认",
+      "已确认",
+      "需变更"
+    ],
+    "width": 164
+  },
+  {
+    "key": "shipping",
+    "label": "发货状态",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "未发货",
+      "部分发货",
+      "已发货",
+      "已签收"
+    ],
+    "width": 130
+  },
+  {
+    "key": "drawingExpected",
+    "label": "图纸预计完成日期",
+    "type": "date",
+    "group": "技术与交付",
+    "options": [],
+    "width": 172
+  },
+  {
+    "key": "bomExpected",
+    "label": "BOM预计完成时间",
+    "type": "date",
+    "group": "技术与交付",
+    "options": [],
+    "width": 172
+  },
+  {
+    "key": "overdueNote",
+    "label": "超期说明",
+    "type": "text",
+    "group": "技术与交付",
+    "options": [],
+    "width": 240
+  },
+  {
+    "key": "situation",
+    "label": "目前情况",
+    "type": "text",
+    "group": "技术与交付",
+    "options": [],
+    "width": 240
+  },
+  {
+    "key": "designRequired",
+    "label": "期望图纸和BOM完成日期",
+    "type": "date",
+    "group": "技术与交付",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "drawingPriority",
+    "label": "图纸优先等级",
+    "type": "select",
+    "group": "技术与交付",
+    "options": [
+      "普通",
+      "优先",
+      "紧急"
+    ],
+    "width": 144
+  },
+  {
+    "key": "note2",
+    "label": "备注2",
+    "type": "text",
+    "group": "其他信息",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "woodProgress",
+    "label": "木工进展",
+    "type": "select",
+    "group": "木工填写",
+    "options": [
+      "未开始",
+      "待到料",
+      "进行中",
+      "暂停",
+      "已完成"
+    ],
+    "width": 144
+  },
+  {
+    "key": "woodNote",
+    "label": "木工备注",
+    "type": "text",
+    "group": "木工填写",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "electronicProgress",
+    "label": "电子进度",
+    "type": "select",
+    "group": "电子填写",
+    "options": [
+      "未开始",
+      "待到料",
+      "进行中",
+      "暂停",
+      "已完成"
+    ],
+    "width": 144
+  },
+  {
+    "key": "electronicExpected",
+    "label": "电子预估完成日期",
+    "type": "date",
+    "group": "电子填写",
+    "options": [],
+    "width": 172
+  },
+  {
+    "key": "feedingNo",
+    "label": "投料单号",
+    "type": "text",
+    "group": "采购跟进",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "feedingRequired",
+    "label": "要求投料时间",
+    "type": "date",
+    "group": "采购跟进",
+    "options": [],
+    "width": 144
+  },
+  {
+    "key": "feedingProgress",
+    "label": "投料进展-韩",
+    "type": "select",
+    "group": "采购跟进",
+    "options": [
+      "未投料",
+      "待投料",
+      "已投料",
+      "暂停"
+    ],
+    "width": 144
+  },
+  {
+    "key": "assemblyProgress",
+    "label": "装配进展",
+    "type": "select",
+    "group": "装配填写",
+    "options": [
+      "未开始",
+      "待到料",
+      "进行中",
+      "暂停",
+      "已完成"
+    ],
+    "width": 144
+  },
+  {
+    "key": "assemblyExpected",
+    "label": "装配预估完成日期",
+    "type": "date",
+    "group": "装配填写",
+    "options": [],
+    "width": 172
+  },
+  {
+    "key": "assemblyNote",
+    "label": "装配备注",
+    "type": "text",
+    "group": "装配填写",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "parent",
+    "label": "父记录",
+    "type": "text",
+    "group": "其他信息",
+    "options": [],
+    "width": 180
+  },
+  {
+    "key": "sheetNote1",
+    "label": "钣金备注1",
+    "type": "text",
+    "group": "钣金填写",
+    "options": [],
+    "width": 210
+  },
+  {
+    "key": "woodProcess",
+    "label": "木工工序",
+    "type": "select",
+    "group": "木工填写",
+    "options": [
+      "待安排",
+      "下料",
+      "开料",
+      "封边",
+      "钻孔",
+      "组装",
+      "打磨",
+      "已完成"
+    ],
+    "width": 144
+  }
+]

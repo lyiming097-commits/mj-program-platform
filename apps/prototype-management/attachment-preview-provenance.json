@@ -1,0 +1,29 @@
+{
+  "description": "Prototype iteration attachment preview source copies and local adaptations. No source App data, API or runtime imports.",
+  "sources": [
+    {
+      "source": "apps/prototype-management/frontend/src/software-requirements/components/product-development/attachment-preview.js",
+      "target": "apps/prototype-management/frontend/src/attachmentPreview.js",
+      "sourceSha256": "7e2c412ca6168d49997441b62ec5816dd759d27ab57d31bf74c9d941d6482f73",
+      "adaptation": "Copied type detection, MIME and size limits; kept only prototype preview scope."
+    },
+    {
+      "source": "apps/prototype-management/frontend/src/software-requirements/components/product-development/ProductAttachmentPreview.vue",
+      "target": "apps/prototype-management/frontend/src/components/PrototypePreviewDialog.vue",
+      "sourceSha256": "2f005dd4523c0dcb0f6416a8b80dee0bf58674b3354421d860d73bae82fb4904",
+      "adaptation": "Copied DOCX conversion/sanitization, CSV/XLSX parsing, image controls, workbook layout and styles; kept existing HTML isolation/focus; added XLS parser and authenticated Blob loading."
+    },
+    {
+      "source": "apps/competitive/frontend/src/shared/PdfPreview.vue",
+      "target": "apps/prototype-management/frontend/src/components/PrototypePdfPreview.vue",
+      "sourceSha256": "d68586635fd47c161ba25c389cf07954fc0b26943f39fc4fb0f9245fd9d19cbe",
+      "adaptation": "Copied locally; adapted icon import and error events. PDF.js canvas rendering avoids platform CSP blocking Blob iframes. No source runtime imports."
+    },
+    {
+      "source": "apps/competitive/frontend/nginx.conf",
+      "target": "apps/prototype-management/frontend/nginx.conf",
+      "sourceSha256": "4130a498444ffc4a940c05a720c203284778fd5540470e85c9ff0b343ccdf67d",
+      "adaptation": "Copied the App-local .mjs asset MIME location with prototype-management prefix, so PDF module workers are served as JavaScript. Root gateway unchanged."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/* Assembly preview shell and dispatch confirmation sections. */
+@media (min-width: 768px) {
+  .platform-detail-drawer-root[aria-labelledby='assembly-preview-title'] .platform-detail-drawer-panel:has(> .ws-assembly-preview-body) { width: min(980px, calc(100vw - 28px)); min-width: 0; }
+  .pm-drawer-header.ws-assembly-preview-header { flex-shrink: 0; gap: 12px; padding: 12px 16px; }
+  .ws-assembly-preview-header .pm-drawer-icon { border-radius: 50%; }
+  .ws-assembly-preview-header > div { min-width: 0; }
+  .ws-assembly-preview-header .ws-assembly-preview-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .ws-assembly-preview-header h2 { font-size: 16px; line-height: 24px; }
+  .ws-assembly-preview-header p { margin-top: 3px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .ws-assembly-document-state { flex-shrink: 0; padding: 3px 8px; border-radius: 6px; color: var(--mj-primary); background: var(--mj-primary-soft); font-size: 12px; line-height: 18px; }
+  .ws-assembly-document-state.is-issued { color: var(--mj-success); background: color-mix(in srgb, var(--mj-success) 10%, var(--mj-surface)); }
+  .pm-drawer-body.ws-assembly-preview-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding: 12px; overflow: auto; overscroll-behavior: contain; background: var(--mj-workspace); }
+  .ws-assembly-document .ws-assembly-document-section { flex: 0 0 auto; min-width: 0; margin: 0; padding: 10px; border: 1px solid color-mix(in srgb, var(--mj-border) 78%, var(--mj-body)); border-radius: var(--mj-control-radius); background: var(--mj-surface); }
+  .ws-assembly-document .ws-assembly-document-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+  .ws-assembly-document .ws-assembly-document-heading h3 { margin: 0; padding-left: 8px; border-left: 3px solid var(--mj-primary); color: var(--mj-text); font-size: 14px; line-height: 20px; }
+  .ws-assembly-document-heading > span { color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-document .ws-assembly-summary { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+  .ws-assembly-summary > div { display: grid; grid-column: span 2; grid-template-columns: 78px minmax(0, 1fr); align-items: baseline; gap: 8px; min-width: 0; min-height: 28px; padding: 3px 0; }
+  .ws-assembly-summary-order :is(.ws-assembly-summary-contract, .ws-assembly-summary-number) { grid-column: span 3; }
+  .ws-assembly-summary dt { display: flex; align-items: center; gap: 5px; color: var(--mj-muted); font-size: 12px; line-height: 20px; white-space: nowrap; }
+  .ws-assembly-summary dt svg { flex-shrink: 0; align-self: center; }
+  .ws-assembly-summary dd { min-width: 0; margin: 0; color: var(--mj-text); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .ws-assembly-document .ws-assembly-document-table-scroll { min-width: 0; max-width: 100%; overflow: auto; overscroll-behavior-x: contain; border: 1px solid var(--mj-table-border); border-radius: var(--mj-control-radius); scrollbar-width: none; }
+  .ws-assembly-document-table-scroll::-webkit-scrollbar { display: none; }
+  .ws-assembly-document .ws-assembly-document-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+  .ws-assembly-document-table :is(th, td) { padding: 8px; border-bottom: 1px solid var(--mj-table-border); color: var(--mj-body); font-size: 13px; line-height: 20px; vertical-align: middle; overflow-wrap: anywhere; }
+  .ws-assembly-document-table th { background: var(--mj-surface-soft); font-weight: 600; }
+  .ws-assembly-document-table td { background: var(--mj-surface); }
+  .ws-assembly-document-table tr:nth-child(even) td { background: var(--mj-surface-soft); }
+  .ws-assembly-document-table tr:hover td { background: var(--mj-primary-soft); }
+  .ws-assembly-document-table tbody tr:last-child td { border-bottom: 0; }
+  .ws-assembly-document-table td :is(strong, small) { display: block; min-width: 0; margin: 0; }
+  .ws-assembly-document-table strong { color: var(--mj-text); font-weight: 600; }
+  .ws-assembly-document-table small { color: var(--mj-muted); font-size: 12px; }
+  .ws-assembly-document-table .ws-assembly-document-quantity { text-align: right; font-variant-numeric: tabular-nums; }
+  .ws-assembly-route-table th:nth-child(2) { text-align: right; }
+  .ws-assembly-document .ws-assembly-route-table { min-width: 820px; }
+  .ws-assembly-route-process-column { width: 140px; }
+  .ws-assembly-route-hours-column { width: 150px; }
+  .ws-assembly-route-action-column { width: 140px; }
+  .ws-assembly-route-step { display: block; min-height: 20px; }
+  .ws-assembly-route-table .pm-link { font-size: 12px; }
+  .ws-assembly-route-table .pm-inline-warning { margin: 6px 0 0; font-size: 12px; }
+  .ws-assembly-document .ws-assembly-document-note { margin: 0; color: var(--mj-body); font-size: 13px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ws-assembly-document .ws-assembly-document-help { margin: 8px 0 0; color: var(--mj-muted); font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
+  .pm-drawer-footer.ws-assembly-preview-footer, .ws-assembly-dispatch-dialog .ws-command-form .pm-dialog-footer { flex-shrink: 0; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: var(--mj-surface); }
+  .ws-assembly-standard-preview { flex: 0 0 auto; min-width: 0; max-width: 100%; padding: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; border: 1px solid var(--mj-border); border-radius: var(--mj-control-radius); background: var(--mj-surface); scrollbar-width: none; }
+  .ws-assembly-standard-preview::-webkit-scrollbar { display: none; }
+  .ws-assembly-standard-preview:focus-visible { outline: 2px solid var(--mj-primary); outline-offset: -2px; }
+  .ws-assembly-preview-error { flex-shrink: 0; margin: 0; padding: 8px 16px; color: var(--mj-danger); background: var(--mj-surface); font-size: 13px; }
+  .ws-assembly-preview-footer .pm-button { min-height: var(--mj-control-height); border-radius: var(--mj-control-radius); }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .ws-assembly-document .ws-assembly-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-assembly-summary > div, .ws-assembly-summary-order :is(.ws-assembly-summary-contract, .ws-assembly-summary-number) { grid-column: auto; }
+  .ws-assembly-summary-order :is(.ws-assembly-summary-contract, .ws-assembly-summary-number) { grid-column: 1 / -1; }
+}

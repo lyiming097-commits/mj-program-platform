@@ -1,0 +1,181 @@
+{
+  "settings": {
+    "demandTypes": [
+      "销售任务单采购",
+      "研发采购",
+      "车间辅材采购",
+      "临时采购"
+    ],
+    "departments": [
+      "销售部",
+      "研发部",
+      "生产部",
+      "行政部",
+      "项目管理部"
+    ],
+    "orderTypes": [
+      "原材料",
+      "零部件",
+      "外协加工",
+      "办公及耗材"
+    ],
+    "purchaseExpenseCategories": [
+      "运输费用",
+      "搬运费用",
+      "卸货费用",
+      "检测费用",
+      "包装费用",
+      "仓储费用",
+      "安装调试费用",
+      "其他采购辅助费用"
+    ],
+    "paymentMethods": [
+      "银行转账",
+      "网银支付",
+      "承兑汇票",
+      "现金",
+      "其他"
+    ],
+    "paymentTerms": [
+      "款到发货",
+      "货到验收后付款",
+      "月结30天",
+      "按采购节点付款",
+      "按合同约定"
+    ],
+    "invoiceTypes": [
+      "增值税专用发票",
+      "增值税普通发票",
+      "电子发票",
+      "其他"
+    ],
+    "arrivalStatuses": [
+      "待到货",
+      "部分到货",
+      "已到货",
+      "到货异常",
+      "已取消"
+    ],
+    "inspectionResults": [
+      "待验收",
+      "验收合格",
+      "部分合格",
+      "验收异常",
+      "待复验"
+    ],
+    "warehouseLocations": [],
+    "supplierStatuses": [
+      "合作中",
+      "待开发",
+      "暂停合作",
+      "已停用"
+    ],
+    "workflowDays": {
+      "request": 1,
+      "approval": 1,
+      "quote": 3,
+      "order": 2,
+      "placed": 5,
+      "arrival": 2,
+      "inspect": 1,
+      "warehouse": 1,
+      "invoice": 2,
+      "payment": 2,
+      "expense": 1,
+      "archive": 1
+    },
+    "reminderRules": {
+      "dueSoonDays": 2,
+      "overdueGraceDays": 1
+    },
+    "targetDateRules": {
+      "salesProductionDays": 7,
+      "salesReserveDays": 3,
+      "stockReserveDays": 5,
+      "departmentReserveDays": 2,
+      "rdReserveDays": 5
+    },
+    "businessRules": {
+      "allowInvoicePartialMatch": true,
+      "allowExpenseMultipleAllocation": true,
+      "requireSupplierForInvoice": true
+    },
+    "defaultDetailMode": "remark",
+    "templates": [
+      {
+        "id": "standard",
+        "name": "标准采购明细",
+        "columns": [
+          "productCode",
+          "brand",
+          "productName",
+          "model",
+          "unitPrice",
+          "unit",
+          "quantity",
+          "arrivalDate",
+          "amount",
+          "supplierContact",
+          "note"
+        ]
+      },
+      {
+        "id": "simple",
+        "name": "简版物料明细",
+        "columns": [
+          "productName",
+          "model",
+          "unit",
+          "quantity",
+          "note"
+        ]
+      }
+    ]
+  },
+  "lineColumns": [
+    {
+      "key": "productCode",
+      "label": "产品代码"
+    },
+    {
+      "key": "brand",
+      "label": "品牌"
+    },
+    {
+      "key": "productName",
+      "label": "产品名称"
+    },
+    {
+      "key": "model",
+      "label": "型号"
+    },
+    {
+      "key": "unitPrice",
+      "label": "单价"
+    },
+    {
+      "key": "unit",
+      "label": "单位"
+    },
+    {
+      "key": "quantity",
+      "label": "数量"
+    },
+    {
+      "key": "arrivalDate",
+      "label": "到货时间"
+    },
+    {
+      "key": "amount",
+      "label": "金额"
+    },
+    {
+      "key": "supplierContact",
+      "label": "供应商联系方式"
+    },
+    {
+      "key": "note",
+      "label": "备注"
+    }
+  ]
+}

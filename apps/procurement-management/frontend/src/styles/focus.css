@@ -1,0 +1,23 @@
+/* Procurement-only visual policy, including content teleported to body.
+   Keep focus management and keyboard handlers; override lazy/shared styles. */
+:root {
+  --mj-filter-focus-ring: none;
+  --mj-focus-danger-ring: none;
+}
+
+:focus, :focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+/* Clear Tailwind focus rings without removing ordinary component shadows. */
+:focus, :focus-within {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-inset-ring-shadow: 0 0 #0000 !important;
+}
+
+/* These controls use literal shadows rather than platform tokens. */
+.pm-table-filter-row .warehouse-table-filter-trigger:is(:focus-visible, .is-open), .pm-table-filter-date:focus-visible, .platform-feedback-employee-control:is(:focus-within, .is-open), .platform-feedback-field > :is(input, textarea):focus, .platform-feedback-date-input input:focus, .platform-rich-editor:focus-within, .platform-rich-editor-link-popover input:focus, .platform-video-dropzone:focus-visible {
+  box-shadow: none !important;
+}

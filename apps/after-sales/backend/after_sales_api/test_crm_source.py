@@ -115,6 +115,9 @@ class CrmPresalesTests(RequestMixin, CleanDomainMixin, TestCase):
         rows.append({key: value for key, value in opportunity("missing-stage").items() if key != "stage"})
         items = self.import_rows(rows)
         self.assertEqual({item["crmStage"] for item in items}, {
+            "方案渗透", "标前准备", "挂网投标", "中标待签",
+        })
+        self.assertEqual(set(ServiceProject.objects.values_list("crm_snapshot__stage", flat=True)), {
             "方案渗透", "标前准备", "挂网投标", "中标待签", "待审合同", "已签合同",
         })
         self.assertEqual(ServiceProject.objects.count(), 6)
@@ -406,6 +409,15 @@ class CrmClientTests(TestCase):
         self.assertEqual(crm_source._source_row(opportunity(createdAt="2026-10-16T08:00:00"))["createdAt"],
                          "2026-10-16T00:00:00+00:00")
 
+    def test_invalid_or_missing_scheme_penetration_time_never_uses_service_dates(self):
+        for value in (None, "", "invalid", "2026-13-45T08:00:00Z", {}):
+            with self.subTest(value=value):
+                self.assertNotIn("schemePenetrationAt", crm_source._source_row(opportunity(schemePenetrationAt=value)))
+        self.assertEqual(
+            crm_source._source_row(opportunity(schemePenetrationAt="2026-10-16T08:00:00"))["schemePenetrationAt"],
+            "2026-10-16T00:00:00+00:00",
+        )
+
     def test_connection_reset_retries_only_the_failed_get_with_same_identity(self):
         request = RequestFactory().get("/", HTTP_AUTHORIZATION="Bearer same-user")
         with patch.object(crm_source, "sleep"), patch.object(crm_source, "urlopen", side_effect=[
@@ -442,7 +454,7 @@ class CrmClientTests(TestCase):
         outbound = client.call_args.args[0]
         self.assertEqual(outbound.get_header("Cookie"), "mj_auth_token=current-session")
         self.assertEqual(outbound.get_header("Authorization"), "Bearer current-token")
-        self.assertEqual(outbound.full_url, "http://crm-backend:8000/api/crm/opportunities")
+        self.assertEqual(outbound.full_url, "http://crm-backend:8000/api/crm/opportunities?includeStageHistory=1")
         self.assertEqual(client.call_args.kwargs["timeout"], 2)
 
     def test_source_errors_distinguish_permissions_missing_project_and_network(self):
@@ -463,7 +475,7 @@ class CrmClientTests(TestCase):
         self.assertEqual(len(result), 1507)
         self.assertEqual([row["id"] for row in result], [row["id"] for row in rows])
         self.assertNotIn("internalIgnored", result[0])
-        client.assert_called_once_with(request, "opportunities")
+        client.assert_called_once_with(request, "opportunities?includeStageHistory=1")
 
     def test_source_failure_never_imports_or_renews_existing_scope(self):
         cache.clear()
@@ -556,8 +568,8 @@ class CrmPaginationTests(RequestMixin, CleanDomainMixin, TestCase):
         self.assertEqual(response.status_code, 200, payload)
         self.assertEqual((payload["total"], payload["totalPages"], payload["page"]), (1500, 75, 37))
         self.assertEqual(len(payload["items"]), 20)
-        self.assertLessEqual(len(queries), 5)  # One distinct-label query for the stage filter.
-        self.assertEqual(payload["crmStageOptions"], ["方案渗透"])
+        self.assertLessEqual(len(queries), 6)
+        self.assertEqual(payload["crmStageOptions"], ["方案渗透", "标前准备", "挂网投标", "中标待签"])
         self.assertNotIn("nodes", payload["items"][0])
         self.assertEqual(payload["items"][0]["plannedEndDate"], "", "legacy node dates are not task deadlines")
 
@@ -584,8 +596,8 @@ class CrmPaginationTests(RequestMixin, CleanDomainMixin, TestCase):
             payload = self.data(views.projects_collection(self.request("get", "/", query={
                 "type": "presales", "pageSize": 1,
             })))
-            self.assertEqual((payload["total"], payload["totalPages"]), (3, 3))
-            self.assertEqual(set(payload["crmStageOptions"]), {"方案渗透", "已签合同"})
+            self.assertEqual((payload["total"], payload["totalPages"]), (2, 2))
+            self.assertEqual(payload["crmStageOptions"], ["方案渗透", "标前准备", "挂网投标", "中标待签"])
             for stage in ("在跟线索", "确认商机"):
                 filtered = self.data(views.projects_collection(self.request("get", "/", query={
                     "type": "presales", "crmStage": stage,
@@ -607,12 +619,12 @@ class CrmPaginationTests(RequestMixin, CleanDomainMixin, TestCase):
         target = projects[0]
         ServiceProject.objects.filter(pk=target.pk).update(
             name="特殊智慧校园", customer="独立实验学校", owner_name="指定王经理",
-            status="completed", current_node_key="project-end", crm_snapshot={"stage": "已签合同"},
+            status="completed", current_node_key="project-end", crm_snapshot={"stage": "挂网投标"},
         )
         cases = [{"search": "特殊智慧校园"}, {"customerSearch": "独立实验学校"},
                  {"ownerSearch": "指定王经理"}, {"nodeKey": "project-end"},
                  {"completion": "completed"}, {"nodeKey": "completed", "completion": "completed"},
-                 {"crmStage": "已签合同"}, {"crmStage": "已签合同", "ownerSearch": "指定王经理"}]
+                 {"crmStage": "挂网投标"}, {"crmStage": "挂网投标", "ownerSearch": "指定王经理"}]
         for filters in cases:
             with self.subTest(filters=filters):
                 response = views.projects_collection(self.request("get", "/", query={
@@ -621,7 +633,7 @@ class CrmPaginationTests(RequestMixin, CleanDomainMixin, TestCase):
                 payload = self.data(response)
                 self.assertEqual((payload["page"], payload["total"]), (1, 1))
                 self.assertEqual(payload["items"][0]["id"], target.pk)
-                self.assertEqual(payload["crmStageOptions"], ["方案渗透", "已签合同"])
+                self.assertEqual(payload["crmStageOptions"], ["方案渗透", "标前准备", "挂网投标", "中标待签"])
         response = views.projects_collection(self.request("get", "/", query={"type": "presales", "completion": "active"}))
         self.assertEqual(self.data(response)["total"], 124)
 
@@ -727,16 +739,46 @@ class CrmPaginationTests(RequestMixin, CleanDomainMixin, TestCase):
         })))
         self.assertEqual((payload["total"], payload["totalPages"]), (1, 1))
         self.assertEqual(payload["items"][0]["id"], local.pk)
-        self.assertEqual(set(payload["crmStageOptions"]), {"方案渗透", "已签合同"})
+        self.assertEqual(payload["crmStageOptions"], ["方案渗透", "标前准备", "挂网投标", "中标待签"])
         payload = self.data(views.projects_collection(self.request("get", "/", query={
             "type": "presales", "crmStage": "已签合同",
         })))
-        self.assertEqual([item["id"] for item in payload["items"]], [projects[0].pk])
+        self.assertEqual(payload["items"], [])
+        self.assertEqual(payload["total"], 0)
         payload = self.data(views.projects_collection(self.request("get", "/", query={
             "type": "presales", "crmStage": "不可见阶段",
         })))
         self.assertEqual(payload["total"], 0)
         self.assertNotIn("不可见阶段", payload["crmStageOptions"])
+
+    def test_presales_province_and_multiple_crm_stages_filter_before_pagination(self):
+        rows, projects = self.seed_scope(5)
+        for project, stage, province in zip(projects, (
+            "方案渗透", "标前准备", "挂网投标", "中标待签", "方案渗透",
+        ), ("浙江省", "浙江省", "江苏省", "江苏省", "")):
+            ServiceProject.objects.filter(pk=project.pk).update(
+                province=province, crm_snapshot={**project.crm_snapshot, "stage": stage},
+            )
+        local = services.create_project(self.request("post", "/"), {
+            "code": "local-province", "name": "本地售前", "customer": "学校", "service_type": "presales",
+        })
+        request = self.request("get", "/", query={
+            "type": "presales", "province": "浙江省", "crmStage": ["方案渗透", "标前准备"],
+            "pageSize": 1, "page": 2,
+        })
+        payload = self.data(views.projects_collection(request))
+        self.assertEqual((payload["total"], payload["totalPages"], payload["page"]), (2, 2, 2))
+        self.assertEqual(payload["provinceOptions"], ["江苏省", "浙江省"])
+        self.assertEqual(payload["items"][0]["province"], "浙江省")
+        self.assertIn(payload["items"][0]["crmStage"], {"方案渗透", "标前准备"})
+        empty = self.data(views.projects_collection(self.request("get", "/", query={
+            "type": "presales", "province": "__empty__", "crmStage": ["方案渗透", "__empty__"],
+        })))
+        self.assertEqual({item["id"] for item in empty["items"]}, {projects[4].pk, local.pk})
+        invalid = self.data(views.projects_collection(self.request("get", "/", query={
+            "type": "presales", "crmStage": ["不可见阶段"],
+        })))
+        self.assertEqual(invalid["total"], 0)
 
     def test_first_load_is_nonblocking_and_concurrent_requests_share_one_sync(self):
         # Locally imported rows must not leak into a new user's first snapshot.

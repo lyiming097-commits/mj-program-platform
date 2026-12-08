@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "common": [
+    "飞机"
+  ],
+  "aliases": {
+    "住宿费": "住宿",
+    "高铁票": "火车",
+    "自驾油费补贴": "里程补贴",
+    "办公费": "办公用品",
+    "通讯费": "网络费+通讯费用",
+    "业务招待费": "餐费"
+  },
+  "groups": [
+    {
+      "name": "差旅费",
+      "items": [
+        {
+          "name": "住宿",
+          "code": "ACCOMMODATION",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "飞机",
+          "code": "AIR_TRAVEL",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "火车",
+          "code": "RAIL_TRAVEL",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "长途汽车",
+          "code": "LONG_DISTANCE_BUS",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "退票/改签",
+          "code": "TRAVEL_05",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "打车",
+          "code": "TRAVEL_06",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "地铁/公交",
+          "code": "TRAVEL_07",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "里程补贴",
+          "code": "SELF_DRIVING",
+          "requiresInvoice": false,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "过路费",
+          "code": "TRAVEL_09",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "停车费",
+          "code": "TRAVEL_10",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        },
+        {
+          "name": "租车费",
+          "code": "TRAVEL_11",
+          "requiresInvoice": true,
+          "documentType": "专用报销单"
+        }
+      ]
+    },
+    {
+      "name": "招待费用",
+      "items": [
+        {
+          "name": "餐费",
+          "code": "MEAL_EXPENSE",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "礼品",
+          "code": "HOSPITALITY_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "销售费用",
+      "items": [
+        {
+          "name": "销售运费",
+          "code": "SALES_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "赠送&借用损失",
+          "code": "SALES_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "利息损失",
+          "code": "SALES_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "办事处费用",
+      "items": []
+    },
+    {
+      "name": "招投标费用",
+      "items": [
+        {
+          "name": "招投标费用",
+          "code": "SALES_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "市场费用",
+      "items": [
+        {
+          "name": "展览费",
+          "code": "MARKETING_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "样本费",
+          "code": "MARKETING_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "宣传广告费&网站维护",
+          "code": "MARKETING_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "会议费用",
+          "code": "MARKETING_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "地方展会",
+          "code": "MARKETING_05",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "人事费用",
+      "items": [
+        {
+          "name": "招聘费",
+          "code": "HR_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "行政&管理费用",
+      "items": [
+        {
+          "name": "办公房屋租赁费",
+          "code": "ADMIN_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "办公物业管理费",
+          "code": "ADMIN_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "公司宿舍房租",
+          "code": "ADMIN_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "水电费",
+          "code": "ADMIN_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "公司物业装修及维护费",
+          "code": "ADMIN_05",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "网络费+通讯费用",
+          "code": "COMMUNICATION",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "办公用品",
+          "code": "OFFICE_EXPENSE",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "办公家具",
+          "code": "ADMIN_08",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "其他行政费用",
+          "code": "ADMIN_09",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "信息化建设",
+          "code": "ADMIN_10",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "资质费用",
+      "items": [
+        {
+          "name": "专利费",
+          "code": "QUALIFICATION_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "认证费",
+          "code": "QUALIFICATION_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "项目申报费",
+          "code": "QUALIFICATION_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "车辆费用",
+      "items": [
+        {
+          "name": "车辆保险费",
+          "code": "VEHICLE_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "汽车修理费",
+          "code": "VEHICLE_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "违章罚款",
+          "code": "VEHICLE_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "售后费用",
+      "items": [
+        {
+          "name": "售后维修材料",
+          "code": "AFTER_SALES_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "委外售后费",
+          "code": "AFTER_SALES_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "售后更换差额",
+          "code": "AFTER_SALES_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目结束后费用",
+          "code": "AFTER_SALES_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "售后运费",
+          "code": "AFTER_SALES_05",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "生产费用",
+      "items": [
+        {
+          "name": "生产设备维修费",
+          "code": "PRODUCTION_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "车间工具",
+          "code": "PRODUCTION_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "车间耗材",
+          "code": "PRODUCTION_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "采购运费",
+          "code": "PRODUCTION_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "研发费用",
+      "items": [
+        {
+          "name": "模具费",
+          "code": "RD_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "试制材料费",
+          "code": "RD_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "购买样品",
+          "code": "RD_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "产品检测费",
+          "code": "RD_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "委外开发费",
+          "code": "RD_05",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "财务费用",
+      "items": [
+        {
+          "name": "报损报废",
+          "code": "FINANCE_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "汇款手续费",
+          "code": "FINANCE_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "贷款利息",
+          "code": "FINANCE_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "坏账准备",
+          "code": "FINANCE_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "审计费",
+          "code": "FINANCE_05",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "税金",
+          "code": "FINANCE_06",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "汇总损益",
+          "code": "FINANCE_07",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "固定资产",
+      "items": [
+        {
+          "name": "固定资产-设备",
+          "code": "ASSET_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "人工费用",
+      "items": [
+        {
+          "name": "福利费",
+          "code": "HR_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "安装费用",
+      "items": [
+        {
+          "name": "产品安装",
+          "code": "COST_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    },
+    {
+      "name": "集成项目",
+      "items": [
+        {
+          "name": "集成项目-其他费用-差旅费",
+          "code": "INTEGRATED_01",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-餐费",
+          "code": "INTEGRATED_02",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-招投标费",
+          "code": "INTEGRATED_03",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-销售运费",
+          "code": "INTEGRATED_04",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-采购运费",
+          "code": "INTEGRATED_05",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-设备安装费",
+          "code": "INTEGRATED_06",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-弱电调试费",
+          "code": "INTEGRATED_07",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-商务招待费",
+          "code": "INTEGRATED_08",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-设计费",
+          "code": "INTEGRATED_09",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-其他费用-保险费",
+          "code": "INTEGRATED_10",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目--集成项目已完成核算后增加的成本",
+          "code": "INTEGRATED_11",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-搬运费",
+          "code": "INTEGRATED_12",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-保洁费",
+          "code": "INTEGRATED_13",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-垃圾清运费",
+          "code": "INTEGRATED_14",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-小工费",
+          "code": "INTEGRATED_15",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-零星采购费",
+          "code": "INTEGRATED_16",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-工具",
+          "code": "INTEGRATED_17",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-租用费",
+          "code": "INTEGRATED_18",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        },
+        {
+          "name": "集成项目-自营工程款-现场费用-其他人工费",
+          "code": "INTEGRATED_19",
+          "requiresInvoice": true,
+          "documentType": "普通报销单"
+        }
+      ]
+    }
+  ]
+}

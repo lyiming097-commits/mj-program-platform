@@ -1,0 +1,132 @@
+/* Warehouse focus contract mirrors the development-management interaction style. */
+:where(
+  .wm-page,
+  .wm-dialog,
+  .wm-drawer-header,
+  .wm-drawer-body,
+  .wm-drawer-footer,
+  .wm-toast,
+  [role="alertdialog"]
+)
+  :where(button, a[href], [role="button"], [role="tab"], summary):focus-visible,
+.app-settings-tab:focus-visible,
+.app-retry-button:focus-visible {
+  outline: 2px solid var(--mj-focus-outline);
+  outline-offset: 2px;
+}
+
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body)
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]),
+    select,
+    textarea
+  ):focus {
+  border-color: var(--mj-focus-border);
+  outline: 0;
+  box-shadow: var(--mj-focus-ring);
+}
+
+.wm-form-grid input:focus,
+.wm-form-grid select:focus,
+.wm-form-grid textarea:focus,
+.wm-form-field textarea:focus,
+.wm-form-line input:focus,
+.wm-form-line select:focus {
+  border-color: var(--mj-focus-border);
+  outline: 0;
+  box-shadow: var(--mj-focus-ring);
+}
+
+.wm-search-field:focus-within {
+  border-radius: var(--mj-control-radius);
+  box-shadow: var(--mj-focus-ring-compact);
+}
+
+.wm-search-field input:focus {
+  border-color: var(--mj-focus-border);
+  outline: 0;
+  box-shadow: none;
+}
+
+.wm-page select:focus:not(:disabled),
+.wm-dialog select:focus:not(:disabled),
+.wm-drawer-body select:focus:not(:disabled),
+.wm-inventory-aging-dialog select:focus:not(:disabled),
+.wm-filter-control:focus:not(:disabled),
+.warehouse-table-search-input:focus:not(:disabled),
+.warehouse-table-filter-trigger:focus:not(:disabled),
+.wm-data-table th > input:where(:not([type="checkbox"], [type="radio"])):focus:not(:disabled),
+.wm-data-table th > select:focus:not(:disabled),
+.wm-product-style-table .wm-table-filter-row input:where(:not([type="checkbox"], [type="radio"])):focus:not(:disabled),
+.wm-product-style-table .wm-table-filter-row select:focus:not(:disabled),
+.wm-inventory-aging-row.header input:focus:not(:disabled),
+.wm-inventory-aging-row.header select:focus:not(:disabled),
+.wm-inventory-aging-row.filter input:focus:not(:disabled),
+.wm-page .wm-compact-filters input:focus:not(:disabled),
+.wm-page .wm-inline-filters input:focus:not(:disabled),
+.wm-page .wm-filter-field input:focus:not(:disabled),
+.wm-page .wm-inventory-search input:focus:not(:disabled),
+.wm-page .wm-inventory-filter-grid input:focus:not(:disabled),
+.wm-page .wm-inventory-aging-filters input:focus:not(:disabled),
+.wm-page .wm-inventory-aging-row.filter input:focus:not(:disabled),
+.wm-page .wm-movement-query-body input:focus:not(:disabled),
+.wm-page .wm-movement-query-advanced input:focus:not(:disabled),
+.wm-page .wm-batch-add input[type="search"]:focus:not(:disabled) {
+  border-color: var(--mj-focus-border);
+  outline: 0;
+  box-shadow: var(--mj-filter-focus-ring);
+}
+
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body) input[type="checkbox"],
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body) input[type="radio"] {
+  accent-color: var(--mj-primary);
+}
+
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body) input[type="checkbox"]:focus-visible,
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body) input[type="radio"]:focus-visible,
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body) input[type="range"]:focus-visible {
+  outline: 2px solid var(--mj-focus-border);
+  outline-offset: 2px;
+}
+
+.wm-table-scroll:focus-visible {
+  outline: 2px solid var(--mj-focus-border);
+  outline-offset: -2px;
+}
+
+.wm-data-table tbody tr[data-clickable="true"]:focus-visible,
+.wm-movement-flow-table tr[data-clickable="true"]:focus-visible,
+.wm-settings-row[data-clickable="true"]:focus-visible,
+.wm-inventory-aging-row[data-clickable="true"]:focus-visible,
+.wm-metric-clickable:focus-visible {
+  outline: 2px solid var(--mj-focus-outline);
+  outline-offset: -2px;
+}
+
+.wm-tabs .wm-tab:focus-visible,
+.wm-overview-task-row:focus-visible,
+.wm-overview-quick-action:focus-visible,
+.wm-activity-list button:focus-visible,
+.wm-movement-date-head:focus-visible,
+.wm-movement-rail:focus-visible,
+.wm-movement-document:focus-visible,
+.wm-settings-overview-toggle:focus-visible,
+.wm-data-table .wm-link-button:focus-visible,
+.wm-table .wm-link-button:focus-visible,
+.app-settings-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+:where(.wm-page, .wm-dialog, .wm-inventory-aging-dialog, .wm-drawer-body)
+  :where(input, select, textarea)[aria-invalid="true"]:focus {
+  border-color: var(--mj-danger);
+  box-shadow: var(--mj-focus-danger-ring);
+}
+
+.wm-danger-button:focus-visible,
+.wm-icon-button-danger:focus-visible,
+.app-retry-button:focus-visible,
+[role="alertdialog"] button[class~="bg-red-600"]:focus-visible {
+  outline-color: var(--mj-danger);
+  box-shadow: var(--mj-focus-danger-ring);
+}

@@ -1,0 +1,226 @@
+/* Shared warehouse filter/select appearance; view styles retain control sizing. */
+.wm-data-table thead tr.wm-table-filter-row,
+.wm-inventory-aging-row.filter {
+  --wm-table-filter-height: var(--mj-table-filter-height, 28px);
+}
+
+:is(.wm-data-table thead tr.wm-table-filter-row, .wm-inventory-aging-row.filter)
+  :is(input, select, .warehouse-table-filter-trigger):where(:not([type="checkbox"], [type="radio"])) {
+  height: var(--wm-table-filter-height);
+  min-height: var(--wm-table-filter-height);
+  box-sizing: border-box;
+}
+
+.wm-data-table thead tr.wm-table-filter-row th {
+  vertical-align: middle;
+}
+
+.wm-data-table thead tr.wm-table-filter-row > th > :is(
+    input,
+    select,
+    .warehouse-table-filter,
+    .warehouse-search-select,
+    .wm-table-filter-stack,
+    .wm-table-date-range
+  ) {
+  margin-block: 0;
+}
+
+.wm-data-table thead tr.wm-table-filter-row .warehouse-table-filter-trigger {
+  display: flex;
+}
+
+.wm-page select,
+.wm-dialog select,
+.wm-drawer-body select,
+.wm-inventory-aging-dialog select,
+.wm-company-switcher select,
+.wm-company-form-scope select,
+.wm-filter-control {
+  border: 1px solid var(--mj-filter-border);
+  border-radius: var(--mj-filter-radius);
+  background-color: var(--mj-filter-surface);
+  color: #475569;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.wm-page :is(
+    .wm-data-table thead tr.wm-table-filter-row,
+    .wm-compact-filters,
+    .wm-inline-filters,
+    .wm-filter-field,
+    .wm-inventory-search,
+    .wm-inventory-filter-grid,
+    .wm-inventory-aging-filters,
+    .wm-inventory-aging-row.filter,
+    .wm-movement-query-body,
+    .wm-movement-query-advanced
+  ) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]),
+.wm-dialog .wm-entity-select input,
+.wm-drawer-body .wm-entity-select input,
+.wm-filter-control,
+.warehouse-search-select .wm-filter-control,
+.warehouse-table-search-input {
+  border: 1px solid var(--mj-filter-border);
+  border-radius: var(--mj-filter-radius);
+  background-color: var(--mj-filter-surface);
+  color: #475569;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.wm-page select:hover:not(:disabled),
+.wm-dialog select:hover:not(:disabled),
+.wm-drawer-body select:hover:not(:disabled),
+.wm-inventory-aging-dialog select:hover:not(:disabled),
+.wm-company-switcher select:hover:not(:disabled),
+.wm-company-form-scope select:hover:not(:disabled),
+.wm-filter-control:hover:not(:disabled),
+.warehouse-table-search-input:hover:not(:disabled),
+.warehouse-table-filter-trigger:hover:not(:disabled),
+.wm-page :is(
+    .wm-data-table thead tr.wm-table-filter-row,
+    .wm-compact-filters,
+    .wm-inline-filters,
+    .wm-filter-field,
+    .wm-inventory-search,
+    .wm-inventory-filter-grid,
+    .wm-inventory-aging-filters,
+    .wm-inventory-aging-row.filter,
+    .wm-movement-query-body,
+    .wm-movement-query-advanced
+  ) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):hover:not(:disabled),
+.wm-dialog .wm-entity-select input:hover:not(:disabled),
+.wm-drawer-body .wm-entity-select input:hover:not(:disabled) {
+  border-color: var(--mj-filter-hover-border);
+  background-color: #fff;
+  color: #334155;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 6%);
+}
+
+.wm-page :is(
+    .wm-data-table thead tr.wm-table-filter-row,
+    .wm-compact-filters,
+    .wm-inline-filters,
+    .wm-filter-field,
+    .wm-inventory-search,
+    .wm-inventory-filter-grid,
+    .wm-inventory-aging-filters,
+    .wm-inventory-aging-row.filter,
+    .wm-movement-query-body,
+    .wm-movement-query-advanced
+  ) input:not([type="date"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not(:placeholder-shown),
+.wm-filter-control.is-active,
+.warehouse-table-search-input.is-active,
+.warehouse-table-filter-trigger.is-active,
+.wm-data-table thead tr.wm-table-filter-row select:has(option:checked:not([value=""]):not([value="all"])),
+.wm-inventory-aging-row.header select:has(option:checked:not([value=""]):not([value="all"])) {
+  border-color: var(--mj-filter-selected-border);
+  background-color: var(--mj-filter-selected-surface);
+  color: var(--mj-filter-selected-text);
+}
+
+/* Keep keyboard focus visible when the native select is also hovered. The
+ * hover selectors above intentionally have higher specificity than the
+ * shared component fallback, so the warehouse scope must restate the focus
+ * contract after them. */
+.wm-page select:focus-visible:not(:disabled),
+.wm-dialog select:focus-visible:not(:disabled),
+.wm-drawer-body select:focus-visible:not(:disabled),
+.wm-inventory-aging-dialog select:focus-visible:not(:disabled),
+.wm-company-switcher select:focus-visible:not(:disabled),
+.wm-company-form-scope select:focus-visible:not(:disabled),
+.wm-filter-control:focus-visible:not(:disabled),
+.warehouse-table-search-input:focus-visible:not(:disabled),
+.warehouse-table-filter-trigger:focus-visible:not(:disabled) {
+  border-color: var(--mj-focus-border);
+  box-shadow: var(--mj-filter-focus-ring);
+}
+
+/* Native selects report programmatic focus without :focus-visible in the
+ * browser matrix used by the warehouse acceptance tests. Keep the border in
+ * sync with the already-visible focus ring from the focus contract. */
+.wm-page select:focus:not(:disabled),
+.wm-dialog select:focus:not(:disabled),
+.wm-drawer-body select:focus:not(:disabled),
+.wm-inventory-aging-dialog select:focus:not(:disabled),
+.wm-company-switcher select:focus:not(:disabled),
+.wm-company-form-scope select:focus:not(:disabled),
+.wm-filter-control:focus:not(:disabled) {
+  border-color: var(--mj-focus-border);
+}
+
+.wm-page select:disabled,
+.wm-dialog select:disabled,
+.wm-drawer-body select:disabled,
+.wm-inventory-aging-dialog select:disabled,
+.wm-company-switcher select:disabled,
+.wm-company-form-scope select:disabled,
+.wm-filter-control:disabled,
+.warehouse-table-search-input:disabled,
+.warehouse-table-filter-trigger:disabled,
+.wm-page :is(
+    .wm-data-table thead tr.wm-table-filter-row,
+    .wm-compact-filters,
+    .wm-inline-filters,
+    .wm-filter-field,
+    .wm-inventory-search,
+    .wm-inventory-filter-grid,
+    .wm-inventory-aging-filters,
+    .wm-inventory-aging-row.filter,
+    .wm-movement-query-body,
+    .wm-movement-query-advanced
+  ) input:disabled,
+.wm-dialog .wm-entity-select input:disabled,
+.wm-drawer-body .wm-entity-select input:disabled {
+  border-color: var(--mj-border);
+  background-color: var(--mj-workspace);
+  color: var(--mj-muted);
+  cursor: not-allowed;
+}
+
+.wm-page select option:checked,
+.wm-dialog select option:checked,
+.wm-drawer-body select option:checked,
+.wm-inventory-aging-dialog select option:checked,
+.wm-company-switcher select option:checked,
+.wm-company-form-scope select option:checked,
+.wm-filter-control option:checked {
+  background: var(--mj-filter-selected-surface);
+  color: var(--mj-filter-selected-text);
+}
+
+.warehouse-table-filter-trigger,
+.warehouse-table-search-input {
+  border-color: var(--mj-filter-border);
+  background: var(--mj-filter-surface);
+}
+
+.warehouse-table-filter-menu {
+  border-color: var(--mj-border);
+  background: rgb(255 255 255 / 98%);
+}
+
+.warehouse-table-filter-option:hover,
+.warehouse-table-filter-option.is-highlighted:not(.is-selected) {
+  background: var(--mj-filter-selected-surface);
+  color: var(--mj-primary-hover);
+}
+
+.warehouse-table-filter-option.is-selected {
+  background: var(--mj-primary);
+  color: #fff;
+}
+
+.wm-filter-control::placeholder,
+.warehouse-table-search-input::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}

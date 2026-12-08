@@ -1,0 +1,14 @@
+.pm-validation-scope { display: contents; }
+.pm-validation-required { color: var(--mj-danger, #dc2626); font-weight: 600; }
+.pm-validation-message { display: block; flex-basis: 100%; min-width: 0; max-width: 100%; margin-top: 4px; color: var(--mj-danger, #dc2626); font-size: 12px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+/* Error text follows its content height in vertical field layouts. */
+.pm-validation-message { flex-basis: auto; }
+.pm-validation-invalid:is(input,select,textarea):not(.platform-picker-trigger), .pm-validation-invalid .platform-search-select-trigger, .pm-validation-invalid .platform-date-picker-control, .pm-validation-invalid[role=combobox]:not(.platform-picker-trigger), [data-pm-validation] [aria-invalid="true"]:is(input,select,textarea,.platform-select-control,.platform-date-picker-control):not(.platform-picker-trigger) {
+  border-color: var(--mj-danger, #dc2626) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mj-danger, #dc2626) 15%, transparent);
+}
+.pm-validation-invalid:is(section,div):has(> input[type=file]) { outline: 1px solid var(--mj-danger, #dc2626); outline-offset: 2px; }
+[data-pm-validation-field].pm-validation-invalid:is(section,[role=group],[tabindex="-1"]) { outline: 1px solid var(--mj-danger, #dc2626); outline-offset: 2px; }
+
+.pm-validation-control { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.pm-validation-control > select { width: 100%; }
